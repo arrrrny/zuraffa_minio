@@ -1,3 +1,28 @@
+## 8.0.0-dev.1 - 2026-11-30
+
+- **v8 typed artifact store (MIN-V8-000, issue #10).** New `package:zuraffa_minio/artifacts.dart`
+  library implements the typed `ArtifactStore` port for large raw payloads
+  (HTML dumps, screenshots, diagnostic PDFs) that belong in blob storage, not
+  in listing documents, serialized UI, telemetry or exception messages.
+  - `ArtifactStore` port: streaming `put`/`get`, content type, retention
+    metadata, `stat`/`exists`/`delete`/`list`, and an idempotent
+    `contentAddressedKey` identity (`raw/<sha256>`).
+  - `ArtifactReference` value object — key + size + sha256 + content type +
+    retention, **never** the payload — safe to persist in a ZfaStore document.
+  - `MinioArtifactStore` adapter over a `MinioArtifactBackend` seam
+    (`MinioBackend` wraps a `Minio` client): hashes on the way in, retries
+    only `ArtifactRetryClass.transient` failures (typed
+    `defaultArtifactRetryClassifier` — 5xx/429 transient, 4xx fatal,
+    cancellation none), honours a `MinioCancellationToken`, and never leaks
+    payload bytes into errors.
+  - Mock contract tests cover retries, partial failures, cancellation, hashes,
+    large streams and repeated artifact IDs; an opt-in
+    (`MINIO_ARTIFACT_SMOKE=1`) hosted smoke verifies the real adapter without
+    becoming a unit-test requirement.
+  - Storage constraints aligned for the v8 consumer (`zuraffa_storage`): the
+    port is a superset of the storage package's byte port, which bridges to it
+    (this package cannot import the storage package — it depends on this one).
+
 ## 7.6.0 - 2026-11-19
 
 Fleet release 7.6.0: zuraffa_observability moves its OTel base to dartastic_opentelemetry with a sealed test-capture seam + facade re-exports (issue #4); zuraffa_vendure + zuraffa_graphql adopt graphql_plus ^5.3.0; fleet-wide zorphy/zorphy_annotation raised to ^2.5.1 with all entities regenerated from scratch.

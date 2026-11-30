@@ -293,6 +293,38 @@ final stream = await minio.getObject(
 );
 ```
 
+### Typed artifact store (v8)
+
+Large raw payloads — HTML dumps, screenshots, diagnostic PDFs — belong in blob
+storage, not inside normalized listing documents, serialized UI, telemetry or
+exception messages. The `artifacts.dart` library (v8, MIN-V8-000) implements a
+typed `ArtifactStore` port on a MinIO client and hands back an
+`ArtifactReference` (key + size + content hash + content type + retention)
+that is safe to persist in a document store because it never embeds the
+payload:
+
+```dart
+import 'package:zuraffa_minio/artifacts.dart';
+
+final store = MinioArtifactStore(
+  backend: MinioBackend(minio), // the client from "Initialize the client"
+  bucket: 'artifacts',
+);
+
+// content-addressed, idempotent identity: the same bytes -> the same key
+final key = ArtifactStore.contentAddressedKey('raw', pageBytes);
+final ref = await store.putBytes(key, pageBytes, contentType: 'text/html');
+
+// persist `ref` (metadata only); the bytes come back with store.get(ref.key)
+final bytes = await store.getBytes(ref.key);
+```
+
+The store hashes on the way in, retries only transient failures (typed
+`defaultArtifactRetryClassifier`: 5xx/429 transient, 4xx fatal, cancellation
+none), honours a `MinioCancellationToken`, and never leaks payload bytes into
+errors. Contract tests run without a server; a hosted smoke runs with
+`MINIO_ARTIFACT_SMOKE=1`.
+
 ## Regions
 
 The region decides two things: the AWS host the request goes to and the scope

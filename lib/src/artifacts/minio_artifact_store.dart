@@ -1,0 +1,340 @@
+/// The MinIO-backed [ArtifactStore] adapter (v8, MIN-V8-000).
+///
+/// [MinioArtifactStore] implements the typed artifact-store port on top of a
+/// [MinioArtifactBackend] — a thin seam over the `Minio` client's object
+/// operations. The seam is what the contract tests fake, so hashing, typed
+/// retries, cancellation and idempotent identity are verified without a
+/// server; [MinioBackend] is a stateless wrapper that signs and sends the
+/// real requests.
+///
+/// Credentials stay in the existing secure configuration boundary: the store
+/// never sees an access or secret key — it holds a backend the caller already
+/// configured around a `Minio` client.
+///
+/// [put] collects the source stream once — hashing and buffering as it goes —
+/// so a retry can replay every byte from a fresh stream; [get] streams the
+/// download straight through. The buffer is what makes a mid-stream failure
+/// recoverable without re-reading a single-subscription source.
+library;
+
+import 'dart:typed_data';
+
+import 'package:crypto/crypto.dart';
+import 'package:zuraffa_minio/minio.dart';
+// `models.dart` exports a class named `Object` (the S3 object); hide it so the
+// `Object` in this file stays `dart:core`'s.
+import 'package:zuraffa_minio/models.dart' hide Object;
+
+import 'package:zuraffa_minio/src/artifacts/artifact_store.dart';
+
+/// The object-storage operations a [MinioArtifactStore] needs.
+///
+/// It is the seam the store drives; a real implementation wraps a `Minio`
+/// client ([MinioBackend]) and a test passes a deterministic fake. Every
+/// method maps one-to-one onto a `Minio` call so the production backend is a
+/// stateless adapter.
+abstract class MinioArtifactBackend {
+  /// Uploads [data] to [bucket]/[object], returning the ETag.
+  Future<String> putObject(
+    String bucket,
+    String object,
+    Stream<Uint8List> data, {
+    int? size,
+    Map<String, String>? metadata,
+  });
+
+  /// Streams the bytes of [bucket]/[object].
+  Stream<Uint8List> getObject(String bucket, String object);
+
+  /// The metadata of [bucket]/[object].
+  Future<StatObjectResult> statObject(String bucket, String object);
+
+  /// Deletes [bucket]/[object].
+  Future<void> removeObject(String bucket, String object);
+
+  /// Every object key in [bucket] starting with [prefix], sorted.
+  Future<List<String>> listObjects(String bucket, {String? prefix});
+}
+
+/// The production [MinioArtifactBackend]: a stateless wrapper over a `Minio`.
+class MinioBackend implements MinioArtifactBackend {
+  /// Wraps [client]; the store passes the bucket per call.
+  MinioBackend(this.client);
+
+  /// The configured client. Credentials live here, never in the store.
+  final Minio client;
+
+  @override
+  Future<String> putObject(
+    String bucket,
+    String object,
+    Stream<Uint8List> data, {
+    int? size,
+    Map<String, String>? metadata,
+  }) {
+    return client.putObject(
+      bucket,
+      object,
+      data,
+      size: size,
+      metadata: metadata,
+    );
+  }
+
+  @override
+  Stream<Uint8List> getObject(String bucket, String object) {
+    return client
+        .getObject(bucket, object)
+        .asStream()
+        .asyncExpand<Uint8List>(
+          (stream) => stream.map((chunk) => Uint8List.fromList(chunk)),
+        );
+  }
+
+  @override
+  Future<StatObjectResult> statObject(String bucket, String object) {
+    return client.statObject(bucket, object, retrieveAcls: false);
+  }
+
+  @override
+  Future<void> removeObject(String bucket, String object) {
+    return client.removeObject(bucket, object);
+  }
+
+  @override
+  Future<List<String>> listObjects(String bucket, {String? prefix}) async {
+    final result = await client.listAllObjects(bucket, prefix: prefix ?? '');
+    final keys =
+        result.objects.map((object) => object.key).whereType<String>().toList()
+          ..sort();
+    return keys;
+  }
+}
+
+/// A typed [ArtifactStore] backed by MinIO / S3.
+///
+/// The store hashes on the way in (so a [put] returns the content identity),
+/// retries only failures the [classifier] calls
+/// [ArtifactRetryClass.transient], aborts on a cancelled [cancellationToken],
+/// and returns [ArtifactReference] values that carry no payload bytes.
+class MinioArtifactStore extends ArtifactStore {
+  /// Creates a store over [backend] for [bucket].
+  ///
+  /// [maxAttempts] bounds the retry loop per operation (the first try counts);
+  /// [retryDelay] is the backoff between attempts; [classifier] decides what
+  /// is retryable; [cancellationToken] aborts in-flight and future operations
+  /// when cancelled.
+  MinioArtifactStore({
+    required MinioArtifactBackend backend,
+    required this.bucket,
+    this.maxAttempts = 3,
+    this.retryDelay = const Duration(milliseconds: 200),
+    this.classifier = defaultArtifactRetryClassifier,
+    this.cancellationToken,
+  }) : _backend = backend;
+
+  final MinioArtifactBackend _backend;
+
+  /// The bucket every operation targets.
+  final String bucket;
+
+  /// The maximum number of attempts per operation (the first try counts).
+  final int maxAttempts;
+
+  /// The backoff between attempts.
+  final Duration retryDelay;
+
+  /// Decides whether an error is worth retrying.
+  final ArtifactRetryClassifier classifier;
+
+  /// Aborts operations when cancelled; `null` means none.
+  final MinioCancellationToken? cancellationToken;
+
+  bool get _cancelled => cancellationToken?.isCancelled ?? false;
+
+  void _throwIfCancelled(String key) {
+    if (_cancelled) throw ArtifactCancelledException(key);
+  }
+
+  @override
+  Future<ArtifactReference> put(
+    String key,
+    Stream<Uint8List> data, {
+    String? contentType,
+    ArtifactRetention? retention,
+    Map<String, String>? metadata,
+    int? size,
+  }) async {
+    _throwIfCancelled(key);
+
+    // Collect once: hash and buffer so a retry can replay every byte from a
+    // fresh stream (the source is single-subscription).
+    final buffer = BytesBuilder(copy: false);
+    await data.forEach((chunk) {
+      _throwIfCancelled(key);
+      buffer.add(chunk);
+    });
+    final collected = buffer.takeBytes();
+
+    final merged = <String, String>{...?metadata};
+    if (contentType != null) merged['content-type'] = contentType;
+    merged.addAll(retention?.toMetadata() ?? const <String, String>{});
+
+    final etag = await _withRetries<String>(key, () {
+      return _backend.putObject(
+        bucket,
+        key,
+        _freshStream(collected),
+        size: size ?? collected.length,
+        metadata: merged,
+      );
+    });
+
+    return ArtifactReference(
+      key: key,
+      size: collected.length,
+      sha256: sha256.convert(collected).toString(),
+      contentType: contentType,
+      etag: etag.isEmpty ? null : etag,
+      retention: retention,
+    );
+  }
+
+  @override
+  Stream<Uint8List> get(String key) async* {
+    _throwIfCancelled(key);
+    await for (final chunk in _withRetriesStream(
+      key,
+      () => _backend.getObject(bucket, key),
+    )) {
+      _throwIfCancelled(key);
+      yield chunk;
+    }
+  }
+
+  @override
+  Future<String?> contentType(String key) async {
+    final ref = await stat(key);
+    return ref?.contentType;
+  }
+
+  @override
+  Future<ArtifactReference?> stat(String key) async {
+    // A missing key is not an error here: the real `Minio.statObject` throws a
+    // 404 `MinioS3Error` (not `ArtifactNotFoundException`), so detect both
+    // inside the retried op and return `null` — otherwise `exists()` would
+    // throw against a real backend instead of answering `false`. Returning null
+    // short-circuits the retry loop; a transient error still rethrows and
+    // retries, a fatal one still normalizes and propagates.
+    final stat = await _withRetries<StatObjectResult?>(key, () async {
+      try {
+        return await _backend.statObject(bucket, key);
+      } catch (error) {
+        if (_isNotFound(error)) return null;
+        rethrow;
+      }
+    });
+    if (stat == null) return null;
+    final metadata = stat.metaData;
+    final size = stat.size ?? 0;
+    final etag = stat.etag;
+    return ArtifactReference(
+      key: key,
+      size: size,
+      // S3 does not store the content hash, so a stat cannot recover the
+      // SHA-256; leave it null rather than mislabelling the ETag as a hash. The
+      // authoritative sha256 is the one [put] returned.
+      sha256: null,
+      contentType: metadata?['content-type'],
+      etag: etag,
+      retention: ArtifactRetention.fromMetadata(metadata),
+    );
+  }
+
+  /// Whether [error] means "no such key": an explicit
+  /// [ArtifactNotFoundException], or a 404 `MinioS3Error` from the real client.
+  bool _isNotFound(Object error) {
+    if (error is ArtifactNotFoundException) return true;
+    if (error is MinioS3Error) return error.response?.statusCode == 404;
+    return false;
+  }
+
+  @override
+  Future<bool> exists(String key) async => (await stat(key)) != null;
+
+  @override
+  Future<void> delete(String key) async {
+    await _withRetries<void>(key, () => _backend.removeObject(bucket, key));
+  }
+
+  @override
+  Future<List<String>> list({String? prefix}) async {
+    _throwIfCancelled('');
+    return _withRetries<List<String>>(
+      '',
+      () => _backend.listObjects(bucket, prefix: prefix),
+    );
+  }
+
+  Future<T> _withRetries<T>(String key, Future<T> Function() op) async {
+    var attempt = 0;
+    while (true) {
+      attempt++;
+      _throwIfCancelled(key);
+      try {
+        return await op();
+      } catch (error) {
+        final decision = classifier(error);
+        if (decision != ArtifactRetryClass.transient ||
+            attempt >= maxAttempts) {
+          throw _normalize(error, key);
+        }
+        if (retryDelay > Duration.zero) await Future<void>.delayed(retryDelay);
+      }
+    }
+  }
+
+  Stream<T> _withRetriesStream<T>(
+    String key,
+    Stream<T> Function() opener,
+  ) async* {
+    var attempt = 0;
+    while (true) {
+      attempt++;
+      _throwIfCancelled(key);
+      try {
+        // `await for` (not `yield*`) so an error the source stream throws is
+        // caught here and can drive a retry, instead of being forwarded to the
+        // listener.
+        await for (final chunk in opener()) {
+          yield chunk;
+        }
+        return;
+      } catch (error) {
+        final decision = classifier(error);
+        if (decision != ArtifactRetryClass.transient ||
+            attempt >= maxAttempts) {
+          throw _normalize(error, key);
+        }
+        if (retryDelay > Duration.zero) await Future<void>.delayed(retryDelay);
+      }
+    }
+  }
+
+  Object _normalize(Object error, String key) {
+    if (error is ArtifactException) return error;
+    if (error is MinioRequestCancelledError) {
+      return ArtifactCancelledException(key);
+    }
+    return ArtifactFatalException('$error', key);
+  }
+}
+
+/// A fresh single-subscription stream over [bytes], in 64 KiB chunks.
+Stream<Uint8List> _freshStream(Uint8List bytes) async* {
+  const chunk = 64 * 1024;
+  if (bytes.isEmpty) return;
+  for (var i = 0; i < bytes.length; i += chunk) {
+    yield Uint8List.sublistView(bytes, i, (i + chunk).clamp(0, bytes.length));
+  }
+}
