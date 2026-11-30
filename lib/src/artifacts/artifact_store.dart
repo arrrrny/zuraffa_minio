@@ -174,7 +174,7 @@ class ArtifactReference {
   const ArtifactReference({
     required this.key,
     required this.size,
-    required this.sha256,
+    this.sha256,
     this.contentType,
     this.etag,
     this.retention,
@@ -185,7 +185,7 @@ class ArtifactReference {
       ArtifactReference(
         key: json['key'] as String,
         size: json['size'] as int,
-        sha256: json['sha256'] as String,
+        sha256: json['sha256'] as String?,
         contentType: json['contentType'] as String?,
         etag: json['etag'] as String?,
         retention: ArtifactRetention.fromJson(
@@ -199,8 +199,11 @@ class ArtifactReference {
   /// The artifact size in bytes.
   final int size;
 
-  /// The lowercase hex SHA-256 of the bytes — the content identity.
-  final String sha256;
+  /// The lowercase hex SHA-256 of the bytes — the content identity — or `null`
+  /// when the backend cannot supply it (e.g. a [stat] over S3, which stores an
+  /// ETag but not the content hash). A `put`-derived reference always carries
+  /// it; a `stat`-derived one leaves it `null` rather than mislabelling an ETag.
+  final String? sha256;
 
   /// The content type (MIME), or `null` when stored without one.
   final String? contentType;
@@ -215,7 +218,7 @@ class ArtifactReference {
   Map<String, Object?> toJson() => <String, Object?>{
     'key': key,
     'size': size,
-    'sha256': sha256,
+    if (sha256 != null) 'sha256': sha256,
     if (contentType != null) 'contentType': contentType,
     if (etag != null) 'etag': etag,
     if (retention != null) 'retention': retention!.toJson(),
@@ -223,16 +226,17 @@ class ArtifactReference {
 
   @override
   String toString() =>
-      'ArtifactReference($key, $size bytes, sha256=$sha256, '
+      'ArtifactReference($key, $size bytes, sha256=${sha256 ?? 'n/a'}, '
       'type=${contentType ?? 'n/a'})';
 }
 
 /// The typed artifact-store port.
 ///
 /// Implementations store opaque bytes under a string [key] and return an
-/// [ArtifactReference]; the streaming [put] and [get] keep large payloads out
-/// of memory, and [contentAddressedKey] gives an idempotent identity so the
-/// same bytes always map to the same key.
+/// [ArtifactReference]; [get] streams large payloads straight through, and
+/// [contentAddressedKey] gives an idempotent identity so the same bytes always
+/// map to the same key. ([put] may buffer the payload in memory to make a
+/// retry replayable — see its doc.)
 abstract class ArtifactStore {
   /// Builds a content-addressed key under [prefix] for [bytes].
   ///
@@ -251,6 +255,12 @@ abstract class ArtifactStore {
   /// [data] is a fresh stream the implementation may need to replay across
   /// retries, so a caller that wants retry safety passes a factory-backed
   /// stream (or a single-subscription stream for a one-shot put).
+  ///
+  /// An implementation may buffer the whole payload in memory so a retry can
+  /// replay every byte from a fresh stream; the MinIO adapter does exactly that
+  /// (it hashes and collects the source once before uploading). Prefer [get] /
+  /// a streaming backend for multi-gigabyte artifacts where that buffering is a
+  /// concern.
   Future<ArtifactReference> put(
     String key,
     Stream<Uint8List> data, {
@@ -280,7 +290,8 @@ abstract class ArtifactStore {
   Stream<Uint8List> get(String key);
 
   /// Convenience that collects [get] into a single buffer, or `null` when the
-  /// key is absent.
+  /// key is absent. A present-but-empty artifact yields an empty `Uint8List`
+  /// (`[]`), not `null` — only an absent key returns `null`.
   Future<Uint8List?> getBytes(String key) async {
     final builder = BytesBuilder(copy: false);
     try {

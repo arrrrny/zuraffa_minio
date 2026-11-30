@@ -220,23 +220,46 @@ class MinioArtifactStore extends ArtifactStore {
 
   @override
   Future<ArtifactReference?> stat(String key) async {
-    final stat = await _withRetries<StatObjectResult>(
+    // A missing key is not an error here: the real `Minio.statObject` throws a
+    // 404 `MinioS3Error` (not `ArtifactNotFoundException`), so detect both
+    // inside the retried op and return `null` — otherwise `exists()` would
+    // throw against a real backend instead of answering `false`. Returning null
+    // short-circuits the retry loop; a transient error still rethrows and
+    // retries, a fatal one still normalizes and propagates.
+    final stat = await _withRetries<StatObjectResult?>(
       key,
-      () => _backend.statObject(bucket, key),
+      () async {
+        try {
+          return await _backend.statObject(bucket, key);
+        } catch (error) {
+          if (_isNotFound(error)) return null;
+          rethrow;
+        }
+      },
     );
+    if (stat == null) return null;
     final metadata = stat.metaData;
     final size = stat.size ?? 0;
     final etag = stat.etag;
     return ArtifactReference(
       key: key,
       size: size,
-      // S3 does not store the content hash; the ETag is the stable identity a
-      // stat can recover. The authoritative sha256 is the one [put] returned.
-      sha256: etag ?? 'size-$size',
+      // S3 does not store the content hash, so a stat cannot recover the
+      // SHA-256; leave it null rather than mislabelling the ETag as a hash. The
+      // authoritative sha256 is the one [put] returned.
+      sha256: null,
       contentType: metadata?['content-type'],
       etag: etag,
       retention: ArtifactRetention.fromMetadata(metadata),
     );
+  }
+
+  /// Whether [error] means "no such key": an explicit
+  /// [ArtifactNotFoundException], or a 404 `MinioS3Error` from the real client.
+  bool _isNotFound(Object error) {
+    if (error is ArtifactNotFoundException) return true;
+    if (error is MinioS3Error) return error.response?.statusCode == 404;
+    return false;
   }
 
   @override

@@ -6,6 +6,10 @@ import 'package:test/test.dart';
 import 'package:zuraffa_minio/artifacts.dart';
 import 'package:zuraffa_minio/minio.dart';
 import 'package:zuraffa_minio/models.dart';
+// `MinioResponse` is not part of the public surface; the package's own test
+// imports the internal path to build a 404-shaped `MinioS3Error` the way the
+// real client throws one for a missing key.
+import 'package:zuraffa_minio/src/minio_client.dart';
 
 /// A deterministic, in-memory [MinioArtifactBackend] with fault injection.
 ///
@@ -97,7 +101,15 @@ class _FakeBackend implements MinioArtifactBackend {
   Future<StatObjectResult> statObject(String bucket, String object) async {
     final bytes = _objects[object];
     if (bytes == null) {
-      throw ArtifactNotFoundException('no artifact under $object');
+      // Mirror the real `Minio.statObject`: a missing key is a 404
+      // `MinioS3Error`, NOT an `ArtifactNotFoundException`. The store's
+      // `stat()`/`exists()` must translate that to null/false; a fake that
+      // threw `ArtifactNotFoundException` here would hide that bug.
+      throw MinioS3Error(
+        'The specified key does not exist.',
+        null,
+        MinioResponse.bytes(Uint8List(0), 404),
+      );
     }
     return StatObjectResult(
       size: bytes.length,
@@ -326,6 +338,37 @@ void main() {
       }
       // getBytes swallows not-found to null by contract.
       expect(await store.getBytes('missing'), isNull);
+    });
+  });
+
+  group('MinioArtifactStore — stat and exists', () {
+    test('exists() is false (never throws) for a missing key', () async {
+      final backend = _FakeBackend();
+      final store = MinioArtifactStore(backend: backend, bucket: 'artifacts');
+      // The fake throws a 404-shaped MinioS3Error; exists() must answer false.
+      expect(await store.exists('missing'), isFalse);
+    });
+
+    test('stat() returns null (never throws) for a missing key', () async {
+      final backend = _FakeBackend();
+      final store = MinioArtifactStore(backend: backend, bucket: 'artifacts');
+      expect(await store.stat('missing'), isNull);
+    });
+
+    test('stat() leaves sha256 null and keeps size/etag for a present key',
+        () async {
+      final backend = _FakeBackend();
+      final store = MinioArtifactStore(backend: backend, bucket: 'artifacts');
+      final payload = _bytes('present-bytes');
+      await store.put('present', _streamOf(payload));
+
+      final ref = await store.stat('present');
+      expect(ref, isNotNull);
+      // S3 stores no content hash: stat must not mislabel the ETag as sha256.
+      expect(ref!.sha256, isNull);
+      expect(ref.etag, 'etag-${payload.length}');
+      expect(ref.size, payload.length);
+      expect(await store.exists('present'), isTrue);
     });
   });
 
