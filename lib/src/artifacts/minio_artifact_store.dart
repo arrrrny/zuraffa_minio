@@ -226,17 +226,14 @@ class MinioArtifactStore extends ArtifactStore {
     // throw against a real backend instead of answering `false`. Returning null
     // short-circuits the retry loop; a transient error still rethrows and
     // retries, a fatal one still normalizes and propagates.
-    final stat = await _withRetries<StatObjectResult?>(
-      key,
-      () async {
-        try {
-          return await _backend.statObject(bucket, key);
-        } catch (error) {
-          if (_isNotFound(error)) return null;
-          rethrow;
-        }
-      },
-    );
+    final stat = await _withRetries<StatObjectResult?>(key, () async {
+      try {
+        return await _backend.statObject(bucket, key);
+      } catch (error) {
+        if (_isNotFound(error)) return null;
+        rethrow;
+      }
+    });
     if (stat == null) return null;
     final metadata = stat.metaData;
     final size = stat.size ?? 0;

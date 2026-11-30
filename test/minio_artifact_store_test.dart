@@ -355,21 +355,23 @@ void main() {
       expect(await store.stat('missing'), isNull);
     });
 
-    test('stat() leaves sha256 null and keeps size/etag for a present key',
-        () async {
-      final backend = _FakeBackend();
-      final store = MinioArtifactStore(backend: backend, bucket: 'artifacts');
-      final payload = _bytes('present-bytes');
-      await store.put('present', _streamOf(payload));
+    test(
+      'stat() leaves sha256 null and keeps size/etag for a present key',
+      () async {
+        final backend = _FakeBackend();
+        final store = MinioArtifactStore(backend: backend, bucket: 'artifacts');
+        final payload = _bytes('present-bytes');
+        await store.put('present', _streamOf(payload));
 
-      final ref = await store.stat('present');
-      expect(ref, isNotNull);
-      // S3 stores no content hash: stat must not mislabel the ETag as sha256.
-      expect(ref!.sha256, isNull);
-      expect(ref.etag, 'etag-${payload.length}');
-      expect(ref.size, payload.length);
-      expect(await store.exists('present'), isTrue);
-    });
+        final ref = await store.stat('present');
+        expect(ref, isNotNull);
+        // S3 stores no content hash: stat must not mislabel the ETag as sha256.
+        expect(ref!.sha256, isNull);
+        expect(ref.etag, 'etag-${payload.length}');
+        expect(ref.size, payload.length);
+        expect(await store.exists('present'), isTrue);
+      },
+    );
   });
 
   group('DefaultArtifactRetryClassifier', () {
