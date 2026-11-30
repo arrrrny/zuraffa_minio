@@ -1,0 +1,179 @@
+{
+  "id": "2026-11-30-192213",
+  "generated_at": "2026-11-30T16:22:13.637989Z",
+  "language": "en",
+  "pages": [
+    {
+      "slug": "1-overview-maintaining-a-drop-in-s3-and-minio-client-for-dart-and-flutter",
+      "title": "Overview: Maintaining a Drop-In S3 and MinIO Client for Dart and Flutter",
+      "file": "1-overview-maintaining-a-drop-in-s3-and-minio-client-for-dart-and-flutter.md",
+      "section": "Get Started",
+      "level": "Beginner"
+    },
+    {
+      "slug": "2-quick-start-client-initialization-credentials-and-your-first-object-transfer",
+      "title": "Quick Start: Client Initialization, Credentials, and Your First Object Transfer",
+      "file": "2-quick-start-client-initialization-credentials-and-your-first-object-transfer.md",
+      "section": "Get Started",
+      "level": "Beginner"
+    },
+    {
+      "slug": "3-library-entrypoints-and-web-safe-vs-native-file-system-apis",
+      "title": "Library Entrypoints and Web-Safe vs. Native File System APIs",
+      "file": "3-library-entrypoints-and-web-safe-vs-native-file-system-apis.md",
+      "section": "Get Started",
+      "level": "Beginner"
+    },
+    {
+      "slug": "4-running-the-example-applications-local-tours-multipart-drives-and-web-uploads",
+      "title": "Running the Example Applications: Local Tours, Multipart Drives, and Web Uploads",
+      "file": "4-running-the-example-applications-local-tours-multipart-drives-and-web-uploads.md",
+      "section": "Get Started",
+      "level": "Beginner"
+    },
+    {
+      "slug": "5-high-level-architecture-from-public-facade-to-http-transport-and-s3-routing",
+      "title": "High-Level Architecture: From Public Facade to HTTP Transport and S3 Routing",
+      "file": "5-high-level-architecture-from-public-facade-to-http-transport-and-s3-routing.md",
+      "section": "Deep Dive",
+      "group": "Core Client Architecture and Request Lifecycle",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "6-aws-signature-v4-payload-hashing-and-canonical-request-construction",
+      "title": "AWS Signature V4, Payload Hashing, and Canonical Request Construction",
+      "file": "6-aws-signature-v4-payload-hashing-and-canonical-request-construction.md",
+      "section": "Deep Dive",
+      "group": "Core Client Architecture and Request Lifecycle",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "7-request-pipeline-bucket-region-caching-and-authorizationheadermalformed-recovery",
+      "title": "Request Pipeline, Bucket Region Caching, and AuthorizationHeaderMalformed Recovery",
+      "file": "7-request-pipeline-bucket-region-caching-and-authorizationheadermalformed-recovery.md",
+      "section": "Deep Dive",
+      "group": "Core Client Architecture and Request Lifecycle",
+      "level": "Advanced"
+    },
+    {
+      "slug": "8-endpoint-resolution-virtual-host-vs-path-style-addressing-and-aws-partitions",
+      "title": "Endpoint Resolution, Virtual-Host vs. Path-Style Addressing, and AWS Partitions",
+      "file": "8-endpoint-resolution-virtual-host-vs-path-style-addressing-and-aws-partitions.md",
+      "section": "Deep Dive",
+      "group": "Core Client Architecture and Request Lifecycle",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "9-bucket-and-object-lifecycle-apis-crud-pagination-copying-and-policy-management",
+      "title": "Bucket and Object Lifecycle APIs: CRUD, Pagination, Copying, and Policy Management",
+      "file": "9-bucket-and-object-lifecycle-apis-crud-pagination-copying-and-policy-management.md",
+      "section": "Deep Dive",
+      "group": "Object Storage Operations and Data Transfer",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "10-streaming-multipart-uploads-and-bounded-parallel-part-execution",
+      "title": "Streaming Multipart Uploads and Bounded Parallel Part Execution",
+      "file": "10-streaming-multipart-uploads-and-bounded-parallel-part-execution.md",
+      "section": "Deep Dive",
+      "group": "Object Storage Operations and Data Transfer",
+      "level": "Advanced"
+    },
+    {
+      "slug": "11-parallel-range-downloads-sliding-window-backpressure-and-ordered-stream-reassembly",
+      "title": "Parallel Range Downloads: Sliding-Window Backpressure and Ordered Stream Reassembly",
+      "file": "11-parallel-range-downloads-sliding-window-backpressure-and-ordered-stream-reassembly.md",
+      "section": "Deep Dive",
+      "group": "Object Storage Operations and Data Transfer",
+      "level": "Advanced"
+    },
+    {
+      "slug": "12-presigned-urls-post-policies-and-custom-host-port-overrides",
+      "title": "Presigned URLs, POST Policies, and Custom Host/Port Overrides",
+      "file": "12-presigned-urls-post-policies-and-custom-host-port-overrides.md",
+      "section": "Deep Dive",
+      "group": "Object Storage Operations and Data Transfer",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "13-dynamic-credential-providers-and-temporary-sts-token-refresh",
+      "title": "Dynamic Credential Providers and Temporary STS Token Refresh",
+      "file": "13-dynamic-credential-providers-and-temporary-sts-token-refresh.md",
+      "section": "Deep Dive",
+      "group": "Advanced Client Capabilities",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "14-request-cancellation-client-lifecycle-cleanup-and-custom-tls-clients",
+      "title": "Request Cancellation, Client Lifecycle Cleanup, and Custom TLS Clients",
+      "file": "14-request-cancellation-client-lifecycle-cleanup-and-custom-tls-clients.md",
+      "section": "Deep Dive",
+      "group": "Advanced Client Capabilities",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "15-bucket-event-notification-polling-multi-format-parsing-and-replay-deduplication",
+      "title": "Bucket Event Notification Polling: Multi-Format Parsing and Replay Deduplication",
+      "file": "15-bucket-event-notification-polling-multi-format-parsing-and-replay-deduplication.md",
+      "section": "Deep Dive",
+      "group": "Advanced Client Capabilities",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "16-s3-domain-models-and-xml-serialization-helpers",
+      "title": "S3 Domain Models and XML Serialization Helpers",
+      "file": "16-s3-domain-models-and-xml-serialization-helpers.md",
+      "section": "Deep Dive",
+      "group": "Data Models, XML Mapping, and Code Generation",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "17-automated-s3-model-generation-from-aws-api-documentation",
+      "title": "Automated S3 Model Generation from AWS API Documentation",
+      "file": "17-automated-s3-model-generation-from-aws-api-documentation.md",
+      "section": "Deep Dive",
+      "group": "Data Models, XML Mapping, and Code Generation",
+      "level": "Advanced"
+    },
+    {
+      "slug": "18-input-validation-metadata-normalization-and-stream-chunking-utilities",
+      "title": "Input Validation, Metadata Normalization, and Stream Chunking Utilities",
+      "file": "18-input-validation-metadata-normalization-and-stream-chunking-utilities.md",
+      "section": "Deep Dive",
+      "group": "Data Models, XML Mapping, and Code Generation",
+      "level": "Beginner"
+    },
+    {
+      "slug": "19-hermetic-test-suite-architecture-and-minio-server-integration",
+      "title": "Hermetic Test Suite Architecture and MinIO Server Integration",
+      "file": "19-hermetic-test-suite-architecture-and-minio-server-integration.md",
+      "section": "Deep Dive",
+      "group": "Testing, Tooling, and Fleet Integration",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "20-local-ci-workflow-emulation-and-monorepo-versioning-policies",
+      "title": "Local CI Workflow Emulation and Monorepo Versioning Policies",
+      "file": "20-local-ci-workflow-emulation-and-monorepo-versioning-policies.md",
+      "section": "Deep Dive",
+      "group": "Testing, Tooling, and Fleet Integration",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "21-spec-driven-development-and-fleet-agent-orchestration",
+      "title": "Spec-Driven Development and Fleet Agent Orchestration",
+      "file": "21-spec-driven-development-and-fleet-agent-orchestration.md",
+      "section": "Deep Dive",
+      "group": "Testing, Tooling, and Fleet Integration",
+      "level": "Beginner"
+    },
+    {
+      "slug": "22-upstream-issue-remediation-and-behavioral-compatibility-guarantees",
+      "title": "Upstream Issue Remediation and Behavioral Compatibility Guarantees",
+      "file": "22-upstream-issue-remediation-and-behavioral-compatibility-guarantees.md",
+      "section": "Deep Dive",
+      "group": "Testing, Tooling, and Fleet Integration",
+      "level": "Intermediate"
+    }
+  ]
+}
