@@ -1,3 +1,11 @@
+## 8.0.0-dev.2 - 2026-12-04
+
+- **Release carrying the v8 typed artifact store (MIN-V8-000, issue #10).**
+  First published v8 dev release; ships the `artifacts.dart` typed
+  `ArtifactStore` port, `ArtifactReference`, and `MinioArtifactStore` adapter
+  merged in #11 so consumers locked on `zuraffa_minio#10` can proceed. No API
+  change since 8.0.0-dev.1 — see that entry for the full feature detail.
+
 ## 8.0.0-dev.1 - 2026-11-30
 
 - **v8 typed artifact store (MIN-V8-000, issue #10).** New `package:zuraffa_minio/artifacts.dart`
