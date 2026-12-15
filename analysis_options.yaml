@@ -1,5 +1,8 @@
-include: package:mostly_reasonable_lints/analysis_options.yaml
+include: package:lints/recommended.yaml
+
 analyzer:
   errors:
-    avoid_print: ignore
-    prefer_const_declarations: ignore
+    # lib/src/minio_models_generated.dart is generator output: it is never
+    # edited by hand, so the unescaped angle brackets in its doc comments are
+    # the generator's to fix, not this repo's.
+    unintended_html_in_doc_comment: ignore

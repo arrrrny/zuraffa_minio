@@ -31,21 +31,6 @@ dependencies:
 
 dev_dependencies:
   html: ^0.15.4
-  # mostly_reasonable_lints 0.1.2 (the latest) pins `lints: ^4.0.0`, so the
-  # transitive `lints` is held at 4.0.0 while 6.1.0 is available. This is a
-  # `Latest`-only, transitive hold (issue #13): `dart pub outdated` reports
-  # lints Current=Upgradable=Resolvable=4.0.0, Latest=6.1.0, and no version of
-  # mostly_reasonable_lints permits the 6.x line, so widening a constraint in
-  # this repo cannot move it. Decision: accept the hold — it is dev-only (lint
-  # rules), with no runtime effect. Revisit if mostly_reasonable_lints ships a
-  # release that allows lints 6.x.
-  mostly_reasonable_lints: ^0.1.2
+  lints: ^6.1.0
   test: ^1.33.0
 
-# Fleet-wide xml policy: pin the override to the tested 7.x line so graphs that
-# still transitively pull the abandoned minio (xml 6.x) resolve cleanly. The
-# declared range is now `>=6.6.1 <8.0.0` (issue #8) so the package co-resolves
-# with vector_graphics_compiler's `<=7.0.1` cap; the override keeps the fleet on
-# the tested 7.1.0 line by default.
-dependency_overrides:
-  xml: 7.1.0

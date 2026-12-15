@@ -24,6 +24,17 @@ class NotificationPoller {
 
   bool _stop = true;
 
+  /// The subscription of the notification request in flight, if any.
+  ///
+  /// [stop] alone cannot interrupt a long-poll request: the loop observes
+  /// [_stop] only when the next chunk arrives. [dispose] cancels this
+  /// subscription so the HTTP connection is closed at once instead of
+  /// outliving the poller.
+  StreamSubscription<List<int>>? _request;
+
+  /// Completes when the request in [_request] ends, errors or is cancelled.
+  Completer<void>? _requestDone;
+
   /// The keys of the events that were delivered already.
   ///
   /// A listener re-requests the notification stream every time the server
@@ -55,6 +66,25 @@ class NotificationPoller {
     _stop = true;
   }
 
+  /// Stops the polling, cancels the request in flight and closes [stream].
+  ///
+  /// A broadcast controller keeps its listeners and the events it buffered
+  /// until it is closed, so [stop] alone leaks the stream. A long-poll
+  /// request in flight is held by its subscription, so [stop] alone leaves
+  /// its HTTP connection open until the server sends data or closes it; this
+  /// cancels it first. Call this when the notifications are no longer needed.
+  Future<void> dispose() async {
+    stop();
+    final request = _request;
+    final done = _requestDone;
+    _request = null;
+    _requestDone = null;
+    await request?.cancel();
+    // Wake _checkForChanges: its loop then observes _stop and exits.
+    if (done != null && !done.isCompleted) done.complete();
+    await _eventStream.close();
+  }
+
   Future<void> _checkForChanges() async {
     // Don't continue if we're looping again but are cancelled.
     if (_stop) return;
@@ -71,22 +101,49 @@ class NotificationPoller {
       queries: queries,
     );
 
-    await for (var resp in respStream.stream) {
-      if (_stop) break;
+    // dispose() ran while the request was in flight: release the response
+    // instead of listening to a stream nobody wants anymore.
+    if (_stop) {
+      await respStream.stream.listen(null).cancel();
+      return;
+    }
 
-      final chunk = utf8.decode(resp);
-      if (chunk.trim().isEmpty) continue;
+    final done = Completer<void>();
+    _requestDone = done;
+    _request = respStream.stream.listen(
+      (resp) {
+        if (_stop) return;
 
-      for (final record in parseNotificationRecords(chunk)) {
-        final key = eventKey(record);
-        if (key != null) {
-          if (!_deliveredEventKeys.add(key)) continue;
-          if (_deliveredEventKeys.length > deliveredEventMemory) {
-            _deliveredEventKeys.remove(_deliveredEventKeys.first);
+        final chunk = utf8.decode(resp);
+        if (chunk.trim().isEmpty) return;
+
+        for (final record in parseNotificationRecords(chunk)) {
+          final key = eventKey(record);
+          if (key != null) {
+            if (!_deliveredEventKeys.add(key)) continue;
+            if (_deliveredEventKeys.length > deliveredEventMemory) {
+              _deliveredEventKeys.remove(_deliveredEventKeys.first);
+            }
           }
+          _eventStream.add(record);
         }
-        _eventStream.add(record);
-      }
+      },
+      onError: (Object error, StackTrace stackTrace) {
+        if (!done.isCompleted) done.completeError(error, stackTrace);
+      },
+      onDone: () {
+        if (!done.isCompleted) done.complete();
+      },
+      cancelOnError: true,
+    );
+
+    try {
+      await done.future;
+    } finally {
+      final request = _request;
+      _request = null;
+      _requestDone = null;
+      await request?.cancel();
     }
   }
 }

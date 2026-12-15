@@ -188,5 +188,34 @@ void main() {
       );
       expect(await stream.toList(), isEmpty);
     });
+
+    test('cancelling the stream stops the background fetches', () async {
+      final data = Uint8List.fromList(List<int>.filled(10000, 1));
+      final server = _FakeServer(data);
+
+      final stream = await fetchInParallel(
+        fetch: server.fetch,
+        totalBytes: data.length,
+        chunkSize: 10, // 1000 ranges
+        parallelism: 4,
+      );
+
+      final subscription = stream.listen((_) {});
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      await subscription.cancel();
+
+      // Let the ranges that were already in flight finish. Without cleanup
+      // the whole object keeps downloading into a stream nobody listens to.
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      final afterCancel = server.requested.length;
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+
+      expect(afterCancel, lessThan(1000));
+      expect(
+        server.requested.length,
+        afterCancel,
+        reason: 'the download kept fetching after its only listener left',
+      );
+    });
   });
 }

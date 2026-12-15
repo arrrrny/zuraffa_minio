@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:http/http.dart' as http;
 import 'package:http/io_client.dart';
 import 'package:path/path.dart' show dirname;
+import 'package:zuraffa_minio/src/io_helpers.dart';
 import 'package:zuraffa_minio/src/minio.dart';
 import 'package:zuraffa_minio/src/minio_errors.dart';
 import 'package:zuraffa_minio/src/minio_helpers.dart';
@@ -102,8 +103,15 @@ extension MinioX on Minio {
       partFileStream = partFile.openWrite(mode: FileMode.write);
     }
 
-    final dataStream = await getPartialObject(bucket, object, offset);
-    await dataStream.pipe(partFileStream);
+    try {
+      final dataStream = await getPartialObject(bucket, object, offset);
+      await pipeAndClose(dataStream, partFileStream);
+    } finally {
+      // The sink is opened before the request is made, so a request that
+      // fails (404, network error) must not leave its descriptor behind.
+      // close() is idempotent: the successful path closed it already.
+      await partFileStream.close();
+    }
 
     final localStat = await partFile.stat();
     if (localStat.size != stat.size) {
