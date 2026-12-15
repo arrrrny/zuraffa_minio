@@ -128,7 +128,7 @@ class ArtifactRetention {
   Map<String, String> toMetadata() => <String, String>{
     if (retainUntil != null)
       'artifact-retain-until': retainUntil!.toUtc().toIso8601String(),
-    if (policy != null) 'artifact-retention-policy': policy!,
+    'artifact-retention-policy': ?policy,
   };
 
   /// Reconstructs retention from a backend metadata map, or `null` when the

@@ -146,6 +146,17 @@ Future<MinioByteStream> fetchInParallel({
   var bytesRead = 0;
   var failed = false;
   Object? failure;
+  var cancelled = false;
+
+  // The consumer is gone: stop scheduling ranges and wake the ones waiting
+  // for their turn. Without this the download kept fetching the whole object
+  // into a stream nobody reads.
+  controller.onCancel = () {
+    cancelled = true;
+    failed = true;
+    failure = StateError('The download was cancelled');
+    window.signal();
+  };
 
   void emitReady() {
     while (!failed && received.containsKey(nextIndex)) {
@@ -188,8 +199,9 @@ Future<MinioByteStream> fetchInParallel({
       failure = error;
       // The error goes to the consumer. A download that lost a range must not
       // look like a complete one: the stream would end normally and the
-      // caller would have no way of telling the difference.
-      controller.addError(error, stack);
+      // caller would have no way of telling the difference. A cancelled
+      // consumer has nobody left to report to.
+      if (!cancelled) controller.addError(error, stack);
       // The ranges that are still waiting for their turn will never run.
       window.signal();
     }

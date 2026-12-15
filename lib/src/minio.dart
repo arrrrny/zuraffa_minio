@@ -68,6 +68,7 @@ class Minio {
     String? region,
     bool? pathStyle,
     bool enableTrace = false,
+    void Function(String message)? logger,
     http.Client? httpClient,
     MinioCredentialsProvider? credentialsProvider,
     Duration credentialsTtl = const Duration(minutes: 5),
@@ -82,6 +83,7 @@ class Minio {
          region: region,
          pathStyle: pathStyle,
          enableTrace: enableTrace,
+         logger: logger,
          httpClient: httpClient,
          credentialsProvider: credentialsProvider,
          credentialsTtl: credentialsTtl,
@@ -101,6 +103,7 @@ class Minio {
     String? region,
     bool? pathStyle,
     bool enableTrace = false,
+    void Function(String message)? logger,
     http.Client? httpClient,
     Duration credentialsTtl = const Duration(minutes: 5),
     MinioCancellationToken? cancellationToken,
@@ -114,6 +117,7 @@ class Minio {
          region: region,
          pathStyle: pathStyle,
          enableTrace: enableTrace,
+         logger: logger,
          httpClient: httpClient,
          credentialsProvider: credentialsProvider,
          credentialsTtl: credentialsTtl,
@@ -130,6 +134,7 @@ class Minio {
     this.region,
     this.pathStyle,
     this.enableTrace = false,
+    this.logger,
     http.Client? httpClient,
     this.credentialsProvider,
     this.credentialsTtl = const Duration(minutes: 5),
@@ -295,7 +300,16 @@ class Minio {
   final bool? pathStyle;
 
   /// Set this value to enable tracing. (Optional)
+  ///
+  /// The trace lines are handed to [logger]; without one, nothing is
+  /// printed.
   final bool enableTrace;
+
+  /// Receives the trace lines when [enableTrace] is on. (Optional)
+  ///
+  /// A callback instead of `print`, so a library never writes to the
+  /// application's stdout behind its back.
+  final void Function(String message)? logger;
 
   late MinioClient _client;
   final _regionMap = <String?, String>{};
@@ -527,7 +541,7 @@ class Minio {
   /// Get the bucket policy associated with the specified bucket. If `objectPrefix`
   /// is not empty, the bucket policy will be filtered based on object permissions
   /// as well.
-  Future<Map<String, dynamic>?> getBucketPolicy(bucket) async {
+  Future<Map<String, dynamic>?> getBucketPolicy(String bucket) async {
     MinioInvalidBucketNameError.check(bucket);
 
     final resp = await _client.request(

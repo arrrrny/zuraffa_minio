@@ -6,21 +6,28 @@ on:
   pull_request:
     branches: [master]
 
+# Every job only reads the repository, so the workflow token needs no more.
+permissions:
+  contents: read
+
 jobs:
   analyze:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: dart-lang/setup-dart@v1
+      # Actions are pinned by commit SHA (with the release in a comment): a tag
+      # is mutable, and a moved tag would run different code with this
+      # repository's token.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1
 
       - run: dart pub get
-      - run: dart analyze
+      - run: dart analyze --fatal-infos
 
   format:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: dart-lang/setup-dart@v1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1
 
       - run: dart pub get
       - run: dart format --output=none --set-exit-if-changed .

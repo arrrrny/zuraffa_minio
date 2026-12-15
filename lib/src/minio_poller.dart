@@ -55,6 +55,16 @@ class NotificationPoller {
     _stop = true;
   }
 
+  /// Stops the polling and closes [stream].
+  ///
+  /// A broadcast controller keeps its listeners and the events it buffered
+  /// until it is closed, so [stop] alone leaks the stream. Call this when the
+  /// notifications are no longer needed.
+  Future<void> dispose() async {
+    stop();
+    await _eventStream.close();
+  }
+
   Future<void> _checkForChanges() async {
     // Don't continue if we're looping again but are cancelled.
     if (_stop) return;

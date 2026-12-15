@@ -398,7 +398,7 @@ class MinioClient {
       buffer.writeln(request.body);
     }
 
-    print(buffer.toString());
+    minio.logger?.call(buffer.toString());
   }
 
   void logResponse(BaseResponse response) {
@@ -416,6 +416,6 @@ class MinioClient {
       buffer.writeln('STREAMED BODY');
     }
 
-    print(buffer.toString());
+    minio.logger?.call(buffer.toString());
   }
 }
