@@ -118,9 +118,8 @@ void main() async {
 
   final result = '$header\n${models.join('\n')}';
 
-  await File(
-    'lib/src/minio_models_generated.dart',
-  ).writeAsString('${result.trimRight()}\n');
+  await File('lib/src/minio_models_generated.dart')
+      .writeAsString('${result.trimRight()}\n');
 }
 
 const baseUrl = 'https://docs.aws.amazon.com/AmazonS3/latest/API';
