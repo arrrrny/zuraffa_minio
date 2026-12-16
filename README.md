@@ -386,6 +386,11 @@ run. The server can be pointed somewhere else:
 > `dl.min.io` answers `410 Gone`. The CI workflow downloads the last release
 > that ships a binary and runs that.
 
+Contributing needs Dart 3.13 or newer: the mutation gate
+(`zuraffa_mutation_gate`) is a dev dependency that declares `sdk: ^3.13.0`, so
+`dart pub get` fails on Dart 3.11 and 3.12 even though the package itself
+supports `^3.11.0` for consumers.
+
 The mutation gate judges the files `mutation-scope.xml` names, with the slice of
 the suite that manifest declares:
 

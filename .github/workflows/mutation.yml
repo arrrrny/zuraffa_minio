@@ -26,6 +26,23 @@ jobs:
 
       - run: dart pub get
 
+      # mutation-scope.xml judges lib/io.dart by a positional line range: an
+      # insertion above the extension shifts the window silently and the sweep
+      # still passes, on the wrong lines. Pin both ends of the range cheaply.
+      - name: Check the scoped line range of lib/io.dart
+        run: |
+          set -euo pipefail
+          start="$(sed -n '47p' lib/io.dart)"
+          end="$(sed -n '123p' lib/io.dart)"
+          if [ "$start" != "extension MinioX on Minio {" ]; then
+            echo "mutation-scope.xml: lib/io.dart:47 no longer starts the MinioX extension: $start" >&2
+            exit 1
+          fi
+          if [ "$end" != "}" ]; then
+            echo "mutation-scope.xml: lib/io.dart:123 no longer closes the MinioX extension: $end" >&2
+            exit 1
+          fi
+
       # Only the files the diff touches are swept. The base comes from the
       # environment GitHub already exports, so the step is plain shell and
       # scripts/local_ci.sh --mutation runs it too.
@@ -35,7 +52,19 @@ jobs:
           if [ -n "${GITHUB_BASE_REF:-}" ]; then
             base="origin/$GITHUB_BASE_REF"
           else
+            # A push can carry several commits, and HEAD~1 would sweep only the
+            # last one. The event payload names the tip the push started from;
+            # it is all-zero on a branch's first push, where there is no
+            # earlier scope to diff against. GITHUB_EVENT_PATH keeps the step
+            # plain shell so scripts/local_ci.sh --mutation still runs it.
             base="HEAD~1"
+            if [ -n "${GITHUB_EVENT_PATH:-}" ] && [ -r "$GITHUB_EVENT_PATH" ]; then
+              before="$(jq -r '.before // empty' "$GITHUB_EVENT_PATH" 2>/dev/null || true)"
+              if [ -n "$before" ] && ! printf '%s' "$before" | grep -qE '^0+$' \
+                && git rev-parse --verify --quiet "$before^{commit}" >/dev/null; then
+                base="$before"
+              fi
+            fi
           fi
           rm -f changed-scope.xml
           if ! git cat-file -e "$base:mutation-scope.xml" 2>/dev/null; then
@@ -70,10 +99,15 @@ jobs:
             echo "nothing was swept: nothing to grade"
             exit 0
           fi
+          # --require-cover: every scoped file must appear in the report, so a
+          # file whose test slice no longer loads it cannot pass on a partial
+          # report. A comment-only change to a scoped file yields no mutant and
+          # fails too - deliberate: pair such a change with a test.
           dart run zuraffa_mutation_gate:zmutation_gate \
             --config changed-scope.xml \
             --report mutation-out/mutation-test.xunit.xml \
-            --require-report
+            --require-report \
+            --require-cover
 
       # A sweep killed mid-file leaves the mutated source behind; without this
       # the next run's dirty-tree check would blame the operator.

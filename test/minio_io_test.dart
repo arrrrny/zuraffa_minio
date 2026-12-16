@@ -63,6 +63,8 @@ class _RecordingMinio extends Minio {
   final List<(String, String)> statCalls = [];
   final List<(String, String, int)> partialCalls = [];
   final List<int?> putSizes = [];
+  final List<Map<String, String>?> putMetadata = [];
+  final List<int> putBytes = [];
 
   @override
   Future<models.StatObjectResult> statObject(
@@ -103,6 +105,12 @@ class _RecordingMinio extends Minio {
     int maxParallelUploads = 1,
   }) async {
     putSizes.add(size);
+    putMetadata.add(metadata);
+    // Drain the stream: the forwarding in fPutObject is only judged when the
+    // uploaded bytes are actually read.
+    await for (final chunk in data) {
+      putBytes.addAll(chunk);
+    }
     return 'etag';
   }
 }
@@ -312,6 +320,21 @@ void main() {
       );
 
       expect(minio.putSizes, isEmpty);
+    });
+
+    test('forwards the file stream, size and content-type metadata', () async {
+      final file = File('${dir.path}/object.txt')
+        ..writeAsStringSync('hello, minio');
+      final minio = _RecordingMinio();
+
+      await minio.fPutObject('bucket', 'object', file.path);
+
+      expect(minio.putSizes.single, file.lengthSync());
+      expect(minio.putBytes, file.readAsBytesSync());
+      expect(
+        minio.putMetadata.single,
+        containsPair('content-type', startsWith('text/plain')),
+      );
     });
   });
 

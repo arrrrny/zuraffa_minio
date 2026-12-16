@@ -6,6 +6,9 @@ issue_tracker: https://github.com/arrrrny/zuraffa_minio/issues
 homepage: https://github.com/arrrrny/zuraffa_minio
 
 environment:
+  # The floor for consumers. Contributors need Dart 3.13+: the
+  # zuraffa_mutation_gate dev dependency declares sdk ^3.13.0, so
+  # `dart pub get` fails on 3.11/3.12 (see README "Running the tests").
   sdk: ^3.11.0
 
 dependencies:
