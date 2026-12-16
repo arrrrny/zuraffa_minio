@@ -118,20 +118,20 @@ class MinioBackend implements MinioArtifactBackend {
 /// [ArtifactRetryClass.transient], aborts on a cancelled [cancellationToken],
 /// and returns [ArtifactReference] values that carry no payload bytes.
 class MinioArtifactStore extends ArtifactStore {
-  /// Creates a store over [backend] for [bucket].
+  /// Creates a store over [_backend] for [bucket].
   ///
   /// [maxAttempts] bounds the retry loop per operation (the first try counts);
   /// [retryDelay] is the backoff between attempts; [classifier] decides what
   /// is retryable; [cancellationToken] aborts in-flight and future operations
   /// when cancelled.
   MinioArtifactStore({
-    required MinioArtifactBackend backend,
+    required this._backend,
     required this.bucket,
     this.maxAttempts = 3,
     this.retryDelay = const Duration(milliseconds: 200),
     this.classifier = defaultArtifactRetryClassifier,
     this.cancellationToken,
-  }) : _backend = backend;
+  });
 
   final MinioArtifactBackend _backend;
 
