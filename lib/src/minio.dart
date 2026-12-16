@@ -135,12 +135,11 @@ class Minio {
     this.pathStyle,
     this.enableTrace = false,
     this.logger,
-    http.Client? httpClient,
+    this._httpClient,
     this.credentialsProvider,
     this.credentialsTtl = const Duration(minutes: 5),
     this.cancellationToken,
   }) : port = port ?? implyPort(useSSL),
-       _httpClient = httpClient,
        _staticCredentials = MinioCredentials(
          accessKey: accessKey,
          secretKey: secretKey,
@@ -874,9 +873,9 @@ class Minio {
       region: region ?? 'us-east-1',
     );
     validate(resp);
-    final bucketsNode = xml.XmlDocument.parse(
-      resp.body,
-    ).findAllElements('Buckets').first;
+    final bucketsNode = xml.XmlDocument.parse(resp.body)
+        .findAllElements('Buckets')
+        .first;
     // The children of <Buckets> are not guaranteed to be elements: a server
     // that indents its XML puts whitespace text nodes between them, and
     // casting those to XmlElement threw (upstream issue #49).
@@ -1652,9 +1651,9 @@ class Minio {
     validate(resp, expect: 200);
 
     return AccessControlPolicy.fromXml(
-      xml.XmlDocument.parse(
-        resp.body,
-      ).findElements('AccessControlPolicy').first,
+      xml.XmlDocument.parse(resp.body)
+          .findElements('AccessControlPolicy')
+          .first,
     );
   }
 
