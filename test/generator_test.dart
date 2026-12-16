@@ -118,9 +118,8 @@ void main() {
     // The file is named `_generated`: the helpers it uses must be the ones
     // the generator writes, or the two drift apart and a regeneration loses
     // the corrections.
-    final committed = File(
-      'lib/src/minio_models_generated.dart',
-    ).readAsStringSync();
+    final committed = File('lib/src/minio_models_generated.dart')
+        .readAsStringSync();
 
     expect(committed, startsWith(header));
   });
