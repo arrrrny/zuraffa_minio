@@ -1,0 +1,19 @@
+# Mutant-mass weights for zmutation_gate
+# <repo-relative path> <mutant count>
+lib/io.dart 15
+lib/src/artifacts/artifact_store.dart 64
+lib/src/artifacts/minio_artifact_store.dart 53
+lib/src/io_helpers.dart 0
+lib/src/minio.dart 464
+lib/src/minio_cancellation.dart 1
+lib/src/minio_client.dart 109
+lib/src/minio_errors.dart 21
+lib/src/minio_helpers.dart 241
+lib/src/minio_models.dart 35
+lib/src/minio_parallel.dart 32
+lib/src/minio_poller.dart 59
+lib/src/minio_s3.dart 139
+lib/src/minio_sign.dart 65
+lib/src/minio_stream.dart 1
+lib/src/minio_uploader.dart 72
+lib/src/utils.dart 42

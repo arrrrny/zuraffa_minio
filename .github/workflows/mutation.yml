@@ -1,0 +1,26 @@
+name: mutation
+
+# The 100% mutation gate (issue #18): zuraffa_mutation_gate grades the mutants
+# of the hand-written sources against the repository's own suite. The scope
+# (mutation-scope.xml) and the measured mass table (mutation-weights.txt) are
+# committed; the shared reusable workflow owns the sweep, so this file stays a
+# caller and cannot drift from the gate.
+#
+# Diff mode: only the scoped files a pull request touches are swept. A PR that
+# changes no scoped source (docs, CI, tests) skips the sweep with exit 0; a PR
+# that does change one is held to a 100% kill rate on the changed slice.
+on:
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  mutation:
+    uses: arrrrny/zuraffa_mutation_gate/.github/workflows/reusable-mutation.yml@master
+    with:
+      mode: diff
+      auto-scope: false
+      scope: mutation-scope.xml
+      min-kill-rate: 100

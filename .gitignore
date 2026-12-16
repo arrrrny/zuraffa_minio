@@ -7,6 +7,11 @@ pubspec.lock
 # Conventional directory for build outputs
 build/
 
+# Mutation gate scratch output (mutation_test reports, emitted shard manifests)
+mutation-out/
+changed-scope.xml
+shard-*.xml
+
 # Directory created by dartdoc
 doc/api/
 
