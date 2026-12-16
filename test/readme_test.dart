@@ -207,9 +207,8 @@ void main() {
     directory.createSync(recursive: true);
 
     for (var index = 0; index < programs.length; index++) {
-      File(
-        '${directory.path}/program_$index.dart',
-      ).writeAsStringSync(programs[index]);
+      File('${directory.path}/program_$index.dart')
+          .writeAsStringSync(programs[index]);
     }
 
     final result = Process.runSync(Platform.resolvedExecutable, [

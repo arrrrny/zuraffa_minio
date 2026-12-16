@@ -70,9 +70,8 @@ void main() {
   test('every export resolves to a library on disk', () {
     final missing = [
       for (final entry in golden)
-        if (!File(
-          'lib/${entry.substring(entry.indexOf(': ') + 2)}',
-        ).existsSync())
+        if (!File('lib/${entry.substring(entry.indexOf(': ') + 2)}')
+            .existsSync())
           entry,
     ];
     expect(
