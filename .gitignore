@@ -20,3 +20,7 @@ doc/api/
 
 # For debugging purpose
 test/main.dart
+
+# Mutation gate output (.github/workflows/mutation.yml)
+changed-scope.xml
+mutation-out/
