@@ -1,0 +1,82 @@
+name: mutation
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+# The gate reads the checkout, sweeps it and grades its own report. It never
+# writes to the repository.
+permissions:
+  contents: read
+
+jobs:
+  mutation:
+    runs-on: ubuntu-latest
+    steps:
+      # Actions are pinned by commit SHA (with the release in a comment): a tag
+      # is mutable, and a moved tag would run different code with this
+      # repository's token.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          # The diff gate needs the merge base with the pull request's base.
+          fetch-depth: 0
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1
+
+      - run: dart pub get
+
+      # Only the files the diff touches are swept. The base comes from the
+      # environment GitHub already exports, so the step is plain shell and
+      # scripts/local_ci.sh --mutation runs it too.
+      - name: Emit the changed scope
+        run: |
+          set -euo pipefail
+          if [ -n "${GITHUB_BASE_REF:-}" ]; then
+            base="origin/$GITHUB_BASE_REF"
+          else
+            base="HEAD~1"
+          fi
+          rm -f changed-scope.xml
+          if ! git cat-file -e "$base:mutation-scope.xml" 2>/dev/null; then
+            # The manifest is born in this diff: there is no base scope to
+            # diff against, and every scoped file is new. Sweep all of it -
+            # the gate's own rule for a promoted entry, one level up.
+            cp mutation-scope.xml changed-scope.xml
+            exit 0
+          fi
+          dart run zuraffa_mutation_gate:zmutation_gate \
+            --config mutation-scope.xml \
+            --emit-changed-config changed-scope.xml \
+            --base "$base" --head HEAD
+
+      - name: Sweep the changed scope
+        run: |
+          set -euo pipefail
+          if [ ! -s changed-scope.xml ]; then
+            echo "no scoped file changed: nothing to sweep"
+            exit 0
+          fi
+          rm -rf mutation-out
+          # mutation_test mutates one source at a time and restores it after
+          # each mutant; the xunit report is what the grader reads.
+          dart run mutation_test -f xunit -o mutation-out changed-scope.xml
+
+      - name: Grade the sweep
+        if: always()
+        run: |
+          set -euo pipefail
+          if [ ! -s changed-scope.xml ]; then
+            echo "nothing was swept: nothing to grade"
+            exit 0
+          fi
+          dart run zuraffa_mutation_gate:zmutation_gate \
+            --config changed-scope.xml \
+            --report mutation-out/mutation-test.xunit.xml \
+            --require-report
+
+      # A sweep killed mid-file leaves the mutated source behind; without this
+      # the next run's dirty-tree check would blame the operator.
+      - name: Restore the tree the sweep mutated
+        if: always()
+        run: git checkout -- lib

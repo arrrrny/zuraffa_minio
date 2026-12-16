@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  mutation-scope.xml - the sources the 100% mutation gate judges.
+
+  WIDENING, not baseline: a file enters <files> only when its sweep is clean at
+  100% against the command below. A source that still has survivors stays out
+  of the scope, so the gate never starts red and an exclusion is never used to
+  hide a survivor: the file is simply not claimed yet.
+
+  The command is the slice of the suite that judges these files. Every scoped
+  file must be covered by the test files it runs; a file added here extends the
+  slice in the same change.
+
+  lib/io.dart is scoped to its MinioX extension (lines 47-122). The TLS client
+  factory above it can only be judged by a live TLS handshake: the HttpClient
+  it configures is private inside package:http's IOClient, and a self-signed
+  test server would need certificate fixtures. Its allowInvalidCertificates
+  branch is documented and covered by the README's manual smoke, so it is left
+  out rather than half-tested.
+
+  The rest of lib/ is the backlog, widened one file at a time as its survivors
+  are killed. Generated outputs (lib/src/minio_models_generated.dart) stay out
+  by rule: a survivor there is a generator defect, covered by the generator's
+  own contract suite.
+-->
+<mutations version="1.2">
+  <files>
+    <file>lib/io.dart
+      <lines begin="47" end="122"/>
+    </file>
+    <file>lib/src/minio_cancellation.dart</file>
+  </files>
+  <commands>
+    <command group="test" expected-return="0" working-directory="." timeout="180">dart test -j 2 test/minio_io_test.dart test/minio_cancellation_test.dart</command>
+  </commands>
+</mutations>
