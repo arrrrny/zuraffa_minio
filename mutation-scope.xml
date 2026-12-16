@@ -1,36 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  mutation-scope.xml - the sources the 100% mutation gate judges.
+  mutation-scope.xml — the mutation gate's scope for zuraffa_minio (issue #18).
 
-  WIDENING, not baseline: a file enters <files> only when its sweep is clean at
-  100% against the command below. A source that still has survivors stays out
-  of the scope, so the gate never starts red and an exclusion is never used to
-  hide a survivor: the file is simply not claimed yet.
+  Hand-written sources only. Not swept, by declaration:
 
-  The command is the slice of the suite that judges these files. Every scoped
-  file must be covered by the test files it runs; a file added here extends the
-  slice in the same change.
+  * lib/src/minio_models_generated.dart — generator output
+    (util/generate_models.dart), covered by test/generator_test.dart. A
+    survivor there is a generator defect, not a missing test, and the file is
+    never edited by hand.
+  * lib/minio.dart, lib/models.dart, lib/zuraffa_minio.dart and
+    lib/artifacts.dart — export-only barrels; they declare no behaviour for a
+    mutant to flip.
 
-  lib/io.dart is scoped to its MinioX extension (lines 47-122). The TLS client
-  factory above it can only be judged by a live TLS handshake: the HttpClient
-  it configures is private inside package:http's IOClient, and a self-signed
-  test server would need certificate fixtures. Its allowInvalidCertificates
-  branch is documented and covered by the README's manual smoke, so it is left
-  out rather than half-tested.
-
-  The rest of lib/ is the backlog, widened one file at a time as its survivors
-  are killed. Generated outputs (lib/src/minio_models_generated.dart) stay out
-  by rule: a survivor there is a generator defect, covered by the generator's
-  own contract suite.
+  The sweep command is the repository's own suite. `-j 2` is the fleet
+  concurrency cap (AGENTS.md). The integration tests that need a MinIO server
+  skip when none is running, exactly as they do on a developer machine, so the
+  offline suite grades a mutant.
 -->
 <mutations version="1.2">
   <files>
-    <file>lib/io.dart
-      <lines begin="47" end="122"/>
-    </file>
+    <file>lib/io.dart</file>
+    <file>lib/src/artifacts/artifact_store.dart</file>
+    <file>lib/src/artifacts/minio_artifact_store.dart</file>
+    <file>lib/src/io_helpers.dart</file>
+    <file>lib/src/minio.dart</file>
     <file>lib/src/minio_cancellation.dart</file>
+    <file>lib/src/minio_client.dart</file>
+    <file>lib/src/minio_errors.dart</file>
+    <file>lib/src/minio_helpers.dart</file>
+    <file>lib/src/minio_models.dart</file>
+    <file>lib/src/minio_parallel.dart</file>
+    <file>lib/src/minio_poller.dart</file>
+    <file>lib/src/minio_s3.dart</file>
+    <file>lib/src/minio_sign.dart</file>
+    <file>lib/src/minio_stream.dart</file>
+    <file>lib/src/minio_uploader.dart</file>
+    <file>lib/src/utils.dart</file>
   </files>
   <commands>
-    <command group="test" expected-return="0" working-directory="." timeout="180">dart test -j 2 test/minio_io_test.dart test/minio_cancellation_test.dart</command>
+    <command group="test" expected-return="0" working-directory="." timeout="900">dart test -j 2</command>
   </commands>
 </mutations>

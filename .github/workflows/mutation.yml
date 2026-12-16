@@ -1,116 +1,27 @@
 name: mutation
 
+# The 100% mutation gate (issue #18): zuraffa_mutation_gate grades the mutants
+# of the hand-written sources against the repository's own suite. The scope
+# (mutation-scope.xml) and the measured mass table (mutation-weights.txt) are
+# committed; the shared reusable workflow owns the sweep, so this file stays a
+# caller and cannot drift from the gate.
+#
+# Diff mode: only the scoped files a pull request touches are swept. A PR that
+# changes no scoped source (docs, CI, tests) skips the sweep with exit 0; a PR
+# that does change one is held to a 100% kill rate on the changed slice.
 on:
-  push:
-    branches: [master]
   pull_request:
     branches: [master]
 
-# The gate reads the checkout, sweeps it and grades its own report. It never
-# writes to the repository.
 permissions:
   contents: read
 
 jobs:
   mutation:
-    runs-on: ubuntu-latest
-    steps:
-      # Actions are pinned by commit SHA (with the release in a comment): a tag
-      # is mutable, and a moved tag would run different code with this
-      # repository's token.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          # The diff gate needs the merge base with the pull request's base.
-          fetch-depth: 0
-      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1
-
-      - run: dart pub get
-
-      # mutation-scope.xml judges lib/io.dart by a positional line range: an
-      # insertion above the extension shifts the window silently and the sweep
-      # still passes, on the wrong lines. Pin both ends of the range cheaply.
-      - name: Check the scoped line range of lib/io.dart
-        run: |
-          set -euo pipefail
-          start="$(sed -n '47p' lib/io.dart)"
-          end="$(sed -n '123p' lib/io.dart)"
-          if [ "$start" != "extension MinioX on Minio {" ]; then
-            echo "mutation-scope.xml: lib/io.dart:47 no longer starts the MinioX extension: $start" >&2
-            exit 1
-          fi
-          if [ "$end" != "}" ]; then
-            echo "mutation-scope.xml: lib/io.dart:123 no longer closes the MinioX extension: $end" >&2
-            exit 1
-          fi
-
-      # Only the files the diff touches are swept. The base comes from the
-      # environment GitHub already exports, so the step is plain shell and
-      # scripts/local_ci.sh --mutation runs it too.
-      - name: Emit the changed scope
-        run: |
-          set -euo pipefail
-          if [ -n "${GITHUB_BASE_REF:-}" ]; then
-            base="origin/$GITHUB_BASE_REF"
-          else
-            # A push can carry several commits, and HEAD~1 would sweep only the
-            # last one. The event payload names the tip the push started from;
-            # it is all-zero on a branch's first push, where there is no
-            # earlier scope to diff against. GITHUB_EVENT_PATH keeps the step
-            # plain shell so scripts/local_ci.sh --mutation still runs it.
-            base="HEAD~1"
-            if [ -n "${GITHUB_EVENT_PATH:-}" ] && [ -r "$GITHUB_EVENT_PATH" ]; then
-              before="$(jq -r '.before // empty' "$GITHUB_EVENT_PATH" 2>/dev/null || true)"
-              if [ -n "$before" ] && ! printf '%s' "$before" | grep -qE '^0+$' \
-                && git rev-parse --verify --quiet "$before^{commit}" >/dev/null; then
-                base="$before"
-              fi
-            fi
-          fi
-          rm -f changed-scope.xml
-          if ! git cat-file -e "$base:mutation-scope.xml" 2>/dev/null; then
-            # The manifest is born in this diff: there is no base scope to
-            # diff against, and every scoped file is new. Sweep all of it -
-            # the gate's own rule for a promoted entry, one level up.
-            cp mutation-scope.xml changed-scope.xml
-            exit 0
-          fi
-          dart run zuraffa_mutation_gate:zmutation_gate \
-            --config mutation-scope.xml \
-            --emit-changed-config changed-scope.xml \
-            --base "$base" --head HEAD
-
-      - name: Sweep the changed scope
-        run: |
-          set -euo pipefail
-          if [ ! -s changed-scope.xml ]; then
-            echo "no scoped file changed: nothing to sweep"
-            exit 0
-          fi
-          rm -rf mutation-out
-          # mutation_test mutates one source at a time and restores it after
-          # each mutant; the xunit report is what the grader reads.
-          dart run mutation_test -f xunit -o mutation-out changed-scope.xml
-
-      - name: Grade the sweep
-        if: always()
-        run: |
-          set -euo pipefail
-          if [ ! -s changed-scope.xml ]; then
-            echo "nothing was swept: nothing to grade"
-            exit 0
-          fi
-          # --require-cover: every scoped file must appear in the report, so a
-          # file whose test slice no longer loads it cannot pass on a partial
-          # report. A comment-only change to a scoped file yields no mutant and
-          # fails too - deliberate: pair such a change with a test.
-          dart run zuraffa_mutation_gate:zmutation_gate \
-            --config changed-scope.xml \
-            --report mutation-out/mutation-test.xunit.xml \
-            --require-report \
-            --require-cover
-
-      # A sweep killed mid-file leaves the mutated source behind; without this
-      # the next run's dirty-tree check would blame the operator.
-      - name: Restore the tree the sweep mutated
-        if: always()
-        run: git checkout -- lib
+    # zuraffa_mutation_gate v0.12.0
+    uses: arrrrny/zuraffa_mutation_gate/.github/workflows/reusable-mutation.yml@7ee8a21633d8bd3e3d60712544f66ba1a48d5f5c
+    with:
+      mode: diff
+      auto-scope: false
+      scope: mutation-scope.xml
+      min-kill-rate: 100
