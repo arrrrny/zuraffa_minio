@@ -414,13 +414,6 @@ String singularElementName(String fieldName) {
   return fieldName;
 }
 
-/// The name of the element on the wire for a property of a model.
-///
-/// The documentation names the property of the model, and the element on the
-/// wire is not always named the same: the destination of a notification
-/// configuration is written `<Queue>`, `<Topic>` and `<CloudFunction>`, and
-/// the configuration of a lambda function is written
-/// `<CloudFunctionConfiguration>`.
 /// The Dart class name of a model the S3 documentation names.
 ///
 /// The documentation uses the AWS wire names. `SSES3` ends in a digit, which
@@ -431,6 +424,13 @@ const Map<String, String> modelNames = {'SSES3': 'S3ManagedEncryption'};
 
 String dartModelName(String name) => modelNames[name] ?? name;
 
+/// The name of the element on the wire for a property of a model.
+///
+/// The documentation names the property of the model, and the element on the
+/// wire is not always named the same: the destination of a notification
+/// configuration is written `<Queue>`, `<Topic>` and `<CloudFunction>`, and
+/// the configuration of a lambda function is written
+/// `<CloudFunctionConfiguration>`.
 const Map<String, String> elementNames = {
   'QueueArn': 'Queue',
   'TopicArn': 'Topic',

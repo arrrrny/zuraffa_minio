@@ -26,6 +26,146 @@ Set<String> operationsOf(String path) {
   return names;
 }
 
+/// The parameter names of every operation, read from its source.
+///
+/// Keyed by operation name, so a counterpart's parameters can be compared with
+/// the operation's: a counterpart that silently drops one still passes a
+/// name-only parity check.
+Map<String, Set<String>> parametersOf(String path) {
+  final source = File(path).readAsStringSync();
+  final pattern = RegExp(
+    r'^  (?:Future|Stream)<[^\n]*>\s+(\w+)\(|^  NotificationPoller (\w+)\(|^  void (\w+)\(',
+    multiLine: true,
+  );
+  final parameters = <String, Set<String>>{};
+  for (final match in pattern.allMatches(source)) {
+    final name = match.groups([1, 2, 3]).nonNulls.first;
+    if (name.startsWith('_')) continue;
+    if (_notOperations.contains(name)) continue;
+    parameters[name] = _parametersAt(source, match.end - 1);
+  }
+  return parameters;
+}
+
+/// The parameter names in the parameter list that opens at [open].
+Set<String> _parametersAt(String source, int open) {
+  assert(source[open] == '(');
+  var depth = 0;
+  var quote = '';
+  var close = source.length;
+  for (var i = open; i < source.length; i++) {
+    final character = source[i];
+    if (quote.isNotEmpty) {
+      if (character == '\\') {
+        i++;
+      } else if (character == quote) {
+        quote = '';
+      }
+      continue;
+    }
+    if (character == "'" || character == '"') {
+      quote = character;
+    } else if (character == '(') {
+      depth++;
+    } else if (character == ')' && --depth == 0) {
+      close = i;
+      break;
+    }
+  }
+  return _parameterNames(source.substring(open + 1, close));
+}
+
+/// The names of the top-level parameters of one parameter list.
+///
+/// The `[...]` / `{...}` group around the optional or named parameters is not
+/// nesting: its commas separate parameters. A bracket that follows a default
+/// value's `=` is part of that value and is skipped as nesting instead.
+Set<String> _parameterNames(String parameters) {
+  final names = <String>{};
+  var depth = 0;
+  var quote = '';
+  var group = '';
+  var hasDefault = false;
+  var start = 0;
+  void add(int end) {
+    final name = _parameterName(parameters.substring(start, end));
+    if (name != null) names.add(name);
+    start = end + 1;
+    hasDefault = false;
+  }
+
+  for (var i = 0; i < parameters.length; i++) {
+    final character = parameters[i];
+    if (quote.isNotEmpty) {
+      if (character == '\\') {
+        i++;
+      } else if (character == quote) {
+        quote = '';
+      }
+      continue;
+    }
+    if (character == "'" || character == '"') {
+      quote = character;
+    } else if (character == '(' || character == '<') {
+      depth++;
+    } else if (character == ')' || character == '>') {
+      depth--;
+    } else if (character == '[' || character == '{') {
+      if (depth == 0 && !hasDefault && group.isEmpty) {
+        group = character == '[' ? ']' : '}';
+      } else {
+        depth++;
+      }
+    } else if (character == ']' || character == '}') {
+      if (depth == 0 && group == character) {
+        group = '';
+      } else {
+        depth--;
+      }
+    } else if (character == '=' && depth == 0) {
+      hasDefault = true;
+    } else if (character == ',' && depth == 0) {
+      add(i);
+    }
+  }
+  add(parameters.length);
+  return names;
+}
+
+/// The name of one parameter: its last identifier once the optional/positional
+/// group markers and the default value are removed.
+String? _parameterName(String parameter) {
+  var text = parameter.trim();
+  if (text.isEmpty) return null;
+  text = text.replaceFirst(RegExp(r'^[\[\{]\s*'), '');
+  text = text.replaceFirst(RegExp(r'[\]\}]\s*$'), '');
+  var depth = 0;
+  var quote = '';
+  for (var i = 0; i < text.length; i++) {
+    final character = text[i];
+    if (quote.isNotEmpty) {
+      if (character == '\\') {
+        i++;
+      } else if (character == quote) {
+        quote = '';
+      }
+      continue;
+    }
+    if (character == "'" || character == '"') {
+      quote = character;
+    } else if ('(<[{'.contains(character)) {
+      depth++;
+    } else if (')>]}'.contains(character)) {
+      depth--;
+    } else if (character == '=' && depth == 0) {
+      text = text.substring(0, i);
+      break;
+    }
+  }
+  final identifiers = RegExp(r'[A-Za-z_][A-Za-z0-9_]*').allMatches(text);
+  return identifiers.isEmpty ? null : identifiers.last.group(0);
+}
+
 /// Every member the typed boundary declares, read from its source.
 Set<String> typedMembersOf(String path) {
   final source = File(path).readAsStringSync();
@@ -61,6 +201,33 @@ void main() {
           operations.where((name) => !typed.contains('${name}Result')).toList()
             ..sort();
       expect(missing, isEmpty, reason: 'no typed counterpart for: $missing');
+    });
+
+    test('every typed counterpart keeps its operation parameters', () {
+      final parameters = parametersOf('lib/src/minio.dart');
+      final typed = parametersOf('lib/src/minio_result.dart');
+
+      // The sanity floor: a scan that silently stops finding parameters would
+      // otherwise make the comparison below vacuous.
+      expect(parameters['putObject'], contains('maxParallelUploads'));
+      expect(parameters['getObject'], contains('onProgress'));
+
+      final problems = <String>[];
+      for (final entry in parameters.entries) {
+        final counterpart = typed['${entry.key}Result'];
+        if (counterpart == null) continue; // the name test owns this case.
+        final dropped = entry.value.difference(counterpart).toList()..sort();
+        final added = counterpart.difference(entry.value).difference({
+          'context',
+        }).toList()..sort();
+        if (dropped.isNotEmpty) {
+          problems.add('${entry.key}Result drops $dropped');
+        }
+        if (added.isNotEmpty) {
+          problems.add('${entry.key}Result adds $added');
+        }
+      }
+      expect(problems, isEmpty, reason: problems.join('\n'));
     });
 
     test('the typed counterparts carry the Result suffix', () {

@@ -7,13 +7,17 @@
 /// cancel or time-box the call and receives an [AppFailure] instead of a
 /// thrown [MinioError].
 ///
-/// For a streamed operation ([getObjectResult], [getPartialObjectResult]) the
-/// [Result] covers the call that opens the stream, and the context is observed
-/// before and after that call only. An error raised while the body is consumed
-/// is still the underlying stream's raw [MinioError], and a context cancelled
+/// Two families of streamed operations exist. For the operations that open a
+/// byte stream ([getObjectResult], [getPartialObjectResult]) the [Result]
+/// covers the call that opens the stream, and the context is observed before
+/// and after that call only: an error raised while the body is consumed is
+/// still the underlying stream's raw [MinioError], and a context cancelled
 /// mid-download is not observed again — the same caveat `ArtifactStore.get`
-/// documents. A caller that needs that guarantee must watch the returned
-/// stream itself.
+/// documents. The listing operations ([listObjectsResult],
+/// [listObjectsV2Result], [listIncompleteUploadsResult], [listPartsResult])
+/// are guarded event by event instead: the context is observed per event, and
+/// a stream error becomes one final [Err]. A caller that needs the mid-stream
+/// guarantee on a byte stream must watch the returned stream itself.
 ///
 /// ```dart
 /// final result = await minio.statObjectResult('bucket', 'key', context: ctx);
@@ -25,6 +29,7 @@
 /// unreachable on a [Minio] instance.
 library;
 
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:zuraffa_core/runtime.dart';
@@ -73,12 +78,21 @@ AppFailure minioFailure(Object error) {
 extension MinioResultBoundary on Minio {
   Future<Result<T, AppFailure>> _guard<T>(
     ZfaContext? context,
-    Future<T> Function() operation,
-  ) async {
+    Future<T> Function() operation, {
+    void Function(T value)? onAbandon,
+  }) async {
     try {
       context?.throwIfCancelled();
       final value = await operation();
-      context?.throwIfCancelled();
+      try {
+        context?.throwIfCancelled();
+      } on ZfaContextAbortedException {
+        // Cancelled while the operation ran: release the resource it started
+        // before reporting the cancellation, so a started poller or byte
+        // stream does not outlive the only reference to it.
+        onAbandon?.call(value);
+        rethrow;
+      }
       return Result.ok(value);
     } on ZfaContextAbortedException catch (aborted) {
       return Result.err(aborted.failure);
@@ -186,6 +200,8 @@ extension MinioResultBoundary on Minio {
       parallelism: parallelism,
       chunkSize: chunkSize,
     ),
+    onAbandon: (stream) =>
+        unawaited(stream.listen(null, onError: (Object _) {}).cancel()),
   );
 
   /// Typed [getPartialObject].
@@ -202,6 +218,8 @@ extension MinioResultBoundary on Minio {
   }) => _guard(
     context,
     () => getPartialObject(bucket, object, offset, length, onProgress),
+    onAbandon: (stream) =>
+        unawaited(stream.listen(null, onError: (Object _) {}).cancel()),
   );
 
   /// Typed [statObject].
@@ -445,6 +463,7 @@ extension MinioResultBoundary on Minio {
       suffix: suffix,
       events: events,
     ),
+    onAbandon: (poller) => unawaited(poller.dispose()),
   );
 
   /// Typed [listObjects]: every event is a [Result], and an error becomes one

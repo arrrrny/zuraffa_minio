@@ -1,5 +1,8 @@
+import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:test/test.dart';
 import 'package:zuraffa_core/runtime.dart';
 import 'package:zuraffa_minio/minio.dart';
@@ -56,6 +59,40 @@ void main() {
 
       expect(result.isErr, isTrue);
       expect(result.errorOrNull, isA<AppFailure>());
+    });
+
+    test('an abandoned byte stream is cancelled, not leaked', () async {
+      final token = CancellationToken();
+      final cancelled = Completer<void>();
+      final body = StreamController<List<int>>(
+        onCancel: () {
+          if (!cancelled.isCompleted) cancelled.complete();
+        },
+      );
+      final client = Minio(
+        endPoint: '127.0.0.1',
+        port: 1,
+        accessKey: 'key',
+        secretKey: 'secret',
+        useSSL: false,
+        region: 'us-east-1',
+        httpClient: MockClient.streaming((request, bodyStream) async {
+          // Cancellation lands after the operation started but before it
+          // returns: the opened stream must be cancelled, not dropped.
+          token.cancel();
+          return http.StreamedResponse(body.stream, 200);
+        }),
+      );
+      final context = ZfaContext.root(cancellation: token);
+
+      final result = await client.getObjectResult(
+        'bucket',
+        'object',
+        context: context,
+      );
+
+      expect(result.errorOrNull, isA<CancelledFailure>());
+      await cancelled.future.timeout(const Duration(seconds: 5));
     });
 
     test('a streamed operation yields its failure as a final Err', () async {

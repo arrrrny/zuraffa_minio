@@ -25,7 +25,7 @@ import 'package:zuraffa_minio/models.dart' hide Object;
 ///   accessKey: 'minioadmin',
 ///   secretKey: 'minioadmin',
 ///   useSSL: false,
-/// ).getOrElse((failure) => throw StateError('$failure'));
+/// ).getOrElse(() => throw StateError('client creation failed'));
 /// final buckets = await client.listBuckets(context: context);
 /// ```
 ///
