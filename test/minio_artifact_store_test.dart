@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 import 'package:test/test.dart';
+import 'package:zuraffa_core/runtime.dart';
 import 'package:zuraffa_minio/artifacts.dart';
 import 'package:zuraffa_minio/minio.dart';
 import 'package:zuraffa_minio/models.dart';
@@ -143,6 +144,15 @@ Stream<Uint8List> _streamOf(Uint8List bytes, {int chunk = 5}) async* {
   }
 }
 
+/// Unwraps a typed port result, failing the test on an error.
+Future<T> _ok<T>(Future<Result<T, AppFailure>> future) async {
+  final result = await future;
+  return result.fold(
+    (value) => value,
+    (failure) => fail('unexpected artifact failure: $failure'),
+  );
+}
+
 void main() {
   group('MinioArtifactStore — content hashes and identity', () {
     test(
@@ -152,7 +162,7 @@ void main() {
         final store = MinioArtifactStore(backend: backend, bucket: 'artifacts');
 
         final payload = _bytes('<html>raw page</html>');
-        final ref = await store.put('page-1', _streamOf(payload));
+        final ref = await _ok(store.put('page-1', _streamOf(payload)));
 
         expect(ref.key, 'page-1');
         expect(ref.size, payload.length);
@@ -174,13 +184,15 @@ void main() {
         final store = MinioArtifactStore(backend: backend, bucket: 'artifacts');
         final until = DateTime.utc(2030, 1, 2, 3, 4, 5);
 
-        final ref = await store.put(
-          'shot-1',
-          _streamOf(_bytes('PNGDATA')),
-          contentType: 'image/png',
-          retention: ArtifactRetention.fromTrusted(
-            retainUntil: until,
-            policy: 'audit',
+        final ref = await _ok(
+          store.put(
+            'shot-1',
+            _streamOf(_bytes('PNGDATA')),
+            contentType: 'image/png',
+            retention: ArtifactRetention.fromTrusted(
+              retainUntil: until,
+              policy: 'audit',
+            ),
           ),
         );
 
@@ -201,8 +213,8 @@ void main() {
         final store = MinioArtifactStore(backend: backend, bucket: 'artifacts');
         final payload = _bytes('same');
 
-        final first = await store.put('dup', _streamOf(payload));
-        final second = await store.put('dup', _streamOf(payload));
+        final first = await _ok(store.put('dup', _streamOf(payload)));
+        final second = await _ok(store.put('dup', _streamOf(payload)));
 
         expect(second.sha256, first.sha256);
         expect(await backend.listObjects('artifacts'), hasLength(1));
@@ -228,11 +240,11 @@ void main() {
         big[i] = i & 0xFF;
       }
 
-      final ref = await store.put('big', _streamOf(big, chunk: 64 * 1024));
+      final ref = await _ok(store.put('big', _streamOf(big, chunk: 64 * 1024)));
       expect(ref.size, big.length);
       expect(ref.sha256, sha256.convert(big).toString());
 
-      final downloaded = await store.getBytes('big');
+      final downloaded = await _ok(store.getBytes('big'));
       expect(downloaded, equals(big));
     });
   });
@@ -246,7 +258,7 @@ void main() {
         retryDelay: Duration.zero,
       );
 
-      final ref = await store.put('k', _streamOf(_bytes('payload')));
+      final ref = await _ok(store.put('k', _streamOf(_bytes('payload'))));
       expect(ref.sha256, sha256.convert(_bytes('payload')).toString());
       expect(backend.putAttempts, 3); // two failures + one success
     });
@@ -259,7 +271,7 @@ void main() {
         retryDelay: Duration.zero,
       );
 
-      final ref = await store.put('k', _streamOf(_bytes('0123456789')));
+      final ref = await _ok(store.put('k', _streamOf(_bytes('0123456789'))));
       expect(ref.size, 10);
       expect(backend.putAttempts, 2);
     });
@@ -273,10 +285,8 @@ void main() {
         retryDelay: Duration.zero,
       );
 
-      await expectLater(
-        store.put('k', _streamOf(_bytes('x'))),
-        throwsA(isA<ArtifactRetryableException>()),
-      );
+      final result = await store.put('k', _streamOf(_bytes('x')));
+      expect(result.errorOrNull, isA<StorageFailure>());
       expect(backend.putAttempts, 3);
     });
 
@@ -287,10 +297,8 @@ void main() {
         bucket: 'artifacts',
         retryDelay: Duration.zero,
       );
-      await expectLater(
-        store.put('k', _streamOf(_bytes('x'))),
-        throwsA(isA<ArtifactFatalException>()),
-      );
+      final result = await store.put('k', _streamOf(_bytes('x')));
+      expect(result.errorOrNull, isA<StorageFailure>());
       expect(failing.attempts, 1);
     });
 
@@ -301,9 +309,9 @@ void main() {
         bucket: 'artifacts',
         retryDelay: Duration.zero,
       );
-      await store.put('k', _streamOf(_bytes('abc')));
+      await _ok(store.put('k', _streamOf(_bytes('abc'))));
 
-      final bytes = await store.getBytes('k');
+      final bytes = await _ok(store.getBytes('k'));
       expect(bytes, isNotNull);
       expect(backend.getAttempts, 2);
     });
@@ -320,10 +328,8 @@ void main() {
         cancellationToken: token,
       );
 
-      await expectLater(
-        store.put('k', _streamOf(_bytes('x'))),
-        throwsA(isA<ArtifactCancelledException>()),
-      );
+      final result = await store.put('k', _streamOf(_bytes('x')));
+      expect(result.errorOrNull, isA<CancelledFailure>());
       expect(backend.putAttempts, 0);
     });
   });
@@ -335,12 +341,13 @@ void main() {
       try {
         await store.get('missing').drain<void>();
         fail('expected a throw');
-      } on ArtifactNotFoundException catch (e) {
+      } on ArtifactFailureException catch (e) {
+        expect(e.failure, isA<NotFoundFailure>());
         expect(e.toString(), contains('missing'));
         expect(e.toString(), isNot(contains('base64')));
       }
-      // getBytes swallows not-found to null by contract.
-      expect(await store.getBytes('missing'), isNull);
+      // getBytes maps not-found to null by contract.
+      expect(await _ok(store.getBytes('missing')), isNull);
     });
   });
 
@@ -349,13 +356,13 @@ void main() {
       final backend = _FakeBackend();
       final store = MinioArtifactStore(backend: backend, bucket: 'artifacts');
       // The fake throws a 404-shaped MinioS3Error; exists() must answer false.
-      expect(await store.exists('missing'), isFalse);
+      expect(await _ok(store.exists('missing')), isFalse);
     });
 
     test('stat() returns null (never throws) for a missing key', () async {
       final backend = _FakeBackend();
       final store = MinioArtifactStore(backend: backend, bucket: 'artifacts');
-      expect(await store.stat('missing'), isNull);
+      expect(await _ok(store.stat('missing')), isNull);
     });
 
     test(
@@ -364,15 +371,15 @@ void main() {
         final backend = _FakeBackend();
         final store = MinioArtifactStore(backend: backend, bucket: 'artifacts');
         final payload = _bytes('present-bytes');
-        await store.put('present', _streamOf(payload));
+        await _ok(store.put('present', _streamOf(payload)));
 
-        final ref = await store.stat('present');
+        final ref = await _ok(store.stat('present'));
         expect(ref, isNotNull);
         // S3 stores no content hash: stat must not mislabel the ETag as sha256.
         expect(ref!.sha256, isNull);
         expect(ref.etag, 'etag-${payload.length}');
         expect(ref.size, payload.length);
-        expect(await store.exists('present'), isTrue);
+        expect(await _ok(store.exists('present')), isTrue);
       },
     );
   });

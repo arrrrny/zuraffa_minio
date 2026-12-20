@@ -20,6 +20,7 @@ library;
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
+import 'package:zuraffa_core/runtime.dart';
 import 'package:zuraffa_minio/minio.dart';
 // `models.dart` exports a class named `Object` (the S3 object); hide it so the
 // `Object` in this file stays `dart:core`'s.
@@ -117,15 +118,17 @@ class MinioBackend implements MinioArtifactBackend {
 ///
 /// The store hashes on the way in (so a [put] returns the content identity),
 /// retries only failures the [classifier] calls
-/// [ArtifactRetryClass.transient], aborts on a cancelled [cancellationToken],
-/// and returns [ArtifactReference] values that carry no payload bytes.
+/// [ArtifactRetryClass.transient], aborts on a cancelled [cancellationToken]
+/// or [ZfaContext], and returns [ArtifactReference] values that carry no
+/// payload bytes.
 class MinioArtifactStore extends ArtifactStore {
-  /// Creates a store over [_backend] for [bucket].
+  /// Creates a store over [backend] for [bucket].
   ///
   /// [maxAttempts] bounds the retry loop per operation (the first try counts);
   /// [retryDelay] is the backoff between attempts; [classifier] decides what
   /// is retryable; [cancellationToken] aborts in-flight and future operations
-  /// when cancelled.
+  /// when cancelled, and a per-call [ZfaContext] does the same with the
+  /// kernel's typed abort.
   MinioArtifactStore({
     required this._backend,
     required this.bucket,
@@ -154,103 +157,127 @@ class MinioArtifactStore extends ArtifactStore {
 
   bool get _cancelled => cancellationToken?.isCancelled ?? false;
 
-  void _throwIfCancelled(String key) {
+  void _throwIfCancelled(String key, [ZfaContext? context]) {
     if (_cancelled) throw ArtifactCancelledException(key);
+    context?.throwIfCancelled();
   }
 
   @override
-  Future<ArtifactReference> put(
+  Future<Result<ArtifactReference, AppFailure>> put(
     String key,
     Stream<Uint8List> data, {
     String? contentType,
     ArtifactRetention? retention,
     Map<String, String>? metadata,
     int? size,
-  }) async {
-    _throwIfCancelled(key);
+    ZfaContext? context,
+  }) {
+    return _guard(context, () async {
+      _throwIfCancelled(key, context);
 
-    // Collect once: hash and buffer so a retry can replay every byte from a
-    // fresh stream (the source is single-subscription).
-    final buffer = BytesBuilder(copy: false);
-    await data.forEach((chunk) {
-      _throwIfCancelled(key);
-      buffer.add(chunk);
-    });
-    final collected = buffer.takeBytes();
+      // Collect once: hash and buffer so a retry can replay every byte from a
+      // fresh stream (the source is single-subscription).
+      final buffer = BytesBuilder(copy: false);
+      await data.forEach((chunk) {
+        _throwIfCancelled(key, context);
+        buffer.add(chunk);
+      });
+      final collected = buffer.takeBytes();
 
-    final merged = <String, String>{...?metadata};
-    if (contentType != null) merged['content-type'] = contentType;
-    merged.addAll(retention?.toMetadata() ?? const <String, String>{});
+      final merged = <String, String>{...?metadata};
+      if (contentType != null) merged['content-type'] = contentType;
+      merged.addAll(retention?.toMetadata() ?? const <String, String>{});
 
-    final etag = await _withRetries<String>(key, () {
-      return _backend.putObject(
-        bucket,
-        key,
-        _freshStream(collected),
-        size: size ?? collected.length,
-        metadata: merged,
+      final etag = await _withRetries<String>(key, context, () {
+        return _backend.putObject(
+          bucket,
+          key,
+          _freshStream(collected),
+          size: size ?? collected.length,
+          metadata: merged,
+        );
+      });
+
+      return ArtifactReference.fromTrusted(
+        key: key,
+        size: collected.length,
+        sha256: sha256.convert(collected).toString(),
+        contentType: contentType,
+        etag: etag.isEmpty ? null : etag,
+        retention: retention,
       );
     });
-
-    return ArtifactReference.fromTrusted(
-      key: key,
-      size: collected.length,
-      sha256: sha256.convert(collected).toString(),
-      contentType: contentType,
-      etag: etag.isEmpty ? null : etag,
-      retention: retention,
-    );
   }
 
   @override
-  Stream<Uint8List> get(String key) async* {
-    _throwIfCancelled(key);
-    await for (final chunk in _withRetriesStream(
-      key,
-      () => _backend.getObject(bucket, key),
-    )) {
-      _throwIfCancelled(key);
-      yield chunk;
+  Stream<Uint8List> get(String key, {ZfaContext? context}) async* {
+    try {
+      _throwIfCancelled(key, context);
+      await for (final chunk in _withRetriesStream(
+        key,
+        context,
+        () => _backend.getObject(bucket, key),
+      )) {
+        _throwIfCancelled(key, context);
+        yield chunk;
+      }
+    } on ZfaContextAbortedException {
+      rethrow;
+    } catch (error) {
+      throw ArtifactFailureException(artifactFailure(error));
     }
   }
 
   @override
-  Future<String?> contentType(String key) async {
-    final ref = await stat(key);
-    return ref?.contentType;
+  Future<Result<String?, AppFailure>> contentType(
+    String key, {
+    ZfaContext? context,
+  }) async {
+    final result = await stat(key, context: context);
+    return result.map((ref) => ref?.contentType);
   }
 
   @override
-  Future<ArtifactReference?> stat(String key) async {
-    // A missing key is not an error here: the real `Minio.statObject` throws a
-    // 404 `MinioS3Error` (not `ArtifactNotFoundException`), so detect both
-    // inside the retried op and return `null` — otherwise `exists()` would
-    // throw against a real backend instead of answering `false`. Returning null
-    // short-circuits the retry loop; a transient error still rethrows and
-    // retries, a fatal one still normalizes and propagates.
-    final stat = await _withRetries<StatObjectResult?>(key, () async {
-      try {
-        return await _backend.statObject(bucket, key);
-      } catch (error) {
-        if (_isNotFound(error)) return null;
-        rethrow;
-      }
+  Future<Result<ArtifactReference?, AppFailure>> stat(
+    String key, {
+    ZfaContext? context,
+  }) {
+    return _guard(context, () async {
+      _throwIfCancelled(key, context);
+      // A missing key is not an error here: the real `Minio.statObject` throws
+      // a 404 `MinioS3Error` (not `ArtifactNotFoundException`), so detect both
+      // inside the retried op and return `null` — otherwise `exists()` would
+      // throw against a real backend instead of answering `false`. Returning
+      // null short-circuits the retry loop; a transient error still rethrows
+      // and retries, a fatal one still normalizes and propagates.
+      final stat = await _withRetries<StatObjectResult?>(
+        key,
+        context,
+        () async {
+          try {
+            return await _backend.statObject(bucket, key);
+          } catch (error) {
+            if (_isNotFound(error)) return null;
+            rethrow;
+          }
+        },
+      );
+      if (stat == null) return null;
+      final metadata = stat.metaData;
+      final size = stat.size ?? 0;
+      final etag = stat.etag;
+      return ArtifactReference.fromTrusted(
+        key: key,
+        size: size,
+        // S3 does not store the content hash, so a stat cannot recover the
+        // SHA-256; leave it null rather than mislabelling the ETag as a hash.
+        // The authoritative sha256 is the one [put] returned.
+        sha256: null,
+        contentType: metadata?['content-type'],
+        etag: etag,
+        retention: artifactRetentionFromMetadata(metadata),
+      );
     });
-    if (stat == null) return null;
-    final metadata = stat.metaData;
-    final size = stat.size ?? 0;
-    final etag = stat.etag;
-    return ArtifactReference.fromTrusted(
-      key: key,
-      size: size,
-      // S3 does not store the content hash, so a stat cannot recover the
-      // SHA-256; leave it null rather than mislabelling the ETag as a hash. The
-      // authoritative sha256 is the one [put] returned.
-      sha256: null,
-      contentType: metadata?['content-type'],
-      etag: etag,
-      retention: artifactRetentionFromMetadata(metadata),
-    );
   }
 
   /// Whether [error] means "no such key": an explicit
@@ -262,30 +289,72 @@ class MinioArtifactStore extends ArtifactStore {
   }
 
   @override
-  Future<bool> exists(String key) async => (await stat(key)) != null;
-
-  @override
-  Future<void> delete(String key) async {
-    await _withRetries<void>(key, () => _backend.removeObject(bucket, key));
+  Future<Result<bool, AppFailure>> exists(
+    String key, {
+    ZfaContext? context,
+  }) async {
+    final result = await stat(key, context: context);
+    return result.map((ref) => ref != null);
   }
 
   @override
-  Future<List<String>> list({String? prefix}) async {
-    _throwIfCancelled('');
-    return _withRetries<List<String>>(
-      '',
-      () => _backend.listObjects(bucket, prefix: prefix),
-    );
+  Future<Result<void, AppFailure>> delete(String key, {ZfaContext? context}) {
+    return _guard<void>(context, () async {
+      _throwIfCancelled(key, context);
+      await _withRetries<void>(
+        key,
+        context,
+        () => _backend.removeObject(bucket, key),
+      );
+    });
   }
 
-  Future<T> _withRetries<T>(String key, Future<T> Function() op) async {
+  @override
+  Future<Result<List<String>, AppFailure>> list({
+    String? prefix,
+    ZfaContext? context,
+  }) {
+    return _guard(context, () {
+      _throwIfCancelled('', context);
+      return _withRetries<List<String>>(
+        '',
+        context,
+        () => _backend.listObjects(bucket, prefix: prefix),
+      );
+    });
+  }
+
+  /// Runs [op] behind the typed boundary.
+  ///
+  /// A context abort keeps the kernel's own failure; every other error is
+  /// normalized to an [AppFailure] by [artifactFailure].
+  Future<Result<T, AppFailure>> _guard<T>(
+    ZfaContext? context,
+    Future<T> Function() op,
+  ) async {
+    try {
+      context?.throwIfCancelled();
+      return Result.ok(await op());
+    } on ZfaContextAbortedException catch (aborted) {
+      return Result.err(aborted.failure);
+    } catch (error) {
+      return Result.err(artifactFailure(error));
+    }
+  }
+
+  Future<T> _withRetries<T>(
+    String key,
+    ZfaContext? context,
+    Future<T> Function() op,
+  ) async {
     var attempt = 0;
     while (true) {
       attempt++;
-      _throwIfCancelled(key);
+      _throwIfCancelled(key, context);
       try {
         return await op();
       } catch (error) {
+        if (error is ZfaContextAbortedException) rethrow;
         final decision = classifier(error);
         if (decision != ArtifactRetryClass.transient ||
             attempt >= maxAttempts) {
@@ -298,12 +367,13 @@ class MinioArtifactStore extends ArtifactStore {
 
   Stream<T> _withRetriesStream<T>(
     String key,
+    ZfaContext? context,
     Stream<T> Function() opener,
   ) async* {
     var attempt = 0;
     while (true) {
       attempt++;
-      _throwIfCancelled(key);
+      _throwIfCancelled(key, context);
       try {
         // `await for` (not `yield*`) so an error the source stream throws is
         // caught here and can drive a retry, instead of being forwarded to the
@@ -313,6 +383,7 @@ class MinioArtifactStore extends ArtifactStore {
         }
         return;
       } catch (error) {
+        if (error is ZfaContextAbortedException) rethrow;
         final decision = classifier(error);
         if (decision != ArtifactRetryClass.transient ||
             attempt >= maxAttempts) {
