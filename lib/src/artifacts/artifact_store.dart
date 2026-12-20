@@ -20,6 +20,11 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+import 'package:zuraffa_core/runtime.dart';
+import 'package:zuraffa_minio/src/artifacts/artifact_reference/artifact_reference.dart';
+import 'package:zuraffa_minio/src/artifacts/artifact_retention/artifact_retention.dart';
+import 'package:zuraffa_minio/src/minio_errors.dart';
 
 /// How an [ArtifactStore] operation failed, for typed retry decisions.
 ///
@@ -96,139 +101,117 @@ ArtifactRetryClass _classifyMinioError(Object error) {
 }
 
 int? _s3StatusCode(Object error) {
-  dynamic response;
-  try {
-    response = (error as dynamic).response;
-  } on NoSuchMethodError {
-    return null;
-  }
-  if (response == null) return null;
-  try {
-    return (response as dynamic).statusCode as int?;
-  } on NoSuchMethodError {
-    return null;
-  }
+  if (error is! MinioS3Error) return null;
+  return error.response?.statusCode;
 }
 
-/// Retention metadata stored alongside an artifact.
-///
-/// It is metadata, not bytes: a [retainUntil] timestamp and an optional
-/// [policy] name a human can read in the bucket listing.
-class ArtifactRetention {
-  /// Creates retention metadata.
-  const ArtifactRetention({this.retainUntil, this.policy});
-
-  /// When the artifact may be deleted; `null` means no expiry.
-  final DateTime? retainUntil;
-
-  /// A named retention policy (e.g. `audit`), or `null`.
-  final String? policy;
-
+/// Metadata helpers for the Zorphy-generated [ArtifactRetention].
+extension ArtifactRetentionMetadata on ArtifactRetention {
   /// Encodes to the object metadata map a backend persists.
   Map<String, String> toMetadata() => <String, String>{
     if (retainUntil != null)
       'artifact-retain-until': retainUntil!.toUtc().toIso8601String(),
     'artifact-retention-policy': ?policy,
   };
-
-  /// Reconstructs retention from a backend metadata map, or `null` when the
-  /// map carries none.
-  static ArtifactRetention? fromMetadata(Map<String, String?>? metadata) {
-    if (metadata == null) return null;
-    final until = metadata['artifact-retain-until'];
-    final policy = metadata['artifact-retention-policy'];
-    if (until == null && policy == null) return null;
-    return ArtifactRetention(
-      retainUntil: until == null ? null : DateTime.parse(until),
-      policy: policy,
-    );
-  }
-
-  Map<String, Object?> toJson() => <String, Object?>{
-    if (retainUntil != null)
-      'retainUntil': retainUntil!.toUtc().toIso8601String(),
-    if (policy != null) 'policy': policy,
-  };
-
-  /// Reconstructs retention from [json].
-  static ArtifactRetention? fromJson(Map<String, Object?>? json) {
-    if (json == null) return null;
-    final until = json['retainUntil'] as String?;
-    final policy = json['policy'] as String?;
-    if (until == null && policy == null) return null;
-    return ArtifactRetention(
-      retainUntil: until == null ? null : DateTime.parse(until),
-      policy: policy,
-    );
-  }
 }
 
-/// A pointer to a stored artifact — metadata only, never the payload.
-///
-/// This is the value a caller persists in a document store (ZfaStore) and
-/// passes around UI and telemetry: it carries the [key], the [size], the
-/// [sha256] content hash, the [contentType] and the [retention], and nothing
-/// that could embed raw page or screenshot bytes.
-class ArtifactReference {
-  /// Creates a reference.
-  const ArtifactReference({
-    required this.key,
-    required this.size,
-    this.sha256,
-    this.contentType,
-    this.etag,
-    this.retention,
-  });
+/// Reconstructs retention from a backend metadata map, or `null` when the map
+/// carries none.
+ArtifactRetention? artifactRetentionFromMetadata(
+  Map<String, String?>? metadata,
+) {
+  if (metadata == null) return null;
+  final until = metadata['artifact-retain-until'];
+  final policy = metadata['artifact-retention-policy'];
+  if (until == null && policy == null) return null;
+  return ArtifactRetention.fromTrusted(
+    retainUntil: until == null ? null : DateTime.parse(until),
+    policy: policy,
+  );
+}
 
-  /// Reconstructs a reference from [json].
-  factory ArtifactReference.fromJson(Map<String, Object?> json) =>
-      ArtifactReference(
-        key: json['key'] as String,
-        size: json['size'] as int,
-        sha256: json['sha256'] as String?,
-        contentType: json['contentType'] as String?,
-        etag: json['etag'] as String?,
-        retention: ArtifactRetention.fromJson(
-          json['retention'] as Map<String, Object?>?,
-        ),
-      );
-
-  /// The store key the bytes live under.
-  final String key;
-
-  /// The artifact size in bytes.
-  final int size;
-
-  /// The lowercase hex SHA-256 of the bytes — the content identity — or `null`
-  /// when the backend cannot supply it (e.g. a [stat] over S3, which stores an
-  /// ETag but not the content hash). A `put`-derived reference always carries
-  /// it; a `stat`-derived one leaves it `null` rather than mislabelling an ETag.
-  final String? sha256;
-
-  /// The content type (MIME), or `null` when stored without one.
-  final String? contentType;
-
-  /// The backend ETag, when it returned one.
-  final String? etag;
-
-  /// Retention metadata, or `null`.
-  final ArtifactRetention? retention;
-
+/// JSON helpers for the Zorphy-generated [ArtifactReference].
+extension ArtifactReferenceWire on ArtifactReference {
   /// Encodes to a JSON map safe to persist — no payload, no base64.
-  Map<String, Object?> toJson() => <String, Object?>{
-    'key': key,
-    'size': size,
-    if (sha256 != null) 'sha256': sha256,
-    if (contentType != null) 'contentType': contentType,
-    if (etag != null) 'etag': etag,
-    if (retention != null) 'retention': retention!.toJson(),
-  };
+  Map<String, Object?> toJsonMap() => toWire();
+}
+
+/// A typed artifact failure carried where a [Result] cannot be returned
+/// (a byte [Stream] yields chunks, not one outcome).
+class ArtifactFailureException implements Exception {
+  /// Wraps [failure].
+  const ArtifactFailureException(this.failure);
+
+  /// The typed kernel failure behind the stream error.
+  final AppFailure failure;
 
   @override
-  String toString() =>
-      'ArtifactReference($key, $size bytes, sha256=${sha256 ?? 'n/a'}, '
-      'type=${contentType ?? 'n/a'})';
+  String toString() => 'ArtifactFailureException: $failure';
 }
+
+/// The typed kernel failure for an artifact error.
+///
+/// It is the one mapping every boundary uses: an explicit artifact exception
+/// keeps its meaning, an S3 status becomes the matching kernel variant, and
+/// anything unrecognised is normalized by [AppFailure.from].
+AppFailure artifactFailure(Object error) {
+  if (error is AppFailure) return error;
+  if (error is ZfaContextAbortedException) return error.failure;
+  if (error is ArtifactCancelledException) {
+    return AppFailure.cancelled(
+      message: '${error.key}: ${error.reason}',
+      code: 'artifact.cancelled',
+    );
+  }
+  if (error is ArtifactNotFoundException) {
+    return AppFailure.notFound(
+      message: '${error.key}: ${error.reason}',
+      code: 'artifact.notFound',
+    );
+  }
+  if (error is ArtifactRetryableException) {
+    return AppFailure.storage(
+      message: '${error.key}: ${error.reason}',
+      code: 'artifact.retryable',
+    );
+  }
+  if (error is ArtifactFatalException) {
+    return AppFailure.storage(
+      message: '${error.key}: ${error.reason}',
+      code: 'artifact.fatal',
+    );
+  }
+  final status = _s3StatusCode(error);
+  if (status != null) {
+    if (status == 429) return AppFailure.rateLimit(message: '$error');
+    if (status == 404) return AppFailure.notFound(message: '$error');
+    if (status == 401 || status == 403) {
+      return AppFailure.unauthenticated(message: '$error');
+    }
+    if (status >= 500) {
+      return AppFailure.storage(message: '$error', code: 's3.$status');
+    }
+  }
+  return AppFailure.from(error);
+}
+
+/// Bridges a Zorphy boundary decode to the kernel's [Result].
+Result<T, AppFailure> zorphyResult<T>(ZorphyBoundaryResult<T> result) =>
+    result.fold(
+      (value) => Result.ok(value),
+      (error) => Result.err(
+        AppFailure.boundaryViolation(
+          message: 'Malformed ${error.targetType} wire payload',
+          violations: error.violations,
+        ),
+      ),
+    );
+
+/// Decodes a persisted [ArtifactReference] from its wire JSON, strictly.
+Result<ArtifactReference, AppFailure> artifactReferenceFromWire(
+  Map<String, Object?> wire,
+) =>
+    zorphyResult(ArtifactReference.fromWire(wire, mode: ZorphyWireMode.strict));
 
 /// The typed artifact-store port.
 ///
@@ -237,6 +220,11 @@ class ArtifactReference {
 /// [contentAddressedKey] gives an idempotent identity so the same bytes always
 /// map to the same key. ([put] may buffer the payload in memory to make a
 /// retry replayable — see its doc.)
+///
+/// Every operation crosses the v8 boundary: it returns the kernel's typed
+/// [Result] and accepts the ambient [ZfaContext], so a caller can cancel or
+/// time-box it and a backend error arrives as an [AppFailure] instead of a
+/// raw exception.
 abstract class ArtifactStore {
   /// Builds a content-addressed key under [prefix] for [bytes].
   ///
@@ -261,22 +249,24 @@ abstract class ArtifactStore {
   /// (it hashes and collects the source once before uploading). Prefer [get] /
   /// a streaming backend for multi-gigabyte artifacts where that buffering is a
   /// concern.
-  Future<ArtifactReference> put(
+  Future<Result<ArtifactReference, AppFailure>> put(
     String key,
     Stream<Uint8List> data, {
     String? contentType,
     ArtifactRetention? retention,
     Map<String, String>? metadata,
     int? size,
+    ZfaContext? context,
   });
 
   /// Convenience for in-memory bytes: a single-subscription put.
-  Future<ArtifactReference> putBytes(
+  Future<Result<ArtifactReference, AppFailure>> putBytes(
     String key,
     Uint8List bytes, {
     String? contentType,
     ArtifactRetention? retention,
     Map<String, String>? metadata,
+    ZfaContext? context,
   }) => put(
     key,
     _singleChunk(bytes),
@@ -284,38 +274,63 @@ abstract class ArtifactStore {
     retention: retention,
     metadata: metadata,
     size: bytes.length,
+    context: context,
   );
 
   /// Streams the bytes stored under [key].
-  Stream<Uint8List> get(String key);
+  ///
+  /// This is the one method a [Result] cannot express per chunk: a failure
+  /// after the stream started arrives as an [ArtifactFailureException]
+  /// carrying the typed [AppFailure], and an aborted [context] as the
+  /// kernel's [ZfaContextAbortedException].
+  Stream<Uint8List> get(String key, {ZfaContext? context});
 
   /// Convenience that collects [get] into a single buffer, or `null` when the
   /// key is absent. A present-but-empty artifact yields an empty `Uint8List`
   /// (`[]`), not `null` — only an absent key returns `null`.
-  Future<Uint8List?> getBytes(String key) async {
+  Future<Result<Uint8List?, AppFailure>> getBytes(
+    String key, {
+    ZfaContext? context,
+  }) async {
     final builder = BytesBuilder(copy: false);
     try {
-      await get(key).forEach(builder.add);
+      await get(key, context: context).forEach(builder.add);
     } on ArtifactNotFoundException {
-      return null;
+      return Result.ok(null);
+    } on ZfaContextAbortedException catch (aborted) {
+      return Result.err(aborted.failure);
+    } on ArtifactFailureException catch (error) {
+      if (error.failure is NotFoundFailure) return Result.ok(null);
+      return Result.err(error.failure);
+    } catch (error) {
+      return Result.err(artifactFailure(error));
     }
-    return builder.takeBytes();
+    return Result.ok(builder.takeBytes());
   }
 
   /// The content type stored under [key], or `null`.
-  Future<String?> contentType(String key);
+  Future<Result<String?, AppFailure>> contentType(
+    String key, {
+    ZfaContext? context,
+  });
 
   /// The [ArtifactReference] for [key], or `null` when absent.
-  Future<ArtifactReference?> stat(String key);
+  Future<Result<ArtifactReference?, AppFailure>> stat(
+    String key, {
+    ZfaContext? context,
+  });
 
   /// Whether an artifact is stored under [key].
-  Future<bool> exists(String key);
+  Future<Result<bool, AppFailure>> exists(String key, {ZfaContext? context});
 
   /// Deletes the artifact under [key]; a missing key is a no-op.
-  Future<void> delete(String key);
+  Future<Result<void, AppFailure>> delete(String key, {ZfaContext? context});
 
   /// Every key whose name starts with [prefix], sorted.
-  Future<List<String>> list({String? prefix});
+  Future<Result<List<String>, AppFailure>> list({
+    String? prefix,
+    ZfaContext? context,
+  });
 }
 
 Stream<Uint8List> _singleChunk(Uint8List bytes) async* {
@@ -325,4 +340,4 @@ Stream<Uint8List> _singleChunk(Uint8List bytes) async* {
 /// Re-encodes a reference's JSON the way a document store would persist it —
 /// exposed for callers that want a canonical string form.
 String artifactReferenceToJsonString(ArtifactReference reference) =>
-    jsonEncode(reference.toJson());
+    jsonEncode(reference.toWire());

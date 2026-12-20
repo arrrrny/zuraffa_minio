@@ -104,10 +104,13 @@ void main() {
     expect(code, contains('if (count != null) {'));
 
     // A number and a date are parsed out of a text that may be empty.
-    expect(code, contains("int.tryParse(getProp(xml, 'Count')?.text ?? '')"));
     expect(
       code,
-      contains("DateTime.tryParse(getProp(xml, 'Created')?.text ?? '')"),
+      contains("int.tryParse(getProp(xml, 'Count')?.innerText ?? '')"),
+    );
+    expect(
+      code,
+      contains("DateTime.tryParse(getProp(xml, 'Created')?.innerText ?? '')"),
     );
 
     // A nested model is written as its children.
@@ -134,8 +137,8 @@ void main() {
 
       // The destination is written `<Queue>`, and the name an older version
       // of this package wrote is read as well.
-      expect(code, contains("getProp(xml, 'Queue')?.text"));
-      expect(code, contains("getProp(xml, 'QueueArn')?.text"));
+      expect(code, contains("getProp(xml, 'Queue')?.innerText"));
+      expect(code, contains("getProp(xml, 'QueueArn')?.innerText"));
       expect(code, contains("builder.element('Queue', nest: queueArn)"));
 
       // The events are one `<Event>` element per event, directly under the

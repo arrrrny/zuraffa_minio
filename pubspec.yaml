@@ -6,7 +6,9 @@ issue_tracker: https://github.com/arrrrny/zuraffa_minio/issues
 homepage: https://github.com/arrrrny/zuraffa_minio
 
 environment:
-  sdk: ^3.13.0
+  # The v8 kernel (zuraffa_core) requires Dart 3.14; the fleet's codegen
+  # toolchain is pinned to the same floor.
+  sdk: ^3.14.0
 
 dependencies:
   buffer: ^1.2.3
@@ -17,6 +19,10 @@ dependencies:
   meta: ^1.16.0
   mime: ">=2.0.0 <3.0.0"
   path: ^1.9.1
+  # The v8 kernel: Result/AppFailure and ZfaContext are the typed boundary
+  # this package owes its consumers (MIN-V8-000).
+  zuraffa_core: ^8.0.0-dev.52
+  zorphy_annotation: ^3.9.6
   # xml 7 is the reason this fork exists as a drop-in replacement: the
   # abandoned upstream pinned xml 6.4.2, which is past its support window.
   # The 7.x line is what this fork is tested against and remains the floor
@@ -30,14 +36,11 @@ dependencies:
   xml: ">=6.6.1 <8.0.0"
 
 dev_dependencies:
+  build_runner: ^2.17.2
   html: ^0.15.4
   lints: ^6.1.0
   mutation_test: ^1.8.1
   test: ^1.33.0
+  zorphy: ^3.9.6
   zuraffa_mutation_gate: ^0.12.2
 
-# Fleet dev policy: xml pinned to the latest release; sibling fleet
-# checkouts resolve not-yet-published constraints locally.
-# dependency_overrides are stripped on publish.
-dependency_overrides:
-  xml: 7.1.0

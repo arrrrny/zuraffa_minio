@@ -63,19 +63,21 @@ void main() {
       );
       final key = ArtifactStore.contentAddressedKey('smoke', payload);
 
-      final ref = await store.putBytes(
+      final ref = (await store.putBytes(
         key,
         payload,
         contentType: 'application/octet-stream',
-      );
+      )).getOrElse(() => fail('putBytes failed'));
       expect(ref.sha256, isNotEmpty);
       expect(ref.size, payload.length);
 
-      final roundTripped = await store.getBytes(key);
+      final roundTripped = (await store.getBytes(key))
+          .getOrElse(() => fail('getBytes failed'));
       expect(roundTripped, equals(payload));
 
-      await store.delete(key);
-      expect(await store.exists(key), isFalse);
+      final deleted = await store.delete(key);
+      expect(deleted.isOk, isTrue, reason: '${deleted.errorOrNull}');
+      expect((await store.exists(key)).getOrElse(() => true), isFalse);
     }, skip: enabled ? false : 'set MINIO_ARTIFACT_SMOKE=1 to run');
   });
 }

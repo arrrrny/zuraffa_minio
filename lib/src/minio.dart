@@ -1,5 +1,3 @@
-// ignore_for_file: deprecated_member_use
-
 import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
@@ -437,7 +435,7 @@ class Minio {
       throw MinioS3Error(error.message, error, resp);
     }
 
-    final etag = node.findAllElements('ETag').first.text;
+    final etag = node.findAllElements('ETag').first.innerText;
     return etag;
   }
 
@@ -540,7 +538,7 @@ class Minio {
   /// Get the bucket policy associated with the specified bucket. If `objectPrefix`
   /// is not empty, the bucket policy will be filtered based on object permissions
   /// as well.
-  Future<Map<String, dynamic>?> getBucketPolicy(String bucket) async {
+  Future<Map<String, PlainObject?>?> getBucketPolicy(String bucket) async {
     MinioInvalidBucketNameError.check(bucket);
 
     final resp = await _client.request(
@@ -572,14 +570,14 @@ class Minio {
       method: 'GET',
       bucket: bucket,
       region: 'us-east-1',
-      queries: <String, dynamic>{'location': null},
+      queries: <String, PlainObject?>{'location': null},
     );
 
     validate(resp);
 
     final node = xml.XmlDocument.parse(resp.body);
 
-    var location = node.findAllElements('LocationConstraint').first.text;
+    var location = node.findAllElements('LocationConstraint').first.innerText;
     // if (location == null || location.isEmpty) {
     if (location.isEmpty) {
       location = 'us-east-1';
@@ -758,7 +756,7 @@ class Minio {
     validate(resp, expect: 200);
 
     final node = xml.XmlDocument.parse(resp.body);
-    return node.findAllElements('UploadId').first.text;
+    return node.findAllElements('UploadId').first.innerText;
   }
 
   /// Returns a stream that emits objects that are partially uploaded.
@@ -825,7 +823,10 @@ class Minio {
     // matched what the server signed, so every call failed with
     // "The request signature we calculated does not match the signature you
     // provided".
-    var queries = <String, dynamic>{'prefix': prefix, 'delimiter': delimiter};
+    var queries = <String, PlainObject?>{
+      'prefix': prefix,
+      'delimiter': delimiter,
+    };
 
     if (keyMarker != null) {
       queries['key-marker'] = keyMarker;
@@ -944,7 +945,7 @@ class Minio {
     MinioInvalidBucketNameError.check(bucket);
     MinioInvalidPrefixError.check(prefix);
 
-    final queries = <String, dynamic>{};
+    final queries = <String, PlainObject?>{};
     queries['prefix'] = prefix;
     queries['delimiter'] = delimiter;
 
@@ -966,8 +967,8 @@ class Minio {
     validate(resp);
 
     final node = xml.XmlDocument.parse(resp.body);
-    final isTruncated = getNodeProp(node.rootElement, 'IsTruncated')!.text;
-    final nextMarker = getNodeProp(node.rootElement, 'NextMarker')?.text;
+    final isTruncated = getNodeProp(node.rootElement, 'IsTruncated')!.innerText;
+    final nextMarker = getNodeProp(node.rootElement, 'NextMarker')?.innerText;
     final objs = node.findAllElements('Contents').map((c) => Object.fromXml(c));
     final prefixes = node
         .findAllElements('CommonPrefixes')
@@ -1046,7 +1047,7 @@ class Minio {
     MinioInvalidBucketNameError.check(bucket);
     MinioInvalidPrefixError.check(prefix);
 
-    final queries = <String, dynamic>{};
+    final queries = <String, PlainObject?>{};
     queries['prefix'] = prefix;
     queries['delimiter'] = delimiter;
     queries['list-type'] = '2';
@@ -1073,11 +1074,11 @@ class Minio {
     validate(resp);
 
     final node = xml.XmlDocument.parse(resp.body);
-    final isTruncated = getNodeProp(node.rootElement, 'IsTruncated')!.text;
+    final isTruncated = getNodeProp(node.rootElement, 'IsTruncated')!.innerText;
     final nextContinuationToken = getNodeProp(
       node.rootElement,
       'NextContinuationToken',
-    )?.text;
+    )?.innerText;
     final objs = node.findAllElements('Contents').map((c) => Object.fromXml(c));
     final prefixes = node
         .findAllElements('CommonPrefixes')
@@ -1112,7 +1113,7 @@ class Minio {
     String? uploadId,
     int? marker,
   ) async {
-    var queries = <String, dynamic>{'uploadId': uploadId};
+    var queries = <String, PlainObject?>{'uploadId': uploadId};
 
     if (marker != null && marker != 0) {
       queries['part-number-marker'] = marker.toString();
@@ -1225,17 +1226,13 @@ class Minio {
       postPolicy.setExpires(expires);
     }
 
-    postPolicy.policy['conditions'].add(['eq', r'$x-amz-date', dateStr]);
+    postPolicy.conditions.add(['eq', r'$x-amz-date', dateStr]);
     postPolicy.formData['x-amz-date'] = dateStr;
 
-    postPolicy.policy['conditions'].add([
-      'eq',
-      r'$x-amz-algorithm',
-      'AWS4-HMAC-SHA256',
-    ]);
+    postPolicy.conditions.add(['eq', r'$x-amz-algorithm', 'AWS4-HMAC-SHA256']);
     postPolicy.formData['x-amz-algorithm'] = 'AWS4-HMAC-SHA256';
 
-    postPolicy.policy['conditions'].add([
+    postPolicy.conditions.add([
       'eq',
       r'$x-amz-credential',
       '$accessKey/${getScope(region, date)}',
@@ -1245,11 +1242,7 @@ class Minio {
         '$accessKey/${getScope(region, date)}';
 
     if (sessionToken != null) {
-      postPolicy.policy['conditions'].add([
-        'eq',
-        r'$x-amz-security-token',
-        sessionToken,
-      ]);
+      postPolicy.conditions.add(['eq', r'$x-amz-security-token', sessionToken]);
     }
 
     final policyBase64 = jsonBase64(postPolicy.policy);
@@ -1608,7 +1601,7 @@ class Minio {
   /// [policy] is detailed [here](https://docs.aws.amazon.com/AmazonS3/latest/dev/example-bucket-policies.html).
   Future<void> setBucketPolicy(
     String bucket, [
-    Map<String, dynamic>? policy,
+    Map<String, PlainObject?>? policy,
   ]) async {
     MinioInvalidBucketNameError.check(bucket);
 

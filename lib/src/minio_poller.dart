@@ -19,8 +19,8 @@ class NotificationPoller {
   final String? suffix;
   final List<String>? events;
 
-  final _eventStream = StreamController<Map<String, dynamic>>.broadcast();
-  Stream<Map<String, dynamic>> get stream => _eventStream.stream;
+  final _eventStream = StreamController<Map<String, Object?>>.broadcast();
+  Stream<Map<String, Object?>> get stream => _eventStream.stream;
 
   bool _stop = true;
 
@@ -161,7 +161,7 @@ class NotificationPoller {
 /// The XML variant comes in two flavours: the event itself is JSON inside an
 /// `<Event>` element, or the event fields are plain XML child elements. Both
 /// are handled.
-List<Map<String, dynamic>> parseNotificationRecords(String payload) {
+List<Map<String, Object?>> parseNotificationRecords(String payload) {
   final trimmed = payload.trim();
   if (trimmed.isEmpty) return const [];
 
@@ -177,7 +177,7 @@ List<Map<String, dynamic>> parseNotificationRecords(String payload) {
     return const [];
   }
 
-  final records = <Map<String, dynamic>>[];
+  final records = <Map<String, Object?>>[];
   for (final event in document.findAllElements('Event')) {
     // Only the outermost event element carries the payload.
     final parent = event.parent;
@@ -212,7 +212,7 @@ List<Map<String, dynamic>> parseNotificationRecords(String payload) {
 
 /// A key that identifies an event, used to drop the replays a listener
 /// receives when it re-opens the notification stream.
-String? eventKey(Map<String, dynamic> record) {
+String? eventKey(Map<String, Object?> record) {
   final s3 = record['s3'];
   if (s3 is Map) {
     final object = s3['object'];
@@ -238,7 +238,7 @@ Object? _tryDecodeJson(String text) {
   }
 }
 
-List<Map<String, dynamic>> _recordsFrom(Object? decoded) {
+List<Map<String, Object?>> _recordsFrom(Object? decoded) {
   if (decoded is Map) {
     final records = decoded['Records'];
     if (records is List) {
@@ -252,12 +252,12 @@ List<Map<String, dynamic>> _recordsFrom(Object? decoded) {
   return const [];
 }
 
-Map<String, dynamic> _asStringKeys(Map value) {
-  return value.map((key, dynamic v) => MapEntry(key.toString(), v));
+Map<String, Object?> _asStringKeys(Map value) {
+  return value.map((key, Object? v) => MapEntry(key.toString(), v));
 }
 
-Map<String, dynamic> _elementToMap(xml.XmlElement element) {
-  final map = <String, dynamic>{};
+Map<String, Object?> _elementToMap(xml.XmlElement element) {
+  final map = <String, Object?>{};
   for (final child in element.children.whereType<xml.XmlElement>()) {
     final hasChildren = child.children.whereType<xml.XmlElement>().isNotEmpty;
     map[child.name.local] = hasChildren

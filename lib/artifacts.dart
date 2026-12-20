@@ -21,5 +21,7 @@
 /// ```
 library;
 
+export 'src/artifacts/artifact_reference/artifact_reference.dart';
+export 'src/artifacts/artifact_retention/artifact_retention.dart';
 export 'src/artifacts/artifact_store.dart';
 export 'src/artifacts/minio_artifact_store.dart';

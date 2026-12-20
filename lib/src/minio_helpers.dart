@@ -1,5 +1,3 @@
-// ignore_for_file: non_constant_identifier_names
-
 import 'package:convert/convert.dart';
 import 'package:http/http.dart';
 import 'package:mime/mime.dart' show lookupMimeType;
@@ -236,7 +234,7 @@ Future<void> validateStreamed(
 
 void validate(MinioResponse response, {int? expect}) {
   if (response.statusCode >= 400) {
-    dynamic error;
+    final Error error;
 
     // Parse HTTP response body as XML only when not empty
     if (response.body.isEmpty) {
@@ -252,7 +250,7 @@ void validate(MinioResponse response, {int? expect}) {
       }
     }
 
-    throw MinioS3Error(error?.message, error, response);
+    throw MinioS3Error(error.message, error, response);
   }
 
   if (expect != null && response.statusCode != expect) {
@@ -265,11 +263,11 @@ void validate(MinioResponse response, {int? expect}) {
 }
 
 final _a = 'a'.codeUnitAt(0);
-final _A = 'A'.codeUnitAt(0);
+final _upperA = 'A'.codeUnitAt(0);
 final _z = 'z'.codeUnitAt(0);
-final _Z = 'Z'.codeUnitAt(0);
-final _0 = '0'.codeUnitAt(0);
-final _9 = '9'.codeUnitAt(0);
+final _upperZ = 'Z'.codeUnitAt(0);
+final _zero = '0'.codeUnitAt(0);
+final _nine = '9'.codeUnitAt(0);
 
 final _pathIgnoredChars = {
   '%'.codeUnitAt(0),
@@ -284,9 +282,9 @@ final _pathIgnoredChars = {
 String encodePath(Uri uri) {
   final result = StringBuffer();
   for (var char in uri.path.codeUnits) {
-    if (_A <= char && char <= _Z ||
+    if (_upperA <= char && char <= _upperZ ||
         _a <= char && char <= _z ||
-        _0 <= char && char <= _9) {
+        _zero <= char && char <= _nine) {
       result.writeCharCode(char);
       continue;
     }

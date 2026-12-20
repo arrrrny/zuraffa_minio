@@ -6,12 +6,15 @@
 #
 # lib/io.dart declares no exports: its surface is the createTlsHttpClient
 # function and the MinioX extension, which the golden cannot see.
+artifacts.dart: src/artifacts/artifact_reference/artifact_reference.dart
+artifacts.dart: src/artifacts/artifact_retention/artifact_retention.dart
 artifacts.dart: src/artifacts/artifact_store.dart
 artifacts.dart: src/artifacts/minio_artifact_store.dart
 minio.dart: src/minio.dart
 minio.dart: src/minio_cancellation.dart
 minio.dart: src/minio_errors.dart
 minio.dart: src/minio_poller.dart
+minio.dart: src/minio_result.dart
 minio.dart: src/minio_stream.dart
 models.dart: src/minio_models.dart
 models.dart: src/minio_models_generated.dart

@@ -8,16 +8,17 @@ import 'package:crypto/crypto.dart';
 import 'package:intl/intl.dart';
 import 'package:xml/xml.dart';
 
-String sha256Hex(dynamic data) {
+String sha256Hex(Object? data) {
+  final List<int> bytes;
   if (data is String) {
-    data = utf8.encode(data);
+    bytes = utf8.encode(data);
   } else if (data is List<int>) {
-    data = data;
+    bytes = data;
   } else {
     throw ArgumentError('unsupported data type: ${data.runtimeType}');
   }
 
-  return hex.encode(sha256.convert(data).bytes);
+  return hex.encode(sha256.convert(bytes).bytes);
 }
 
 String sha256HmacHex(String data, List<int> signingKey) => hex
@@ -29,7 +30,11 @@ String md5Base64(String source) {
   return base64.encode(md5digest);
 }
 
-String jsonBase64(Map<String, dynamic> jsonObject) {
+/// `dart:core`'s [Object] under a name the S3 model classes do not shadow:
+/// `models.dart` exports a class literally named `Object`.
+typedef PlainObject = Object;
+
+String jsonBase64(Map<String, Object?> jsonObject) {
   return base64.encode(utf8.encode(json.encode(jsonObject)));
 }
 
@@ -46,11 +51,13 @@ String encodeQuery(String rawKey, String? rawValue) {
   return pair.join('=');
 }
 
-String encodeQueries(Map<String, dynamic> queries) {
+String encodeQueries(Map<String, Object?> queries) {
   final pairs = <String>[];
   for (var key in queries.keys) {
     final value = queries[key];
-    if (value is String || value == null) {
+    if (value == null) {
+      pairs.add(encodeQuery(key, null));
+    } else if (value is String) {
       pairs.add(encodeQuery(key, value));
     } else if (value is Iterable<String>) {
       for (var val in value) {

@@ -25,3 +25,6 @@ test/main.dart
 changed-scope.xml
 mutation-out/
 .zread/
+
+# Coverage output (the floor is committed in coverage-floor.txt)
+coverage/
