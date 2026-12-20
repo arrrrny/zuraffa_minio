@@ -45,6 +45,15 @@ class ObjectIdentifier {
 ''';
 
 void main() {
+  test('the SSE-S3 model is named after its role, not its wire name', () {
+    final type = parseType('Type: SSES3 data type');
+
+    expect(type.name, 'S3ManagedEncryption');
+    expect(type.isObject, isTrue);
+    // The XML element keeps the wire name.
+    expect(dartModelName('SSES3'), 'S3ManagedEncryption');
+  });
+
   test('the generator writes code that compiles', () {
     final code = generateModel('Sample', 'A sample model.', [
       _field('Name', 'String'),

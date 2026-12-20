@@ -34,21 +34,24 @@ issue tracker grew to 36 open issues, most of them unanswered, and its test
 suite pointed at a public demo server that no longer exists — so the suite was
 red for everyone, not just for the maintainer.
 
-`zuraffa_minio` keeps the API of the original package **unchanged**, so
-migrating is an import swap:
+`zuraffa_minio` keeps the API of the original package **unchanged** on its
+drop-in library, so migrating is an import swap:
 
 ```dart
 // before
 import 'package:minio/minio.dart';
 // after
 import 'package:zuraffa_minio/minio.dart';
-// or, the default library, which is web safe:
-import 'package:zuraffa_minio/zuraffa_minio.dart';
 ```
 
 Nothing else in your code has to change: the class is still `Minio`, the
 methods keep their names and their parameters, and the models keep their
 fields.
+
+The default library, `package:zuraffa_minio/zuraffa_minio.dart` (web safe),
+is the typed v8 surface instead: `MinioResultClient` returns the kernel's
+`Result` and takes the ambient `ZfaContext` on every operation. The throwing
+upstream-shaped client is not exported there; import `minio.dart` for it.
 
 The models live in their own library, exactly as they did upstream:
 
@@ -108,6 +111,29 @@ final minio = Minio(
   secretKey: 'YOUR-SECRETACCESSKEY',
   region: 'eu-central-1',
 );
+```
+
+### The typed v8 client
+
+`package:zuraffa_minio/zuraffa_minio.dart` exposes `MinioResultClient`: every
+operation returns `Result<T, AppFailure>` and accepts a `ZfaContext`, so a
+call can be cancelled or time-boxed and a failure is a value, not a throw.
+
+```dart
+final client = MinioResultClient.create(
+  endPoint: '127.0.0.1',
+  port: 9000,
+  accessKey: 'minioadmin',
+  secretKey: 'minioadmin',
+  useSSL: false,
+).getOrElse(() => throw StateError('invalid endpoint'));
+
+final buckets = await client.listBuckets();   // Result<List<Bucket>, AppFailure>
+for (final bucket in buckets.getOrElse(() => const <Bucket>[])) {
+  print(bucket.name);
+}
+
+client.close();
 ```
 
 ### Upload and download

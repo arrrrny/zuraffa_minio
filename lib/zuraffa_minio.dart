@@ -4,22 +4,32 @@
 /// This library is the package's default entry point and is web-safe; the
 /// `dart:io` only helpers live in `package:zuraffa_minio/io.dart`.
 ///
-/// The API is the upstream `minio` API, unchanged, so migrating is an import
-/// swap:
+/// This is the typed v8 surface: [MinioResultClient] returns the kernel's
+/// [Result] and takes the ambient [ZfaContext] on every operation, so a call
+/// can be cancelled or time-boxed and a failure arrives as an [AppFailure].
+///
+/// The upstream-shaped, throwing API of the `minio` package is unchanged and
+/// stays available through `package:zuraffa_minio/minio.dart`, so migrating
+/// from `minio` is still an import swap:
 ///
 /// ```dart
 /// // Before
 /// import 'package:minio/minio.dart';
-/// // After
+/// // After (the drop-in, upstream-shaped API)
 /// import 'package:zuraffa_minio/minio.dart';
-/// // or
-/// import 'package:zuraffa_minio/zuraffa_minio.dart';
 /// ```
 ///
 /// The S3 models keep their own library, `package:zuraffa_minio/models.dart`,
-/// exactly as they did upstream. They are not exported from here on purpose:
-/// one of them is called `Object`, and an export would shadow `dart:core`'s
-/// `Object` in every file that imports this library.
+/// exactly as they did upstream, and are re-exported here so the types the
+/// typed API names are available from this one import. The model named
+/// `Object` is the exception: it stays hidden, because exporting it would
+/// shadow `dart:core`'s `Object` in every file that imports this library.
 library;
 
-export 'minio.dart';
+export 'minio.dart' hide Minio, MinioResultBoundary;
+
+export 'models.dart' hide Object;
+
+export 'src/minio_core.dart';
+
+export 'src/minio_result_client.dart';
