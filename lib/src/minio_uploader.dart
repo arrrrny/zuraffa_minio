@@ -114,8 +114,9 @@ class MinioUploader implements StreamConsumer<Uint8List> {
   Future<void> _addStreamParallel(Stream<Uint8List> stream) async {
     final inFlight = <Future<void>>[];
 
-    // `Object` and `Error` are shadowed in this library by the model classes
-    // of the same name, so the failure is kept in a `dynamic`.
+    // `Object` and `Error` are shadowed in this library by the S3 model
+    // classes of the same name, so the failure is typed through the
+    // `PlainObject` alias instead: it is an `Object?`.
     PlainObject? failure;
 
     void rethrowFailure() {

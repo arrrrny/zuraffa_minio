@@ -7,6 +7,14 @@
 /// cancel or time-box the call and receives an [AppFailure] instead of a
 /// thrown [MinioError].
 ///
+/// For a streamed operation ([getObjectResult], [getPartialObjectResult]) the
+/// [Result] covers the call that opens the stream, and the context is observed
+/// before and after that call only. An error raised while the body is consumed
+/// is still the underlying stream's raw [MinioError], and a context cancelled
+/// mid-download is not observed again — the same caveat `ArtifactStore.get`
+/// documents. A caller that needs that guarantee must watch the returned
+/// stream itself.
+///
 /// ```dart
 /// final result = await minio.statObjectResult('bucket', 'key', context: ctx);
 /// final stat = result.getOrElse(() => throw StateError('object missing'));
@@ -140,6 +148,9 @@ extension MinioResultBoundary on Minio {
   );
 
   /// Typed [getObject].
+  ///
+  /// The [Result] covers opening the stream; an error raised while it is
+  /// consumed arrives on the stream (see the library doc).
   Future<Result<MinioByteStream, AppFailure>> getObjectResult(
     String bucket,
     String object, {
@@ -159,6 +170,9 @@ extension MinioResultBoundary on Minio {
   );
 
   /// Typed [getPartialObject].
+  ///
+  /// The [Result] covers opening the stream; an error raised while it is
+  /// consumed arrives on the stream (see the library doc).
   Future<Result<MinioByteStream, AppFailure>> getPartialObjectResult(
     String bucket,
     String object, {

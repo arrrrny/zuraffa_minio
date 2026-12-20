@@ -396,6 +396,12 @@ class MinioArtifactStore extends ArtifactStore {
 
   Object _normalize(Object error, String key) {
     if (error is ArtifactException) return error;
+    // A missing key keeps its typed identity: the real client answers a 404
+    // `MinioS3Error`, and `getBytes` maps the resulting
+    // `ArtifactNotFoundException` to `null`. Normalizing it to a fatal storage
+    // failure would make that documented `null` unreachable against a real
+    // backend.
+    if (_isNotFound(error)) return ArtifactNotFoundException(key);
     if (error is MinioRequestCancelledError) {
       return ArtifactCancelledException(key);
     }

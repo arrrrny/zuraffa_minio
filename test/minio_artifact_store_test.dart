@@ -88,7 +88,15 @@ class _FakeBackend implements MinioArtifactBackend {
     }
     final bytes = _objects[object];
     if (bytes == null) {
-      throw ArtifactNotFoundException('no artifact under $object');
+      // Mirror the real `Minio.getObject`: a missing key is a 404
+      // `MinioS3Error`, NOT an `ArtifactNotFoundException`. The store's
+      // `_normalize` must keep that identity so `getBytes` can answer null;
+      // a fake throwing `ArtifactNotFoundException` here would hide it.
+      throw MinioS3Error(
+        'The specified key does not exist.',
+        null,
+        MinioResponse.bytes(Uint8List(0), 404),
+      );
     }
     const chunk = 7;
     for (var i = 0; i < bytes.length; i += chunk) {
