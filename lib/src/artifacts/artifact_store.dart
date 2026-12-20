@@ -20,6 +20,8 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
+import 'package:zuraffa_minio/src/artifacts/artifact_reference/artifact_reference.dart';
+import 'package:zuraffa_minio/src/artifacts/artifact_retention/artifact_retention.dart';
 import 'package:zuraffa_minio/src/minio_errors.dart';
 
 /// How an [ArtifactStore] operation failed, for typed retry decisions.
@@ -101,124 +103,35 @@ int? _s3StatusCode(Object error) {
   return error.response?.statusCode;
 }
 
-/// Retention metadata stored alongside an artifact.
-///
-/// It is metadata, not bytes: a [retainUntil] timestamp and an optional
-/// [policy] name a human can read in the bucket listing.
-class ArtifactRetention {
-  /// Creates retention metadata.
-  const ArtifactRetention({this.retainUntil, this.policy});
-
-  /// When the artifact may be deleted; `null` means no expiry.
-  final DateTime? retainUntil;
-
-  /// A named retention policy (e.g. `audit`), or `null`.
-  final String? policy;
-
+/// Metadata helpers for the Zorphy-generated [ArtifactRetention].
+extension ArtifactRetentionMetadata on ArtifactRetention {
   /// Encodes to the object metadata map a backend persists.
   Map<String, String> toMetadata() => <String, String>{
     if (retainUntil != null)
       'artifact-retain-until': retainUntil!.toUtc().toIso8601String(),
     'artifact-retention-policy': ?policy,
   };
-
-  /// Reconstructs retention from a backend metadata map, or `null` when the
-  /// map carries none.
-  static ArtifactRetention? fromMetadata(Map<String, String?>? metadata) {
-    if (metadata == null) return null;
-    final until = metadata['artifact-retain-until'];
-    final policy = metadata['artifact-retention-policy'];
-    if (until == null && policy == null) return null;
-    return ArtifactRetention(
-      retainUntil: until == null ? null : DateTime.parse(until),
-      policy: policy,
-    );
-  }
-
-  Map<String, Object?> toJson() => <String, Object?>{
-    if (retainUntil != null)
-      'retainUntil': retainUntil!.toUtc().toIso8601String(),
-    if (policy != null) 'policy': policy,
-  };
-
-  /// Reconstructs retention from [json].
-  static ArtifactRetention? fromJson(Map<String, Object?>? json) {
-    if (json == null) return null;
-    final until = json['retainUntil'] as String?;
-    final policy = json['policy'] as String?;
-    if (until == null && policy == null) return null;
-    return ArtifactRetention(
-      retainUntil: until == null ? null : DateTime.parse(until),
-      policy: policy,
-    );
-  }
 }
 
-/// A pointer to a stored artifact — metadata only, never the payload.
-///
-/// This is the value a caller persists in a document store (ZfaStore) and
-/// passes around UI and telemetry: it carries the [key], the [size], the
-/// [sha256] content hash, the [contentType] and the [retention], and nothing
-/// that could embed raw page or screenshot bytes.
-class ArtifactReference {
-  /// Creates a reference.
-  const ArtifactReference({
-    required this.key,
-    required this.size,
-    this.sha256,
-    this.contentType,
-    this.etag,
-    this.retention,
-  });
+/// Reconstructs retention from a backend metadata map, or `null` when the map
+/// carries none.
+ArtifactRetention? artifactRetentionFromMetadata(
+  Map<String, String?>? metadata,
+) {
+  if (metadata == null) return null;
+  final until = metadata['artifact-retain-until'];
+  final policy = metadata['artifact-retention-policy'];
+  if (until == null && policy == null) return null;
+  return ArtifactRetention.fromTrusted(
+    retainUntil: until == null ? null : DateTime.parse(until),
+    policy: policy,
+  );
+}
 
-  /// Reconstructs a reference from [json].
-  factory ArtifactReference.fromJson(Map<String, Object?> json) =>
-      ArtifactReference(
-        key: json['key'] as String,
-        size: json['size'] as int,
-        sha256: json['sha256'] as String?,
-        contentType: json['contentType'] as String?,
-        etag: json['etag'] as String?,
-        retention: ArtifactRetention.fromJson(
-          json['retention'] as Map<String, Object?>?,
-        ),
-      );
-
-  /// The store key the bytes live under.
-  final String key;
-
-  /// The artifact size in bytes.
-  final int size;
-
-  /// The lowercase hex SHA-256 of the bytes — the content identity — or `null`
-  /// when the backend cannot supply it (e.g. a [stat] over S3, which stores an
-  /// ETag but not the content hash). A `put`-derived reference always carries
-  /// it; a `stat`-derived one leaves it `null` rather than mislabelling an ETag.
-  final String? sha256;
-
-  /// The content type (MIME), or `null` when stored without one.
-  final String? contentType;
-
-  /// The backend ETag, when it returned one.
-  final String? etag;
-
-  /// Retention metadata, or `null`.
-  final ArtifactRetention? retention;
-
+/// JSON helpers for the Zorphy-generated [ArtifactReference].
+extension ArtifactReferenceWire on ArtifactReference {
   /// Encodes to a JSON map safe to persist — no payload, no base64.
-  Map<String, Object?> toJson() => <String, Object?>{
-    'key': key,
-    'size': size,
-    if (sha256 != null) 'sha256': sha256,
-    if (contentType != null) 'contentType': contentType,
-    if (etag != null) 'etag': etag,
-    if (retention != null) 'retention': retention!.toJson(),
-  };
-
-  @override
-  String toString() =>
-      'ArtifactReference($key, $size bytes, sha256=${sha256 ?? 'n/a'}, '
-      'type=${contentType ?? 'n/a'})';
+  Map<String, Object?> toJsonMap() => toWire();
 }
 
 /// The typed artifact-store port.
@@ -316,4 +229,4 @@ Stream<Uint8List> _singleChunk(Uint8List bytes) async* {
 /// Re-encodes a reference's JSON the way a document store would persist it —
 /// exposed for callers that want a canonical string form.
 String artifactReferenceToJsonString(ArtifactReference reference) =>
-    jsonEncode(reference.toJson());
+    jsonEncode(reference.toWire());

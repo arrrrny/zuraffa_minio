@@ -1,0 +1,13 @@
+# Zorphy owns the `.zorphy.dart` parts of this package's `lib/` archetypes.
+# Scope the builders to `lib/` only: `test/generator_test.dart` imports the
+# model generator from `util/`, which is not a lib asset, and the default
+# target would make the Zorphy/SourceGen builders fail on it.
+targets:
+  $default:
+    sources:
+      - lib/**
+      - pubspec.yaml
+    builders:
+      zorphy:zorphy:
+        generate_for:
+          - lib/**

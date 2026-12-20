@@ -25,6 +25,8 @@ import 'package:zuraffa_minio/minio.dart';
 // `Object` in this file stays `dart:core`'s.
 import 'package:zuraffa_minio/models.dart' hide Object;
 
+import 'package:zuraffa_minio/src/artifacts/artifact_reference/artifact_reference.dart';
+import 'package:zuraffa_minio/src/artifacts/artifact_retention/artifact_retention.dart';
 import 'package:zuraffa_minio/src/artifacts/artifact_store.dart';
 
 /// The object-storage operations a [MinioArtifactStore] needs.
@@ -190,7 +192,7 @@ class MinioArtifactStore extends ArtifactStore {
       );
     });
 
-    return ArtifactReference(
+    return ArtifactReference.fromTrusted(
       key: key,
       size: collected.length,
       sha256: sha256.convert(collected).toString(),
@@ -238,7 +240,7 @@ class MinioArtifactStore extends ArtifactStore {
     final metadata = stat.metaData;
     final size = stat.size ?? 0;
     final etag = stat.etag;
-    return ArtifactReference(
+    return ArtifactReference.fromTrusted(
       key: key,
       size: size,
       // S3 does not store the content hash, so a stat cannot recover the
@@ -247,7 +249,7 @@ class MinioArtifactStore extends ArtifactStore {
       sha256: null,
       contentType: metadata?['content-type'],
       etag: etag,
-      retention: ArtifactRetention.fromMetadata(metadata),
+      retention: artifactRetentionFromMetadata(metadata),
     );
   }
 

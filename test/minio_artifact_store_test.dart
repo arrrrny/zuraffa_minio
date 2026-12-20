@@ -161,7 +161,7 @@ void main() {
 
         // The reference is safe to persist in ZfaStore: it never embeds payload
         // bytes or a base64 blob of them.
-        final json = jsonEncode(ref.toJson());
+        final json = jsonEncode(ref.toWire());
         expect(json, isNot(contains(base64Encode(payload))));
         expect(json, isNot(contains('<html>')));
       },
@@ -178,14 +178,17 @@ void main() {
           'shot-1',
           _streamOf(_bytes('PNGDATA')),
           contentType: 'image/png',
-          retention: ArtifactRetention(retainUntil: until, policy: 'audit'),
+          retention: ArtifactRetention.fromTrusted(
+            retainUntil: until,
+            policy: 'audit',
+          ),
         );
 
         expect(ref.contentType, 'image/png');
         expect(ref.retention?.retainUntil, until);
         expect(ref.retention?.policy, 'audit');
 
-        final fromJson = ArtifactReference.fromJson(ref.toJson());
+        final fromJson = ArtifactReference.fromWire(ref.toWire()).getOrThrow();
         expect(fromJson.sha256, ref.sha256);
         expect(fromJson.retention?.retainUntil, until);
       },
@@ -377,18 +380,18 @@ void main() {
   group('DefaultArtifactRetryClassifier', () {
     test('classifies 5xx and 429 S3 errors as transient', () {
       expect(
-        defaultArtifactRetryClassifier(_FakeS3Error(503)),
+        defaultArtifactRetryClassifier(_s3Error(503)),
         ArtifactRetryClass.transient,
       );
       expect(
-        defaultArtifactRetryClassifier(_FakeS3Error(429)),
+        defaultArtifactRetryClassifier(_s3Error(429)),
         ArtifactRetryClass.transient,
       );
     });
 
     test('classifies a 404 S3 error as fatal', () {
       expect(
-        defaultArtifactRetryClassifier(_FakeS3Error(404)),
+        defaultArtifactRetryClassifier(_s3Error(404)),
         ArtifactRetryClass.fatal,
       );
     });
@@ -403,19 +406,6 @@ void main() {
 }
 
 /// A stand-in for an S3 error: the classifier reads `response.statusCode`.
-class _FakeS3Error {
-  _FakeS3Error(this.statusCode);
-
-  final int statusCode;
-
-  _FakeResponse get response => _FakeResponse(statusCode);
-}
-
-class _FakeResponse {
-  _FakeResponse(this.statusCode);
-
-  final int statusCode;
-}
 
 /// A backend that throws a fatal error on the first put and counts attempts.
 class _FatalOnceBackend implements MinioArtifactBackend {
@@ -452,3 +442,7 @@ class _FatalOnceBackend implements MinioArtifactBackend {
   Future<List<String>> listObjects(String bucket, {String? prefix}) =>
       _inner.listObjects(bucket, prefix: prefix);
 }
+
+/// A real S3 error carrying [status] on its HTTP response.
+MinioS3Error _s3Error(int status) =>
+    MinioS3Error('s3 error', null, MinioResponse.bytes(Uint8List(0), status));
