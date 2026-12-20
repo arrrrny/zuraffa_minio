@@ -14,6 +14,7 @@ minio.dart: src/minio.dart
 minio.dart: src/minio_cancellation.dart
 minio.dart: src/minio_errors.dart
 minio.dart: src/minio_poller.dart
+minio.dart: src/minio_result.dart
 minio.dart: src/minio_stream.dart
 models.dart: src/minio_models.dart
 models.dart: src/minio_models_generated.dart

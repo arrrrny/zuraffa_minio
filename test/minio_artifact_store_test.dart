@@ -332,6 +332,23 @@ void main() {
       expect(result.errorOrNull, isA<CancelledFailure>());
       expect(backend.putAttempts, 0);
     });
+
+    test('a cancelled ZfaContext aborts with the kernel failure', () async {
+      final backend = _FakeBackend();
+      final store = MinioArtifactStore(backend: backend, bucket: 'artifacts');
+      final context = ZfaContext.root(
+        cancellation: CancellationToken()..cancel(),
+      );
+
+      final result = await store.put(
+        'k',
+        _streamOf(_bytes('x')),
+        context: context,
+      );
+
+      expect(result.errorOrNull, isA<CancelledFailure>());
+      expect(backend.putAttempts, 0);
+    });
   });
 
   group('MinioArtifactStore — no payload leaks into errors', () {
