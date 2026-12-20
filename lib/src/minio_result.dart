@@ -103,6 +103,25 @@ extension MinioResultBoundary on Minio {
     }
   }
 
+  /// Guards a source stream event by event: a value becomes an [Ok], a thrown
+  /// error one final [Err] instead of escaping the stream.
+  Stream<Result<T, AppFailure>> _guardStream<T>(
+    ZfaContext? context,
+    Stream<T> source,
+  ) async* {
+    try {
+      context?.throwIfCancelled();
+      await for (final value in source) {
+        context?.throwIfCancelled();
+        yield Result.ok(value);
+      }
+    } on ZfaContextAbortedException catch (aborted) {
+      yield Result.err(aborted.failure);
+    } catch (error) {
+      yield Result.err(minioFailure(error));
+    }
+  }
+
   /// Typed [bucketExists].
   Future<Result<bool, AppFailure>> bucketExistsResult(
     String bucket, {
@@ -330,4 +349,262 @@ extension MinioResultBoundary on Minio {
     String object, {
     ZfaContext? context,
   }) => _guard(context, () => objectUrl(bucket, object));
+
+  /// Typed [resolveCredentials].
+  Future<Result<MinioCredentials, AppFailure>> resolveCredentialsResult({
+    ZfaContext? context,
+  }) => _guard(context, resolveCredentials);
+
+  /// Typed [refreshCredentials].
+  Future<Result<void, AppFailure>> refreshCredentialsResult({
+    ZfaContext? context,
+  }) => _guardVoid(context, refreshCredentials);
+
+  /// Typed [completeMultipartUpload].
+  Future<Result<String, AppFailure>> completeMultipartUploadResult(
+    String bucket,
+    String object,
+    String uploadId,
+    List<CompletedPart> parts, {
+    ZfaContext? context,
+  }) => _guard(
+    context,
+    () => completeMultipartUpload(bucket, object, uploadId, parts),
+  );
+
+  /// Typed [findUploadId].
+  Future<Result<String?, AppFailure>> findUploadIdResult(
+    String bucket,
+    String object, {
+    ZfaContext? context,
+  }) => _guard(context, () => findUploadId(bucket, object));
+
+  /// Typed [getBucketNotification].
+  Future<Result<NotificationConfiguration, AppFailure>>
+  getBucketNotificationResult(String bucket, {ZfaContext? context}) =>
+      _guard(context, () => getBucketNotification(bucket));
+
+  /// Typed [getBucketRegion].
+  Future<Result<String, AppFailure>> getBucketRegionResult(
+    String bucket, {
+    ZfaContext? context,
+  }) => _guard(context, () => getBucketRegion(bucket));
+
+  /// Typed [initiateNewMultipartUpload].
+  Future<Result<String, AppFailure>> initiateNewMultipartUploadResult(
+    String bucket,
+    String object,
+    Map<String, String>? metaData, {
+    ZfaContext? context,
+  }) => _guard(
+    context,
+    () => initiateNewMultipartUpload(bucket, object, metaData),
+  );
+
+  /// Typed [listIncompleteUploads]: every event is a [Result], and an error
+  /// becomes one final [Err] instead of escaping the stream.
+  Stream<Result<IncompleteUpload, AppFailure>> listIncompleteUploadsResult(
+    String bucket,
+    String prefix, [
+    bool recursive = false,
+    ZfaContext? context,
+  ]) => _guardStream(context, listIncompleteUploads(bucket, prefix, recursive));
+
+  /// Typed [listIncompleteUploadsQuery].
+  Future<Result<ListMultipartUploadsOutput, AppFailure>>
+  listIncompleteUploadsQueryResult(
+    String bucket,
+    String prefix,
+    String? keyMarker,
+    String? uploadIdMarker,
+    String delimiter, {
+    ZfaContext? context,
+  }) => _guard(
+    context,
+    () => listIncompleteUploadsQuery(
+      bucket,
+      prefix,
+      keyMarker,
+      uploadIdMarker,
+      delimiter,
+    ),
+  );
+
+  /// Typed [listenBucketNotification].
+  Future<Result<NotificationPoller, AppFailure>> listenBucketNotificationResult(
+    String bucket, {
+    String? prefix,
+    String? suffix,
+    List<String>? events,
+    ZfaContext? context,
+  }) => _guard(
+    context,
+    () async => listenBucketNotification(
+      bucket,
+      prefix: prefix,
+      suffix: suffix,
+      events: events,
+    ),
+  );
+
+  /// Typed [listObjects]: every event is a [Result], and an error becomes one
+  /// final [Err] instead of escaping the stream.
+  Stream<Result<ListObjectsResult, AppFailure>> listObjectsResult(
+    String bucket, {
+    String prefix = '',
+    bool recursive = false,
+    ZfaContext? context,
+  }) => _guardStream(
+    context,
+    listObjects(bucket, prefix: prefix, recursive: recursive),
+  );
+
+  /// Typed [listObjectsQuery].
+  Future<Result<ListObjectsOutput, AppFailure>> listObjectsQueryResult(
+    String bucket,
+    String prefix,
+    String? marker,
+    String delimiter,
+    int? maxKeys, {
+    ZfaContext? context,
+  }) => _guard(
+    context,
+    () => listObjectsQuery(bucket, prefix, marker, delimiter, maxKeys),
+  );
+
+  /// Typed [listObjectsV2]: every event is a [Result], and an error becomes
+  /// one final [Err] instead of escaping the stream.
+  Stream<Result<ListObjectsResult, AppFailure>> listObjectsV2Result(
+    String bucket, {
+    String prefix = '',
+    bool recursive = false,
+    String? startAfter,
+    ZfaContext? context,
+  }) => _guardStream(
+    context,
+    listObjectsV2(
+      bucket,
+      prefix: prefix,
+      recursive: recursive,
+      startAfter: startAfter,
+    ),
+  );
+
+  /// Typed [listAllObjectsV2].
+  Future<Result<ListObjectsResult, AppFailure>> listAllObjectsV2Result(
+    String bucket, {
+    String prefix = '',
+    bool recursive = false,
+    ZfaContext? context,
+  }) => _guard(
+    context,
+    () => listAllObjectsV2(bucket, prefix: prefix, recursive: recursive),
+  );
+
+  /// Typed [listObjectsV2Query].
+  Future<Result<ListObjectsV2Output, AppFailure>> listObjectsV2QueryResult(
+    String bucket,
+    String prefix,
+    String? continuationToken,
+    String delimiter,
+    int? maxKeys,
+    String? startAfter, {
+    ZfaContext? context,
+  }) => _guard(
+    context,
+    () => listObjectsV2Query(
+      bucket,
+      prefix,
+      continuationToken,
+      delimiter,
+      maxKeys,
+      startAfter,
+    ),
+  );
+
+  /// Typed [listParts]: every event is a [Result], and an error becomes one
+  /// final [Err] instead of escaping the stream.
+  Stream<Result<Part, AppFailure>> listPartsResult(
+    String bucket,
+    String object,
+    String uploadId, {
+    ZfaContext? context,
+  }) => _guardStream(context, listParts(bucket, object, uploadId));
+
+  /// Typed [listPartsQuery].
+  Future<Result<ListPartsOutput, AppFailure>> listPartsQueryResult(
+    String? bucket,
+    String? object,
+    String? uploadId,
+    int? marker, {
+    ZfaContext? context,
+  }) => _guard(context, () => listPartsQuery(bucket, object, uploadId, marker));
+
+  /// Typed [presignedPostPolicy].
+  Future<Result<PostPolicyResult, AppFailure>> presignedPostPolicyResult(
+    PostPolicy postPolicy, {
+    String? host,
+    int? port,
+    bool? useSSL,
+    ZfaContext? context,
+  }) => _guard(
+    context,
+    () =>
+        presignedPostPolicy(postPolicy, host: host, port: port, useSSL: useSSL),
+  );
+
+  /// Typed [uploadPart].
+  Future<Result<String, AppFailure>> uploadPartResult(
+    String bucket,
+    String object,
+    String uploadId,
+    int partNumber,
+    List<int> data, {
+    ZfaContext? context,
+  }) => _guard(
+    context,
+    () => uploadPart(bucket, object, uploadId, partNumber, data),
+  );
+
+  /// Typed [removeAllBucketNotification].
+  Future<Result<void, AppFailure>> removeAllBucketNotificationResult(
+    String bucket, {
+    ZfaContext? context,
+  }) => _guardVoid(context, () => removeAllBucketNotification(bucket));
+
+  /// Typed [removeIncompleteUpload].
+  Future<Result<void, AppFailure>> removeIncompleteUploadResult(
+    String bucket,
+    String object, {
+    ZfaContext? context,
+  }) => _guardVoid(context, () => removeIncompleteUpload(bucket, object));
+
+  /// Typed [removeObjectsByPrefix].
+  Future<Result<void, AppFailure>> removeObjectsByPrefixResult(
+    String bucket,
+    String prefix, {
+    ZfaContext? context,
+  }) => _guardVoid(context, () => removeObjectsByPrefix(bucket, prefix));
+
+  /// Typed [setBucketNotification].
+  Future<Result<void, AppFailure>> setBucketNotificationResult(
+    String bucket,
+    NotificationConfiguration config, {
+    ZfaContext? context,
+  }) => _guardVoid(context, () => setBucketNotification(bucket, config));
+
+  /// Typed [setObjectACL].
+  Future<Result<void, AppFailure>> setObjectACLResult(
+    String bucket,
+    String object,
+    String policy, {
+    ZfaContext? context,
+  }) => _guardVoid(context, () => setObjectACL(bucket, object, policy));
+
+  /// Typed [getObjectACL].
+  Future<Result<AccessControlPolicy, AppFailure>> getObjectACLResult(
+    String bucket,
+    String object, {
+    ZfaContext? context,
+  }) => _guard(context, () => getObjectACL(bucket, object));
 }

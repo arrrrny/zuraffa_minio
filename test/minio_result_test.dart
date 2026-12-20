@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:test/test.dart';
 import 'package:zuraffa_core/runtime.dart';
 import 'package:zuraffa_minio/minio.dart';
+import 'package:zuraffa_minio/zuraffa_minio.dart' show MinioResultClient;
 // `MinioResponse` is not part of the public surface; the package's own test
 // imports the internal path to build a real S3 error the way the client does.
 import 'package:zuraffa_minio/src/minio_client.dart';
@@ -55,6 +56,61 @@ void main() {
 
       expect(result.isErr, isTrue);
       expect(result.errorOrNull, isA<AppFailure>());
+    });
+
+    test('a streamed operation yields its failure as a final Err', () async {
+      final events = await _client().listObjectsResult('bucket').toList();
+
+      expect(events, hasLength(1));
+      expect(events.single.isErr, isTrue);
+      expect(events.single.errorOrNull, isA<AppFailure>());
+    });
+  });
+
+  group('MinioResultClient', () {
+    test('an invalid endpoint is a typed failure, not a throw', () {
+      final created = MinioResultClient.create(
+        endPoint: 'not a valid host!',
+        accessKey: 'key',
+        secretKey: 'secret',
+      );
+
+      expect(created.isErr, isTrue);
+      expect(created.errorOrNull, isA<AppFailure>());
+    });
+
+    test('an unreachable endpoint is a typed failure, not a throw', () async {
+      final client = MinioResultClient.create(
+        endPoint: '127.0.0.1',
+        port: 1,
+        accessKey: 'key',
+        secretKey: 'secret',
+        useSSL: false,
+      ).getOrElse(() => throw StateError('client creation failed'));
+
+      final result = await client.bucketExists('bucket');
+
+      expect(result.isErr, isTrue);
+      expect(result.errorOrNull, isA<AppFailure>());
+      client.close();
+    });
+
+    test('a cancelled context aborts before any request is sent', () async {
+      final client = MinioResultClient.create(
+        endPoint: '127.0.0.1',
+        port: 1,
+        accessKey: 'key',
+        secretKey: 'secret',
+        useSSL: false,
+      ).getOrElse(() => throw StateError('client creation failed'));
+      final context = ZfaContext.root(
+        cancellation: CancellationToken()..cancel(),
+      );
+
+      final result = await client.getBucketRegion('bucket', context: context);
+
+      expect(result.errorOrNull, isA<CancelledFailure>());
+      client.close();
     });
   });
 }

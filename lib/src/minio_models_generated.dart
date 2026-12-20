@@ -1965,7 +1965,7 @@ class InventoryEncryption {
 
   InventoryEncryption.fromXml(XmlElement? xml) {
     sSEKMS = SSEKMS.fromXml(getProp(xml, 'SSEKMS'));
-    sSES3 = SSES3.fromXml(getProp(xml, 'SSES3'));
+    sSES3 = S3ManagedEncryption.fromXml(getProp(xml, 'SSES3'));
   }
 
   XmlNode toXml() {
@@ -1995,7 +1995,7 @@ class InventoryEncryption {
   SSEKMS? sSEKMS;
 
   /// Specifies the use of SSE-S3 to encrypt delivered inventory reports.
-  SSES3? sSES3;
+  S3ManagedEncryption? sSES3;
 }
 
 /// Specifies an inventory filter. The inventory only includes objects that meet the filter's criteria.
@@ -5052,10 +5052,10 @@ class SseKmsEncryptedObjects {
 }
 
 /// Specifies the use of SSE-S3 to encrypt delivered inventory reports.
-class SSES3 {
-  SSES3();
+class S3ManagedEncryption {
+  S3ManagedEncryption();
 
-  SSES3.fromXml(XmlElement? xml);
+  S3ManagedEncryption.fromXml(XmlElement? xml);
 
   XmlNode toXml() {
     final builder = XmlBuilder();

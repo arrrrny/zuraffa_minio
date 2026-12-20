@@ -139,7 +139,8 @@ Future<String> getModel(String url) async {
   final page = await http.get(Uri.parse(url));
   final document = parse(page.body);
 
-  final name = document.querySelector('h1')!.text;
+  final wireName = document.querySelector('h1')!.text;
+  final name = dartModelName(wireName);
   final description = document
       .querySelector('#main-col-body p')!
       .text
@@ -152,7 +153,7 @@ Future<String> getModel(String url) async {
     fields.add(spec);
   }
 
-  return generateModel(name, description, fields);
+  return generateModel(name, description, fields, wireName: wireName);
 }
 
 /// The code of one model.
@@ -161,7 +162,13 @@ Future<String> getModel(String url) async {
 /// without a bang. Every element is only written when the field has a value,
 /// so a model that is half filled does not write empty elements into the
 /// body of a request.
-String generateModel(String name, String description, List<FieldSpec> fields) {
+String generateModel(
+  String name,
+  String description,
+  List<FieldSpec> fields, {
+  String? wireName,
+}) {
+  final element = wireName ?? name;
   final buffer = StringBuffer();
   buffer.writeln('/// $description');
   buffer.writeln('class $name {');
@@ -181,7 +188,7 @@ String generateModel(String name, String description, List<FieldSpec> fields) {
 
   buffer.writeln('  XmlNode toXml() {');
   buffer.writeln('    final builder = XmlBuilder();');
-  buffer.writeln("    builder.element('$name', nest: () {");
+  buffer.writeln("    builder.element('$element', nest: () {");
   for (final field in fields) {
     _writeField(buffer, field);
   }
@@ -414,6 +421,16 @@ String singularElementName(String fieldName) {
 /// configuration is written `<Queue>`, `<Topic>` and `<CloudFunction>`, and
 /// the configuration of a lambda function is written
 /// `<CloudFunctionConfiguration>`.
+/// The Dart class name of a model the S3 documentation names.
+///
+/// The documentation uses the AWS wire names. `SSES3` ends in a digit, which
+/// rule 8 of the fleet's naming rules reads as a numeration, so the Dart
+/// class is named after its role instead. The XML element keeps the wire
+/// name: only the class is renamed.
+const Map<String, String> modelNames = {'SSES3': 'S3ManagedEncryption'};
+
+String dartModelName(String name) => modelNames[name] ?? name;
+
 const Map<String, String> elementNames = {
   'QueueArn': 'Queue',
   'TopicArn': 'Topic',
@@ -514,7 +531,9 @@ TypeSpec parseType(String source) {
   final isObject = match.group(3)!.trim().isNotEmpty;
   final type = match.group(2);
 
-  final dartType = isObject ? type : (typeMap[type] ?? 'String');
+  final dartType = isObject
+      ? dartModelName(type!)
+      : (typeMap[type] ?? 'String');
   final dartName = isArray ? 'List<$dartType>' : dartType;
 
   return TypeSpec()

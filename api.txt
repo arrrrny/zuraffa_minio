@@ -19,3 +19,5 @@ minio.dart: src/minio_stream.dart
 models.dart: src/minio_models.dart
 models.dart: src/minio_models_generated.dart
 zuraffa_minio.dart: minio.dart
+zuraffa_minio.dart: src/minio_core.dart
+zuraffa_minio.dart: src/minio_result_client.dart

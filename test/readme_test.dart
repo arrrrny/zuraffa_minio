@@ -142,6 +142,22 @@ final stream = await minio.getObject(
   chunkSize: 4 << 20,
 );
 ''',
+  '''
+final client = MinioResultClient.create(
+  endPoint: '127.0.0.1',
+  port: 9000,
+  accessKey: 'minioadmin',
+  secretKey: 'minioadmin',
+  useSSL: false,
+).getOrElse(() => throw StateError('invalid endpoint'));
+
+final buckets = await client.listBuckets();   // Result<List<Bucket>, AppFailure>
+for (final bucket in buckets.getOrElse(() => const <Bucket>[])) {
+  print(bucket.name);
+}
+
+client.close();
+''',
 ];
 
 /// The file the fragments are written into.
@@ -159,6 +175,7 @@ import 'package:http/io_client.dart';
 import 'package:zuraffa_minio/io.dart';
 import 'package:zuraffa_minio/minio.dart';
 import 'package:zuraffa_minio/models.dart';
+import 'package:zuraffa_minio/zuraffa_minio.dart';
 
 class Session {
   final String accessKey = '';
