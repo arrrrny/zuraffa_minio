@@ -1,5 +1,3 @@
-// ignore_for_file: flutter_style_todos
-
 import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
@@ -118,7 +116,7 @@ class MinioUploader implements StreamConsumer<Uint8List> {
 
     // `Object` and `Error` are shadowed in this library by the model classes
     // of the same name, so the failure is kept in a `dynamic`.
-    dynamic failure;
+    PlainObject? failure;
 
     void rethrowFailure() {
       final error = failure;
@@ -251,7 +249,7 @@ class MinioUploader implements StreamConsumer<Uint8List> {
   Future<void> _initMultipartUpload() async {
     // FIXME: this code still causes Signature Error
     // FIXME: https://github.com/xtyxtyx/minio-dart/issues/7
-    // TODO: uncomment when fixed
+    // TODO(arrrrny): uncomment when the upstream server bug is fixed
     // uploadId = await minio.findUploadId(bucket, object);
 
     if (_uploadId == null) {

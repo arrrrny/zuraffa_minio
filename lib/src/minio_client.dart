@@ -12,7 +12,7 @@ import 'package:zuraffa_minio/src/utils.dart';
 class MinioRequest extends StreamedRequest {
   MinioRequest(super.method, super.url, {this.onProgress});
 
-  dynamic body;
+  Object? body;
 
   final void Function(int)? onProgress;
 
@@ -20,6 +20,8 @@ class MinioRequest extends StreamedRequest {
   ByteStream finalize() {
     super.finalize();
 
+    // A local promotes; a public field does not.
+    final body = this.body;
     if (body == null) {
       return const ByteStream(Stream.empty());
     }
@@ -31,7 +33,7 @@ class MinioRequest extends StreamedRequest {
     } else if (body is String) {
       final data = const Utf8Encoder().convert(body);
       headers['content-length'] = data.length.toString();
-      stream = Stream<Uint8List>.value(data);
+      stream = Stream<Uint8List>.value(Uint8List.fromList(data));
     } else if (body is Uint8List) {
       stream = Stream<Uint8List>.value(body);
       headers['content-length'] = body.length.toString();
@@ -64,7 +66,7 @@ class MinioRequest extends StreamedRequest {
     String? method,
     Uri? url,
     Map<String, String>? headers,
-    body,
+    Object? body,
   }) {
     final result = MinioRequest(method ?? this.method, url ?? this.url);
     result.body = body ?? this.body;
@@ -132,8 +134,8 @@ class MinioClient {
     String? object,
     String? region,
     String? resource,
-    dynamic payload = '',
-    Map<String, dynamic>? queries,
+    Object? payload = '',
+    Map<String, Object?>? queries,
     Map<String, String>? headers,
     void Function(int)? onProgress,
   }) async {
@@ -191,8 +193,8 @@ class MinioClient {
     String? object,
     String? region,
     String? resource,
-    dynamic payload = '',
-    Map<String, dynamic>? queries,
+    Object? payload = '',
+    Map<String, Object?>? queries,
     Map<String, String>? headers,
     void Function(int)? onProgress,
   }) async {
@@ -255,8 +257,8 @@ class MinioClient {
     String? object,
     String? region,
     String? resource,
-    dynamic payload = '',
-    Map<String, dynamic>? queries,
+    Object? payload = '',
+    Map<String, Object?>? queries,
     Map<String, String>? headers,
   }) async {
     final result = await _request(
@@ -280,7 +282,7 @@ class MinioClient {
     String? object,
     String region,
     String? resource,
-    Map<String, dynamic>? queries,
+    Map<String, Object?>? queries,
     Map<String, String>? headers,
     void Function(int)? onProgress, {
     String? host,
@@ -311,7 +313,7 @@ class MinioClient {
     String? bucket,
     String? object,
     String? resource,
-    Map<String, dynamic>? queries, {
+    Map<String, Object?>? queries, {
     String? region,
     String? host,
     int? port,
@@ -392,10 +394,11 @@ class MinioClient {
       buffer.writeln('${header.key}: ${header.value}');
     }
 
-    if (request.body is List<int>) {
-      buffer.writeln('List<int> of size ${request.body.length}');
+    final body = request.body;
+    if (body is List<int>) {
+      buffer.writeln('List<int> of size ${body.length}');
     } else {
-      buffer.writeln(request.body);
+      buffer.writeln(body);
     }
 
     minio.logger?.call(buffer.toString());

@@ -1,5 +1,3 @@
-// ignore_for_file: deprecated_member_use
-
 import 'package:xml/xml.dart';
 import 'package:zuraffa_minio/src/minio_errors.dart';
 import 'package:zuraffa_minio/src/minio_models_generated.dart';
@@ -55,9 +53,10 @@ class ListMultipartUploadsOutput {
     // Upstream read the `IsLatest` element here, which no S3 server ever
     // sends, so `isTruncated` was always false and only the first page of an
     // incomplete upload listing was ever returned.
-    isTruncated = getProp(xml, 'IsTruncated')?.text.toUpperCase() == 'TRUE';
-    nextKeyMarker = getProp(xml, 'NextKeyMarker')?.text;
-    nextUploadIdMarker = getProp(xml, 'NextUploadIdMarker')?.text;
+    isTruncated =
+        getProp(xml, 'IsTruncated')?.innerText.toUpperCase() == 'TRUE';
+    nextKeyMarker = getProp(xml, 'NextKeyMarker')?.innerText;
+    nextUploadIdMarker = getProp(xml, 'NextUploadIdMarker')?.innerText;
     uploads = xml
         .findElements('Upload')
         .map((e) => MultipartUpload.fromXml(e))
@@ -75,9 +74,11 @@ class ListPartsOutput {
     // Both element names were wrong upstream: the server sends `IsTruncated`
     // and the parts live in `Part` elements, not in `Upload` elements. The
     // effect was that `listParts` always reported a single, empty page.
-    isTruncated = getProp(xml, 'IsTruncated')?.text.toUpperCase() == 'TRUE';
+    isTruncated =
+        getProp(xml, 'IsTruncated')?.innerText.toUpperCase() == 'TRUE';
     nextPartNumberMarker =
-        int.tryParse(getProp(xml, 'NextPartNumberMarker')?.text ?? '') ?? 0;
+        int.tryParse(getProp(xml, 'NextPartNumberMarker')?.innerText ?? '') ??
+        0;
     parts = xml.findElements('Part').map((e) => Part.fromXml(e)).toList();
   }
 
@@ -134,7 +135,11 @@ class StatObjectResult {
 
 /// Build PostPolicy object that can be signed by presignedPostPolicy
 class PostPolicy {
-  final policy = <String, dynamic>{'conditions': []};
+  final List<PlainObject?> conditions = <PlainObject?>[];
+
+  late final Map<String, PlainObject?> policy = <String, PlainObject?>{
+    'conditions': conditions,
+  };
 
   final formData = <String, String>{};
 
@@ -146,27 +151,27 @@ class PostPolicy {
   /// set object name
   void setKey(String object) {
     MinioInvalidObjectNameError.check(object);
-    policy['conditions'].add(['eq', r'$key', object]);
+    conditions.add(['eq', r'$key', object]);
     formData['key'] = object;
   }
 
   /// set object name prefix, i.e policy allows any keys with this prefix
   void setKeyStartsWith(String prefix) {
     MinioInvalidPrefixError.check(prefix);
-    policy['conditions'].add(['starts-with', r'$key', prefix]);
+    conditions.add(['starts-with', r'$key', prefix]);
     formData['key'] = prefix;
   }
 
   /// set bucket name
   void setBucket(String bucket) {
     MinioInvalidBucketNameError.check(bucket);
-    policy['conditions'].add(['eq', r'$bucket', bucket]);
+    conditions.add(['eq', r'$bucket', bucket]);
     formData['bucket'] = bucket;
   }
 
   /// set Content-Type
   void setContentType(String type) {
-    policy['conditions'].add(['eq', r'$Content-Type', type]);
+    conditions.add(['eq', r'$Content-Type', type]);
     formData['Content-Type'] = type;
   }
 
@@ -181,7 +186,7 @@ class PostPolicy {
     if (max < 0) {
       throw MinioError('max should be > 0');
     }
-    policy['conditions'].add(['content-length-range', min, max]);
+    conditions.add(['content-length-range', min, max]);
   }
 }
 

@@ -30,8 +30,6 @@ import 'package:http/http.dart' as http;
 /// The header is the beginning of the committed file as well, so the two
 /// cannot drift apart: `test/generator_test.dart` checks it.
 const String header = '''
-// ignore_for_file: require_trailing_commas, deprecated_member_use
-
 import 'package:xml/xml.dart';
 
 XmlElement? getProp(XmlElement? xml, String name) {
@@ -61,16 +59,16 @@ List<String>? eventsFromXml(XmlElement? xml) {
   if (xml == null) return null;
   final events = <String>[];
   for (final event in xml.findElements('Event')) {
-    events.add(event.text);
+    events.add(event.innerText);
   }
   if (events.isEmpty) {
     final wrapper = getProp(xml, 'Events');
     if (wrapper != null) {
       for (final event in wrapper.findElements('Event')) {
-        events.add(event.text);
+        events.add(event.innerText);
       }
       if (events.isEmpty) {
-        final text = wrapper.text.trim();
+        final text = wrapper.innerText.trim();
         if (text.isNotEmpty) {
           events.add(text);
         }
@@ -242,18 +240,18 @@ String readValue(FieldSpec field) {
     return 'listFromXml<String>(\n'
         "      getProp(xml, '$element'),\n"
         "      '$element',\n"
-        '      (item) => item?.text ?? \'\',\n'
+        '      (item) => item?.innerText ?? \'\',\n'
         '    )';
   }
   switch (type.name) {
     case 'String':
       return readString(element);
     case 'int':
-      return "int.tryParse(getProp(xml, '$element')?.text ?? '')";
+      return "int.tryParse(getProp(xml, '$element')?.innerText ?? '')";
     case 'bool':
-      return "getProp(xml, '$element')?.text.toUpperCase() == 'TRUE'";
+      return "getProp(xml, '$element')?.innerText.toUpperCase() == 'TRUE'";
     case 'DateTime':
-      return "DateTime.tryParse(getProp(xml, '$element')?.text ?? '')";
+      return "DateTime.tryParse(getProp(xml, '$element')?.innerText ?? '')";
     default:
       return "${type.name}.fromXml(getProp(xml, '$element'))";
   }
@@ -268,9 +266,9 @@ String readValue(FieldSpec field) {
 String readString(String element) {
   final wireElement = elementNames[element];
   if (wireElement == null) {
-    return "getProp(xml, '$element')?.text";
+    return "getProp(xml, '$element')?.innerText";
   }
-  return "getProp(xml, '$wireElement')?.text ?? getProp(xml, '$element')?.text";
+  return "getProp(xml, '$wireElement')?.innerText ?? getProp(xml, '$element')?.innerText";
 }
 
 /// The code that writes a field into a document.

@@ -20,6 +20,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
+import 'package:zuraffa_minio/src/minio_errors.dart';
 
 /// How an [ArtifactStore] operation failed, for typed retry decisions.
 ///
@@ -96,18 +97,8 @@ ArtifactRetryClass _classifyMinioError(Object error) {
 }
 
 int? _s3StatusCode(Object error) {
-  dynamic response;
-  try {
-    response = (error as dynamic).response;
-  } on NoSuchMethodError {
-    return null;
-  }
-  if (response == null) return null;
-  try {
-    return (response as dynamic).statusCode as int?;
-  } on NoSuchMethodError {
-    return null;
-  }
+  if (error is! MinioS3Error) return null;
+  return error.response?.statusCode;
 }
 
 /// Retention metadata stored alongside an artifact.
