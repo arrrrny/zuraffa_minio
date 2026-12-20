@@ -1,0 +1,4 @@
+{
+  "note": "No exemptions are claimed. zfa proof check reports exitCode=0 with zero findings on every file under lib/, including the vendored upstream-shaped client and the generated S3 models, so every ZFA011/ZFA012/ZFA014 finding was fixed in-tree and every // ignore comment was removed. Note: in zuraffa_codegen 8.0.0-dev.52 this allowlist only exempts the app-hygiene family (ZFA015-ZFA020); the boundary rules ZFA011-ZFA014 have no exemption mechanism, which is why the findings were fixed instead of exempted.",
+  "entries": {}
+}

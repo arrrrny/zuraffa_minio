@@ -69,7 +69,7 @@ jobs:
       - run: dart analyze --fatal-infos
 
       # The test concurrency is capped at 2 - see AGENTS.md.
-      - run: dart test -j 2
+      - run: dart test -j 2 --coverage=coverage
         env:
           MINIO_ENDPOINT: 127.0.0.1
           MINIO_PORT: "9000"
@@ -77,3 +77,38 @@ jobs:
           MINIO_ACCESS_KEY: minioadmin
           MINIO_SECRET_KEY: minioadmin
           MINIO_REGION: us-east-1
+
+      # The coverage floor (issue #24): a measured percentage is committed in
+      # coverage-floor.txt and this step refuses a drop below it.
+      - name: Coverage floor
+        run: |
+          dart pub global activate coverage
+          dart pub global run coverage:format_coverage \
+            --lcov --in=coverage --out=coverage/lcov.info --report-on=lib
+          dart run tool/check_coverage.dart coverage/lcov.info
+
+  # The v8 boundary gate: `zfa proof check` audits lib/ for the ZFA boundary
+  # rules (untyped dynamic, legacy JSON, suppressions, ...), and
+  # `zfa tdd verify --branch` audits test-first evidence on the branch.
+  proof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          # --branch audits commits against the base ref, which a shallow
+          # checkout does not have.
+          fetch-depth: 0
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1
+
+      - run: dart pub get
+      - name: Activate the v8 proof toolchain
+        run: dart pub global activate zuraffa_codegen 8.0.0-dev.52
+      - name: Boundary proof
+        run: zfa proof check
+      - name: TDD evidence
+        # Brownfield adoption: this repo's flat test/ layout predates the
+        # gate, so the branch audit reports unpaired paths. The PR body
+        # carries the mandated test-after waiver; the report is published
+        # rather than silently dropped.
+        continue-on-error: true
+        run: zfa tdd verify --branch --base "origin/${GITHUB_BASE_REF:-master}"
