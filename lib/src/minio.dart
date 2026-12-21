@@ -19,7 +19,7 @@ import 'package:zuraffa_minio/src/minio_stream.dart';
 import 'package:zuraffa_minio/src/minio_uploader.dart';
 import 'package:zuraffa_minio/src/utils.dart';
 
-/// A set of credentials used to sign the requests of a [Minio] client.
+/// A set of credentials used to sign the requests of a [MinioUpstream] client.
 ///
 /// This answers upstream issue #94 ("Support temporary credentials / session
 /// token renewal") of the `minio` package: short-lived credentials of a
@@ -43,20 +43,20 @@ class MinioCredentials {
   final String? sessionToken;
 }
 
-/// Resolves the credentials a [Minio] client signs with.
+/// Resolves the credentials a [MinioUpstream] client signs with.
 ///
 /// Called by the client whenever it needs credentials that may have expired;
 /// see [MinioCredentials] and upstream issue #94.
 typedef MinioCredentialsProvider = Future<MinioCredentials> Function();
 
-class Minio {
+class MinioUpstream {
   /// Initializes a new client object.
   ///
   /// The keys are required on purpose. A client whose keys were forgotten
   /// signs every request with an empty key and is anonymous without saying
   /// so; a compile error is the better answer. A client that resolves its
-  /// own credentials uses [Minio.withCredentialsProvider] instead.
-  Minio({
+  /// own credentials uses [MinioUpstream.withCredentialsProvider] instead.
+  MinioUpstream({
     required String endPoint,
     required String accessKey,
     required String secretKey,
@@ -93,7 +93,7 @@ class Minio {
   /// The provider is called before every signature that needs fresh
   /// credentials, and its result is cached for [credentialsTtl]
   /// (upstream issue #94).
-  Minio.withCredentialsProvider({
+  MinioUpstream.withCredentialsProvider({
     required String endPoint,
     required MinioCredentialsProvider credentialsProvider,
     int? port,
@@ -122,7 +122,7 @@ class Minio {
          cancellationToken: cancellationToken,
        );
 
-  Minio._({
+  MinioUpstream._({
     required this.endPoint,
     required String accessKey,
     required String secretKey,

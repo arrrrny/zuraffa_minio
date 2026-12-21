@@ -1,14 +1,15 @@
 import 'package:convert/convert.dart';
 import 'package:crypto/crypto.dart';
-import 'package:zuraffa_minio/minio.dart';
+import 'package:zuraffa_minio/src/minio.dart';
 import 'package:zuraffa_minio/src/minio_client.dart';
+import 'package:zuraffa_minio/src/minio_errors.dart';
 import 'package:zuraffa_minio/src/minio_helpers.dart';
 import 'package:zuraffa_minio/src/utils.dart';
 
 const signV4Algorithm = 'AWS4-HMAC-SHA256';
 
 String signV4(
-  Minio minio,
+  MinioUpstream minio,
   MinioRequest request,
   DateTime requestDate,
   String region,
@@ -106,7 +107,7 @@ String getCredential(String accessKey, String region, DateTime requestDate) {
 
 // returns a presigned URL string
 String presignSignatureV4(
-  Minio minio,
+  MinioUpstream minio,
   MinioRequest request,
   String region,
   DateTime requestDate,

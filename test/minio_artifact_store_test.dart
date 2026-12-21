@@ -40,7 +40,23 @@ class _FakeBackend implements MinioArtifactBackend {
   int failGets = 0;
   int getAttempts = 0;
 
+  /// When true, a missing key throws the typed 404 [AppFailure] the result
+  /// boundary produces (`NotFoundFailure`, code `s3.404`) instead of a
+  /// `MinioS3Error`; both shapes must be detected as "no such key".
+  bool typedNotFound = false;
+
   int _chunksInCurrentPut = 0;
+
+  Never _missingKeyError() => throw (typedNotFound
+      ? AppFailure.notFound(
+          message: 'The specified key does not exist.',
+          code: 's3.404',
+        )
+      : MinioS3Error(
+          'The specified key does not exist.',
+          null,
+          MinioResponse.bytes(Uint8List(0), 404),
+        ));
 
   @override
   Future<String> putObject(
@@ -88,15 +104,12 @@ class _FakeBackend implements MinioArtifactBackend {
     }
     final bytes = _objects[object];
     if (bytes == null) {
-      // Mirror the real `Minio.getObject`: a missing key is a 404
-      // `MinioS3Error`, NOT an `ArtifactNotFoundException`. The store's
-      // `_normalize` must keep that identity so `getBytes` can answer null;
-      // a fake throwing `ArtifactNotFoundException` here would hide it.
-      throw MinioS3Error(
-        'The specified key does not exist.',
-        null,
-        MinioResponse.bytes(Uint8List(0), 404),
-      );
+      // Mirror the real client: a missing key arrives as a 404 (the typed
+      // `Minio` answers `NotFoundFailure`, the upstream `MinioUpstream` a
+      // `MinioS3Error`). The store's `_normalize` must keep that identity so
+      // `getBytes` can answer null; a fake throwing
+      // `ArtifactNotFoundException` here would hide it.
+      throw _missingKeyError();
     }
     const chunk = 7;
     for (var i = 0; i < bytes.length; i += chunk) {
@@ -110,15 +123,11 @@ class _FakeBackend implements MinioArtifactBackend {
   Future<StatObjectResult> statObject(String bucket, String object) async {
     final bytes = _objects[object];
     if (bytes == null) {
-      // Mirror the real `Minio.statObject`: a missing key is a 404
-      // `MinioS3Error`, NOT an `ArtifactNotFoundException`. The store's
-      // `stat()`/`exists()` must translate that to null/false; a fake that
-      // threw `ArtifactNotFoundException` here would hide that bug.
-      throw MinioS3Error(
-        'The specified key does not exist.',
-        null,
-        MinioResponse.bytes(Uint8List(0), 404),
-      );
+      // Mirror the real client: a missing key arrives as a 404 (typed
+      // `NotFoundFailure` on `Minio`, `MinioS3Error` on `MinioUpstream`). The
+      // store's `stat()`/`exists()` must translate it to null/false; a fake
+      // that threw `ArtifactNotFoundException` here would hide that.
+      throw _missingKeyError();
     }
     return StatObjectResult(
       size: bytes.length,
@@ -409,7 +418,41 @@ void main() {
     );
   });
 
+  group('MinioArtifactStore — typed not-found from the production backend', () {
+    test('exists()/stat()/getBytes() treat a typed 404 as absent', () async {
+      final backend = _FakeBackend()..typedNotFound = true;
+      final store = MinioArtifactStore(backend: backend, bucket: 'artifacts');
+      expect(await _ok(store.exists('missing')), isFalse);
+      expect(await _ok(store.stat('missing')), isNull);
+      expect(await _ok(store.getBytes('missing')), isNull);
+    });
+  });
+
   group('DefaultArtifactRetryClassifier', () {
+    test('classifies typed AppFailure statuses like their S3 errors', () {
+      final cases = <(AppFailure, ArtifactRetryClass)>[
+        (
+          AppFailure.notFound(message: 'missing', code: 's3.404'),
+          ArtifactRetryClass.fatal,
+        ),
+        (
+          AppFailure.storage(message: 'unavailable', code: 's3.503'),
+          ArtifactRetryClass.transient,
+        ),
+        (
+          AppFailure.rateLimit(message: 'slow down', code: 's3.429'),
+          ArtifactRetryClass.transient,
+        ),
+      ];
+      for (final (failure, expected) in cases) {
+        expect(
+          defaultArtifactRetryClassifier(failure),
+          expected,
+          reason: '$failure',
+        );
+      }
+    });
+
     test('classifies 5xx and 429 S3 errors as transient', () {
       expect(
         defaultArtifactRetryClassifier(_s3Error(503)),

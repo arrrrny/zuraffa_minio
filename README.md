@@ -34,24 +34,28 @@ issue tracker grew to 36 open issues, most of them unanswered, and its test
 suite pointed at a public demo server that no longer exists — so the suite was
 red for everyone, not just for the maintainer.
 
-`zuraffa_minio` keeps the API of the original package **unchanged** on its
-drop-in library, so migrating is an import swap:
+`zuraffa_minio` speaks the v8 contract: every operation of its client returns
+the kernel's `Result<T, AppFailure>` and accepts the ambient `ZfaContext`, so a
+call can be cancelled or time-boxed and a failure is a value, not a throw.
+Migrating from `minio` is an import swap plus the typed unwrapping:
 
 ```dart
 // before
-import 'package:minio/minio.dart';
+final etag = await minio.putObject(...);
 // after
-import 'package:zuraffa_minio/minio.dart';
+final etag = (await minio.putObject(...))
+    .getOrElse(() => throw StateError('upload failed'));
 ```
 
-Nothing else in your code has to change: the class is still `Minio`, the
-methods keep their names and their parameters, and the models keep their
-fields.
+The class keeps its name, `Minio`, the methods keep their names and their
+parameters, and the models keep their fields; what changed is the return type
+of every operation. The upstream-shaped implementation the fork maintains is
+internal.
 
 The default library, `package:zuraffa_minio/zuraffa_minio.dart` (web safe),
-is the typed v8 surface instead: `MinioResultClient` returns the kernel's
-`Result` and takes the ambient `ZfaContext` on every operation. The throwing
-upstream-shaped client is not exported there; import `minio.dart` for it.
+is that typed surface: `Minio` returns the kernel's `Result` and takes the
+ambient `ZfaContext` on every operation. `minio.dart` is the same client
+without the model re-exports.
 
 The models live in their own library, exactly as they did upstream:
 
@@ -74,53 +78,56 @@ What the fork adds on top:
 
 ## Usage
 
-### Upgrading from 0.2.4
+### Upgrading to v8
 
-`Minio(...)` requires `accessKey` and `secretKey` again. A 0.2.4 client that
-omitted them no longer compiles, instead of signing every request with an empty
-key and staying anonymous without saying so. A client that resolves its own
-credentials calls `Minio.withCredentialsProvider(...)`, which needs no
-placeholder keys; once its provider resolves, those credentials take precedence
-over any static keys the client was built with.
+The client is created through a `Result`-returning factory, because an
+invalid endpoint or port is a failure, not a throw:
 
-The constructor change shipped in a patch release (0.2.5), so `^0.2.4` resolves
-it and a `dart pub upgrade` moves you onto it. Pin `0.2.4` to stay on the old
-constructor, or depend on `^0.2.5` to adopt the new one. The next breaking
-change ships as 0.3.0.
+```dart
+final minio = Minio.create(
+  endPoint: '127.0.0.1',
+  accessKey: 'minioadmin',
+  secretKey: 'minioadmin',
+).getOrElse(() => throw StateError('invalid endpoint'));
+```
+
+Every operation then returns `Result<T, AppFailure>` and accepts a
+`ZfaContext`. A client that resolves its own credentials uses
+`Minio.withCredentialsProvider(...)`, which needs no placeholder keys.
 
 ### Initialize the client
 
 **A local MinIO server**
 
 ```dart
-final minio = Minio(
+final minio = Minio.create(
   endPoint: '127.0.0.1',
   port: 9000,
   accessKey: 'minioadmin',
   secretKey: 'minioadmin',
   useSSL: false,
-);
+).getOrElse(() => throw StateError('invalid endpoint'));
 ```
 
 **Amazon S3**
 
 ```dart
-final minio = Minio(
+final minio = Minio.create(
   endPoint: 's3.amazonaws.com',
   accessKey: 'YOUR-ACCESSKEYID',
   secretKey: 'YOUR-SECRETACCESSKEY',
   region: 'eu-central-1',
-);
+).getOrElse(() => throw StateError('invalid endpoint'));
 ```
 
 ### The typed v8 client
 
-`package:zuraffa_minio/zuraffa_minio.dart` exposes `MinioResultClient`: every
-operation returns `Result<T, AppFailure>` and accepts a `ZfaContext`, so a
-call can be cancelled or time-boxed and a failure is a value, not a throw.
+`Minio` is the typed client: every operation returns `Result<T, AppFailure>`
+and accepts a `ZfaContext`, so a call can be cancelled or time-boxed and a
+failure is a value, not a throw.
 
 ```dart
-final client = MinioResultClient.create(
+final minio = Minio.create(
   endPoint: '127.0.0.1',
   port: 9000,
   accessKey: 'minioadmin',
@@ -128,12 +135,12 @@ final client = MinioResultClient.create(
   useSSL: false,
 ).getOrElse(() => throw StateError('invalid endpoint'));
 
-final buckets = await client.listBuckets();   // Result<List<Bucket>, AppFailure>
+final buckets = await minio.listBuckets();   // Result<List<Bucket>, AppFailure>
 for (final bucket in buckets.getOrElse(() => const <Bucket>[])) {
   print(bucket.name);
 }
 
-client.close();
+minio.close();
 ```
 
 ### Upload and download
@@ -144,26 +151,27 @@ import 'dart:typed_data';
 import 'package:zuraffa_minio/minio.dart';
 
 Future<void> main() async {
-  final minio = Minio(
+  final minio = Minio.create(
     endPoint: '127.0.0.1',
     port: 9000,
     accessKey: 'minioadmin',
     secretKey: 'minioadmin',
     useSSL: false,
-  );
+  ).getOrElse(() => throw StateError('invalid endpoint'));
 
   final bytes = Uint8List.fromList('hello world'.codeUnits);
 
-  final etag = await minio.putObject(
+  final etag = (await minio.putObject(
     'my-bucket',
     'greeting.txt',
     Stream<Uint8List>.value(bytes),
     size: bytes.length,
     onProgress: (written) => print('uploaded $written bytes'),
-  );
+  )).getOrElse(() => throw StateError('upload failed'));
   print('etag: $etag');
 
-  final data = await minio.getObject('my-bucket', 'greeting.txt');
+  final data = (await minio.getObject('my-bucket', 'greeting.txt'))
+      .getOrElse(() => throw StateError('download failed'));
   final buffer = BytesBuilder();
   await for (final chunk in data) {
     buffer.add(chunk);
@@ -182,19 +190,28 @@ library on purpose: the default library stays web safe.
 ```dart
 import 'package:zuraffa_minio/io.dart';
 
-await minio.fPutObject('my-bucket', 'picture.png', '/tmp/picture.png');
-await minio.fGetObject('my-bucket', 'picture.png', '/tmp/picture-copy.png');
+final etag = (await minio.fPutObject(
+  'my-bucket',
+  'picture.png',
+  '/tmp/picture.png',
+)).getOrElse(() => throw StateError('upload failed'));
+
+(await minio.fGetObject(
+  'my-bucket',
+  'picture.png',
+  '/tmp/picture-copy.png',
+)).getOrElse(() => throw StateError('download failed'));
 ```
 
 ### Presigned URLs
 
 ```dart
 // expires is a number of seconds
-final url = await minio.presignedGetObject(
+final url = (await minio.presignedGetObject(
   'my-bucket',
   'greeting.txt',
   expires: 3600,
-);
+)).getOrElse(() => throw StateError('presign failed'));
 ```
 
 When the server the client talks to is not the host the browser reaches — a
@@ -203,7 +220,7 @@ generated for the public host while the client keeps talking to the internal
 one:
 
 ```dart
-final url = await minio.presignedUrl(
+final url = (await minio.presignedUrl(
   'GET',
   'my-bucket',
   'greeting.txt',
@@ -211,7 +228,7 @@ final url = await minio.presignedUrl(
   host: 'objects.example.com',
   port: 443,
   useSSL: true,
-);
+)).getOrElse(() => throw StateError('presign failed'));
 ```
 
 The override is used in the url **and** in the signature, so the two can never
@@ -234,7 +251,7 @@ final minio = Minio.withCredentialsProvider(
       sessionToken: session.sessionToken,
     );
   },
-);
+).getOrElse(() => throw StateError('invalid endpoint'));
 ```
 
 The provider is called before the first request is signed, and again whenever
@@ -247,14 +264,14 @@ credentials the next request will be signed with.
 
 ```dart
 final token = MinioCancellationToken();
-final minio = Minio(
+final minio = Minio.create(
   endPoint: '127.0.0.1',
   port: 9000,
   accessKey: 'minioadmin',
   secretKey: 'minioadmin',
   useSSL: false,
   cancellationToken: token,
-);
+).getOrElse(() => throw StateError('invalid endpoint'));
 
 final upload = minio.putObject(
   'my-bucket',
@@ -262,7 +279,7 @@ final upload = minio.putObject(
   Stream<Uint8List>.value(data),
 );
 token.cancel();     // aborts the request that is in flight
-await upload;       // the upload fails
+final result = await upload;   // result is an Err<..., AppFailure>
 ```
 
 Cancelling closes the underlying HTTP client, so the request that is in flight
@@ -279,23 +296,23 @@ certificates and retry policies:
 ```dart
 import 'package:http/io_client.dart';
 
-final minio = Minio(
+final minio = Minio.create(
   endPoint: 'example.com',
   accessKey: '...',
   secretKey: '...',
-  httpClient: IOClient(HttpClient()..badCertificateCallback = (_, __, ___) => true),
-);
+  httpClient: IOClient(HttpClient()..badCertificateCallback = (_, _, _) => true),
+).getOrElse(() => throw StateError('invalid endpoint'));
 ```
 
 `package:zuraffa_minio/io.dart` has a shortcut for the certificate case:
 
 ```dart
-final minio = Minio(
+final minio = Minio.create(
   endPoint: 'example.com',
   accessKey: '...',
   secretKey: '...',
   httpClient: createTlsHttpClient(allowInvalidCertificates: true),
-);
+).getOrElse(() => throw StateError('invalid endpoint'));
 ```
 
 ### Parallel transfers
@@ -311,12 +328,12 @@ await minio.putObject(
 );
 
 // download the object as concurrent byte ranges
-final stream = await minio.getObject(
+final stream = (await minio.getObject(
   'my-bucket',
   'big.bin',
   parallelism: 8,
   chunkSize: 4 << 20,
-);
+)).getOrElse(() => throw StateError('download failed'));
 ```
 
 ### Typed artifact store (v8)

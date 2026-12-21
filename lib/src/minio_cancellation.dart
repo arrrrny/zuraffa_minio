@@ -1,8 +1,8 @@
 import 'dart:async';
 
-/// A token that cancels the requests of a Minio client.
+/// A token that cancels the requests of a MinioUpstream client.
 ///
-/// Hand it to the Minio constructor and call [cancel] to stop the client:
+/// Hand it to the MinioUpstream constructor and call [cancel] to stop the client:
 /// every request that is in flight when the token is cancelled is aborted
 /// (the underlying HTTP client is closed), and every request issued
 /// afterwards fails fast with a `MinioRequestCancelledError` instead of

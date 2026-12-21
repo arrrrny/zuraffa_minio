@@ -13,26 +13,27 @@ import 'dart:typed_data';
 import 'package:zuraffa_minio/minio.dart';
 
 Future<void> main() async {
-  final minio = Minio(
+  final minio = Minio.create(
     endPoint: '127.0.0.1',
     port: 9000,
     accessKey: 'minioadmin',
     secretKey: 'minioadmin',
     useSSL: false,
-  );
+  ).getOrElse(() => throw StateError('invalid endpoint'));
 
   final bytes = Uint8List.fromList('hello world'.codeUnits);
 
-  final etag = await minio.putObject(
+  final etag = (await minio.putObject(
     'my-bucket',
     'greeting.txt',
     Stream<Uint8List>.value(bytes),
     size: bytes.length,
     onProgress: (written) => print('uploaded \$written bytes'),
-  );
+  )).getOrElse(() => throw StateError('upload failed'));
   print('etag: \$etag');
 
-  final data = await minio.getObject('my-bucket', 'greeting.txt');
+  final data = (await minio.getObject('my-bucket', 'greeting.txt'))
+      .getOrElse(() => throw StateError('download failed'));
   final buffer = BytesBuilder();
   await for (final chunk in data) {
     buffer.add(chunk);
@@ -50,22 +51,31 @@ Future<void> main() async {
 /// two of them can use the same name.
 const List<String> fragments = [
   '''
-final minio = Minio(
+final minio = Minio.create(
+  endPoint: '127.0.0.1',
+  port: 9000,
+  accessKey: 'minioadmin',
+  secretKey: 'minioadmin',
+  useSSL: false,
+).getOrElse(() => throw StateError('invalid endpoint'));
+''',
+  '''
+final minio = Minio.create(
   endPoint: 's3.amazonaws.com',
   accessKey: 'YOUR-ACCESSKEYID',
   secretKey: 'YOUR-SECRETACCESSKEY',
   region: 'eu-central-1',
-);
+).getOrElse(() => throw StateError('invalid endpoint'));
 ''',
   '''
-final url = await minio.presignedGetObject(
+final url = (await minio.presignedGetObject(
   'my-bucket',
   'greeting.txt',
   expires: 3600,
-);
+)).getOrElse(() => throw StateError('presign failed'));
 ''',
   '''
-final url = await minio.presignedUrl(
+final url = (await minio.presignedUrl(
   'GET',
   'my-bucket',
   'greeting.txt',
@@ -73,7 +83,7 @@ final url = await minio.presignedUrl(
   host: 'objects.example.com',
   port: 443,
   useSSL: true,
-);
+)).getOrElse(() => throw StateError('presign failed'));
 ''',
   '''
 final minio = Minio.withCredentialsProvider(
@@ -87,18 +97,18 @@ final minio = Minio.withCredentialsProvider(
       sessionToken: session.sessionToken,
     );
   },
-);
+).getOrElse(() => throw StateError('invalid endpoint'));
 ''',
   '''
 final token = MinioCancellationToken();
-final minio = Minio(
+final minio = Minio.create(
   endPoint: '127.0.0.1',
   port: 9000,
   accessKey: 'minioadmin',
   secretKey: 'minioadmin',
   useSSL: false,
   cancellationToken: token,
-);
+).getOrElse(() => throw StateError('invalid endpoint'));
 
 final upload = minio.putObject(
   'my-bucket',
@@ -106,23 +116,23 @@ final upload = minio.putObject(
   Stream<Uint8List>.value(data),
 );
 token.cancel();     // aborts the request that is in flight
-await upload;       // the upload fails
+final result = await upload;   // result is an Err<..., AppFailure>
 ''',
   '''
-final minio = Minio(
+final minio = Minio.create(
   endPoint: 'example.com',
   accessKey: '...',
   secretKey: '...',
-  httpClient: IOClient(HttpClient()..badCertificateCallback = (_, __, ___) => true),
-);
+  httpClient: IOClient(HttpClient()..badCertificateCallback = (_, _, _) => true),
+).getOrElse(() => throw StateError('invalid endpoint'));
 ''',
   '''
-final minio = Minio(
+final minio = Minio.create(
   endPoint: 'example.com',
   accessKey: '...',
   secretKey: '...',
   httpClient: createTlsHttpClient(allowInvalidCertificates: true),
-);
+).getOrElse(() => throw StateError('invalid endpoint'));
 ''',
   '''
 // upload the parts of a multipart upload concurrently
@@ -135,15 +145,15 @@ await minio.putObject(
 );
 
 // download the object as concurrent byte ranges
-final stream = await minio.getObject(
+final stream = (await minio.getObject(
   'my-bucket',
   'big.bin',
   parallelism: 8,
   chunkSize: 4 << 20,
-);
+)).getOrElse(() => throw StateError('download failed'));
 ''',
   '''
-final client = MinioResultClient.create(
+final minio = Minio.create(
   endPoint: '127.0.0.1',
   port: 9000,
   accessKey: 'minioadmin',
@@ -151,12 +161,12 @@ final client = MinioResultClient.create(
   useSSL: false,
 ).getOrElse(() => throw StateError('invalid endpoint'));
 
-final buckets = await client.listBuckets();   // Result<List<Bucket>, AppFailure>
+final buckets = await minio.listBuckets();   // Result<List<Bucket>, AppFailure>
 for (final bucket in buckets.getOrElse(() => const <Bucket>[])) {
   print(bucket.name);
 }
 
-client.close();
+minio.close();
 ''',
 ];
 
@@ -175,7 +185,6 @@ import 'package:http/io_client.dart';
 import 'package:zuraffa_minio/io.dart';
 import 'package:zuraffa_minio/minio.dart';
 import 'package:zuraffa_minio/models.dart';
-import 'package:zuraffa_minio/zuraffa_minio.dart';
 
 class Session {
   final String accessKey = '';
@@ -187,11 +196,11 @@ Future<Session> assumeRoleWithWebIdentity() async => Session();
 
 Future<void> main() async {
   final data = Uint8List.fromList([1, 2, 3]);
-  final minio = Minio(
+  final minio = Minio.create(
     endPoint: '127.0.0.1',
     accessKey: 'minioadmin',
     secretKey: 'minioadmin',
-  );
+  ).getOrElse(() => throw StateError('invalid endpoint'));
 ''';
 
 /// The errors of an analysis, and nothing else.

@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:http/http.dart';
-import 'package:zuraffa_minio/minio.dart';
+import 'package:zuraffa_minio/src/minio.dart';
 import 'package:zuraffa_minio/src/minio_helpers.dart';
 import 'package:zuraffa_minio/src/minio_s3.dart';
 import 'package:zuraffa_minio/src/minio_sign.dart';
@@ -121,7 +121,7 @@ class MinioClient {
     port = minio.port;
   }
 
-  final Minio minio;
+  final MinioUpstream minio;
   final String userAgent = 'MinIO (Unknown; Unknown) minio-dart/2.0.0';
 
   late bool enableSHA256;

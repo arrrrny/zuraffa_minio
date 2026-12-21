@@ -12,13 +12,13 @@ artifacts.dart: src/artifacts/artifact_store.dart
 artifacts.dart: src/artifacts/minio_artifact_store.dart
 minio.dart: src/minio.dart
 minio.dart: src/minio_cancellation.dart
+minio.dart: src/minio_core.dart
 minio.dart: src/minio_errors.dart
 minio.dart: src/minio_poller.dart
-minio.dart: src/minio_result.dart
+minio.dart: src/minio_result_client.dart
 minio.dart: src/minio_stream.dart
 models.dart: src/minio_models.dart
 models.dart: src/minio_models_generated.dart
 zuraffa_minio.dart: minio.dart
 zuraffa_minio.dart: models.dart
 zuraffa_minio.dart: src/minio_core.dart
-zuraffa_minio.dart: src/minio_result_client.dart

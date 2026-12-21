@@ -4,11 +4,12 @@ import 'package:http/http.dart';
 import 'package:test/test.dart';
 import 'package:zuraffa_minio/minio.dart';
 import 'package:zuraffa_minio/src/minio_client.dart';
+import 'package:zuraffa_minio/src/minio.dart';
 
 /// A client that is never asked to make a request: the tests below exercise
 /// the poller's own lifecycle, not the notification protocol.
 MinioClient _client() => MinioClient(
-  Minio(
+  MinioUpstream(
     endPoint: '127.0.0.1',
     accessKey: 'accesskey',
     secretKey: 'secretkey',
@@ -21,7 +22,7 @@ MinioClient _client() => MinioClient(
 class _FakeClient extends MinioClient {
   _FakeClient()
     : super(
-        Minio(
+        MinioUpstream(
           endPoint: '127.0.0.1',
           accessKey: 'accesskey',
           secretKey: 'secretkey',

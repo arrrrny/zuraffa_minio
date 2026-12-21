@@ -22,17 +22,23 @@ const accessKey = 'minioadmin';
 const secretKey = 'minioadmin';
 const bucketName = 'zuraffa-minio-example';
 
+/// Unwraps a typed result, throwing its failure when it is an error.
+T unwrap<T>(Result<T, AppFailure> result) =>
+    result.getOrElse(() => throw StateError('${result.errorOrNull}'));
+
 Future<void> main() async {
-  final minio = Minio(
-    endPoint: endPoint,
-    port: port,
-    accessKey: accessKey,
-    secretKey: secretKey,
-    useSSL: false,
+  final minio = unwrap(
+    Minio.create(
+      endPoint: endPoint,
+      port: port,
+      accessKey: accessKey,
+      secretKey: secretKey,
+      useSSL: false,
+    ),
   );
 
-  if (!await minio.bucketExists(bucketName)) {
-    await minio.makeBucket(bucketName);
+  if (!unwrap(await minio.bucketExists(bucketName))) {
+    unwrap(await minio.makeBucket(bucketName));
   }
 
   // The object is uploaded in two parts of 5 MiB, which is the smallest part
@@ -41,46 +47,42 @@ Future<void> main() async {
   final part1 = _filler(partSize, 1);
   final part2 = _filler(partSize, 2);
 
-  final uploadId = await minio.initiateNewMultipartUpload(
-    bucketName,
-    'multipart.bin',
-    null,
+  final uploadId = unwrap(
+    await minio.initiateNewMultipartUpload(bucketName, 'multipart.bin', null),
   );
 
   try {
-    final etag1 = await minio.uploadPart(
-      bucketName,
-      'multipart.bin',
-      uploadId,
-      1,
-      part1,
+    final etag1 = unwrap(
+      await minio.uploadPart(bucketName, 'multipart.bin', uploadId, 1, part1),
     );
-    final etag2 = await minio.uploadPart(
-      bucketName,
-      'multipart.bin',
-      uploadId,
-      2,
-      part2,
+    final etag2 = unwrap(
+      await minio.uploadPart(bucketName, 'multipart.bin', uploadId, 2, part2),
     );
 
-    final etag = await minio.completeMultipartUpload(
-      bucketName,
-      'multipart.bin',
-      uploadId,
-      [CompletedPart(etag1, 1), CompletedPart(etag2, 2)],
+    final etag = unwrap(
+      await minio.completeMultipartUpload(
+        bucketName,
+        'multipart.bin',
+        uploadId,
+        [CompletedPart(etag1, 1), CompletedPart(etag2, 2)],
+      ),
     );
 
     print('uploaded, etag: $etag');
 
-    final stat = await minio.statObject(bucketName, 'multipart.bin');
+    final stat = unwrap(await minio.statObject(bucketName, 'multipart.bin'));
     print('size: ${stat.size}');
   } catch (e) {
     // Do not leave a half finished upload behind.
-    await minio.removeIncompleteUpload(bucketName, 'multipart.bin');
+    final cleanup = await minio.removeIncompleteUpload(
+      bucketName,
+      'multipart.bin',
+    );
+    if (cleanup.isErr) print('cleanup failed: ${cleanup.errorOrNull}');
     rethrow;
   }
 
-  await minio.removeObject(bucketName, 'multipart.bin');
+  unwrap(await minio.removeObject(bucketName, 'multipart.bin'));
 }
 
 /// A part of `size` bytes whose content is `seed`.

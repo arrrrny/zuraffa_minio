@@ -1,7 +1,7 @@
 /// The MinIO-backed [ArtifactStore] adapter (v8, MIN-V8-000).
 ///
 /// [MinioArtifactStore] implements the typed artifact-store port on top of a
-/// [MinioArtifactBackend] — a thin seam over the `Minio` client's object
+/// [MinioArtifactBackend] — a thin seam over the typed `Minio` client's object
 /// operations. The seam is what the contract tests fake, so hashing, typed
 /// retries, cancellation and idempotent identity are verified without a
 /// server; [MinioBackend] is a stateless wrapper that signs and sends the
@@ -59,13 +59,19 @@ abstract class MinioArtifactBackend {
   Future<List<String>> listObjects(String bucket, {String? prefix});
 }
 
-/// The production [MinioArtifactBackend]: a stateless wrapper over a `Minio`.
+/// The production [MinioArtifactBackend]: a stateless wrapper over a [Minio].
 class MinioBackend implements MinioArtifactBackend {
   /// Wraps [client]; the store passes the bucket per call.
   MinioBackend(this.client);
 
   /// The configured client. Credentials live here, never in the store.
   final Minio client;
+
+  /// The value of [result], or the failure it carries thrown.
+  static T _unwrap<T>(Result<T, AppFailure> result) => switch (result) {
+    Ok(:final value) => value,
+    Err(:final failure) => throw failure,
+  };
 
   @override
   Future<String> putObject(
@@ -74,43 +80,46 @@ class MinioBackend implements MinioArtifactBackend {
     Stream<Uint8List> data, {
     int? size,
     Map<String, String>? metadata,
-  }) {
-    return client.putObject(
-      bucket,
-      object,
-      data,
-      size: size,
-      metadata: metadata,
+  }) async {
+    return _unwrap(
+      await client.putObject(
+        bucket,
+        object,
+        data,
+        size: size,
+        metadata: metadata,
+      ),
     );
   }
 
   @override
-  Stream<Uint8List> getObject(String bucket, String object) {
-    return client
-        .getObject(bucket, object)
-        .asStream()
-        .asyncExpand<Uint8List>(
-          (stream) => stream.map((chunk) => Uint8List.fromList(chunk)),
-        );
+  Stream<Uint8List> getObject(String bucket, String object) async* {
+    final stream = _unwrap(await client.getObject(bucket, object));
+    yield* stream.map((chunk) => Uint8List.fromList(chunk));
   }
 
   @override
-  Future<StatObjectResult> statObject(String bucket, String object) {
-    return client.statObject(bucket, object, retrieveAcls: false);
+  Future<StatObjectResult> statObject(String bucket, String object) async {
+    return _unwrap(
+      await client.statObject(bucket, object, retrieveAcls: false),
+    );
   }
 
   @override
-  Future<void> removeObject(String bucket, String object) {
-    return client.removeObject(bucket, object);
+  Future<void> removeObject(String bucket, String object) async {
+    _unwrap(await client.removeObject(bucket, object));
   }
 
   @override
   Future<List<String>> listObjects(String bucket, {String? prefix}) async {
-    final result = await client.listAllObjects(bucket, prefix: prefix ?? '');
-    final keys =
-        result.objects.map((object) => object.key).whereType<String>().toList()
-          ..sort();
-    return keys;
+    final result = _unwrap(
+      await client.listAllObjects(bucket, prefix: prefix ?? ''),
+    );
+    return result.objects
+        .map((object) => object.key)
+        .whereType<String>()
+        .toList()
+      ..sort();
   }
 }
 
@@ -244,12 +253,13 @@ class MinioArtifactStore extends ArtifactStore {
   }) {
     return _guard(context, () async {
       _throwIfCancelled(key, context);
-      // A missing key is not an error here: the real `Minio.statObject` throws
-      // a 404 `MinioS3Error` (not `ArtifactNotFoundException`), so detect both
-      // inside the retried op and return `null` — otherwise `exists()` would
-      // throw against a real backend instead of answering `false`. Returning
-      // null short-circuits the retry loop; a transient error still rethrows
-      // and retries, a fatal one still normalizes and propagates.
+      // A missing key is not an error here: the typed backend answers it as a
+      // 404 `AppFailure` (`NotFoundFailure`, code `s3.404`), and the upstream
+      // `MinioS3Error` keeps the same shape, so detect every form inside the
+      // retried op and return `null` — otherwise `exists()` would throw
+      // against a real backend instead of answering `false`. Returning null
+      // short-circuits the retry loop; a transient error still rethrows and
+      // retries, a fatal one still normalizes and propagates.
       final stat = await _withRetries<StatObjectResult?>(
         key,
         context,
@@ -281,9 +291,13 @@ class MinioArtifactStore extends ArtifactStore {
   }
 
   /// Whether [error] means "no such key": an explicit
-  /// [ArtifactNotFoundException], or a 404 `MinioS3Error` from the real client.
+  /// [ArtifactNotFoundException], a 404 `MinioS3Error` from the upstream
+  /// client, or the typed 404 [AppFailure] the result boundary produces.
   bool _isNotFound(Object error) {
     if (error is ArtifactNotFoundException) return true;
+    if (error is AppFailure) {
+      return error is NotFoundFailure || error.code == 's3.404';
+    }
     if (error is MinioS3Error) return error.response?.statusCode == 404;
     return false;
   }

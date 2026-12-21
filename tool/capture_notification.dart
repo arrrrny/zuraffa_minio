@@ -9,27 +9,24 @@ import 'package:zuraffa_minio/minio.dart';
 /// Not part of the published package - it is a development aid used to pin
 /// the wire format the poller has to understand.
 Future<void> main() async {
-  final minio = Minio(
+  final minio = Minio.create(
     endPoint: '127.0.0.1',
     port: 9000,
     accessKey: 'minioadmin',
     secretKey: 'minioadmin',
     useSSL: false,
     region: 'us-east-1',
-  );
+  ).getOrElse(() => throw StateError('invalid endpoint'));
 
   const bucket = 'notification-capture';
-  try {
-    await minio.makeBucket(bucket);
-  } catch (_) {
-    // already there
-  }
+  // A failed create means the bucket is already there.
+  await minio.makeBucket(bucket);
 
-  final poller = minio.listenBucketNotification(
+  final poller = (await minio.listenBucketNotification(
     bucket,
     prefix: 'capture/',
     events: ['s3:ObjectCreated:*'],
-  );
+  )).getOrElse(() => throw StateError('notification listener failed'));
   final subscription = poller.stream.listen(
     (event) => print('EVENT: $event'),
     onError: (Object error) => print('ERROR: $error'),

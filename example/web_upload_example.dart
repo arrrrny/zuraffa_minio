@@ -2,6 +2,10 @@ import 'dart:typed_data';
 
 import 'package:zuraffa_minio/minio.dart';
 
+/// Unwraps a typed result, throwing its failure when it is an error.
+T unwrap<T>(Result<T, AppFailure> result) =>
+    result.getOrElse(() => throw StateError('${result.errorOrNull}'));
+
 /// Uploading from a browser.
 ///
 /// On the web there is no `dart:io`, so there is no `File` and no file
@@ -30,40 +34,46 @@ import 'package:zuraffa_minio/minio.dart';
 /// The same code runs on the server, because the client itself is pure Dart
 /// and web safe.
 Future<void> main() async {
-  final minio = Minio(
-    endPoint: '127.0.0.1',
-    port: 9000,
-    accessKey: 'minioadmin',
-    secretKey: 'minioadmin',
-    useSSL: false,
+  final minio = unwrap(
+    Minio.create(
+      endPoint: '127.0.0.1',
+      port: 9000,
+      accessKey: 'minioadmin',
+      secretKey: 'minioadmin',
+      useSSL: false,
+    ),
   );
 
   const bucket = 'web-upload-example';
   const object = 'picture.png';
 
-  if (!await minio.bucketExists(bucket)) {
-    await minio.makeBucket(bucket);
+  if (!unwrap(await minio.bucketExists(bucket))) {
+    unwrap(await minio.makeBucket(bucket));
   }
 
   // In the browser these bytes come from the file the user picked.
   final bytes = Uint8List.fromList(List<int>.filled(1024, 42));
 
-  final etag = await minio.putObject(
-    bucket,
-    object,
-    Stream<Uint8List>.value(bytes),
-    size: bytes.length,
-    metadata: {'Content-Type': 'image/png'},
-    onProgress: (bytesWritten) {
-      print('uploaded $bytesWritten of ${bytes.length} bytes');
-    },
+  final etag = unwrap(
+    await minio.putObject(
+      bucket,
+      object,
+      Stream<Uint8List>.value(bytes),
+      size: bytes.length,
+      metadata: {'Content-Type': 'image/png'},
+      onProgress: (bytesWritten) {
+        print('uploaded $bytesWritten of ${bytes.length} bytes');
+      },
+    ),
   );
   print('etag: $etag');
 
   // A time limited link the browser can use without the credentials.
   //
   // `expires` is a number of seconds, not a Duration.
-  final url = await minio.presignedUrl('GET', bucket, object, expires: 15 * 60);
+  final url = unwrap(
+    await minio.presignedUrl('GET', bucket, object, expires: 15 * 60),
+  );
   print('download url: $url');
 
   minio.close();

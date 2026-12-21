@@ -6,15 +6,16 @@ import 'package:http/testing.dart';
 import 'package:test/test.dart';
 import 'package:zuraffa_core/runtime.dart';
 import 'package:zuraffa_minio/minio.dart';
-import 'package:zuraffa_minio/zuraffa_minio.dart' show MinioResultClient;
 // `MinioResponse` is not part of the public surface; the package's own test
 // imports the internal path to build a real S3 error the way the client does.
 import 'package:zuraffa_minio/src/minio_client.dart';
+import 'package:zuraffa_minio/src/minio_result.dart';
+import 'package:zuraffa_minio/src/minio.dart';
 
 MinioS3Error _s3Error(int status) =>
     MinioS3Error('s3 error', null, MinioResponse.bytes(Uint8List(0), status));
 
-Minio _client() => Minio(
+MinioUpstream _client() => MinioUpstream(
   endPoint: '127.0.0.1',
   port: 1,
   accessKey: 'key',
@@ -69,7 +70,7 @@ void main() {
           if (!cancelled.isCompleted) cancelled.complete();
         },
       );
-      final client = Minio(
+      final client = MinioUpstream(
         endPoint: '127.0.0.1',
         port: 1,
         accessKey: 'key',
