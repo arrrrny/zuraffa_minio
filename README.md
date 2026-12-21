@@ -438,9 +438,18 @@ The mutation gate judges the files `mutation-scope.xml` names, with the slice of
 the suite that manifest declares:
 
 ```sh
+# Full sweep (deliberate)
 dart run zuraffa_mutation_gate:zmutation_gate --config mutation-scope.xml \
-  --run mutation-scope.xml
+  --run mutation-scope.xml --allow-local-full
+
+# Fast path: only the changed slice
+dart run zuraffa_mutation_gate:zmutation_gate --config mutation-scope.xml \
+  --run mutation-scope.xml --changed-since origin/master
 ```
+
+Since 0.18.x a local sweep is changed-scope by default: it is refused unless it
+proves a changed slice (`--changed-since <ref>`) or explicitly opts in to the
+full scope (`--allow-local-full`).
 
 CI runs it on a pull request's diff (`.github/workflows/mutation.yml`), and a
 file joins the scope only once its sweep is 100% killed.
