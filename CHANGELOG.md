@@ -1,3 +1,9 @@
+## 8.0.0-dev.59 - 2026-12-21
+
+- Release after #32: the 126 vendored S3/XML boundary models are now
+  `@ZorphyValue` archetypes with generated wire codecs, and the S3 `<Object>`
+  payload type is renamed `S3Object` (issue #31).
+
 ## 8.0.0-dev.58 - 2026-12-21
 
 - Mono-version fleet alignment to 8.0.0-dev.58; internal dependencies refreshed; xml override 7.1.0.
