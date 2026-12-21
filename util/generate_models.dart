@@ -29,8 +29,24 @@ import 'package:http/http.dart' as http;
 ///
 /// The header is the beginning of the committed file as well, so the two
 /// cannot drift apart: `test/generator_test.dart` checks it.
-const String header = '''
+const String imports = '''
 import 'package:xml/xml.dart';
+import 'package:zorphy_annotation/zorphy_annotation.dart';
+''';
+
+/// The part the Zorphy builder writes the concrete classes into.
+const String partDirective = "part 'minio_models_generated.zorphy.dart';";
+
+/// The header of the committed file: the imports, the part directive and the
+/// helpers of the codecs.
+const String header = '$imports\n$partDirective\n\n';
+
+/// The helpers every model's codec uses.
+///
+/// They are written so that the code of the models compiles: `getProp`
+/// returns a nullable element, because a document does not have to hold the
+/// element that is asked for.
+const String helpers = '''
 
 XmlElement? getProp(XmlElement? xml, String name) {
   if (xml == null) return null;
@@ -171,18 +187,30 @@ String generateModel(
   final element = wireName ?? name;
   final buffer = StringBuffer();
   buffer.writeln('/// $description');
-  buffer.writeln('class $name {');
-  buffer.writeln('  $name(');
+  buffer.writeln('@ZorphyValue()');
+  buffer.writeln('abstract class \$$name {');
   for (final field in fields) {
-    buffer.writeln('      this.${field.dartName},');
+    buffer.writeln('  /// ${field.description}');
+    buffer.writeln(
+      '  ${field.type.declaredArchetypeType} get ${field.dartName};',
+    );
   }
-  buffer.writeln('  );');
+  buffer.writeln('}');
   buffer.writeln('');
 
-  buffer.writeln('  $name.fromXml(XmlElement? xml) {');
+  buffer.writeln('extension ${name}Xml on $name {');
+  buffer.writeln('  static $name fromXml(XmlElement? xml) {');
+  for (final field in fields) {
+    buffer.writeln('    ${field.type.declaredType} ${field.dartName};');
+  }
   for (final field in fields) {
     buffer.writeln('    ${field.dartName} = ${readValue(field)};');
   }
+  buffer.writeln('    return $name.fromTrusted(');
+  for (final field in fields) {
+    buffer.writeln('      ${field.dartName}: ${field.dartName},');
+  }
+  buffer.writeln('    );');
   buffer.writeln('  }');
   buffer.writeln('');
 
@@ -195,13 +223,6 @@ String generateModel(
   buffer.writeln('    });');
   buffer.writeln('    return builder.buildDocument();');
   buffer.writeln('  }');
-  buffer.writeln('');
-
-  for (final field in fields) {
-    buffer.writeln('  /// ${field.description}');
-    buffer.writeln('  ${field.type.declaredType} ${field.dartName};');
-    buffer.writeln('');
-  }
   buffer.writeln('}');
   buffer.writeln('');
 
@@ -221,7 +242,7 @@ String readValue(FieldSpec field) {
     buffer.writeln('configurationsFromXml<${type.name}>(');
     buffer.writeln('      xml,');
     buffer.writeln("      '${elementNames[item] ?? item}',");
-    buffer.writeln('      ${type.name}.fromXml,');
+    buffer.writeln('      ${type.name}Xml.fromXml,');
     buffer.writeln("      wrapperName: '$element',");
     if (item != (elementNames[item] ?? item)) {
       buffer.writeln("      wrapperItemName: '$item',");
@@ -240,7 +261,7 @@ String readValue(FieldSpec field) {
     return 'listFromXml<${type.name}>(\n'
         "      getProp(xml, '$element'),\n"
         "      '${itemElementName(element)}',\n"
-        '      ${type.name}.fromXml,\n'
+        '      ${type.name}Xml.fromXml,\n'
         '    )';
   }
   if (type.isArray) {
@@ -260,7 +281,7 @@ String readValue(FieldSpec field) {
     case 'DateTime':
       return "DateTime.tryParse(getProp(xml, '$element')?.innerText ?? '')";
     default:
-      return "${type.name}.fromXml(getProp(xml, '$element'))";
+      return "${type.name}Xml.fromXml(getProp(xml, '$element'))";
   }
 }
 
@@ -420,7 +441,13 @@ String singularElementName(String fieldName) {
 /// rule 8 of the fleet's naming rules reads as a numeration, so the Dart
 /// class is named after its role instead. The XML element keeps the wire
 /// name: only the class is renamed.
-const Map<String, String> modelNames = {'SSES3': 'S3ManagedEncryption'};
+const Map<String, String> modelNames = {
+  'SSES3': 'S3ManagedEncryption',
+  // `Object` would shadow `dart:core`'s `Object` inside the generated code of
+  // its own library (Zorphy's part file spells `Object` in every entity), so
+  // the class is named after its role. The XML element keeps the wire name.
+  'Object': 'S3Object',
+};
 
 String dartModelName(String name) => modelNames[name] ?? name;
 
@@ -464,6 +491,16 @@ class TypeSpec {
   String get declaredType {
     if (isArray) return 'List<$name>?';
     return '$name?';
+  }
+
+  /// The type of the field in the archetype declaration.
+  ///
+  /// An object field names the `$`-prefixed declaration of its model, the
+  /// way Zorphy resolves a nested archetype.
+  String get declaredArchetypeType {
+    final type = isObject ? '\$$name' : name;
+    if (isArray) return 'List<$type>?';
+    return '$type?';
   }
 
   @override

@@ -218,7 +218,7 @@ Future<void> validateStreamed(
   if (streamedResponse.statusCode >= 400) {
     final response = await MinioResponse.fromStream(streamedResponse);
     final body = xml.XmlDocument.parse(response.body);
-    final error = Error.fromXml(body.rootElement);
+    final error = ErrorXml.fromXml(body.rootElement);
     throw MinioS3Error(error.message, error, response);
   }
 
@@ -238,15 +238,25 @@ void validate(MinioResponse response, {int? expect}) {
 
     // Parse HTTP response body as XML only when not empty
     if (response.body.isEmpty) {
-      error = Error(response.reasonPhrase, null, response.reasonPhrase, null);
+      error = Error.fromTrusted(
+        code: response.reasonPhrase,
+        key: null,
+        message: response.reasonPhrase,
+        versionId: null,
+      );
     } else {
       // check valid xml
       if (response.body.startsWith('<?xml')) {
         final body = xml.XmlDocument.parse(response.body);
-        error = Error.fromXml(body.rootElement);
+        error = ErrorXml.fromXml(body.rootElement);
       } else {
         // not valid xml
-        error = Error(response.reasonPhrase, null, response.reasonPhrase, null);
+        error = Error.fromTrusted(
+          code: response.reasonPhrase,
+          key: null,
+          message: response.reasonPhrase,
+          versionId: null,
+        );
       }
     }
 

@@ -10,13 +10,13 @@
 ///
 /// The S3 models keep their own library, `package:zuraffa_minio/models.dart`,
 /// and are re-exported here so the types the typed API names are available
-/// from this one import. The model named `Object` is the exception: it stays
-/// hidden, because exporting it would shadow `dart:core`'s `Object` in every
-/// file that imports this library.
+/// from this one import. The S3 `<Object>` payload is the exception: it stays
+/// hidden as `S3Object` (its role name), so this library's surface is
+/// unchanged by the rename from the upstream name `Object`.
 library;
 
 export 'minio.dart';
 
-export 'models.dart' hide Object;
+export 'models.dart' hide S3Object;
 
 export 'src/minio_core.dart';

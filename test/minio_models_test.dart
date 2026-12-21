@@ -33,7 +33,7 @@ void main() {
   </Rule>
 </LifecycleConfiguration>''');
 
-      final expiration = LifecycleExpiration.fromXml(
+      final expiration = LifecycleExpirationXml.fromXml(
         xml.rootElement.getElement('Rule')!.getElement('Expiration'),
       );
 
@@ -51,7 +51,7 @@ void main() {
   </Rule>
 </LifecycleConfiguration>''');
 
-      final expiration = LifecycleExpiration.fromXml(
+      final expiration = LifecycleExpirationXml.fromXml(
         xml.rootElement.getElement('Rule')!.getElement('Expiration'),
       );
 
@@ -107,7 +107,7 @@ void main() {
 
     test('is read out of the shape a server sends', () {
       final xml = XmlDocument.parse(configuration);
-      final parsed = NotificationConfiguration.fromXml(xml.rootElement);
+      final parsed = NotificationConfigurationXml.fromXml(xml.rootElement);
 
       expect(parsed.lambdaFunctionConfigurations, hasLength(1));
       final lambda = parsed.lambdaFunctionConfigurations!.first;
@@ -127,7 +127,7 @@ void main() {
 
     test('is read out of the shape an older version wrote', () {
       final xml = XmlDocument.parse(legacyConfiguration);
-      final parsed = NotificationConfiguration.fromXml(xml.rootElement);
+      final parsed = NotificationConfigurationXml.fromXml(xml.rootElement);
 
       expect(parsed.lambdaFunctionConfigurations, hasLength(1));
       expect(
@@ -148,7 +148,7 @@ void main() {
     });
 
     test('is written back in the shape the server expects', () {
-      final parsed = NotificationConfiguration.fromXml(
+      final parsed = NotificationConfigurationXml.fromXml(
         XmlDocument.parse(configuration).rootElement,
       );
 
@@ -178,11 +178,11 @@ void main() {
     });
 
     test('is read back what it wrote', () {
-      final parsed = NotificationConfiguration.fromXml(
+      final parsed = NotificationConfigurationXml.fromXml(
         XmlDocument.parse(configuration).rootElement,
       );
 
-      final again = NotificationConfiguration.fromXml(
+      final again = NotificationConfigurationXml.fromXml(
         XmlDocument.parse(parsed.toXml().toXmlString()).rootElement,
       );
 

@@ -511,7 +511,11 @@ void testSetBucketNotification() {
     test('succeeds', () async {
       await minio.setBucketNotification(
         bucketName,
-        NotificationConfiguration(null, null, null),
+        NotificationConfiguration.fromTrusted(
+          lambdaFunctionConfigurations: null,
+          queueConfigurations: null,
+          topicConfigurations: null,
+        ),
       );
     });
   });

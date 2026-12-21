@@ -24,7 +24,7 @@ import 'package:zuraffa_core/runtime.dart';
 import 'package:zuraffa_minio/minio.dart';
 // `models.dart` exports a class named `Object` (the S3 object); hide it so the
 // `Object` in this file stays `dart:core`'s.
-import 'package:zuraffa_minio/models.dart' hide Object;
+import 'package:zuraffa_minio/models.dart' hide S3Object;
 
 import 'package:zuraffa_minio/src/artifacts/artifact_reference/artifact_reference.dart';
 import 'package:zuraffa_minio/src/artifacts/artifact_retention/artifact_retention.dart';

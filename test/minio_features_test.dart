@@ -376,8 +376,8 @@ Future<void> main() async {
       expect(etag2, isNotEmpty);
 
       await minio.completeMultipartUpload(bucket, object, uploadId, [
-        CompletedPart(etag1, 1),
-        CompletedPart(etag2, 2),
+        CompletedPart.fromTrusted(eTag: etag1, partNumber: 1),
+        CompletedPart.fromTrusted(eTag: etag2, partNumber: 2),
       ]);
 
       final stat = await minio.statObject(bucket, object);

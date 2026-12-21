@@ -64,7 +64,10 @@ Future<void> main() async {
         bucketName,
         'multipart.bin',
         uploadId,
-        [CompletedPart(etag1, 1), CompletedPart(etag2, 2)],
+        [
+          CompletedPart.fromTrusted(eTag: etag1, partNumber: 1),
+          CompletedPart.fromTrusted(eTag: etag2, partNumber: 2),
+        ],
       ),
     );
 

@@ -64,8 +64,8 @@ import 'package:zuraffa_minio/models.dart';
 ```
 
 They are deliberately not exported from the default library: one of them is
-called `Object`, and an export would shadow the `Object` of `dart:core` in
-every file that imports the package.
+the S3 `<Object>` payload, hidden there under its role name `S3Object` so the
+default library's surface is unchanged by the rename.
 
 What the fork adds on top:
 
