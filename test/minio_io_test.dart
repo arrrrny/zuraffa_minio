@@ -8,10 +8,11 @@ import 'package:zuraffa_minio/io.dart';
 import 'package:zuraffa_minio/minio.dart';
 import 'package:zuraffa_minio/models.dart' as models;
 import 'package:zuraffa_minio/src/io_helpers.dart';
+import 'package:zuraffa_minio/src/minio.dart';
 
-/// A [Minio] whose metadata answers without a server and whose range request
+/// A [MinioUpstream] whose metadata answers without a server and whose range request
 /// fails the way a 404 or a dropped connection does.
-class _FailingMinio extends Minio {
+class _FailingMinio extends MinioUpstream {
   _FailingMinio()
     : super(
         endPoint: '127.0.0.1',
@@ -39,13 +40,13 @@ class _FailingMinio extends Minio {
   }
 }
 
-/// A [Minio] that answers metadata, range and upload requests from fields,
+/// A [MinioUpstream] that answers metadata, range and upload requests from fields,
 /// recording the arguments each call received.
 ///
 /// The recorded arguments are what a call-site test asserts on: a mutant that
 /// swaps two arguments of the same type produces the same types and the same
 /// return value, so only the recorded order can tell it apart.
-class _RecordingMinio extends Minio {
+class _RecordingMinio extends MinioUpstream {
   _RecordingMinio({this.size = 10, this.payload = const <int>[]})
     : super(
         endPoint: '127.0.0.1',

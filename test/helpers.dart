@@ -2,7 +2,7 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:test/test.dart' as pkg_test;
-import 'package:zuraffa_minio/minio.dart';
+import 'package:zuraffa_minio/src/minio.dart';
 
 /// The S3 server the integration tests talk to.
 ///
@@ -53,7 +53,7 @@ class MinioTestServer {
 
 /// Sentinel for "the caller did not pass a port".
 ///
-/// It lets an explicit `port: null` keep its upstream meaning — "let [Minio]
+/// It lets an explicit `port: null` keep its upstream meaning — "let [MinioUpstream]
 /// imply 80 or 443 from the scheme" — while the default becomes the test
 /// server's port.
 class _Unset {
@@ -62,11 +62,11 @@ class _Unset {
 
 const _Unset _unset = _Unset();
 
-/// Initializes an instance of [Minio] with per default valid configuration.
+/// Initializes an instance of [MinioUpstream] with per default valid configuration.
 ///
 /// The defaults point at [MinioTestServer]; every value can be overridden
 /// per call.
-Minio getMinioClient({
+MinioUpstream getMinioClient({
   String? endpoint,
   Object? port = _unset,
   bool? useSSL,
@@ -75,7 +75,7 @@ Minio getMinioClient({
   String? sessionToken,
   String? region,
   bool enableTrace = false,
-}) => Minio(
+}) => MinioUpstream(
   endPoint: endpoint ?? MinioTestServer.endpoint,
   port: identical(port, _unset) ? MinioTestServer.port : port as int?,
   useSSL: useSSL ?? MinioTestServer.useSSL,

@@ -13,6 +13,8 @@ import 'helpers.dart'
         minioServerSkipReason,
         uniqueName;
 
+import 'package:zuraffa_minio/src/minio.dart';
+
 /// Regression tests for the bugs reported against the upstream `minio`
 /// package.
 ///
@@ -26,13 +28,13 @@ import 'helpers.dart'
 /// * #24  - a negative size failed an `assert` instead of an argument check
 /// * #6   - the notification poller called `json.decode` on an XML payload
 /// * #38  - a request signed for the wrong region was never recovered
-Minio _mockClient(
+MinioUpstream _mockClient(
   Future<http.Response> Function(http.Request request) handler, {
   String endPoint = '127.0.0.1',
   int port = 9000,
   bool useSSL = false,
   String? region = 'us-east-1',
-}) => Minio(
+}) => MinioUpstream(
   endPoint: endPoint,
   port: port,
   useSSL: useSSL,

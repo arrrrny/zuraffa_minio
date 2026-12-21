@@ -1,4 +1,4 @@
-/// The typed v8 boundary for the upstream-shaped [Minio] client.
+/// The typed v8 boundary for the upstream-shaped [MinioUpstream] client.
 ///
 /// The client keeps the upstream `minio` API (it is the vendored,
 /// upstream-shaped implementation this fork maintains), and this extension is
@@ -26,14 +26,17 @@
 ///
 /// The names carry the `Result` suffix because Dart resolves an instance
 /// member before an extension member: a same-named extension method would be
-/// unreachable on a [Minio] instance.
+/// unreachable on a [MinioUpstream] instance.
 library;
 
 import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:zuraffa_core/runtime.dart';
-import 'package:zuraffa_minio/minio.dart';
+import 'package:zuraffa_minio/src/minio.dart';
+import 'package:zuraffa_minio/src/minio_errors.dart';
+import 'package:zuraffa_minio/src/minio_poller.dart';
+import 'package:zuraffa_minio/src/minio_stream.dart';
 import 'package:zuraffa_minio/models.dart' hide Object;
 
 /// The typed kernel failure for a MinIO / S3 error.
@@ -74,8 +77,8 @@ AppFailure minioFailure(Object error) {
   return AppFailure.from(error);
 }
 
-/// Typed, context-aware counterparts of the [Minio] operations.
-extension MinioResultBoundary on Minio {
+/// Typed, context-aware counterparts of the [MinioUpstream] operations.
+extension MinioResultBoundary on MinioUpstream {
   Future<Result<T, AppFailure>> _guard<T>(
     ZfaContext? context,
     Future<T> Function() operation, {

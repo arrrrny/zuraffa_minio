@@ -31,34 +31,34 @@ Future<void> main() async {
 }
 
 void testConstruct() {
-  test('Minio() implies http port', () {
+  test('MinioUpstream() implies http port', () {
     final client = getMinioClient(port: null, useSSL: false);
     expect(client.port, equals(80));
   });
 
-  test('Minio() implies https port', () {
+  test('MinioUpstream() implies https port', () {
     final client = getMinioClient(port: null, useSSL: true);
     expect(client.port, equals(443));
   });
 
-  test('Minio() overrides port with http', () {
+  test('MinioUpstream() overrides port with http', () {
     final client = getMinioClient(port: 1234, useSSL: false);
     expect(client.port, equals(1234));
   });
 
-  test('Minio() overrides port with https', () {
+  test('MinioUpstream() overrides port with https', () {
     final client = getMinioClient(port: 1234, useSSL: true);
     expect(client.port, equals(1234));
   });
 
-  test('Minio() throws when endPoint is url', () {
+  test('MinioUpstream() throws when endPoint is url', () {
     expect(
       () => getMinioClient(endpoint: 'http://play.min.io'),
       throwsA(isA<MinioError>()),
     );
   });
 
-  test('Minio() throws when port is invalid', () {
+  test('MinioUpstream() throws when port is invalid', () {
     expect(() => getMinioClient(port: -1), throwsA(isA<MinioError>()));
 
     expect(() => getMinioClient(port: 65536), throwsA(isA<MinioError>()));

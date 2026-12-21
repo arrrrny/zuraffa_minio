@@ -1,6 +1,6 @@
 /// The typed v8 client of the package's default library.
 ///
-/// [MinioResultClient] wraps the upstream-shaped [Minio] client and exposes
+/// [Minio] wraps the upstream-shaped [MinioUpstream] client and exposes
 /// every operation as the kernel's [Result] with the ambient [ZfaContext], so
 /// a caller can cancel or time-box a call and receives an [AppFailure]
 /// instead of a thrown [MinioError]. The throwing upstream API stays
@@ -11,15 +11,20 @@ library;
 import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
+import 'package:meta/meta.dart';
 import 'package:zuraffa_core/runtime.dart';
-import 'package:zuraffa_minio/minio.dart';
+import 'package:zuraffa_minio/src/minio.dart';
+import 'package:zuraffa_minio/src/minio_cancellation.dart';
+import 'package:zuraffa_minio/src/minio_poller.dart';
+import 'package:zuraffa_minio/src/minio_result.dart';
+import 'package:zuraffa_minio/src/minio_stream.dart';
 import 'package:zuraffa_minio/models.dart' hide Object;
 
 /// The typed client: every operation returns a [Result] and takes a
 /// [ZfaContext].
 ///
 /// ```dart
-/// final client = MinioResultClient.create(
+/// final client = Minio.create(
 ///   endPoint: '127.0.0.1',
 ///   port: 9000,
 ///   accessKey: 'minioadmin',
@@ -32,15 +37,15 @@ import 'package:zuraffa_minio/models.dart' hide Object;
 /// A streamed operation ([listObjects], [listObjectsV2], [listParts],
 /// [listIncompleteUploads]) yields one [Result] per event: a failure becomes
 /// one final [Err] instead of escaping the stream.
-class MinioResultClient {
-  MinioResultClient._(this._client);
+class Minio {
+  Minio._(this._client);
 
   /// The upstream-shaped client behind the typed surface.
-  final Minio _client;
+  final MinioUpstream _client;
 
   /// Creates a typed client, or the typed failure of an invalid endpoint or
   /// port.
-  static Result<MinioResultClient, AppFailure> create({
+  static Result<Minio, AppFailure> create({
     required String endPoint,
     required String accessKey,
     required String secretKey,
@@ -58,8 +63,8 @@ class MinioResultClient {
   }) {
     try {
       return Result.ok(
-        MinioResultClient._(
-          Minio(
+        Minio._(
+          MinioUpstream(
             endPoint: endPoint,
             accessKey: accessKey,
             secretKey: secretKey,
@@ -84,7 +89,7 @@ class MinioResultClient {
 
   /// Creates a typed client that resolves its credentials itself, or the
   /// typed failure of an invalid endpoint or port.
-  static Result<MinioResultClient, AppFailure> withCredentialsProvider({
+  static Result<Minio, AppFailure> withCredentialsProvider({
     required String endPoint,
     required MinioCredentialsProvider credentialsProvider,
     int? port,
@@ -99,8 +104,8 @@ class MinioResultClient {
   }) {
     try {
       return Result.ok(
-        MinioResultClient._(
-          Minio.withCredentialsProvider(
+        Minio._(
+          MinioUpstream.withCredentialsProvider(
             endPoint: endPoint,
             credentialsProvider: credentialsProvider,
             port: port,
@@ -120,25 +125,32 @@ class MinioResultClient {
     }
   }
 
+  /// The upstream-shaped client behind this surface.
+  ///
+  /// Internal: the package's io helpers and tests drive it; it is not part
+  /// of the public API.
+  @internal
+  MinioUpstream get upstreamClient => _client;
+
   /// Releases the HTTP resources the client owns.
   void close() => _client.close();
 
-  /// Typed [Minio.resolveCredentials].
+  /// Typed [MinioUpstream.resolveCredentials].
   Future<Result<MinioCredentials, AppFailure>> resolveCredentials({
     ZfaContext? context,
   }) => _client.resolveCredentialsResult(context: context);
 
-  /// Typed [Minio.refreshCredentials].
+  /// Typed [MinioUpstream.refreshCredentials].
   Future<Result<void, AppFailure>> refreshCredentials({ZfaContext? context}) =>
       _client.refreshCredentialsResult(context: context);
 
-  /// Typed [Minio.bucketExists].
+  /// Typed [MinioUpstream.bucketExists].
   Future<Result<bool, AppFailure>> bucketExists(
     String bucket, {
     ZfaContext? context,
   }) => _client.bucketExistsResult(bucket, context: context);
 
-  /// Typed [Minio.completeMultipartUpload].
+  /// Typed [MinioUpstream.completeMultipartUpload].
   Future<Result<String, AppFailure>> completeMultipartUpload(
     String bucket,
     String object,
@@ -153,7 +165,7 @@ class MinioResultClient {
     context: context,
   );
 
-  /// Typed [Minio.copyObject].
+  /// Typed [MinioUpstream.copyObject].
   Future<Result<CopyObjectResult, AppFailure>> copyObject(
     String bucket,
     String object,
@@ -168,32 +180,32 @@ class MinioResultClient {
     context: context,
   );
 
-  /// Typed [Minio.findUploadId].
+  /// Typed [MinioUpstream.findUploadId].
   Future<Result<String?, AppFailure>> findUploadId(
     String bucket,
     String object, {
     ZfaContext? context,
   }) => _client.findUploadIdResult(bucket, object, context: context);
 
-  /// Typed [Minio.getBucketNotification].
+  /// Typed [MinioUpstream.getBucketNotification].
   Future<Result<NotificationConfiguration, AppFailure>> getBucketNotification(
     String bucket, {
     ZfaContext? context,
   }) => _client.getBucketNotificationResult(bucket, context: context);
 
-  /// Typed [Minio.getBucketPolicy].
+  /// Typed [MinioUpstream.getBucketPolicy].
   Future<Result<Map<String, Object?>?, AppFailure>> getBucketPolicy(
     String bucket, {
     ZfaContext? context,
   }) => _client.getBucketPolicyResult(bucket, context: context);
 
-  /// Typed [Minio.getBucketRegion].
+  /// Typed [MinioUpstream.getBucketRegion].
   Future<Result<String, AppFailure>> getBucketRegion(
     String bucket, {
     ZfaContext? context,
   }) => _client.getBucketRegionResult(bucket, context: context);
 
-  /// Typed [Minio.getObject].
+  /// Typed [MinioUpstream.getObject].
   ///
   /// The [Result] covers opening the stream; an error raised while it is
   /// consumed arrives on the stream (see [MinioResultBoundary]).
@@ -213,7 +225,7 @@ class MinioResultClient {
     context: context,
   );
 
-  /// Typed [Minio.getPartialObject].
+  /// Typed [MinioUpstream.getPartialObject].
   Future<Result<MinioByteStream, AppFailure>> getPartialObject(
     String bucket,
     String object, [
@@ -230,7 +242,7 @@ class MinioResultClient {
     context: context,
   );
 
-  /// Typed [Minio.initiateNewMultipartUpload].
+  /// Typed [MinioUpstream.initiateNewMultipartUpload].
   Future<Result<String, AppFailure>> initiateNewMultipartUpload(
     String bucket,
     String object,
@@ -243,7 +255,7 @@ class MinioResultClient {
     context: context,
   );
 
-  /// Typed [Minio.listIncompleteUploads].
+  /// Typed [MinioUpstream.listIncompleteUploads].
   Stream<Result<IncompleteUpload, AppFailure>> listIncompleteUploads(
     String bucket,
     String prefix, [
@@ -251,7 +263,7 @@ class MinioResultClient {
     ZfaContext? context,
   ]) => _client.listIncompleteUploadsResult(bucket, prefix, recursive, context);
 
-  /// Typed [Minio.listIncompleteUploadsQuery].
+  /// Typed [MinioUpstream.listIncompleteUploadsQuery].
   Future<Result<ListMultipartUploadsOutput, AppFailure>>
   listIncompleteUploadsQuery(
     String bucket,
@@ -269,7 +281,7 @@ class MinioResultClient {
     context: context,
   );
 
-  /// Typed [Minio.listenBucketNotification].
+  /// Typed [MinioUpstream.listenBucketNotification].
   Future<Result<NotificationPoller, AppFailure>> listenBucketNotification(
     String bucket, {
     String? prefix,
@@ -284,11 +296,11 @@ class MinioResultClient {
     context: context,
   );
 
-  /// Typed [Minio.listBuckets].
+  /// Typed [MinioUpstream.listBuckets].
   Future<Result<List<Bucket>, AppFailure>> listBuckets({ZfaContext? context}) =>
       _client.listBucketsResult(context: context);
 
-  /// Typed [Minio.listObjects].
+  /// Typed [MinioUpstream.listObjects].
   Stream<Result<ListObjectsResult, AppFailure>> listObjects(
     String bucket, {
     String prefix = '',
@@ -301,7 +313,7 @@ class MinioResultClient {
     context: context,
   );
 
-  /// Typed [Minio.listAllObjects].
+  /// Typed [MinioUpstream.listAllObjects].
   Future<Result<ListObjectsResult, AppFailure>> listAllObjects(
     String bucket, {
     String prefix = '',
@@ -314,7 +326,7 @@ class MinioResultClient {
     context: context,
   );
 
-  /// Typed [Minio.listObjectsQuery].
+  /// Typed [MinioUpstream.listObjectsQuery].
   Future<Result<ListObjectsOutput, AppFailure>> listObjectsQuery(
     String bucket,
     String prefix,
@@ -331,7 +343,7 @@ class MinioResultClient {
     context: context,
   );
 
-  /// Typed [Minio.listObjectsV2].
+  /// Typed [MinioUpstream.listObjectsV2].
   Stream<Result<ListObjectsResult, AppFailure>> listObjectsV2(
     String bucket, {
     String prefix = '',
@@ -346,7 +358,7 @@ class MinioResultClient {
     context: context,
   );
 
-  /// Typed [Minio.listAllObjectsV2].
+  /// Typed [MinioUpstream.listAllObjectsV2].
   Future<Result<ListObjectsResult, AppFailure>> listAllObjectsV2(
     String bucket, {
     String prefix = '',
@@ -359,7 +371,7 @@ class MinioResultClient {
     context: context,
   );
 
-  /// Typed [Minio.listObjectsV2Query].
+  /// Typed [MinioUpstream.listObjectsV2Query].
   Future<Result<ListObjectsV2Output, AppFailure>> listObjectsV2Query(
     String bucket,
     String prefix,
@@ -378,7 +390,7 @@ class MinioResultClient {
     context: context,
   );
 
-  /// Typed [Minio.listParts].
+  /// Typed [MinioUpstream.listParts].
   Stream<Result<Part, AppFailure>> listParts(
     String bucket,
     String object,
@@ -386,7 +398,7 @@ class MinioResultClient {
     ZfaContext? context,
   }) => _client.listPartsResult(bucket, object, uploadId, context: context);
 
-  /// Typed [Minio.listPartsQuery].
+  /// Typed [MinioUpstream.listPartsQuery].
   Future<Result<ListPartsOutput, AppFailure>> listPartsQuery(
     String? bucket,
     String? object,
@@ -401,14 +413,14 @@ class MinioResultClient {
     context: context,
   );
 
-  /// Typed [Minio.makeBucket].
+  /// Typed [MinioUpstream.makeBucket].
   Future<Result<void, AppFailure>> makeBucket(
     String bucket, [
     String? region,
     ZfaContext? context,
   ]) => _client.makeBucketResult(bucket, region: region, context: context);
 
-  /// Typed [Minio.presignedGetObject].
+  /// Typed [MinioUpstream.presignedGetObject].
   Future<Result<String, AppFailure>> presignedGetObject(
     String bucket,
     String object, {
@@ -431,7 +443,7 @@ class MinioResultClient {
     context: context,
   );
 
-  /// Typed [Minio.presignedPostPolicy].
+  /// Typed [MinioUpstream.presignedPostPolicy].
   Future<Result<PostPolicyResult, AppFailure>> presignedPostPolicy(
     PostPolicy postPolicy, {
     String? host,
@@ -446,7 +458,7 @@ class MinioResultClient {
     context: context,
   );
 
-  /// Typed [Minio.presignedPutObject].
+  /// Typed [MinioUpstream.presignedPutObject].
   Future<Result<String, AppFailure>> presignedPutObject(
     String bucket,
     String object, {
@@ -465,14 +477,14 @@ class MinioResultClient {
     context: context,
   );
 
-  /// Typed [Minio.objectUrl].
+  /// Typed [MinioUpstream.objectUrl].
   Future<Result<String, AppFailure>> objectUrl(
     String bucket,
     String object, {
     ZfaContext? context,
   }) => _client.objectUrlResult(bucket, object, context: context);
 
-  /// Typed [Minio.presignedUrl].
+  /// Typed [MinioUpstream.presignedUrl].
   Future<Result<String, AppFailure>> presignedUrl(
     String method,
     String bucket,
@@ -499,7 +511,7 @@ class MinioResultClient {
     context: context,
   );
 
-  /// Typed [Minio.putObject].
+  /// Typed [MinioUpstream.putObject].
   Future<Result<String, AppFailure>> putObject(
     String bucket,
     String object,
@@ -522,7 +534,7 @@ class MinioResultClient {
     context: context,
   );
 
-  /// Typed [Minio.uploadPart].
+  /// Typed [MinioUpstream.uploadPart].
   Future<Result<String, AppFailure>> uploadPart(
     String bucket,
     String object,
@@ -539,61 +551,61 @@ class MinioResultClient {
     context: context,
   );
 
-  /// Typed [Minio.removeAllBucketNotification].
+  /// Typed [MinioUpstream.removeAllBucketNotification].
   Future<Result<void, AppFailure>> removeAllBucketNotification(
     String bucket, {
     ZfaContext? context,
   }) => _client.removeAllBucketNotificationResult(bucket, context: context);
 
-  /// Typed [Minio.removeBucket].
+  /// Typed [MinioUpstream.removeBucket].
   Future<Result<void, AppFailure>> removeBucket(
     String bucket, {
     ZfaContext? context,
   }) => _client.removeBucketResult(bucket, context: context);
 
-  /// Typed [Minio.removeIncompleteUpload].
+  /// Typed [MinioUpstream.removeIncompleteUpload].
   Future<Result<void, AppFailure>> removeIncompleteUpload(
     String bucket,
     String object, {
     ZfaContext? context,
   }) => _client.removeIncompleteUploadResult(bucket, object, context: context);
 
-  /// Typed [Minio.removeObject].
+  /// Typed [MinioUpstream.removeObject].
   Future<Result<void, AppFailure>> removeObject(
     String bucket,
     String object, {
     ZfaContext? context,
   }) => _client.removeObjectResult(bucket, object, context: context);
 
-  /// Typed [Minio.removeObjects].
+  /// Typed [MinioUpstream.removeObjects].
   Future<Result<void, AppFailure>> removeObjects(
     String bucket,
     List<String> objects, {
     ZfaContext? context,
   }) => _client.removeObjectsResult(bucket, objects, context: context);
 
-  /// Typed [Minio.removeObjectsByPrefix].
+  /// Typed [MinioUpstream.removeObjectsByPrefix].
   Future<Result<void, AppFailure>> removeObjectsByPrefix(
     String bucket,
     String prefix, {
     ZfaContext? context,
   }) => _client.removeObjectsByPrefixResult(bucket, prefix, context: context);
 
-  /// Typed [Minio.setBucketNotification].
+  /// Typed [MinioUpstream.setBucketNotification].
   Future<Result<void, AppFailure>> setBucketNotification(
     String bucket,
     NotificationConfiguration config, {
     ZfaContext? context,
   }) => _client.setBucketNotificationResult(bucket, config, context: context);
 
-  /// Typed [Minio.setBucketPolicy].
+  /// Typed [MinioUpstream.setBucketPolicy].
   Future<Result<void, AppFailure>> setBucketPolicy(
     String bucket, [
     Map<String, Object?>? policy,
     ZfaContext? context,
   ]) => _client.setBucketPolicyResult(bucket, policy: policy, context: context);
 
-  /// Typed [Minio.setObjectACL].
+  /// Typed [MinioUpstream.setObjectACL].
   Future<Result<void, AppFailure>> setObjectACL(
     String bucket,
     String object,
@@ -601,14 +613,14 @@ class MinioResultClient {
     ZfaContext? context,
   }) => _client.setObjectACLResult(bucket, object, policy, context: context);
 
-  /// Typed [Minio.getObjectACL].
+  /// Typed [MinioUpstream.getObjectACL].
   Future<Result<AccessControlPolicy, AppFailure>> getObjectACL(
     String bucket,
     String object, {
     ZfaContext? context,
   }) => _client.getObjectACLResult(bucket, object, context: context);
 
-  /// Typed [Minio.statObject].
+  /// Typed [MinioUpstream.statObject].
   Future<Result<StatObjectResult, AppFailure>> statObject(
     String bucket,
     String object, {
@@ -621,3 +633,7 @@ class MinioResultClient {
     context: context,
   );
 }
+
+/// The pre-v8 name of [Minio], kept so an existing import keeps compiling.
+@Deprecated('Use Minio instead.')
+typedef MinioResultClient = Minio;

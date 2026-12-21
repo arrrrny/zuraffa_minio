@@ -40,16 +40,16 @@ void main() {
       final bucket =
           Platform.environment['MINIO_ARTIFACT_BUCKET'] ?? 'artifact-smoke';
 
-      final minio = Minio(
+      final minio = Minio.create(
         endPoint: endpoint,
         port: port,
         useSSL: useSSL,
         accessKey: accessKey,
         secretKey: secretKey,
         region: region,
-      );
+      ).getOrElse(() => fail('invalid endpoint'));
 
-      if (!await minio.bucketExists(bucket)) {
+      if (!(await minio.bucketExists(bucket)).getOrElse(() => false)) {
         await minio.makeBucket(bucket);
       }
 

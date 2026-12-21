@@ -101,8 +101,16 @@ ArtifactRetryClass _classifyMinioError(Object error) {
 }
 
 int? _s3StatusCode(Object error) {
-  if (error is! MinioS3Error) return null;
-  return error.response?.statusCode;
+  if (error is MinioS3Error) return error.response?.statusCode;
+  // The typed client normalizes an S3 error to an AppFailure whose code is
+  // 's3.<status>': the retry policy must see the same status either way.
+  if (error is AppFailure) {
+    final code = error.code;
+    if (code != null && code.startsWith('s3.')) {
+      return int.tryParse(code.substring(3));
+    }
+  }
+  return null;
 }
 
 /// Metadata helpers for the Zorphy-generated [ArtifactRetention].

@@ -1,7 +1,7 @@
 /// The MinIO-backed [ArtifactStore] adapter (v8, MIN-V8-000).
 ///
 /// [MinioArtifactStore] implements the typed artifact-store port on top of a
-/// [MinioArtifactBackend] — a thin seam over the `Minio` client's object
+/// [MinioArtifactBackend] — a thin seam over the `MinioUpstream` client's object
 /// operations. The seam is what the contract tests fake, so hashing, typed
 /// retries, cancellation and idempotent identity are verified without a
 /// server; [MinioBackend] is a stateless wrapper that signs and sends the
@@ -9,7 +9,7 @@
 ///
 /// Credentials stay in the existing secure configuration boundary: the store
 /// never sees an access or secret key — it holds a backend the caller already
-/// configured around a `Minio` client.
+/// configured around a `MinioUpstream` client.
 ///
 /// [put] collects the source stream once — hashing and buffering as it goes —
 /// so a retry can replay every byte from a fresh stream; [get] streams the
@@ -32,9 +32,9 @@ import 'package:zuraffa_minio/src/artifacts/artifact_store.dart';
 
 /// The object-storage operations a [MinioArtifactStore] needs.
 ///
-/// It is the seam the store drives; a real implementation wraps a `Minio`
+/// It is the seam the store drives; a real implementation wraps a `MinioUpstream`
 /// client ([MinioBackend]) and a test passes a deterministic fake. Every
-/// method maps one-to-one onto a `Minio` call so the production backend is a
+/// method maps one-to-one onto a `MinioUpstream` call so the production backend is a
 /// stateless adapter.
 abstract class MinioArtifactBackend {
   /// Uploads [data] to [bucket]/[object], returning the ETag.
@@ -59,13 +59,19 @@ abstract class MinioArtifactBackend {
   Future<List<String>> listObjects(String bucket, {String? prefix});
 }
 
-/// The production [MinioArtifactBackend]: a stateless wrapper over a `Minio`.
+/// The production [MinioArtifactBackend]: a stateless wrapper over a [Minio].
 class MinioBackend implements MinioArtifactBackend {
   /// Wraps [client]; the store passes the bucket per call.
   MinioBackend(this.client);
 
   /// The configured client. Credentials live here, never in the store.
   final Minio client;
+
+  /// The value of [result], or the failure it carries thrown.
+  static T _unwrap<T>(Result<T, AppFailure> result) => switch (result) {
+    Ok(:final value) => value,
+    Err(:final failure) => throw failure,
+  };
 
   @override
   Future<String> putObject(
@@ -74,43 +80,46 @@ class MinioBackend implements MinioArtifactBackend {
     Stream<Uint8List> data, {
     int? size,
     Map<String, String>? metadata,
-  }) {
-    return client.putObject(
-      bucket,
-      object,
-      data,
-      size: size,
-      metadata: metadata,
+  }) async {
+    return _unwrap(
+      await client.putObject(
+        bucket,
+        object,
+        data,
+        size: size,
+        metadata: metadata,
+      ),
     );
   }
 
   @override
-  Stream<Uint8List> getObject(String bucket, String object) {
-    return client
-        .getObject(bucket, object)
-        .asStream()
-        .asyncExpand<Uint8List>(
-          (stream) => stream.map((chunk) => Uint8List.fromList(chunk)),
-        );
+  Stream<Uint8List> getObject(String bucket, String object) async* {
+    final stream = _unwrap(await client.getObject(bucket, object));
+    yield* stream.map((chunk) => Uint8List.fromList(chunk));
   }
 
   @override
-  Future<StatObjectResult> statObject(String bucket, String object) {
-    return client.statObject(bucket, object, retrieveAcls: false);
+  Future<StatObjectResult> statObject(String bucket, String object) async {
+    return _unwrap(
+      await client.statObject(bucket, object, retrieveAcls: false),
+    );
   }
 
   @override
-  Future<void> removeObject(String bucket, String object) {
-    return client.removeObject(bucket, object);
+  Future<void> removeObject(String bucket, String object) async {
+    _unwrap(await client.removeObject(bucket, object));
   }
 
   @override
   Future<List<String>> listObjects(String bucket, {String? prefix}) async {
-    final result = await client.listAllObjects(bucket, prefix: prefix ?? '');
-    final keys =
-        result.objects.map((object) => object.key).whereType<String>().toList()
-          ..sort();
-    return keys;
+    final result = _unwrap(
+      await client.listAllObjects(bucket, prefix: prefix ?? ''),
+    );
+    return result.objects
+        .map((object) => object.key)
+        .whereType<String>()
+        .toList()
+      ..sort();
   }
 }
 
@@ -244,7 +253,7 @@ class MinioArtifactStore extends ArtifactStore {
   }) {
     return _guard(context, () async {
       _throwIfCancelled(key, context);
-      // A missing key is not an error here: the real `Minio.statObject` throws
+      // A missing key is not an error here: the real `MinioUpstream.statObject` throws
       // a 404 `MinioS3Error` (not `ArtifactNotFoundException`), so detect both
       // inside the retried op and return `null` — otherwise `exists()` would
       // throw against a real backend instead of answering `false`. Returning

@@ -4,10 +4,11 @@ import 'dart:typed_data';
 import 'package:http/http.dart' as http;
 import 'package:http/io_client.dart';
 import 'package:path/path.dart' show dirname;
+import 'package:zuraffa_minio/minio.dart';
 import 'package:zuraffa_minio/src/io_helpers.dart';
 import 'package:zuraffa_minio/src/minio.dart';
-import 'package:zuraffa_minio/src/minio_errors.dart';
 import 'package:zuraffa_minio/src/minio_helpers.dart';
+import 'package:zuraffa_minio/src/minio_result.dart';
 
 /// Creates an [http.Client] for a server that uses TLS.
 ///
@@ -20,15 +21,15 @@ import 'package:zuraffa_minio/src/minio_helpers.dart';
 /// against a man in the middle. Use it only against a server you trust, and
 /// prefer a certificate that is valid.
 ///
-/// The client is meant to be handed to the [Minio] constructor:
+/// The client is meant to be handed to a [Minio] factory:
 ///
 /// ```dart
-/// final minio = Minio(
+/// final minio = Minio.create(
 ///   endPoint: 'minio.example.com',
 ///   accessKey: '...',
 ///   secretKey: '...',
 ///   httpClient: createTlsHttpClient(allowInvalidCertificates: true),
-/// );
+/// ).getOrElse(() => throw StateError('invalid endpoint'));
 /// ```
 http.Client createTlsHttpClient({
   SecurityContext? securityContext,
@@ -44,7 +45,11 @@ http.Client createTlsHttpClient({
   return IOClient(inner);
 }
 
-extension MinioX on Minio {
+/// The upstream-shaped file helpers.
+///
+/// [MinioUpstream] is the internal implementation; the public entry point is
+/// [MinioX] on the typed [Minio].
+extension MinioUpstreamX on MinioUpstream {
   // Uploads the object using contents from a file
   Future<String> fPutObject(
     String bucket,
@@ -119,5 +124,50 @@ extension MinioX on Minio {
     }
 
     return rename();
+  }
+}
+
+/// The typed file helpers: the public, cancellable face of [MinioUpstreamX].
+extension MinioX on Minio {
+  // Uploads the object using contents from a file
+  Future<Result<String, AppFailure>> fPutObject(
+    String bucket,
+    String object,
+    String filePath, {
+    Map<String, String>? metadata,
+    void Function(int)? onProgress,
+    ZfaContext? context,
+  }) async {
+    try {
+      context?.throwIfCancelled();
+      final etag = await upstreamClient.fPutObject(
+        bucket,
+        object,
+        filePath,
+        metadata: metadata,
+        onProgress: onProgress,
+      );
+      context?.throwIfCancelled();
+      return Result.ok(etag);
+    } catch (error) {
+      return Result.err(minioFailure(error));
+    }
+  }
+
+  /// Downloads and saves the object as a file in the local filesystem.
+  Future<Result<void, AppFailure>> fGetObject(
+    String bucket,
+    String object,
+    String filePath, {
+    ZfaContext? context,
+  }) async {
+    try {
+      context?.throwIfCancelled();
+      await upstreamClient.fGetObject(bucket, object, filePath);
+      context?.throwIfCancelled();
+      return Result.ok(null);
+    } catch (error) {
+      return Result.err(minioFailure(error));
+    }
   }
 }

@@ -4,7 +4,7 @@ import 'dart:typed_data';
 
 import 'package:convert/convert.dart';
 import 'package:crypto/crypto.dart';
-import 'package:zuraffa_minio/minio.dart';
+import 'package:zuraffa_minio/src/minio.dart';
 import 'package:zuraffa_minio/models.dart';
 import 'package:zuraffa_minio/src/minio_client.dart';
 import 'package:zuraffa_minio/src/minio_helpers.dart';
@@ -22,7 +22,7 @@ class MinioUploader implements StreamConsumer<Uint8List> {
     this.maxParallelUploads = 1,
   });
 
-  final Minio minio;
+  final MinioUpstream minio;
   final MinioClient client;
   final String bucket;
   final String object;

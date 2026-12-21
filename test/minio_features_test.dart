@@ -9,6 +9,8 @@ import 'package:zuraffa_minio/models.dart';
 
 import 'helpers.dart';
 
+import 'package:zuraffa_minio/src/minio.dart';
+
 Future<void> main() async {
   await detectMinioServer();
   group(
@@ -103,7 +105,7 @@ Future<void> main() async {
   group('issue #94 — the credentials come from a provider', () {
     pkg_test.test('the provider is consulted and the getters follow', () async {
       var calls = 0;
-      final minio = Minio(
+      final minio = MinioUpstream(
         endPoint: MinioTestServer.endpoint,
         port: MinioTestServer.port,
         useSSL: MinioTestServer.useSSL,
@@ -134,7 +136,7 @@ Future<void> main() async {
       'the credentials are cached until they are too old',
       () async {
         var calls = 0;
-        final minio = Minio(
+        final minio = MinioUpstream(
           endPoint: MinioTestServer.endpoint,
           port: MinioTestServer.port,
           useSSL: MinioTestServer.useSSL,
@@ -160,7 +162,7 @@ Future<void> main() async {
 
     test('the requests of a client with a provider are signed', () async {
       var calls = 0;
-      final minio = Minio.withCredentialsProvider(
+      final minio = MinioUpstream.withCredentialsProvider(
         endPoint: MinioTestServer.endpoint,
         port: MinioTestServer.port,
         useSSL: MinioTestServer.useSSL,
@@ -185,7 +187,7 @@ Future<void> main() async {
     pkg_test.test(
       'a presigned url is signed with the resolved credentials',
       () async {
-        final minio = Minio.withCredentialsProvider(
+        final minio = MinioUpstream.withCredentialsProvider(
           endPoint: MinioTestServer.endpoint,
           port: MinioTestServer.port,
           useSSL: MinioTestServer.useSSL,
@@ -220,7 +222,7 @@ Future<void> main() async {
     // The request is stopped before it is sent, so no socket is opened.
     pkg_test.test('a cancelled token stops the requests', () async {
       final token = MinioCancellationToken();
-      final minio = Minio(
+      final minio = MinioUpstream(
         endPoint: MinioTestServer.endpoint,
         port: MinioTestServer.port,
         useSSL: MinioTestServer.useSSL,
