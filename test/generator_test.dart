@@ -25,8 +25,15 @@ FieldSpec _field(
 
 /// The stubs of the models a sample refers to.
 const String _stubs = '''
+abstract class \$S3KeyFilter {}
+
 class S3KeyFilter {
-  S3KeyFilter.fromXml(XmlElement? xml);
+  S3KeyFilter.fromTrusted();
+}
+
+extension S3KeyFilterXml on S3KeyFilter {
+  static S3KeyFilter fromXml(XmlElement? xml) => S3KeyFilter.fromTrusted();
+
   XmlNode toXml() {
     final builder = XmlBuilder();
     builder.element('S3KeyFilter');
@@ -34,13 +41,44 @@ class S3KeyFilter {
   }
 }
 
+abstract class \$ObjectIdentifier {}
+
 class ObjectIdentifier {
-  ObjectIdentifier.fromXml(XmlElement? xml);
+  ObjectIdentifier.fromTrusted();
+}
+
+extension ObjectIdentifierXml on ObjectIdentifier {
+  static ObjectIdentifier fromXml(XmlElement? xml) =>
+      ObjectIdentifier.fromTrusted();
+
   XmlNode toXml() {
     final builder = XmlBuilder();
     builder.element('ObjectIdentifier');
     return builder.buildDocument();
   }
+}
+''';
+
+/// The concrete half of the sample, the class Zorphy would generate.
+const String _sample = '''
+class Sample {
+  Sample.fromTrusted({
+    this.name,
+    this.count,
+    this.enabled,
+    this.created,
+    this.filter,
+    this.objects,
+    this.allowedHeaders,
+  });
+
+  final String? name;
+  final int? count;
+  final bool? enabled;
+  final DateTime? created;
+  final S3KeyFilter? filter;
+  final List<ObjectIdentifier>? objects;
+  final List<String>? allowedHeaders;
 }
 ''';
 
@@ -52,6 +90,12 @@ void main() {
     expect(type.isObject, isTrue);
     // The XML element keeps the wire name.
     expect(dartModelName('SSES3'), 'S3ManagedEncryption');
+  });
+
+  test('the Object model is named after its role, not its wire name', () {
+    // `Object` would shadow `dart:core`'s `Object` in the generated code.
+    expect(dartModelName('Object'), 'S3Object');
+    expect(dartModelName('ObjectIdentifier'), 'ObjectIdentifier');
   });
 
   test('the generator writes code that compiles', () {
@@ -69,11 +113,13 @@ void main() {
     directory.createSync(recursive: true);
     final file = File('${directory.path}/sample.dart');
     file.writeAsStringSync('''
-$header
+$imports
+$helpers
 $_stubs
 $code
+$_sample
 void main() {
-  final sample = Sample.fromXml(null);
+  final sample = SampleXml.fromXml(null);
   print(sample.toXml());
 }
 ''');
@@ -103,7 +149,12 @@ void main() {
     ]);
 
     // The document does not have to hold every element of a model.
-    expect(code, contains('Sample.fromXml(XmlElement? xml)'));
+    expect(code, contains('static Sample fromXml(XmlElement? xml)'));
+    expect(code, contains('String? get name;'));
+    expect(code, contains('int? get count;'));
+    expect(code, contains('DateTime? get created;'));
+
+    // The codec reads into nullable locals, so a missing element is null.
     expect(code, contains('String? name;'));
     expect(code, contains('int? count;'));
     expect(code, contains('DateTime? created;'));
@@ -134,6 +185,7 @@ void main() {
         .readAsStringSync();
 
     expect(committed, startsWith(header));
+    expect(committed, contains(helpers));
   });
 
   group('the generator writes the notification configuration', () {

@@ -431,7 +431,7 @@ class MinioUpstream {
     final node = xml.XmlDocument.parse(resp.body);
     final errorNode = node.findAllElements('Error');
     if (errorNode.isNotEmpty) {
-      final error = Error.fromXml(errorNode.first);
+      final error = ErrorXml.fromXml(errorNode.first);
       throw MinioS3Error(error.message, error, resp);
     }
 
@@ -480,9 +480,8 @@ class MinioUpstream {
     validate(resp);
 
     final node = xml.XmlDocument.parse(resp.body);
-    final result = CopyObjectResult.fromXml(node.rootElement);
-    result.eTag = trimDoubleQuote(result.eTag!);
-    return result;
+    final result = CopyObjectResultXml.fromXml(node.rootElement);
+    return result.copyWith(eTag: trimDoubleQuote(result.eTag!));
   }
 
   /// Find uploadId of an incomplete upload.
@@ -532,7 +531,7 @@ class MinioUpstream {
     validate(resp, expect: 200);
 
     final node = xml.XmlDocument.parse(resp.body);
-    return NotificationConfiguration.fromXml(node.rootElement);
+    return NotificationConfigurationXml.fromXml(node.rootElement);
   }
 
   /// Get the bucket policy associated with the specified bucket. If `objectPrefix`
@@ -882,11 +881,11 @@ class MinioUpstream {
     // casting those to XmlElement threw (upstream issue #49).
     return bucketsNode.children
         .whereType<XmlElement>()
-        .map(Bucket.fromXml)
+        .map(BucketXml.fromXml)
         .toList();
   }
 
-  /// Returns all [Object]s in a bucket.
+  /// Returns all [S3Object]s in a bucket.
   /// To list objects in a bucket with prefix, set [prefix] to the desired prefix.
   Stream<ListObjectsResult> listObjects(
     String bucket, {
@@ -917,7 +916,7 @@ class MinioUpstream {
     } while (isTruncated);
   }
 
-  /// Returns all [Object]s in a bucket. This is a shortcut for [listObjects].
+  /// Returns all [S3Object]s in a bucket. This is a shortcut for [listObjects].
   /// Use [listObjects] to list buckets with a large number of objects.
   Future<ListObjectsResult> listAllObjects(
     String bucket, {
@@ -925,7 +924,7 @@ class MinioUpstream {
     bool recursive = false,
   }) async {
     final chunks = listObjects(bucket, prefix: prefix, recursive: recursive);
-    final objects = <Object>[];
+    final objects = <S3Object>[];
     final prefixes = <String>[];
     await for (final chunk in chunks) {
       objects.addAll(chunk.objects);
@@ -969,10 +968,12 @@ class MinioUpstream {
     final node = xml.XmlDocument.parse(resp.body);
     final isTruncated = getNodeProp(node.rootElement, 'IsTruncated')!.innerText;
     final nextMarker = getNodeProp(node.rootElement, 'NextMarker')?.innerText;
-    final objs = node.findAllElements('Contents').map((c) => Object.fromXml(c));
+    final objs = node
+        .findAllElements('Contents')
+        .map((c) => S3ObjectXml.fromXml(c));
     final prefixes = node
         .findAllElements('CommonPrefixes')
-        .map((c) => CommonPrefix.fromXml(c));
+        .map((c) => CommonPrefixXml.fromXml(c));
 
     return ListObjectsOutput()
       ..contents = objs.toList()
@@ -981,7 +982,7 @@ class MinioUpstream {
       ..nextMarker = nextMarker;
   }
 
-  /// Returns all [Object]s in a bucket.
+  /// Returns all [S3Object]s in a bucket.
   /// To list objects in a bucket with prefix, set [prefix] to the desired prefix.
   /// This uses ListObjectsV2 in the S3 API. For backward compatibility, use
   /// [listObjects] instead.
@@ -1016,7 +1017,7 @@ class MinioUpstream {
     } while (isTruncated!);
   }
 
-  /// Returns all [Object]s in a bucket. This is a shortcut for [listObjectsV2].
+  /// Returns all [S3Object]s in a bucket. This is a shortcut for [listObjectsV2].
   /// Use [listObjects] to list buckets with a large number of objects.
   /// This uses ListObjectsV2 in the S3 API. For backward compatibility, use
   /// [listAllObjects] instead.
@@ -1026,7 +1027,7 @@ class MinioUpstream {
     bool recursive = false,
   }) async {
     final chunks = listObjects(bucket, prefix: prefix, recursive: recursive);
-    final objects = <Object>[];
+    final objects = <S3Object>[];
     final prefixes = <String>[];
     await for (final chunk in chunks) {
       objects.addAll(chunk.objects);
@@ -1079,10 +1080,12 @@ class MinioUpstream {
       node.rootElement,
       'NextContinuationToken',
     )?.innerText;
-    final objs = node.findAllElements('Contents').map((c) => Object.fromXml(c));
+    final objs = node
+        .findAllElements('Contents')
+        .map((c) => S3ObjectXml.fromXml(c));
     final prefixes = node
         .findAllElements('CommonPrefixes')
-        .map((c) => CommonPrefix.fromXml(c));
+        .map((c) => CommonPrefixXml.fromXml(c));
 
     return ListObjectsV2Output()
       ..contents = objs.toList()
@@ -1144,7 +1147,9 @@ class MinioUpstream {
     region ??= this.region ?? 'us-east-1';
     final payload = region == 'us-east-1'
         ? ''
-        : CreateBucketConfiguration(region).toXml().toString();
+        : CreateBucketConfiguration.fromTrusted(locationConstraint: region)
+              .toXml()
+              .toString();
 
     final resp = await _client.request(
       method: 'PUT',
@@ -1485,7 +1490,11 @@ class MinioUpstream {
   Future<void> removeAllBucketNotification(String bucket) async {
     await setBucketNotification(
       bucket,
-      NotificationConfiguration(null, null, null),
+      NotificationConfiguration.fromTrusted(
+        lambdaFunctionConfigurations: null,
+        queueConfigurations: null,
+        topicConfigurations: null,
+      ),
     );
   }
 
@@ -1538,9 +1547,13 @@ class MinioUpstream {
     final bunches = groupList(objects, 1000);
 
     for (var bunch in bunches) {
-      final payload = Delete(
-        bunch.map((key) => ObjectIdentifier(key, null)).toList(),
-        true,
+      final payload = Delete.fromTrusted(
+        objects: bunch
+            .map(
+              (key) => ObjectIdentifier.fromTrusted(key: key, versionId: null),
+            )
+            .toList(),
+        quiet: true,
       ).toXml().toString();
 
       final headers = {'Content-MD5': md5Base64(payload)};
@@ -1643,7 +1656,7 @@ class MinioUpstream {
 
     validate(resp, expect: 200);
 
-    return AccessControlPolicy.fromXml(
+    return AccessControlPolicyXml.fromXml(
       xml.XmlDocument.parse(resp.body)
           .findElements('AccessControlPolicy')
           .first,

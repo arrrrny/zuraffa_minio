@@ -7,7 +7,7 @@ class ListObjectsResult {
   ListObjectsResult({required this.objects, required this.prefixes});
 
   /// Metadata about each object returned.
-  final List<Object> objects;
+  final List<S3Object> objects;
 
   /// Like directorys in a file system, prefixes are delimited by slashes.
   final List<String> prefixes;
@@ -21,14 +21,14 @@ class ListObjectsResult {
 class ListObjectsOutput {
   bool? isTruncated;
   String? nextMarker;
-  List<Object>? contents;
+  List<S3Object>? contents;
   late List<CommonPrefix> commonPrefixes;
 }
 
 class ListObjectsV2Output {
   bool? isTruncated;
   String? nextContinuationToken;
-  List<Object>? contents;
+  List<S3Object>? contents;
   late List<CommonPrefix> commonPrefixes;
 }
 
@@ -59,7 +59,7 @@ class ListMultipartUploadsOutput {
     nextUploadIdMarker = getProp(xml, 'NextUploadIdMarker')?.innerText;
     uploads = xml
         .findElements('Upload')
-        .map((e) => MultipartUpload.fromXml(e))
+        .map((e) => MultipartUploadXml.fromXml(e))
         .toList();
   }
 
@@ -79,7 +79,7 @@ class ListPartsOutput {
     nextPartNumberMarker =
         int.tryParse(getProp(xml, 'NextPartNumberMarker')?.innerText ?? '') ??
         0;
-    parts = xml.findElements('Part').map((e) => Part.fromXml(e)).toList();
+    parts = xml.findElements('Part').map((e) => PartXml.fromXml(e)).toList();
   }
 
   late bool isTruncated;

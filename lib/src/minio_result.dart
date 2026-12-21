@@ -37,7 +37,7 @@ import 'package:zuraffa_minio/src/minio.dart';
 import 'package:zuraffa_minio/src/minio_errors.dart';
 import 'package:zuraffa_minio/src/minio_poller.dart';
 import 'package:zuraffa_minio/src/minio_stream.dart';
-import 'package:zuraffa_minio/models.dart' hide Object;
+import 'package:zuraffa_minio/models.dart' hide S3Object;
 
 /// The typed kernel failure for a MinIO / S3 error.
 ///
