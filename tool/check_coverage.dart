@@ -12,6 +12,19 @@ library;
 
 import 'dart:io';
 
+/// Generated sources are not hand-written, so they are not a measure of test
+/// coverage: counting them makes the floor track codegen volume instead.
+/// The Zorphy model output alone is ~18k lines at ~2% coverage, which dragged
+/// the report far below the floor (#31/#32) while the hand-written code sits
+/// above it.
+bool _isGenerated(String path) {
+  final name = path.split('/').last;
+  return name.endsWith('_generated.dart') ||
+      name.endsWith('.zorphy.dart') ||
+      name.endsWith('.g.dart') ||
+      name.endsWith('.freezed.dart');
+}
+
 void main(List<String> args) {
   final report = File(args.isEmpty ? 'coverage/lcov.info' : args.first);
   final floorFile = File('coverage-floor.txt');
@@ -26,9 +39,27 @@ void main(List<String> args) {
 
   var hit = 0;
   var found = 0;
+  var excluded = 0;
+  var excludedLines = 0;
+  var generated = false;
   for (final line in report.readAsLinesSync()) {
+    if (line.startsWith('SF:')) {
+      generated = _isGenerated(line.substring(3));
+      if (generated) excluded++;
+      continue;
+    }
+    if (generated) {
+      if (line.startsWith('LF:')) excludedLines += int.parse(line.substring(3));
+      continue;
+    }
     if (line.startsWith('LF:')) found += int.parse(line.substring(3));
     if (line.startsWith('LH:')) hit += int.parse(line.substring(3));
+  }
+  if (excluded > 0) {
+    stdout.writeln(
+      'excluded $excluded generated file(s) ($excludedLines lines) '
+      'from the floor measurement',
+    );
   }
 
   final floor = double.parse(floorFile.readAsStringSync().trim());
