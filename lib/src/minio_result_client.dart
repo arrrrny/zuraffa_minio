@@ -3,9 +3,9 @@
 /// [Minio] wraps the upstream-shaped [MinioUpstream] client and exposes
 /// every operation as the kernel's [Result] with the ambient [ZfaContext], so
 /// a caller can cancel or time-box a call and receives an [AppFailure]
-/// instead of a thrown [MinioError]. The throwing upstream API stays
-/// available through `package:zuraffa_minio/minio.dart` for drop-in
-/// compatibility with the `minio` package.
+/// instead of a thrown [MinioError]. The upstream-shaped API is internal to
+/// this package: the default library exports only this typed client and the
+/// credentials types.
 library;
 
 import 'dart:typed_data';

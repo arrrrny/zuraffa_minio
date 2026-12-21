@@ -1,7 +1,7 @@
 /// The MinIO-backed [ArtifactStore] adapter (v8, MIN-V8-000).
 ///
 /// [MinioArtifactStore] implements the typed artifact-store port on top of a
-/// [MinioArtifactBackend] — a thin seam over the `MinioUpstream` client's object
+/// [MinioArtifactBackend] — a thin seam over the typed `Minio` client's object
 /// operations. The seam is what the contract tests fake, so hashing, typed
 /// retries, cancellation and idempotent identity are verified without a
 /// server; [MinioBackend] is a stateless wrapper that signs and sends the
@@ -9,7 +9,7 @@
 ///
 /// Credentials stay in the existing secure configuration boundary: the store
 /// never sees an access or secret key — it holds a backend the caller already
-/// configured around a `MinioUpstream` client.
+/// configured around a `Minio` client.
 ///
 /// [put] collects the source stream once — hashing and buffering as it goes —
 /// so a retry can replay every byte from a fresh stream; [get] streams the
@@ -32,9 +32,9 @@ import 'package:zuraffa_minio/src/artifacts/artifact_store.dart';
 
 /// The object-storage operations a [MinioArtifactStore] needs.
 ///
-/// It is the seam the store drives; a real implementation wraps a `MinioUpstream`
+/// It is the seam the store drives; a real implementation wraps a `Minio`
 /// client ([MinioBackend]) and a test passes a deterministic fake. Every
-/// method maps one-to-one onto a `MinioUpstream` call so the production backend is a
+/// method maps one-to-one onto a `Minio` call so the production backend is a
 /// stateless adapter.
 abstract class MinioArtifactBackend {
   /// Uploads [data] to [bucket]/[object], returning the ETag.
@@ -253,12 +253,13 @@ class MinioArtifactStore extends ArtifactStore {
   }) {
     return _guard(context, () async {
       _throwIfCancelled(key, context);
-      // A missing key is not an error here: the real `MinioUpstream.statObject` throws
-      // a 404 `MinioS3Error` (not `ArtifactNotFoundException`), so detect both
-      // inside the retried op and return `null` — otherwise `exists()` would
-      // throw against a real backend instead of answering `false`. Returning
-      // null short-circuits the retry loop; a transient error still rethrows
-      // and retries, a fatal one still normalizes and propagates.
+      // A missing key is not an error here: the typed backend answers it as a
+      // 404 `AppFailure` (`NotFoundFailure`, code `s3.404`), and the upstream
+      // `MinioS3Error` keeps the same shape, so detect every form inside the
+      // retried op and return `null` — otherwise `exists()` would throw
+      // against a real backend instead of answering `false`. Returning null
+      // short-circuits the retry loop; a transient error still rethrows and
+      // retries, a fatal one still normalizes and propagates.
       final stat = await _withRetries<StatObjectResult?>(
         key,
         context,
@@ -290,9 +291,13 @@ class MinioArtifactStore extends ArtifactStore {
   }
 
   /// Whether [error] means "no such key": an explicit
-  /// [ArtifactNotFoundException], or a 404 `MinioS3Error` from the real client.
+  /// [ArtifactNotFoundException], a 404 `MinioS3Error` from the upstream
+  /// client, or the typed 404 [AppFailure] the result boundary produces.
   bool _isNotFound(Object error) {
     if (error is ArtifactNotFoundException) return true;
+    if (error is AppFailure) {
+      return error is NotFoundFailure || error.code == 's3.404';
+    }
     if (error is MinioS3Error) return error.response?.statusCode == 404;
     return false;
   }
