@@ -130,7 +130,7 @@ void main() async {
   final urls = await getAllModelUrls();
   final models = await Future.wait(urls.map(getModel));
 
-  final result = '$header\n${models.join('\n')}';
+  final result = '$header$helpers\n${models.join('\n')}';
 
   await File('lib/src/minio_models_generated.dart')
       .writeAsString('${result.trimRight()}\n');

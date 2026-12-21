@@ -185,6 +185,7 @@ void main() {
         .readAsStringSync();
 
     expect(committed, startsWith(header));
+    expect(committed, contains(helpers));
   });
 
   group('the generator writes the notification configuration', () {
