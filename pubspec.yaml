@@ -1,6 +1,6 @@
 name: zuraffa_minio
 description: A maintained fork of the minio package - a pure Dart client for MinIO and Amazon S3 compatible object storage.
-version: 8.0.0-dev.59
+version: 8.0.0-dev.60
 repository: https://github.com/arrrrny/zuraffa_minio
 issue_tracker: https://github.com/arrrrny/zuraffa_minio/issues
 homepage: https://github.com/arrrrny/zuraffa_minio
@@ -22,7 +22,7 @@ dependencies:
   # The v8 kernel: Result/AppFailure and ZfaContext are the typed boundary
   # this package owes its consumers (MIN-V8-000).
   zuraffa_core: ^8.0.0-dev.52
-  zorphy_annotation: ^3.9.6
+  zorphy_annotation: ^3.11.0
   # xml 7 is the reason this fork exists as a drop-in replacement: the
   # abandoned upstream pinned xml 6.4.2, which is past its support window.
   # The 7.x line is what this fork is tested against and remains the floor
@@ -42,11 +42,11 @@ dev_dependencies:
   lints: ^6.1.0
   mutation_test: ^1.8.1
   test: ^1.33.0
-  zorphy: ^3.9.6
-  zuraffa_mutation_gate: ^0.18.2
+  zorphy: ^3.11.0
+  zuraffa_mutation_gate: ^0.18.5
 
 # Fleet dev policy: xml pinned to the latest release; sibling fleet
 # checkouts resolve not-yet-published constraints locally.
 # dependency_overrides are stripped on publish.
 dependency_overrides:
-  xml: 7.1.0
+  xml: 7.2.0
