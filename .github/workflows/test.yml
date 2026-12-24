@@ -18,7 +18,7 @@ jobs:
       # is mutable, and a moved tag would run different code with this
       # repository's token.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1
+      - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1
 
       # MinIO's open source server is archived: the docker images are gone and
       # `dl.min.io` answers 410. The last release that ships a binary is used
@@ -98,7 +98,7 @@ jobs:
           # --branch audits commits against the base ref, which a shallow
           # checkout does not have.
           fetch-depth: 0
-      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1
+      - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1
 
       - run: dart pub get
       - name: Activate the v8 proof toolchain

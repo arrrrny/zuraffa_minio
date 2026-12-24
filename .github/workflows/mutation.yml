@@ -19,7 +19,7 @@ permissions:
 jobs:
   mutation:
     # zuraffa_mutation_gate v0.12.0
-    uses: arrrrny/zuraffa_mutation_gate/.github/workflows/reusable-mutation.yml@7ee8a21633d8bd3e3d60712544f66ba1a48d5f5c
+    uses: arrrrny/zuraffa_mutation_gate/.github/workflows/reusable-mutation.yml@90863b7d8fb962729faae57f4c1f19991393a35e
     with:
       mode: diff
       auto-scope: false
