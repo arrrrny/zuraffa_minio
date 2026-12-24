@@ -22,7 +22,7 @@ dependencies:
   # The v8 kernel: Result/AppFailure and ZfaContext are the typed boundary
   # this package owes its consumers (MIN-V8-000).
   zuraffa_core: ^8.0.0-dev.52
-  zorphy_annotation: ^3.11.2
+  zorphy_annotation: ^3.11.3
   # xml 7 is the reason this fork exists as a drop-in replacement: the
   # abandoned upstream pinned xml 6.4.2, which is past its support window.
   # The 7.x line is what this fork is tested against and remains the floor
@@ -41,9 +41,9 @@ dev_dependencies:
   build_runner: ^2.17.2
   html: ^0.15.4
   lints: ^6.1.0
-  zuraffa_mutation_test: ^2.0.5
+  zuraffa_mutation_test: ^2.0.6
   test: ^1.33.0
-  zorphy: ^3.11.2
+  zorphy: ^3.11.3
   zuraffa_mutation_gate: ^0.18.7
 
 # Fleet dev policy: xml pinned to the latest release; sibling fleet
