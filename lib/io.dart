@@ -149,7 +149,7 @@ extension MinioX on Minio {
       );
       context?.throwIfCancelled();
       return Result.ok(etag);
-    } catch (error) {
+    } on Object catch (error) {
       return Result.err(minioFailure(error));
     }
   }
@@ -166,7 +166,7 @@ extension MinioX on Minio {
       await upstreamClient.fGetObject(bucket, object, filePath);
       context?.throwIfCancelled();
       return Result.ok(null);
-    } catch (error) {
+    } on Object catch (error) {
       return Result.err(minioFailure(error));
     }
   }

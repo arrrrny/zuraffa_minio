@@ -82,7 +82,7 @@ class Minio {
           ),
         ),
       );
-    } catch (error) {
+    } on Object catch (error) {
       return Result.err(minioFailure(error));
     }
   }
@@ -120,7 +120,7 @@ class Minio {
           ),
         ),
       );
-    } catch (error) {
+    } on Object catch (error) {
       return Result.err(minioFailure(error));
     }
   }

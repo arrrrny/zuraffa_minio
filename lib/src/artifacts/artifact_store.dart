@@ -310,7 +310,7 @@ abstract class ArtifactStore {
     } on ArtifactFailureException catch (error) {
       if (error.failure is NotFoundFailure) return Result.ok(null);
       return Result.err(error.failure);
-    } catch (error) {
+    } on Object catch (error) {
       return Result.err(artifactFailure(error));
     }
     return Result.ok(builder.takeBytes());
