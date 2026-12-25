@@ -232,7 +232,7 @@ class MinioArtifactStore extends ArtifactStore {
       }
     } on ZfaContextAbortedException {
       rethrow;
-    } catch (error) {
+    } on Object catch (error) {
       throw ArtifactFailureException(artifactFailure(error));
     }
   }
@@ -266,7 +266,7 @@ class MinioArtifactStore extends ArtifactStore {
         () async {
           try {
             return await _backend.statObject(bucket, key);
-          } catch (error) {
+          } on Object catch (error) {
             if (_isNotFound(error)) return null;
             rethrow;
           }
@@ -351,7 +351,7 @@ class MinioArtifactStore extends ArtifactStore {
       return Result.ok(await op());
     } on ZfaContextAbortedException catch (aborted) {
       return Result.err(aborted.failure);
-    } catch (error) {
+    } on Object catch (error) {
       return Result.err(artifactFailure(error));
     }
   }
@@ -367,7 +367,7 @@ class MinioArtifactStore extends ArtifactStore {
       _throwIfCancelled(key, context);
       try {
         return await op();
-      } catch (error) {
+      } on Object catch (error) {
         if (error is ZfaContextAbortedException) rethrow;
         final decision = classifier(error);
         if (decision != ArtifactRetryClass.transient ||
@@ -396,7 +396,7 @@ class MinioArtifactStore extends ArtifactStore {
           yield chunk;
         }
         return;
-      } catch (error) {
+      } on Object catch (error) {
         if (error is ZfaContextAbortedException) rethrow;
         final decision = classifier(error);
         if (decision != ArtifactRetryClass.transient ||

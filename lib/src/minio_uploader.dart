@@ -170,7 +170,7 @@ class MinioUploader implements StreamConsumer<Uint8List> {
       final future = () async {
         try {
           await _uploadPart(chunk, partNumber, queries);
-        } catch (error) {
+        } on Object catch (error) {
           failure ??= error;
         }
       }();
@@ -257,11 +257,12 @@ class MinioUploader implements StreamConsumer<Uint8List> {
   }
 
   Future<void> _initMultipartUpload() async {
-    // FIXME: this code still causes Signature Error
-    // FIXME: https://github.com/xtyxtyx/minio-dart/issues/7
-    // TODO(arrrrny): uncomment when the upstream server bug is fixed
-    // uploadId = await minio.findUploadId(bucket, object);
-
+    // The active path starts a fresh multipart upload with
+    // `initiateNewMultipartUpload` and resumes it with `listParts`; it never
+    // probes for an existing upload id. The old `findUploadId` discovery call
+    // (`_uploadId = await minio.findUploadId(bucket, object)`) is intentionally
+    // not used: upstream minio-dart #7 reports a Signature Error on that call.
+    // Tracking decision: arrrrny/zuraffa_minio#40.
     if (_uploadId == null) {
       _uploadId = await minio.initiateNewMultipartUpload(
         bucket,

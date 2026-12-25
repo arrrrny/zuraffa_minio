@@ -99,7 +99,7 @@ extension MinioResultBoundary on MinioUpstream {
       return Result.ok(value);
     } on ZfaContextAbortedException catch (aborted) {
       return Result.err(aborted.failure);
-    } catch (error) {
+    } on Object catch (error) {
       return Result.err(minioFailure(error));
     }
   }
@@ -115,7 +115,7 @@ extension MinioResultBoundary on MinioUpstream {
       return const Ok<void, AppFailure>(null);
     } on ZfaContextAbortedException catch (aborted) {
       return Result.err(aborted.failure);
-    } catch (error) {
+    } on Object catch (error) {
       return Result.err(minioFailure(error));
     }
   }
@@ -134,7 +134,7 @@ extension MinioResultBoundary on MinioUpstream {
       }
     } on ZfaContextAbortedException catch (aborted) {
       yield Result.err(aborted.failure);
-    } catch (error) {
+    } on Object catch (error) {
       yield Result.err(minioFailure(error));
     }
   }

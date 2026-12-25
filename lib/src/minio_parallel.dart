@@ -194,14 +194,14 @@ Future<MinioByteStream> fetchInParallel({
 
     try {
       await Future.wait(futures);
-    } catch (error, stack) {
+    } on Object catch (error, stackTrace) {
       failed = true;
       failure = error;
       // The error goes to the consumer. A download that lost a range must not
       // look like a complete one: the stream would end normally and the
       // caller would have no way of telling the difference. A cancelled
       // consumer has nobody left to report to.
-      if (!cancelled) controller.addError(error, stack);
+      if (!cancelled) controller.addError(error, stackTrace);
       // The ranges that are still waiting for their turn will never run.
       window.signal();
     }
