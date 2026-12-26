@@ -6,13 +6,27 @@ import 'package:test/test.dart';
 /// cancelled or time-boxed: they have no typed counterpart on purpose.
 const Set<String> _notOperations = {'close', 'cacheRegion', 'throwIfCancelled'};
 
+/// The whole client library: `lib/src/minio.dart` plus its part files.
+///
+/// The issue splits the former single-file client into cohesive `part` files
+/// under `lib/src/minio/`, so the operations live across that directory. The
+/// scan reads all of them so it still sees every operation wherever the split
+/// placed it — the assertions below are unchanged, only the scanned source
+/// set follows the file layout.
+String _clientLibrarySource() {
+  final buffer = StringBuffer(File('lib/src/minio.dart').readAsStringSync());
+  for (final file in Directory('lib/src/minio').listSync().whereType<File>()) {
+    buffer.write(file.readAsStringSync());
+  }
+  return buffer.toString();
+}
+
 /// The public operation names of one library, read from its source.
 ///
 /// The suite has no mirror at hand, so the source is the authority: every
 /// member that returns a `Future`, a `Stream`, a `NotificationPoller` or
 /// `void` is an operation, minus the lifecycle members above.
-Set<String> operationsOf(String path) {
-  final source = File(path).readAsStringSync();
+Set<String> operationsOf(String source) {
   final pattern = RegExp(
     r'^  (?:Future|Stream)<[^\n]*>\s+(\w+)\(|^  NotificationPoller (\w+)\(|^  void (\w+)\(',
     multiLine: true,
@@ -31,8 +45,7 @@ Set<String> operationsOf(String path) {
 /// Keyed by operation name, so a counterpart's parameters can be compared with
 /// the operation's: a counterpart that silently drops one still passes a
 /// name-only parity check.
-Map<String, Set<String>> parametersOf(String path) {
-  final source = File(path).readAsStringSync();
+Map<String, Set<String>> parametersOf(String source) {
   final pattern = RegExp(
     r'^  (?:Future|Stream)<[^\n]*>\s+(\w+)\(|^  NotificationPoller (\w+)\(|^  void (\w+)\(',
     multiLine: true,
@@ -167,8 +180,7 @@ String? _parameterName(String parameter) {
 }
 
 /// Every member the typed boundary declares, read from its source.
-Set<String> typedMembersOf(String path) {
-  final source = File(path).readAsStringSync();
+Set<String> typedMembersOf(String source) {
   final pattern = RegExp(
     r'^  (?:Future|Stream)<[^\n]*>\s+(\w+)\(|^  NotificationPoller (\w+)\(',
     multiLine: true,
@@ -183,8 +195,10 @@ Set<String> typedMembersOf(String path) {
 
 void main() {
   group('the typed boundary is complete', () {
-    final operations = operationsOf('lib/src/minio.dart');
-    final typed = typedMembersOf('lib/src/minio_result.dart');
+    final operations = operationsOf(_clientLibrarySource());
+    final typed = typedMembersOf(
+      File('lib/src/minio_result.dart').readAsStringSync(),
+    );
 
     test('the source scan finds the client operations', () {
       // A sanity floor: a parsing change that silently stops matching would
@@ -204,8 +218,10 @@ void main() {
     });
 
     test('every typed counterpart keeps its operation parameters', () {
-      final parameters = parametersOf('lib/src/minio.dart');
-      final typed = parametersOf('lib/src/minio_result.dart');
+      final parameters = parametersOf(_clientLibrarySource());
+      final typed = parametersOf(
+        File('lib/src/minio_result.dart').readAsStringSync(),
+      );
 
       // The sanity floor: a scan that silently stops finding parameters would
       // otherwise make the comparison below vacuous.
@@ -239,8 +255,10 @@ void main() {
 
   group('the typed client is complete', () {
     test('it declares every typed client operation', () {
-      final operations = operationsOf('lib/src/minio.dart');
-      final facade = typedMembersOf('lib/src/minio_result_client.dart');
+      final operations = operationsOf(_clientLibrarySource());
+      final facade = typedMembersOf(
+        File('lib/src/minio_result_client.dart').readAsStringSync(),
+      );
       final missing =
           operations.where((name) => !facade.contains(name)).toList()..sort();
       expect(missing, isEmpty, reason: 'no typed client member for: $missing');
