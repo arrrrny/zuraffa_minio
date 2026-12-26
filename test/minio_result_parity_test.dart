@@ -197,7 +197,7 @@ void main() {
   group('the typed boundary is complete', () {
     final operations = operationsOf(_clientLibrarySource());
     final typed = typedMembersOf(
-      File('lib/src/minio_result.dart').readAsStringSync(),
+      File('lib/src/minio_result/boundary.dart').readAsStringSync(),
     );
 
     test('the source scan finds the client operations', () {
@@ -220,7 +220,7 @@ void main() {
     test('every typed counterpart keeps its operation parameters', () {
       final parameters = parametersOf(_clientLibrarySource());
       final typed = parametersOf(
-        File('lib/src/minio_result.dart').readAsStringSync(),
+        File('lib/src/minio_result/boundary.dart').readAsStringSync(),
       );
 
       // The sanity floor: a scan that silently stops finding parameters would

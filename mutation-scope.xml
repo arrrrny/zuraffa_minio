@@ -37,6 +37,8 @@
     <file>lib/src/minio_models.dart</file>
     <file>lib/src/minio_parallel.dart</file>
     <file>lib/src/minio_poller.dart</file>
+    <file>lib/src/minio_result/boundary.dart</file>
+    <file>lib/src/minio_result/guards.dart</file>
     <file>lib/src/minio_s3.dart</file>
     <file>lib/src/minio_sign.dart</file>
     <file>lib/src/minio_stream.dart</file>
