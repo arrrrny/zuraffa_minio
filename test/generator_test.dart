@@ -193,8 +193,10 @@ void main() {
     // the monolithic file, which would orphan the parts and break the build
     // on regeneration (PR #56 review). Byte equality pins the layout, so a
     // regeneration that writes the old single file fails here.
-    expect(File('lib/src/minio_models_generated.dart').readAsStringSync(),
-        buildRoot());
+    expect(
+      File('lib/src/minio_models_generated.dart').readAsStringSync(),
+      buildRoot(),
+    );
   });
 
   test('every split part exists, is headed, and holds exactly its models', () {
@@ -214,16 +216,23 @@ void main() {
 
       // The listed classes are present...
       for (final name in part.models) {
-        expect(content, contains('abstract class \$$name'),
-            reason: '${part.file} lost $name');
+        expect(
+          content,
+          contains('abstract class \$$name'),
+          reason: '${part.file} lost $name',
+        );
       }
       // ...and nothing extra: a stale or overwritten part would show here.
-      final classes = RegExp(r'^abstract class \$(\w+)', multiLine: true)
-          .allMatches(content)
-          .length;
-      expect(classes, part.models.length,
-          reason:
-              '${part.file} holds $classes classes, expected ${part.models.length}');
+      final classes = RegExp(
+        r'^abstract class \$(\w+)',
+        multiLine: true,
+      ).allMatches(content).length;
+      expect(
+        classes,
+        part.models.length,
+        reason:
+            '${part.file} holds $classes classes, expected ${part.models.length}',
+      );
     }
   });
 
