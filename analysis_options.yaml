@@ -1,8 +1,23 @@
 include: package:lints/recommended.yaml
 
 analyzer:
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  exclude:
+    - build/**
+    - "**/*.g.dart"
+    - "**/*.zorphy.dart"
+    - "**/*.zorphy2.dart"
+    - "**/*.g.theme.dart"
   errors:
     # lib/src/minio_models_generated.dart is generator output: it is never
     # edited by hand, so the unescaped angle brackets in its doc comments are
     # the generator's to fix, not this repo's.
     unintended_html_in_doc_comment: ignore
+
+linter:
+  rules:
+    # Issue #41: every `// ignore:` must carry a rationale comment.
+    document_ignores: true

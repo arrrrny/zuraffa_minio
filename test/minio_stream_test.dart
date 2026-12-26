@@ -27,7 +27,7 @@ Future<void> main() async {
       final minio = getMinioClient();
       final stream = await minio.getObject(bucketName, objectName);
       expect(stream.contentLength, equals(testData.length));
-      await stream.drain();
+      await stream.toList();
     });
   });
 }

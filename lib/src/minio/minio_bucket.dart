@@ -133,7 +133,7 @@ mixin _BucketOps on _MinioCoreBase {
 
     validate(resp, expect: 200);
 
-    return json.decode(resp.body);
+    return json.decode(resp.body) as Map<String, PlainObject?>?;
   }
 
   /// Set the bucket policy on the specified bucket.
