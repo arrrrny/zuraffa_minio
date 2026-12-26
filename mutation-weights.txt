@@ -18,6 +18,9 @@ lib/src/minio_helpers.dart 241
 lib/src/minio_models.dart 35
 lib/src/minio_parallel.dart 32
 lib/src/minio_poller.dart 59
+lib/src/minio_result_client/client.dart 1
+lib/src/minio_result_client/management_and_listing.dart 3
+lib/src/minio_result_client/object_operations.dart 0
 lib/src/minio_result/boundary.dart 27
 lib/src/minio_result/guards.dart 17
 lib/src/minio_s3.dart 139

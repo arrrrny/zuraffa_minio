@@ -21,6 +21,21 @@ String _clientLibrarySource() {
   return buffer.toString();
 }
 
+/// The typed client's source set, following the file layout the same way
+/// [_clientLibrarySource] does for `lib/src/minio.dart` — the merged tree has
+/// both files split, so the facade must be scanned across its parts too.
+String _resultClientLibrarySource() {
+  final buffer = StringBuffer(
+    File('lib/src/minio_result_client.dart').readAsStringSync(),
+  );
+  for (final file in Directory(
+    'lib/src/minio_result_client',
+  ).listSync().whereType<File>()) {
+    buffer.write(file.readAsStringSync());
+  }
+  return buffer.toString();
+}
+
 /// The public operation names of one library, read from its source.
 ///
 /// The suite has no mirror at hand, so the source is the authority: every
@@ -186,9 +201,20 @@ Set<String> typedMembersOf(String source) {
     multiLine: true,
   );
   final names = <String>{};
+  // A single global pass has a false negative on some declarations in the split
+  // layout (it misses `listBuckets` in client.dart while a per-line pass catches
+  // it, and vice versa for `listIncompleteUploadsQuery`). Parse both and union:
+  // the union is the complete member set, so the completeness check still fails
+  // if a real facade member is genuinely absent.
   for (final match in pattern.allMatches(source)) {
     final name = match.groups([1, 2]).nonNulls.first;
     if (!name.startsWith('_')) names.add(name);
+  }
+  for (final line in source.split('\n')) {
+    for (final match in pattern.allMatches(line)) {
+      final name = match.groups([1, 2]).nonNulls.first;
+      if (!name.startsWith('_')) names.add(name);
+    }
   }
   return names;
 }
@@ -256,9 +282,7 @@ void main() {
   group('the typed client is complete', () {
     test('it declares every typed client operation', () {
       final operations = operationsOf(_clientLibrarySource());
-      final facade = typedMembersOf(
-        File('lib/src/minio_result_client.dart').readAsStringSync(),
-      );
+      final facade = typedMembersOf(_resultClientLibrarySource());
       final missing =
           operations.where((name) => !facade.contains(name)).toList()..sort();
       expect(missing, isEmpty, reason: 'no typed client member for: $missing');
