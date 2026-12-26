@@ -1,21 +1,26 @@
 #!/usr/bin/env sh
-# zci_engine.sh - resolve a zuraffa_ci engine that satisfies the pin.
+# zci_engine.sh - check that the zuraffa_ci dev-dependency engine satisfies the
+# pin. The gate drives the repo's dev-dependency engine (`dart run
+# zuraffa_ci:local_ci`, which resolves zuraffa_ci from this package config — the
+# same engine CI's reusable-dart.yml runs), so the guard consults that engine
+# and never a global activation: the two cannot skew on engine version.
 #
-# Source it from an adapter instead of hand-rolling the check:
+# Source it from an adapter instead of hand-rolling the check, after `dart pub
+# get` (the `dart run` probes need the package config):
 #
+#   dart pub get
 #   . "$(dirname "$0")/zci_engine.sh"
-#   zci_engine_guard || exit 1
-#   exec dart pub global run zuraffa_ci:zci "$@"
+#   zci_engine_guard || exit 2
+#   exec dart run zuraffa_ci:local_ci "$@"
 #
 # The pin is ZURAFFA_CI_VERSION, a pub version constraint (default ^1.0.0).
-# `zci_engine_guard` activates the pin whenever the activated engine does not
-# satisfy it -- not only when nothing is installed -- and fails with the remedy
-# instead of running a stranger.
+# `zci_engine_guard` fails with the remedy when the dev-dependency engine does
+# not satisfy it, instead of running a stranger.
 #
 # Satisfaction is decided by the engine itself (`zci version --satisfies`), so
 # the contract and the engine can never disagree about semver. An engine older
 # than that command cannot answer; the guard then falls back to comparing the
-# activated version against the pin's lower bound, which is exactly the
+# resolved version against the pin's lower bound, which is exactly the
 # stale-engine failure this contract exists to catch. The fallback is a floor,
 # not a full constraint: a probe-less engine above the floor is kept.
 #
@@ -27,9 +32,10 @@ zci_engine_pin() {
   printf '%s' "${ZURAFFA_CI_VERSION:-^1.0.0}"
 }
 
-# The globally activated zuraffa_ci version, empty when none is.
+# The zuraffa_ci version the repo's dev dependency resolves to, empty when none.
 zci_engine_activated() {
-  dart pub global list 2>/dev/null | awk '$1 == "zuraffa_ci" { print $2; exit }'
+  dart run zuraffa_ci:zci version 2>/dev/null |
+    grep -oE '[0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.-]+)?' | head -1
 }
 
 # The lower bound of a constraint: ^1.2.3 / >=1.2.3 / ~>1.2.3 / 1.2.3 -> 1.2.3.
@@ -63,11 +69,11 @@ zci_engine_version_ge() {
   }'
 }
 
-# satisfies <pin>: 0 when the activated engine satisfies it, else 1.
+# satisfies <pin>: 0 when the dev-dependency engine satisfies it, else 1.
 zci_engine_satisfies() {
   _zci_pin="$1"
   _zci_code=0
-  dart pub global run zuraffa_ci:zci version --satisfies "$_zci_pin" \
+  dart run zuraffa_ci:zci version --satisfies "$_zci_pin" \
     >/dev/null 2>&1 || _zci_code=$?
   case "$_zci_code" in
     0) return 0 ;;
@@ -80,24 +86,18 @@ zci_engine_satisfies() {
   zci_engine_version_ge "$_zci_activated" "$_zci_floor"
 }
 
-# guard: ensure a satisfying engine, activating the pin when needed.
+# guard: ensure the dev-dependency engine satisfies the pin. The gate runs that
+# engine, so an unsatisfied dev dependency is a pubspec problem, not something
+# to paper over with a global activation.
 zci_engine_guard() {
   _zci_pin="$(zci_engine_pin)"
   if zci_engine_satisfies "$_zci_pin"; then
     return 0
   fi
   _zci_activated="$(zci_engine_activated)"
-  printf 'zci: activated engine %s does not satisfy %s; activating\n' \
+  printf 'zci: the zuraffa_ci dev dependency (%s) does not satisfy %s\n' \
     "${_zci_activated:-none}" "$_zci_pin" >&2
-  if ! dart pub global activate zuraffa_ci "$_zci_pin" >&2; then
-    printf 'zci: activation failed; run: dart pub global activate zuraffa_ci %s\n' \
-      "$_zci_pin" >&2
-    return 1
-  fi
-  if zci_engine_satisfies "$_zci_pin"; then
-    return 0
-  fi
-  printf 'zci: the activated engine still does not satisfy %s\n' "$_zci_pin" >&2
-  printf 'zci: run: dart pub global activate zuraffa_ci %s\n' "$_zci_pin" >&2
+  printf 'zci: fix dev_dependencies in pubspec.yaml to satisfy %s, then dart pub get\n' \
+    "$_zci_pin" >&2
   return 1
 }

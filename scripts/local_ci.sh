@@ -4,9 +4,10 @@
 # zuraffa_ci engine (zuraffa_ci:local_ci), which reproduces the repository's
 # pull_request workflows — including the reusable-dart caller in ci.yml.
 #
-# The engine pin and its guard live in scripts/zci_engine.sh: this adapter pins
-# ZURAFFA_CI_VERSION, guards that a satisfying engine is activated, and
-# delegates to zuraffa_ci:local_ci. The `# gate-timeout:` header is read by
+# The gate drives this repo's dev-dependency zuraffa_ci engine (the one CI's
+# reusable-dart.yml runs), pinned/guard-checked by scripts/zci_engine.sh against
+# ZURAFFA_CI_VERSION, and delegates to zuraffa_ci:local_ci. The
+# `# gate-timeout:` header is read by
 # gate-run.sh; the engine's per-step ceiling is raised below because this repo
 # carries a mutation gate whose slices run longer than the engine's 45m default.
 set -euo pipefail
@@ -15,8 +16,10 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PATH="${PUB_CACHE:-$HOME/.pub-cache}/bin:$PATH"
 export PATH
 
-# The engine pin: ^1.5.7 per issue #47. The installed zuraffa_ci (^1.5.8 in
-# dev_dependencies) satisfies it; the guard activates exactly that.
+# The gate drives the repo's dev-dependency engine (^1.5.8 in dev_dependencies),
+# the same engine CI's reusable-dart.yml runs, so local and CI cannot skew on
+# engine version. ZURAFFA_CI_VERSION is the floor that engine must satisfy
+# (^1.5.7 per issue #47).
 : "${ZURAFFA_CI_VERSION:=^1.5.7}"
 export ZURAFFA_CI_VERSION
 
@@ -39,7 +42,13 @@ if [ $# -eq 0 ] || [ "${1#-}" != "$1" ]; then
 fi
 
 cd "$ROOT_DIR"
+# Resolve the manifest first: the guard and the exec below both drive the
+# dev-dependency engine via `dart run`, which needs this package config.
+dart pub get
 . "$ROOT_DIR/scripts/zci_engine.sh"
 zci_engine_guard || exit 2
-exec dart pub global run zuraffa_ci:local_ci --repo "$ROOT_DIR" \
+# No --repo: the engine dispatches subcommands on arguments.first, and a
+# prepended --repo silently routes them to the default full gate; the cd above
+# already put the right root in place and the engine defaults repo to ".".
+exec dart run zuraffa_ci:local_ci \
     ${step_timeout_args[@]+"${step_timeout_args[@]}"} "$@"
