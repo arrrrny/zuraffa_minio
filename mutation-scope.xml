@@ -4,10 +4,10 @@
 
   Hand-written sources only. Not swept, by declaration:
 
-  * lib/src/minio_models_generated.dart — generator output
-    (util/generate_models.dart), covered by test/generator_test.dart. A
-    survivor there is a generator defect, not a missing test, and the file is
-    never edited by hand.
+  * lib/src/minio_models_generated.dart — the library root: it keeps only the
+    generator header/helpers and the part directives (the model classes live
+    in the part files below, which are swept). generator_test.dart checks the
+    header; a survivor in the root is a generator defect, not a missing test.
   * lib/minio.dart, lib/models.dart, lib/zuraffa_minio.dart and
     lib/artifacts.dart — export-only barrels; they declare no behaviour for a
     mutant to flip.
@@ -29,6 +29,23 @@
     <file>lib/src/minio_errors.dart</file>
     <file>lib/src/minio_helpers.dart</file>
     <file>lib/src/minio_models.dart</file>
+    <file>lib/src/minio_models_generated/analytics.dart</file>
+    <file>lib/src/minio_models_generated/bucket_lifecycle_part1.dart</file>
+    <file>lib/src/minio_models_generated/core_assorted.dart</file>
+    <file>lib/src/minio_models_generated/cors_csv.dart</file>
+    <file>lib/src/minio_models_generated/delete_encryption_error.dart</file>
+    <file>lib/src/minio_models_generated/filter_rule.dart</file>
+    <file>lib/src/minio_models_generated/inventory.dart</file>
+    <file>lib/src/minio_models_generated/logging_metadata.dart</file>
+    <file>lib/src/minio_models_generated/multipart.dart</file>
+    <file>lib/src/minio_models_generated/notification.dart</file>
+    <file>lib/src/minio_models_generated/object_lock.dart</file>
+    <file>lib/src/minio_models_generated/parquet_part.dart</file>
+    <file>lib/src/minio_models_generated/queue_records.dart</file>
+    <file>lib/src/minio_models_generated/replication.dart</file>
+    <file>lib/src/minio_models_generated/routing_rule.dart</file>
+    <file>lib/src/minio_models_generated/server_side_encryption.dart</file>
+    <file>lib/src/minio_models_generated/tag_topic.dart</file>
     <file>lib/src/minio_parallel.dart</file>
     <file>lib/src/minio_poller.dart</file>
     <file>lib/src/minio_result/boundary.dart</file>
