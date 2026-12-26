@@ -126,14 +126,256 @@ List<T>? configurationsFromXml<T>(
 }
 ''';
 
+/// One part of the split model files.
+///
+/// `file` is the file name under `lib/src/minio_models_generated/`,
+/// `topic` the word its header comment names, and `models` the Dart class
+/// names it holds, in file order.
+class ModelPart {
+  const ModelPart(this.file, this.topic, this.models);
+
+  final String file;
+  final String topic;
+  final List<String> models;
+}
+
+/// The 17 part files the models are split into, in root order.
+///
+/// The generator writes the root as the header, these part directives and
+/// the helpers, and every model into its part. Emitting the monolithic file
+/// instead would orphan the parts and break the build on regeneration
+/// (PR #56 review).
+const List<ModelPart> modelParts = [
+  ModelPart('analytics.dart', 'analytics', [
+    'AnalyticsAndOperator',
+    'AnalyticsConfiguration',
+    'AnalyticsExportDestination',
+    'AnalyticsFilter',
+    'AnalyticsS3BucketDestination',
+    'AbortIncompleteMultipartUpload',
+    'AccelerateConfiguration',
+    'AccessControlPolicy',
+    'AccessControlTranslation',
+  ]),
+  ModelPart('bucket_lifecycle_part1.dart', 'bucket lifecycle part1', [
+    'Bucket',
+    'BucketLifecycleConfiguration',
+    'BucketLoggingStatus',
+    'LifecycleConfiguration',
+    'LifecycleExpiration',
+    'LifecycleRule',
+    'LifecycleRuleAndOperator',
+    'LifecycleRuleFilter',
+    'NoncurrentVersionExpiration',
+    'NoncurrentVersionTransition',
+    'StorageClassAnalysis',
+  ]),
+  ModelPart('core_assorted.dart', 'core assorted', [
+    'CloudFunctionConfiguration',
+    'CommonPrefix',
+    'CompletedMultipartUpload',
+    'CompletedPart',
+    'Condition',
+    'ContinuationEvent',
+    'CopyObjectResult',
+    'CopyPartResult',
+    'StorageClassAnalysisDataExport',
+    'Transition',
+  ]),
+  ModelPart('cors_csv.dart', 'cors csv', [
+    'CORSConfiguration',
+    'CORSRule',
+    'CreateBucketConfiguration',
+    'CSVInput',
+    'CSVOutput',
+    'DefaultRetention',
+  ]),
+  ModelPart('delete_encryption_error.dart', 'delete encryption error', [
+    'Delete',
+    'DeletedObject',
+    'DeleteMarkerEntry',
+    'DeleteMarkerReplication',
+    'Destination',
+    'Encryption',
+    'EncryptionConfiguration',
+    'EndEvent',
+    'Error',
+    'ErrorDocument',
+    'ExistingObjectReplication',
+  ]),
+  ModelPart('filter_rule.dart', 'filter rule', [
+    'FilterRule',
+    'GlacierJobParameters',
+    'Grant',
+    'Grantee',
+    'IndexDocument',
+    'Initiator',
+    'InputSerialization',
+  ]),
+  ModelPart('inventory.dart', 'inventory', [
+    'InventoryConfiguration',
+    'InventoryDestination',
+    'InventoryEncryption',
+    'InventoryFilter',
+    'InventoryS3BucketDestination',
+    'InventorySchedule',
+  ]),
+  ModelPart('logging_metadata.dart', 'logging metadata', [
+    'LoggingEnabled',
+    'MetadataEntry',
+    'JSONInput',
+    'JSONOutput',
+    'LambdaFunctionConfiguration',
+  ]),
+  ModelPart('multipart.dart', 'multipart', [
+    'MultipartUpload',
+    'Metrics',
+    'MetricsAndOperator',
+    'MetricsConfiguration',
+    'MetricsFilter',
+  ]),
+  ModelPart('notification.dart', 'notification', [
+    'NotificationConfiguration',
+    'NotificationConfigurationDeprecated',
+    'NotificationConfigurationFilter',
+    'S3Object',
+    'ObjectIdentifier',
+  ]),
+  ModelPart('object_lock.dart', 'object lock', [
+    'ObjectLockConfiguration',
+    'ObjectLockLegalHold',
+    'ObjectLockRetention',
+    'ObjectLockRule',
+    'ObjectVersion',
+    'OutputLocation',
+    'OutputSerialization',
+    'Owner',
+  ]),
+  ModelPart('parquet_part.dart', 'parquet part', [
+    'ParquetInput',
+    'Part',
+    'PolicyStatus',
+    'Progress',
+    'ProgressEvent',
+    'PublicAccessBlockConfiguration',
+  ]),
+  ModelPart('queue_records.dart', 'queue records', [
+    'QueueConfiguration',
+    'QueueConfigurationDeprecated',
+    'RecordsEvent',
+    'Redirect',
+    'RedirectAllRequestsTo',
+  ]),
+  ModelPart('replication.dart', 'replication', [
+    'ReplicationConfiguration',
+    'ReplicationRule',
+    'ReplicationRuleAndOperator',
+    'ReplicationRuleFilter',
+    'ReplicationTime',
+    'ReplicationTimeValue',
+    'RequestPaymentConfiguration',
+    'RequestProgress',
+    'RestoreRequest',
+  ]),
+  ModelPart('routing_rule.dart', 'routing rule', [
+    'RoutingRule',
+    'Rule',
+    'S3KeyFilter',
+    'S3Location',
+    'ScanRange',
+    'SelectObjectContentEventStream',
+    'SelectParameters',
+  ]),
+  ModelPart('server_side_encryption.dart', 'server side encryption', [
+    'ServerSideEncryptionByDefault',
+    'ServerSideEncryptionConfiguration',
+    'ServerSideEncryptionRule',
+    'SourceSelectionCriteria',
+    'SSEKMS',
+    'SseKmsEncryptedObjects',
+    'S3ManagedEncryption',
+    'Stats',
+    'StatsEvent',
+  ]),
+  ModelPart('tag_topic.dart', 'tag topic', [
+    'Tag',
+    'Tagging',
+    'TargetGrant',
+    'TopicConfiguration',
+    'TopicConfigurationDeprecated',
+    'VersioningConfiguration',
+    'WebsiteConfiguration',
+  ]),
+];
+
+/// The part directives of the split model files, in root order.
+String get modelPartDirectives => modelParts
+    .map((part) => "part 'minio_models_generated/${part.file}';")
+    .join('\n');
+
+/// The root of the generated library: the header, the part directives and
+/// the helpers.
+String buildRoot() => '$header$modelPartDirectives\n$helpers';
+
+/// The content of one part file: its `part of` header, the topic comment
+/// and the models it holds, in order.
+String buildPartFile(ModelPart part, Map<String, String> codes) {
+  final buffer = StringBuffer()
+    ..writeln("part of '../minio_models_generated.dart';")
+    ..writeln()
+    ..writeln(
+      '/** ${part.topic} models: Zorro schema classes and their XML codecs. */',
+    )
+    ..writeln();
+  for (var i = 0; i < part.models.length; i++) {
+    if (i > 0) buffer.write('\n\n');
+    buffer.write(codes[part.models[i]]!.trimRight());
+  }
+  buffer.writeln();
+  return buffer.toString();
+}
+
 void main() async {
   final urls = await getAllModelUrls();
-  final models = await Future.wait(urls.map(getModel));
+  final codes = <String, String>{};
+  for (final url in urls) {
+    final (name, code) = await getModel(url);
+    if (codes.containsKey(name)) {
+      throw StateError('the documentation defines $name twice');
+    }
+    codes[name] = code;
+  }
 
-  final result = '$header$helpers\n${models.join('\n')}';
+  // Every model is placed in exactly one part and every part model exists:
+  // a silent drop or a stale part would break the build on regeneration.
+  final placed = <String>{};
+  for (final part in modelParts) {
+    for (final name in part.models) {
+      if (!codes.containsKey(name)) {
+        throw StateError(
+          '${part.file} holds $name, which the documentation does not define',
+        );
+      }
+      if (!placed.add(name)) {
+        throw StateError('$name is placed in more than one part');
+      }
+    }
+  }
+  final unplaced = codes.keys.where((n) => !placed.contains(n)).toList()
+    ..sort();
+  if (unplaced.isNotEmpty) {
+    throw StateError(
+      'models not placed in any part (add them to a ModelPart in '
+      'util/generate_models.dart): $unplaced',
+    );
+  }
 
-  await File('lib/src/minio_models_generated.dart')
-      .writeAsString('${result.trimRight()}\n');
+  await File('lib/src/minio_models_generated.dart').writeAsString(buildRoot());
+
+  for (final part in modelParts) {
+    await File('lib/src/minio_models_generated/${part.file}')
+        .writeAsString(buildPartFile(part, codes));
+  }
 }
 
 const baseUrl = 'https://docs.aws.amazon.com/AmazonS3/latest/API';
@@ -150,7 +392,8 @@ Future<List<String>> getAllModelUrls() async {
       .toList();
 }
 
-Future<String> getModel(String url) async {
+/// The generated code of one model, paired with its Dart class name.
+Future<(String, String)> getModel(String url) async {
   print('Getting: $url.');
   final page = await http.get(Uri.parse(url));
   final document = parse(page.body);
@@ -169,7 +412,7 @@ Future<String> getModel(String url) async {
     fields.add(spec);
   }
 
-  return generateModel(name, description, fields, wireName: wireName);
+  return (name, generateModel(name, description, fields, wireName: wireName));
 }
 
 /// The code of one model.

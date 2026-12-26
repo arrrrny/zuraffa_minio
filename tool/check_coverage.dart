@@ -19,10 +19,18 @@ import 'dart:io';
 /// above it.
 bool _isGenerated(String path) {
   final name = path.split('/').last;
+  // The Zorro model source lived in minio_models_generated.dart (excluded by
+  // the _generated.dart suffix). Issue #42 split it into
+  // lib/src/minio_models_generated/*.dart; extend the exclusion to that
+  // directory so the floor keeps excluding the model source — the coverage
+  // tool does not attribute hits to part files and the source is not
+  // hand-written business logic — and keeps measuring the non-model code, as
+  // before.
   return name.endsWith('_generated.dart') ||
       name.endsWith('.zorphy.dart') ||
       name.endsWith('.g.dart') ||
-      name.endsWith('.freezed.dart');
+      name.endsWith('.freezed.dart') ||
+      path.contains('/minio_models_generated/');
 }
 
 void main(List<String> args) {
