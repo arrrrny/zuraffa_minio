@@ -23,5 +23,10 @@ void main() {
     () => expectApiSummaryClean(
       customizer: const ApiSummaryCustomizer(allowNonPublicTypes: true),
     ),
+    // The golden summary generation takes ~20s alone and longer under the
+    // suite's parallel load, so it needs an explicit budget rather than the
+    // 30s per-test default (matches the slow-test pattern in
+    // test/minio_features_test.dart).
+    timeout: const Timeout(Duration(minutes: 2)),
   );
 }

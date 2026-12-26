@@ -14,12 +14,14 @@ const Set<String> _notOperations = {'close', 'cacheRegion', 'throwIfCancelled'};
 Set<String> operationsOf(String path) {
   final source = File(path).readAsStringSync();
   final pattern = RegExp(
-    r'^  (?:Future|Stream)<[^\n]*>\s+(\w+)\(|^  NotificationPoller (\w+)\(|^  void (\w+)\(',
+    r'^  (?:Future|Stream|void|NotificationPoller)\b(?:[^(\n]|\([^()]*\))*?(\w+)\s*(?:<[^>\n]*>)?\s*\('
+    r'|^  (?:Future|Stream|void|NotificationPoller)\b(?:[^(\n]|\([^()]*\))*?\n[ \t]*(\w+)\s*\(',
     multiLine: true,
   );
   final names = <String>{};
   for (final match in pattern.allMatches(source)) {
-    final name = match.groups([1, 2, 3]).nonNulls.first;
+    final name = match.group(1) ?? match.group(2);
+    if (name == null) continue;
     if (name.startsWith('_')) continue;
     if (!_notOperations.contains(name)) names.add(name);
   }
@@ -34,7 +36,7 @@ Set<String> operationsOf(String path) {
 Map<String, Set<String>> parametersOf(String path) {
   final source = File(path).readAsStringSync();
   final pattern = RegExp(
-    r'^  (?:Future|Stream)<[^\n]*>\s+(\w+)\(|^  NotificationPoller (\w+)\(|^  void (\w+)\(',
+    r'^  (?:Future|Stream)<[^\n]*>+\s+(\w+)\(|^  NotificationPoller (\w+)\(|^  void (\w+)\(',
     multiLine: true,
   );
   final parameters = <String, Set<String>>{};
@@ -170,12 +172,14 @@ String? _parameterName(String parameter) {
 Set<String> typedMembersOf(String path) {
   final source = File(path).readAsStringSync();
   final pattern = RegExp(
-    r'^  (?:Future|Stream)<[^\n]*>\s+(\w+)\(|^  NotificationPoller (\w+)\(',
+    r'^  (?:Future|Stream|void|NotificationPoller)\b(?:[^(\n]|\([^()]*\))*?(\w+)\s*(?:<[^>\n]*>)?\s*\('
+    r'|^  (?:Future|Stream|void|NotificationPoller)\b(?:[^(\n]|\([^()]*\))*?\n[ \t]*(\w+)\s*\(',
     multiLine: true,
   );
   final names = <String>{};
   for (final match in pattern.allMatches(source)) {
-    final name = match.groups([1, 2]).nonNulls.first;
+    final name = match.group(1) ?? match.group(2);
+    if (name == null) continue;
     if (!name.startsWith('_')) names.add(name);
   }
   return names;
@@ -240,7 +244,7 @@ void main() {
   group('the typed client is complete', () {
     test('it declares every typed client operation', () {
       final operations = operationsOf('lib/src/minio.dart');
-      final facade = typedMembersOf('lib/src/minio_result_client.dart');
+      final facade = typedMembersOf('lib/src/minio_result_client/client.dart');
       final missing =
           operations.where((name) => !facade.contains(name)).toList()..sort();
       expect(missing, isEmpty, reason: 'no typed client member for: $missing');
