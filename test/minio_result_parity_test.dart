@@ -184,7 +184,7 @@ Set<String> typedMembersOf(String path) {
 void main() {
   group('the typed boundary is complete', () {
     final operations = operationsOf('lib/src/minio.dart');
-    final typed = typedMembersOf('lib/src/minio_result.dart');
+    final typed = typedMembersOf('lib/src/minio_result/boundary.dart');
 
     test('the source scan finds the client operations', () {
       // A sanity floor: a parsing change that silently stops matching would
@@ -205,7 +205,7 @@ void main() {
 
     test('every typed counterpart keeps its operation parameters', () {
       final parameters = parametersOf('lib/src/minio.dart');
-      final typed = parametersOf('lib/src/minio_result.dart');
+      final typed = parametersOf('lib/src/minio_result/boundary.dart');
 
       // The sanity floor: a scan that silently stops finding parameters would
       // otherwise make the comparison below vacuous.
