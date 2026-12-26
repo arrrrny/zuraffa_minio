@@ -24,6 +24,12 @@
     <file>lib/src/artifacts/minio_artifact_store.dart</file>
     <file>lib/src/io_helpers.dart</file>
     <file>lib/src/minio.dart</file>
+    <file>lib/src/minio/minio_core.dart</file>
+    <file>lib/src/minio/minio_bucket.dart</file>
+    <file>lib/src/minio/minio_object.dart</file>
+    <file>lib/src/minio/minio_multipart.dart</file>
+    <file>lib/src/minio/minio_presigned.dart</file>
+    <file>lib/src/minio/minio_list.dart</file>
     <file>lib/src/minio_cancellation.dart</file>
     <file>lib/src/minio_client.dart</file>
     <file>lib/src/minio_errors.dart</file>
