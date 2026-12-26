@@ -188,6 +188,45 @@ void main() {
     expect(committed, contains(helpers));
   });
 
+  test('the committed root is the split layout the generator writes', () {
+    // The root is the header, the 17 part directives and the helpers — not
+    // the monolithic file, which would orphan the parts and break the build
+    // on regeneration (PR #56 review). Byte equality pins the layout, so a
+    // regeneration that writes the old single file fails here.
+    expect(File('lib/src/minio_models_generated.dart').readAsStringSync(),
+        buildRoot());
+  });
+
+  test('every split part exists, is headed, and holds exactly its models', () {
+    for (final part in modelParts) {
+      final file = File('lib/src/minio_models_generated/${part.file}');
+      expect(file.existsSync(), isTrue, reason: '${part.file} is missing');
+
+      final content = file.readAsStringSync();
+      expect(
+        content,
+        startsWith(
+          "part of '../minio_models_generated.dart';\n\n"
+          '/** ${part.topic} models: Zorro schema classes and their XML codecs. */\n\n',
+        ),
+        reason: '${part.file} has the wrong header',
+      );
+
+      // The listed classes are present...
+      for (final name in part.models) {
+        expect(content, contains('abstract class \$$name'),
+            reason: '${part.file} lost $name');
+      }
+      // ...and nothing extra: a stale or overwritten part would show here.
+      final classes = RegExp(r'^abstract class \$(\w+)', multiLine: true)
+          .allMatches(content)
+          .length;
+      expect(classes, part.models.length,
+          reason:
+              '${part.file} holds $classes classes, expected ${part.models.length}');
+    }
+  });
+
   group('the generator writes the notification configuration', () {
     test('with the elements the server reads', () {
       final code = generateModel('QueueConfiguration', 'A queue.', [
