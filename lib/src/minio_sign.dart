@@ -63,7 +63,7 @@ String getCanonicalRequest(
       })
       .join('&');
 
-  final canonical = [];
+  final canonical = <String>[];
   canonical.add(request.method.toUpperCase());
   canonical.add(requestResource);
   canonical.add(requestQuery);
@@ -80,7 +80,7 @@ String getStringToSign(
 ) {
   final hash = sha256Hex(canonicalRequest);
   final scope = getScope(region, requestDate);
-  final stringToSign = [];
+  final stringToSign = <String>[];
   stringToSign.add(signV4Algorithm);
   stringToSign.add(makeDateLong(requestDate));
   stringToSign.add(scope);

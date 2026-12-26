@@ -239,21 +239,29 @@ Object? _tryDecodeJson(String text) {
 }
 
 List<Map<String, Object?>> _recordsFrom(Object? decoded) {
-  if (decoded is Map) {
+  if (decoded is Map<String, Object?>) {
     final records = decoded['Records'];
     if (records is List) {
-      return records.whereType<Map>().map(_asStringKeys).toList();
+      return records
+          .whereType<Map<String, Object?>>()
+          .map(_asStringKeys)
+          .toList();
     }
     return [_asStringKeys(decoded)];
   }
   if (decoded is List) {
-    return decoded.whereType<Map>().map(_asStringKeys).toList();
+    return decoded
+        .whereType<Map<String, Object?>>()
+        .map(_asStringKeys)
+        .toList();
   }
   return const [];
 }
 
-Map<String, Object?> _asStringKeys(Map value) {
-  return value.map((key, Object? v) => MapEntry(key.toString(), v));
+Map<String, Object?> _asStringKeys(Map<String, Object?> value) {
+  return <String, Object?>{
+    for (final entry in value.entries) entry.key.toString(): entry.value,
+  };
 }
 
 Map<String, Object?> _elementToMap(xml.XmlElement element) {

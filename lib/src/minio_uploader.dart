@@ -56,7 +56,7 @@ class MinioUploader implements StreamConsumer<Uint8List> {
   int _inflightBytes = 0;
 
   @override
-  Future addStream(Stream<Uint8List> stream) async {
+  Future<void> addStream(Stream<Uint8List> stream) async {
     if (maxParallelUploads > 1) {
       await _addStreamParallel(stream);
       return;
