@@ -19,5 +19,12 @@ export 'models.dart';
 
 export 'src/minio_core.dart';
 export 'src/minio_client.dart' show MinioClient, MinioResponse, MinioRequest;
-export 'src/minio.dart' show MinioUpstream, MinioCoreBase, BucketOps, ObjectOps, MultipartOps, PresignedOps, ListOps;
-
+export 'src/minio.dart'
+    show
+        MinioUpstream,
+        MinioCoreBase,
+        BucketOps,
+        ObjectOps,
+        MultipartOps,
+        PresignedOps,
+        ListOps;
