@@ -12,8 +12,8 @@
 /// and are re-exported here so the types the typed API names are available
 /// from this one import, including `S3Object` (the S3 `<Object>` payload,
 /// renamed from the upstream `Object`). The upstream implementation types
-/// `MinioUpstream`, `MinioClient` and `MinioResponse` are exported here so
-/// callers can name every type in the public surface.
+/// `MinioUpstream`, `MinioClient`, `MinioResponse` and `MinioRequest` are
+/// exported here so callers can name every type in the public surface.
 library;
 
 export 'minio.dart';
