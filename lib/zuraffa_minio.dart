@@ -9,14 +9,15 @@
 /// cancelled or time-boxed and a failure arrives as an [AppFailure].
 ///
 /// The S3 models keep their own library, `package:zuraffa_minio/models.dart`,
-/// and are re-exported here so the types the typed API names are available
-/// from this one import. The S3 `<Object>` payload is the exception: it stays
-/// hidden as `S3Object` (its role name), so this library's surface is
-/// unchanged by the rename from the upstream name `Object`.
+/// and are re-exported here (including `S3Object`) so the types the typed API
+/// names are available from this one import.
 library;
 
 export 'minio.dart';
 
-export 'models.dart' hide S3Object;
+export 'models.dart';
 
 export 'src/minio_core.dart';
+export 'src/minio_client.dart' show MinioClient, MinioResponse, MinioRequest;
+export 'src/minio.dart' show MinioUpstream, MinioCoreBase, BucketOps, ObjectOps, MultipartOps, PresignedOps, ListOps;
+

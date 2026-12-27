@@ -4,7 +4,7 @@
 part of '../minio.dart';
 
 /// Bucket-level operations of [MinioUpstream].
-mixin _BucketOps on _MinioCoreBase {
+mixin BucketOps on MinioCoreBase {
   /// Checks if a bucket exists.
   ///
   /// Returns `true` only if the [bucket] exists and you have the permission
