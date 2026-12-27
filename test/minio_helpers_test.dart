@@ -151,5 +151,20 @@ void main() {
         ),
       );
     });
+
+    test(
+      'degrades to the reason phrase with a null error on a non-XML body',
+      () async {
+        final resp = _streamedS3Error('not xml', 'Forbidden');
+        await expectLater(
+          () => validateStreamed(resp),
+          throwsA(
+            isA<MinioS3Error>()
+                .having((e) => e.message, 'message', 'Forbidden')
+                .having((e) => e.error, 'error', isNull),
+          ),
+        );
+      },
+    );
   });
 }
