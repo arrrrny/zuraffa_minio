@@ -3,7 +3,7 @@
 part of '../minio.dart';
 
 /// Presigned-URL operations of [MinioUpstream].
-mixin _PresignedOps on _MinioCoreBase {
+mixin PresignedOps on MinioCoreBase {
   /// Generate a presigned URL for GET
   ///
   /// - [bucketName]: name of the bucket

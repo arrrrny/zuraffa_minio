@@ -2,16 +2,16 @@
 ///
 /// `api.txt` is the `api_summary` document (`dart run api_summary --write`):
 /// one section per public library, listing the declarations and members that
-/// library exposes, plus the `pubspec.yaml` metadata (SDK and dependency
+/// this library exposes, plus the `pubspec.yaml` metadata (SDK and dependency
 /// constraints) that is part of the package's external contract. The
 /// generator's own verifier is the test, so the failure message carries the
 /// line diff and the exact remediation command.
 ///
-/// `allowNonPublicTypes` is on because this package deliberately keeps
-/// `MinioUpstream`, `MinioClient` and `MinioResponse` internal, and exports
-/// `S3Object` through `models.dart` rather than the primary barrel. That
-/// hygiene report is `dart run api_summary --check`'s separate concern; the
-/// golden is still compared exactly.
+/// The barrel exports `MinioClient`/`MinioResponse`/`MinioRequest`,
+/// `MinioUpstream` and its core/mixin helpers, and re-exports `S3Object`, so
+/// every type in a public signature is public and exported — `dart run
+/// api_summary --check` passes with no opt-outs. `allowNonPublicTypes` is
+/// retained here as a safety net; the golden is compared exactly.
 library;
 
 import 'package:api_summary/api_summary.dart';

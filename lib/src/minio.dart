@@ -68,8 +68,8 @@ typedef MinioCredentialsProvider = Future<MinioCredentials> Function();
 /// unchanged; the methods live in the `part` files beside this library root,
 /// each grouped by single responsibility, so no file exceeds the 600-LOC
 /// ceiling while the public API stays byte-identical.
-class MinioUpstream extends _MinioCoreBase
-    with _BucketOps, _ObjectOps, _MultipartOps, _PresignedOps, _ListOps {
+class MinioUpstream extends MinioCoreBase
+    with BucketOps, ObjectOps, MultipartOps, PresignedOps, ListOps {
   /// Initializes a new client object.
   ///
   /// The keys are required on purpose. A client whose keys were forgotten

@@ -3,7 +3,7 @@
 part of '../minio.dart';
 
 /// Listing and bulk-removal operations of [MinioUpstream].
-mixin _ListOps on _MinioCoreBase {
+mixin ListOps on MinioCoreBase {
   /// List of buckets created.
   Future<List<Bucket>> listBuckets() async {
     final resp = await _client.request(
