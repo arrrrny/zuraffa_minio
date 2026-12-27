@@ -8,14 +8,14 @@ part of '../minio.dart';
 /// Holds every field, the two accessors and the credential/region/part-size
 /// logic the operation groups in the other parts build on. Private to this
 /// library; the public class [MinioUpstream] is the root's declaration.
-abstract class _MinioCoreBase {
+abstract class MinioCoreBase {
   /// Initializes a new client object.
   ///
   /// The keys are required on purpose. A client whose keys were forgotten
   /// signs every request with an empty key and is anonymous without saying
   /// so; a compile error is the better answer. A client that resolves its
   /// own credentials uses [MinioUpstream.withCredentialsProvider] instead.
-  _MinioCoreBase({
+  MinioCoreBase({
     required this.endPoint,
     String accessKey = '',
     String secretKey = '',

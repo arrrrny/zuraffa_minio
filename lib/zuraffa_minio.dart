@@ -10,13 +10,25 @@
 ///
 /// The S3 models keep their own library, `package:zuraffa_minio/models.dart`,
 /// and are re-exported here so the types the typed API names are available
-/// from this one import. The S3 `<Object>` payload is the exception: it stays
-/// hidden as `S3Object` (its role name), so this library's surface is
-/// unchanged by the rename from the upstream name `Object`.
+/// from this one import, including `S3Object` (the S3 `<Object>` payload,
+/// renamed from the upstream `Object`). The upstream implementation types
+/// `MinioUpstream`, `MinioClient` and `MinioResponse` are exported here so
+/// callers can name every type in the public surface.
 library;
 
 export 'minio.dart';
 
-export 'models.dart' hide S3Object;
+export 'models.dart';
+
+export 'src/minio.dart'
+    show
+        MinioUpstream,
+        MinioCoreBase,
+        BucketOps,
+        ObjectOps,
+        MultipartOps,
+        PresignedOps,
+        ListOps;
+export 'src/minio_client.dart' show MinioClient, MinioResponse, MinioRequest;
 
 export 'src/minio_core.dart';

@@ -3,7 +3,7 @@
 part of '../minio.dart';
 
 /// Multipart operations of [MinioUpstream].
-mixin _MultipartOps on _MinioCoreBase {
+mixin MultipartOps on MinioCoreBase {
   /// Complete the multipart upload. After all the parts are uploaded issuing
   /// this call will aggregate the parts on the server into a single object.
   Future<String> completeMultipartUpload(

@@ -4,7 +4,7 @@
 part of '../minio.dart';
 
 /// Object-level operations of [MinioUpstream].
-mixin _ObjectOps on _MinioCoreBase {
+mixin ObjectOps on MinioCoreBase {
   /// get a readable stream of the object content.
   ///
   /// [onProgress] is invoked as the stream is consumed with the number of

@@ -7,11 +7,10 @@
 /// generator's own verifier is the test, so the failure message carries the
 /// line diff and the exact remediation command.
 ///
-/// `allowNonPublicTypes` is on because this package deliberately keeps
-/// `MinioUpstream`, `MinioClient` and `MinioResponse` internal, and exports
-/// `S3Object` through `models.dart` rather than the primary barrel. That
-/// hygiene report is `dart run api_summary --check`'s separate concern; the
-/// golden is still compared exactly.
+/// The default customizer runs the hygiene report as well as the golden
+/// comparison (no `allowNonPublicTypes` opt-out), so this test pins both the
+/// public API surface and the public-API hygiene that
+/// `dart run api_summary --check` enforces.
 library;
 
 import 'package:api_summary/api_summary.dart';
@@ -20,9 +19,7 @@ import 'package:test/test.dart';
 void main() {
   test(
     'api.txt pins the public API surface',
-    () => expectApiSummaryClean(
-      customizer: const ApiSummaryCustomizer(allowNonPublicTypes: true),
-    ),
+    () => expectApiSummaryClean(),
     // The golden summary generation takes ~20s alone and longer under the
     // suite's parallel load, so it needs an explicit budget rather than the
     // 30s per-test default (matches the slow-test pattern in
