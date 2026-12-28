@@ -1,5 +1,6 @@
 import 'package:test/test.dart';
 import 'package:zuraffa_minio/minio.dart';
+import 'package:zuraffa_minio/models.dart';
 
 // The presigned-URL tests build a URL and sign it; they never touch the
 // network, so they use package:test's own `test` rather than the
@@ -38,4 +39,36 @@ void main() {
       );
     },
   );
+
+  // Regression for issue #65: when PostPolicy carries no explicit
+  // expiration, presignedPostPolicy must default it to ~7 days out, not
+  // set it to "now" (the immutable-DateTime discard bug).
+  test('MinioUpstream.presignedPostPolicy() defaults the expiration to ~7 days out', () async {
+    final minio = getMinioClient();
+    final postPolicy = PostPolicy()
+      ..setBucket('bucket')
+      ..setKey('object');
+    await minio.presignedPostPolicy(postPolicy);
+
+    // setExpires stores an ISO-8601 string in the policy map.
+    final expiration = DateTime.parse(
+      postPolicy.policy['expiration'] as String,
+    );
+    final after = DateTime.now().toUtc();
+
+    // Must be in the future and ~7 days out — not ~now (the bug) and not
+    // some other offset.
+    expect(
+      expiration.isAfter(after.add(const Duration(days: 6))),
+      isTrue,
+      reason:
+          'default expiration should be ~7 days out (got $expiration), '
+          'not ~now',
+    );
+    expect(
+      expiration.isBefore(after.add(const Duration(days: 8))),
+      isTrue,
+      reason: 'default expiration should be ~7 days out (got $expiration)',
+    );
+  });
 }
