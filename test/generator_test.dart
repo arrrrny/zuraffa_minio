@@ -35,7 +35,7 @@ extension S3KeyFilterXml on S3KeyFilter {
   static S3KeyFilter fromXml(XmlElement? xml) => S3KeyFilter.fromTrusted();
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element('S3KeyFilter');
     return builder.buildDocument();
   }
@@ -52,7 +52,7 @@ extension ObjectIdentifierXml on ObjectIdentifier {
       ObjectIdentifier.fromTrusted();
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element('ObjectIdentifier');
     return builder.buildDocument();
   }

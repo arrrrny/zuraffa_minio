@@ -24,7 +24,7 @@ extension RoutingRuleXml on RoutingRule {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'RoutingRule',
       nest: () {
@@ -114,7 +114,7 @@ extension RuleXml on Rule {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'Rule',
       nest: () {
@@ -193,7 +193,7 @@ extension S3KeyFilterXml on S3KeyFilter {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'S3KeyFilter',
       nest: () {
@@ -270,7 +270,7 @@ extension S3LocationXml on S3Location {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'S3Location',
       nest: () {
@@ -347,7 +347,7 @@ extension ScanRangeXml on ScanRange {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'ScanRange',
       nest: () {
@@ -407,7 +407,7 @@ extension SelectObjectContentEventStreamXml on SelectObjectContentEventStream {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'SelectObjectContentEventStream',
       nest: () {
@@ -492,7 +492,7 @@ extension SelectParametersXml on SelectParameters {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'SelectParameters',
       nest: () {
