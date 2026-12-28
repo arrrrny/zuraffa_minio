@@ -16,7 +16,7 @@ abstract class $Delete {
 
 extension DeleteXml on Delete {
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'Delete',
       nest: () {
@@ -68,7 +68,7 @@ extension DeletedObjectXml on DeletedObject {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'DeletedObject',
       nest: () {
@@ -141,7 +141,7 @@ extension DeleteMarkerEntryXml on DeleteMarkerEntry {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'DeleteMarkerEntry',
       nest: () {
@@ -193,7 +193,7 @@ extension DeleteMarkerReplicationXml on DeleteMarkerReplication {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'DeleteMarkerReplication',
       nest: () {
@@ -267,7 +267,7 @@ extension DestinationXml on Destination {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'Destination',
       nest: () {
@@ -352,7 +352,7 @@ extension EncryptionXml on Encryption {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'Encryption',
       nest: () {
@@ -392,7 +392,7 @@ extension EncryptionConfigurationXml on EncryptionConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'EncryptionConfiguration',
       nest: () {
@@ -417,7 +417,7 @@ extension EndEventXml on EndEvent {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element('EndEvent', nest: () {});
     return builder.buildDocument();
   }
@@ -460,7 +460,7 @@ extension ErrorXml on Error {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'Error',
       nest: () {
@@ -502,7 +502,7 @@ extension ErrorDocumentXml on ErrorDocument {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'ErrorDocument',
       nest: () {
@@ -532,7 +532,7 @@ extension ExistingObjectReplicationXml on ExistingObjectReplication {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'ExistingObjectReplication',
       nest: () {

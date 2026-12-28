@@ -45,7 +45,7 @@ extension CloudFunctionConfigurationXml on CloudFunctionConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'CloudFunctionConfiguration',
       nest: () {
@@ -91,7 +91,7 @@ extension CommonPrefixXml on CommonPrefix {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'CommonPrefix',
       nest: () {
@@ -121,7 +121,7 @@ extension CompletedMultipartUploadXml on CompletedMultipartUpload {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'CompletedMultipartUpload',
       nest: () {
@@ -162,7 +162,7 @@ extension CompletedPartXml on CompletedPart {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'Part',
       nest: () {
@@ -207,7 +207,7 @@ extension ConditionXml on Condition {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'Condition',
       nest: () {
@@ -239,7 +239,7 @@ extension ContinuationEventXml on ContinuationEvent {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element('ContinuationEvent', nest: () {});
     return builder.buildDocument();
   }
@@ -269,7 +269,7 @@ extension CopyObjectResultXml on CopyObjectResult {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'CopyObjectResult',
       nest: () {
@@ -313,7 +313,7 @@ extension CopyPartResultXml on CopyPartResult {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'CopyPartResult',
       nest: () {
@@ -360,7 +360,7 @@ extension StorageClassAnalysisDataExportXml on StorageClassAnalysisDataExport {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'StorageClassAnalysisDataExport',
       nest: () {
@@ -411,7 +411,7 @@ extension TransitionXml on Transition {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'Transition',
       nest: () {

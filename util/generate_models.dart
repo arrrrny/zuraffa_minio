@@ -458,7 +458,7 @@ String generateModel(
   buffer.writeln('');
 
   buffer.writeln('  XmlNode toXml() {');
-  buffer.writeln('    final builder = XmlBuilder();');
+  buffer.writeln('    final builder = XmlNodeBuilder();');
   buffer.writeln("    builder.element('$element', nest: () {");
   for (final field in fields) {
     _writeField(buffer, field);

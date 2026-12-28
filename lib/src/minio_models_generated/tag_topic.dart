@@ -24,7 +24,7 @@ extension TagXml on Tag {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'Tag',
       nest: () {
@@ -58,7 +58,7 @@ extension TaggingXml on Tagging {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'Tagging',
       nest: () {
@@ -96,7 +96,7 @@ extension TargetGrantXml on TargetGrant {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'TargetGrant',
       nest: () {
@@ -154,7 +154,7 @@ extension TopicConfigurationXml on TopicConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'TopicConfiguration',
       nest: () {
@@ -220,7 +220,7 @@ extension TopicConfigurationDeprecatedXml on TopicConfigurationDeprecated {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'TopicConfigurationDeprecated',
       nest: () {
@@ -270,7 +270,7 @@ extension VersioningConfigurationXml on VersioningConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'VersioningConfiguration',
       nest: () {
@@ -324,7 +324,7 @@ extension WebsiteConfigurationXml on WebsiteConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'WebsiteConfiguration',
       nest: () {
