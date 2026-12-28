@@ -203,4 +203,46 @@ void main() {
       expect(again.queueConfigurations!.first.events, ['s3:ObjectCreated:*']);
     });
   });
+
+  group('CompletedMultipartUpload XML (issue #68)', () {
+    test('CompletedMultipartUploadXml.toXml() serializes without throwing and round-trips', () {
+      final completedMp = CompletedMultipartUpload.fromTrusted(
+        parts: CompletedPart.fromTrusted(partNumber: 1, eTag: 'abc'),
+      );
+
+      // Regression: this threw
+      // "type 'XmlElement' is not a subtype of type 'XmlDocument' in type
+      // cast" before the fix.
+      final xml = completedMp.toXml().toXmlString();
+
+      expect(xml, contains('<CompletedMultipartUpload>'));
+      expect(xml, contains('<Parts>'));
+      expect(xml, contains('<PartNumber>1</PartNumber>'));
+      expect(xml, contains('<ETag>abc</ETag>'));
+
+      final reparsed = CompletedMultipartUploadXml.fromXml(
+        XmlDocument.parse(xml).rootElement,
+      );
+      expect(reparsed.parts!.partNumber, 1);
+      expect(reparsed.parts!.eTag, 'abc');
+    });
+
+    test(
+      'CompleteMultipartUpload.toXml() serializes one Part element per part',
+      () {
+        final mp = CompleteMultipartUpload([
+          CompletedPart.fromTrusted(partNumber: 1, eTag: 'abc'),
+          CompletedPart.fromTrusted(partNumber: 2, eTag: 'def'),
+        ]);
+
+        final xml = mp.toXml().toXmlString();
+
+        expect(xml, contains('<CompleteMultipartUpload>'));
+        expect(xml, contains('<Part>'));
+        expect(xml, contains('<PartNumber>1</PartNumber>'));
+        expect(xml, contains('<PartNumber>2</PartNumber>'));
+        expect('<Part>'.allMatches(xml).length, 2);
+      },
+    );
+  });
 }

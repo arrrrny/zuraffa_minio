@@ -126,10 +126,13 @@ extension CompletedMultipartUploadXml on CompletedMultipartUpload {
       'CompletedMultipartUpload',
       nest: () {
         if (parts != null) {
-          builder.element(
-            'Parts',
-            nest: (parts!.toXml() as XmlDocument).rootElement.children,
-          );
+          // CompletedPartXml.toXml() returns its root element (an XmlElement),
+          // not the document, so accept either instead of casting to XmlDocument.
+          final partXml = parts!.toXml();
+          final children = partXml is XmlDocument
+              ? partXml.rootElement.children
+              : (partXml as XmlElement).children;
+          builder.element('Parts', nest: children);
         }
       },
     );
