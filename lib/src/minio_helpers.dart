@@ -217,9 +217,20 @@ Future<void> validateStreamed(
 }) async {
   if (streamedResponse.statusCode >= 400) {
     final response = await MinioResponse.fromStream(streamedResponse);
-    final body = xml.XmlDocument.parse(response.body);
-    final error = ErrorXml.fromXml(body.rootElement);
-    throw MinioS3Error(error.message, error, response);
+    final trimmed = response.body.trim();
+    if (trimmed.startsWith('<?xml') || trimmed.startsWith('<Error')) {
+      try {
+        final body = xml.XmlDocument.parse(trimmed);
+        final error = ErrorXml.fromXml(body.rootElement);
+        throw MinioS3Error(error.message, error, response);
+      } on xml.XmlException {
+        throw MinioInvalidXMLError(response.body);
+      }
+    } else {
+      // Not an XML error document: degrade to the reason phrase without
+      // leaking an XmlException.
+      throw MinioS3Error(response.reasonPhrase, null, response);
+    }
   }
 
   if (expect != null && streamedResponse.statusCode != expect) {
@@ -232,34 +243,34 @@ Future<void> validateStreamed(
   }
 }
 
+/// Parses an S3 `<Error>` document from [response], falling back to the HTTP
+/// reason phrase when the body is empty, not XML, or malformed XML.
+///
+/// S3 error documents may omit the optional `<?xml ...?>` prolog (or carry
+/// leading whitespace), so the trimmed body is accepted when it starts with
+/// `<?xml` or `<Error`. Malformed XML degrades to the reason phrase instead of
+/// leaking an [xml.XmlException].
+Error _s3ErrorOrReasonPhrase(MinioResponse response) {
+  final trimmed = response.body.trim();
+  if (trimmed.isNotEmpty &&
+      (trimmed.startsWith('<?xml') || trimmed.startsWith('<Error'))) {
+    try {
+      return ErrorXml.fromXml(xml.XmlDocument.parse(trimmed).rootElement);
+    } on xml.XmlException {
+      // Malformed XML: fall through to the reason phrase.
+    }
+  }
+  return Error.fromTrusted(
+    code: response.reasonPhrase,
+    key: null,
+    message: response.reasonPhrase,
+    versionId: null,
+  );
+}
+
 void validate(MinioResponse response, {int? expect}) {
   if (response.statusCode >= 400) {
-    final Error error;
-
-    // Parse HTTP response body as XML only when not empty
-    if (response.body.isEmpty) {
-      error = Error.fromTrusted(
-        code: response.reasonPhrase,
-        key: null,
-        message: response.reasonPhrase,
-        versionId: null,
-      );
-    } else {
-      // check valid xml
-      if (response.body.startsWith('<?xml')) {
-        final body = xml.XmlDocument.parse(response.body);
-        error = ErrorXml.fromXml(body.rootElement);
-      } else {
-        // not valid xml
-        error = Error.fromTrusted(
-          code: response.reasonPhrase,
-          key: null,
-          message: response.reasonPhrase,
-          versionId: null,
-        );
-      }
-    }
-
+    final error = _s3ErrorOrReasonPhrase(response);
     throw MinioS3Error(error.message, error, response);
   }
 
