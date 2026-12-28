@@ -70,6 +70,13 @@ class MockS3Server {
   int _uploadCounter = 0;
   int _etagCounter = 0;
 
+  /// ETags are stored bare; HTTP conditional headers carry them quoted —
+  /// normalize both sides before comparing.
+  String _stripQuotes(String etag) =>
+      (etag.length >= 2 && etag.startsWith('"') && etag.endsWith('"'))
+      ? etag.substring(1, etag.length - 1)
+      : etag;
+
   /// Optional override invoked before the default S3 handler.
   ///
   /// Return `true` if the override fully handled and closed [request].
@@ -485,6 +492,35 @@ class MockS3Server {
       final src = buckets[srcBucket]?[srcKey];
       if (src == null) {
         return _sendS3Error(request.response, 404, 'NoSuchKey', 'Missing src');
+      }
+      // Conditional copy: a failed precondition is 412 Precondition Failed.
+      // S3 copy semantics invert the date preconditions vs HTTP GET —
+      // if-modified-since fails when the source WAS modified since the date,
+      // and if-unmodified-since fails when it was NOT.
+      Future<void> failPrecondition() => _sendS3Error(
+        request.response,
+        412,
+        'PreconditionFailed',
+        'Precondition failed',
+      );
+      final ifMatch = headers['x-amz-copy-source-if-match'];
+      if (ifMatch != null && src.etag != _stripQuotes(ifMatch)) {
+        return failPrecondition();
+      }
+      final ifNoneMatch = headers['x-amz-copy-source-if-none-match'];
+      if (ifNoneMatch != null && src.etag == _stripQuotes(ifNoneMatch)) {
+        return failPrecondition();
+      }
+      final ifModifiedSince = headers['x-amz-copy-source-if-modified-since'];
+      if (ifModifiedSince != null &&
+          src.lastModified.isAfter(HttpDate.parse(ifModifiedSince))) {
+        return failPrecondition();
+      }
+      final ifUnmodifiedSince =
+          headers['x-amz-copy-source-if-unmodified-since'];
+      if (ifUnmodifiedSince != null &&
+          !src.lastModified.isAfter(HttpDate.parse(ifUnmodifiedSince))) {
+        return failPrecondition();
       }
       final etag = _nextEtag();
       final now = DateTime.now().toUtc();

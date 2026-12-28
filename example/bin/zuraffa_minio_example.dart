@@ -288,12 +288,34 @@ Future<void> _runReq02(CheckRunner runner, MockS3Server server) async {
   // Copy with CopyConditions.
   final conditions = CopyConditions()
     ..setMatchETag('"$etag"')
-    ..setModified(DateTime.utc(2020, 1, 1));
+    ..setUnmodified(DateTime.utc(2020, 1, 1));
   final copied = unwrap(
     await minio.copyObject(bucket, 'docs/copy.txt', '$bucket/$key', conditions),
     'copyObject',
   );
   expect((copied.eTag ?? '').isNotEmpty, 'copyObject etag');
+
+  // S3 copy semantics invert the date preconditions vs HTTP GET: a past
+  // if-modified-since fails on a fresh source, and a mismatched If-Match
+  // must 412 — the positive alone proved nothing about enforcement.
+  expectErr(
+    await minio.copyObject(
+      bucket,
+      'docs/copy-neg-etag.txt',
+      '$bucket/$key',
+      CopyConditions()..setMatchETag('"wrong-etag"'),
+    ),
+    'copy with mismatched If-Match fails (412)',
+  );
+  expectErr(
+    await minio.copyObject(
+      bucket,
+      'docs/copy-neg-modified.txt',
+      '$bucket/$key',
+      CopyConditions()..setModified(DateTime.utc(2020, 1, 1)),
+    ),
+    'copy with stale if-modified-since fails (412)',
+  );
 
   // Presigned URLs & PostPolicy.
   final url = unwrap(await minio.objectUrl(bucket, key), 'objectUrl');
