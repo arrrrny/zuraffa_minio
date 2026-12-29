@@ -40,7 +40,7 @@ extension QueueConfigurationXml on QueueConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'QueueConfiguration',
       nest: () {
@@ -106,7 +106,7 @@ extension QueueConfigurationDeprecatedXml on QueueConfigurationDeprecated {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'QueueConfigurationDeprecated',
       nest: () {
@@ -148,7 +148,7 @@ extension RecordsEventXml on RecordsEvent {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'RecordsEvent',
       nest: () {
@@ -204,7 +204,7 @@ extension RedirectXml on Redirect {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'Redirect',
       nest: () {
@@ -258,7 +258,7 @@ extension RedirectAllRequestsToXml on RedirectAllRequestsTo {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'RedirectAllRequestsTo',
       nest: () {

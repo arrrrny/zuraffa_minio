@@ -11,850 +11,6 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class AbortIncompleteMultipartUpload
-    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
-  const AbortIncompleteMultipartUpload.fromTrusted({this.daysAfterInitiation});
-
-  final int? daysAfterInitiation;
-
-  static const AbortIncompleteMultipartUploadLenses lenses =
-      AbortIncompleteMultipartUploadLenses();
-
-  static const ZorphyValueDescriptor<AbortIncompleteMultipartUpload>
-  descriptor = _AbortIncompleteMultipartUploadDescriptor._();
-
-  static const String daysAfterInitiationPointer = '/daysAfterInitiation';
-
-  AbortIncompleteMultipartUploadCopyWith get copyWith =>
-      _AbortIncompleteMultipartUploadCopyWith(this);
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is AbortIncompleteMultipartUpload &&
-        this.daysAfterInitiation == other.daysAfterInitiation;
-  }
-
-  @override
-  int get hashCode => Object.hashAll([daysAfterInitiation]);
-
-  @override
-  String toString() =>
-      'AbortIncompleteMultipartUpload(daysAfterInitiation: ${daysAfterInitiation})';
-
-  static ZorphyBoundaryResult<AbortIncompleteMultipartUpload> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-    int depth = 0,
-    int maxDepth = 64,
-  }) {
-    final violations = <FieldViolation>[];
-    var rawMap = raw;
-    final persistedVersion = rawMap['schemaVersion'] ?? 1;
-    if (persistedVersion is! int) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion > 1) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int <= 1',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion < 1) {
-      rawMap = rawMap;
-    }
-    if (rawMap.containsKey('schemaVersion')) {
-      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
-    }
-    if (depth > maxDepth) {
-      return BoundaryErr<AbortIncompleteMultipartUpload>(
-        targetType: 'AbortIncompleteMultipartUpload',
-        violations: <FieldViolation>[
-          FieldViolation(
-            path: '',
-            expected: 'depth <= $maxDepth',
-            actual: 'depth $depth',
-            code: 'max_depth_exceeded',
-          ),
-        ],
-      );
-    }
-    if (mode == ZorphyWireMode.strict) {
-      for (final key in rawMap.keys) {
-        if (!<String>{'daysAfterInitiation'}.contains(key)) {
-          violations.add(
-            FieldViolation(
-              path: '/${ZorphyPatchWire.pointerToken(key)}',
-              expected: 'a declared field',
-              actual: 'unknown key',
-              code: 'unknown_field',
-            ),
-          );
-        }
-      }
-    }
-    final Object? raw_daysAfterInitiation = rawMap['daysAfterInitiation'];
-    int? _daysAfterInitiation;
-    if (raw_daysAfterInitiation != null) {
-      _daysAfterInitiation = _boundaryAs<int>(
-        raw_daysAfterInitiation,
-        daysAfterInitiationPointer,
-        violations,
-      );
-    }
-    if (violations.isNotEmpty) {
-      return BoundaryErr<AbortIncompleteMultipartUpload>(
-        targetType: 'AbortIncompleteMultipartUpload',
-        violations: violations,
-      );
-    }
-    return BoundaryOk<AbortIncompleteMultipartUpload>(
-      AbortIncompleteMultipartUpload.fromTrusted(
-        daysAfterInitiation: _daysAfterInitiation,
-      ),
-    );
-  }
-
-  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
-    if (depth > maxDepth) {
-      throw StateError(
-        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding AbortIncompleteMultipartUpload',
-      );
-    }
-    final map = <String, Object?>{};
-    final _daysAfterInitiation = this.daysAfterInitiation;
-    if (_daysAfterInitiation != null) {
-      map['daysAfterInitiation'] = _daysAfterInitiation;
-    }
-    return map;
-  }
-
-  static ZorphyBoundaryResult<AbortIncompleteMultipartUpload> fromJson(
-    Map<String, dynamic> json,
-  ) {
-    return AbortIncompleteMultipartUpload.fromWire(json);
-  }
-
-  Map<String, dynamic> toJson() {
-    return toWire();
-  }
-
-  /// Resolves a JSON Pointer into a [ZorphyLens] over [AbortIncompleteMultipartUpload].
-  ///
-  /// One switch step per segment, so a pointer costs O(depth)
-  /// — no regex, no mirrors, no reflective lookup.
-  ///
-  /// A pointer this node does not carry answers `null`.
-  static ZorphyLens<AbortIncompleteMultipartUpload, Object?>? resolvePath(
-    String pointer,
-  ) {
-    return switch (pointer) {
-      daysAfterInitiationPointer =>
-        ZorphyLens<AbortIncompleteMultipartUpload, Object?>(
-          path: daysAfterInitiationPointer,
-          get: (root) => root.daysAfterInitiation,
-          set: (root, value) =>
-              root.copyWith(daysAfterInitiation: value as int?),
-        ),
-      _ => null,
-    };
-  }
-}
-
-abstract interface class AbortIncompleteMultipartUploadCopyWith {
-  AbortIncompleteMultipartUpload call({int? daysAfterInitiation});
-}
-
-final class _AbortIncompleteMultipartUploadCopyWith
-    implements AbortIncompleteMultipartUploadCopyWith {
-  const _AbortIncompleteMultipartUploadCopyWith(this._value);
-
-  final AbortIncompleteMultipartUpload _value;
-
-  @override
-  AbortIncompleteMultipartUpload call({
-    Object? daysAfterInitiation = _sentinel,
-  }) {
-    _value;
-    return AbortIncompleteMultipartUpload.fromTrusted(
-      daysAfterInitiation:
-          _zorphyCopyWithIdentical(daysAfterInitiation, _sentinel)
-          ? _value.daysAfterInitiation
-          : daysAfterInitiation as int?,
-    );
-  }
-}
-
-class AbortIncompleteMultipartUploadMockData {
-  AbortIncompleteMultipartUploadMockData._();
-
-  static AbortIncompleteMultipartUpload single({int seed = 0, int depth = 0}) {
-    return AbortIncompleteMultipartUpload.fromTrusted(
-      daysAfterInitiation: seed % 97 + 449,
-    );
-  }
-
-  static AbortIncompleteMultipartUpload? maybeSingle({
-    int seed = 0,
-    int depth = 0,
-  }) {
-    try {
-      return single(seed: seed, depth: depth);
-    } on UnsupportedError {
-      return null;
-    }
-  }
-
-  static List<AbortIncompleteMultipartUpload> list({int count = 10}) {
-    return List<AbortIncompleteMultipartUpload>.generate(
-      count,
-      (index) => single(seed: index),
-    );
-  }
-}
-
-final class AccelerateConfiguration
-    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
-  const AccelerateConfiguration.fromTrusted({this.status});
-
-  final String? status;
-
-  static const AccelerateConfigurationLenses lenses =
-      AccelerateConfigurationLenses();
-
-  static const ZorphyValueDescriptor<AccelerateConfiguration> descriptor =
-      _AccelerateConfigurationDescriptor._();
-
-  static const String statusPointer = '/status';
-
-  AccelerateConfigurationCopyWith get copyWith =>
-      _AccelerateConfigurationCopyWith(this);
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is AccelerateConfiguration && this.status == other.status;
-  }
-
-  @override
-  int get hashCode => Object.hashAll([status]);
-
-  @override
-  String toString() => 'AccelerateConfiguration(status: ${status})';
-
-  static ZorphyBoundaryResult<AccelerateConfiguration> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-    int depth = 0,
-    int maxDepth = 64,
-  }) {
-    final violations = <FieldViolation>[];
-    var rawMap = raw;
-    final persistedVersion = rawMap['schemaVersion'] ?? 1;
-    if (persistedVersion is! int) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion > 1) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int <= 1',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion < 1) {
-      rawMap = rawMap;
-    }
-    if (rawMap.containsKey('schemaVersion')) {
-      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
-    }
-    if (depth > maxDepth) {
-      return BoundaryErr<AccelerateConfiguration>(
-        targetType: 'AccelerateConfiguration',
-        violations: <FieldViolation>[
-          FieldViolation(
-            path: '',
-            expected: 'depth <= $maxDepth',
-            actual: 'depth $depth',
-            code: 'max_depth_exceeded',
-          ),
-        ],
-      );
-    }
-    if (mode == ZorphyWireMode.strict) {
-      for (final key in rawMap.keys) {
-        if (!<String>{'status'}.contains(key)) {
-          violations.add(
-            FieldViolation(
-              path: '/${ZorphyPatchWire.pointerToken(key)}',
-              expected: 'a declared field',
-              actual: 'unknown key',
-              code: 'unknown_field',
-            ),
-          );
-        }
-      }
-    }
-    final Object? raw_status = rawMap['status'];
-    String? _status;
-    if (raw_status != null) {
-      _status = _boundaryAs<String>(raw_status, statusPointer, violations);
-    }
-    if (violations.isNotEmpty) {
-      return BoundaryErr<AccelerateConfiguration>(
-        targetType: 'AccelerateConfiguration',
-        violations: violations,
-      );
-    }
-    return BoundaryOk<AccelerateConfiguration>(
-      AccelerateConfiguration.fromTrusted(status: _status),
-    );
-  }
-
-  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
-    if (depth > maxDepth) {
-      throw StateError(
-        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding AccelerateConfiguration',
-      );
-    }
-    final map = <String, Object?>{};
-    final _status = this.status;
-    if (_status != null) {
-      map['status'] = _status;
-    }
-    return map;
-  }
-
-  static ZorphyBoundaryResult<AccelerateConfiguration> fromJson(
-    Map<String, dynamic> json,
-  ) {
-    return AccelerateConfiguration.fromWire(json);
-  }
-
-  Map<String, dynamic> toJson() {
-    return toWire();
-  }
-
-  /// Resolves a JSON Pointer into a [ZorphyLens] over [AccelerateConfiguration].
-  ///
-  /// One switch step per segment, so a pointer costs O(depth)
-  /// — no regex, no mirrors, no reflective lookup.
-  ///
-  /// A pointer this node does not carry answers `null`.
-  static ZorphyLens<AccelerateConfiguration, Object?>? resolvePath(
-    String pointer,
-  ) {
-    return switch (pointer) {
-      statusPointer => ZorphyLens<AccelerateConfiguration, Object?>(
-        path: statusPointer,
-        get: (root) => root.status,
-        set: (root, value) => root.copyWith(status: value as String?),
-      ),
-      _ => null,
-    };
-  }
-}
-
-abstract interface class AccelerateConfigurationCopyWith {
-  AccelerateConfiguration call({String? status});
-}
-
-final class _AccelerateConfigurationCopyWith
-    implements AccelerateConfigurationCopyWith {
-  const _AccelerateConfigurationCopyWith(this._value);
-
-  final AccelerateConfiguration _value;
-
-  @override
-  AccelerateConfiguration call({Object? status = _sentinel}) {
-    _value;
-    return AccelerateConfiguration.fromTrusted(
-      status: _zorphyCopyWithIdentical(status, _sentinel)
-          ? _value.status
-          : status as String?,
-    );
-  }
-}
-
-class AccelerateConfigurationMockData {
-  AccelerateConfigurationMockData._();
-
-  static AccelerateConfiguration single({int seed = 0, int depth = 0}) {
-    return AccelerateConfiguration.fromTrusted(status: 'status-${seed}');
-  }
-
-  static AccelerateConfiguration? maybeSingle({int seed = 0, int depth = 0}) {
-    try {
-      return single(seed: seed, depth: depth);
-    } on UnsupportedError {
-      return null;
-    }
-  }
-
-  static List<AccelerateConfiguration> list({int count = 10}) {
-    return List<AccelerateConfiguration>.generate(
-      count,
-      (index) => single(seed: index),
-    );
-  }
-}
-
-final class AccessControlPolicy
-    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
-  const AccessControlPolicy.fromTrusted({this.grants, this.owner});
-
-  final Grant? grants;
-
-  final Owner? owner;
-
-  static const AccessControlPolicyLenses lenses = AccessControlPolicyLenses();
-
-  static const ZorphyValueDescriptor<AccessControlPolicy> descriptor =
-      _AccessControlPolicyDescriptor._();
-
-  static const String grantsPointer = '/grants';
-
-  static const String ownerPointer = '/owner';
-
-  AccessControlPolicyCopyWith get copyWith =>
-      _AccessControlPolicyCopyWith(this);
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is AccessControlPolicy &&
-        this.grants == other.grants &&
-        this.owner == other.owner;
-  }
-
-  @override
-  int get hashCode => Object.hashAll([grants, owner]);
-
-  @override
-  String toString() =>
-      'AccessControlPolicy(grants: ${grants}, owner: ${owner})';
-
-  static ZorphyBoundaryResult<AccessControlPolicy> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-    int depth = 0,
-    int maxDepth = 64,
-  }) {
-    final violations = <FieldViolation>[];
-    var rawMap = raw;
-    final persistedVersion = rawMap['schemaVersion'] ?? 1;
-    if (persistedVersion is! int) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion > 1) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int <= 1',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion < 1) {
-      rawMap = rawMap;
-    }
-    if (rawMap.containsKey('schemaVersion')) {
-      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
-    }
-    if (depth > maxDepth) {
-      return BoundaryErr<AccessControlPolicy>(
-        targetType: 'AccessControlPolicy',
-        violations: <FieldViolation>[
-          FieldViolation(
-            path: '',
-            expected: 'depth <= $maxDepth',
-            actual: 'depth $depth',
-            code: 'max_depth_exceeded',
-          ),
-        ],
-      );
-    }
-    if (mode == ZorphyWireMode.strict) {
-      for (final key in rawMap.keys) {
-        if (!<String>{'grants', 'owner'}.contains(key)) {
-          violations.add(
-            FieldViolation(
-              path: '/${ZorphyPatchWire.pointerToken(key)}',
-              expected: 'a declared field',
-              actual: 'unknown key',
-              code: 'unknown_field',
-            ),
-          );
-        }
-      }
-    }
-    final Object? raw_grants = rawMap['grants'];
-    Grant? _grants;
-    if (raw_grants != null) {
-      final map_grants = _boundaryObject(raw_grants, grantsPointer, violations);
-      if (map_grants != null) {
-        Grant.fromWire(
-          map_grants,
-          mode: mode,
-          depth: depth + 1,
-          maxDepth: maxDepth,
-        ).fold(
-          (value) {
-            _grants = value;
-          },
-          (error) => violations.addAll(
-            _boundaryPrefix(error.violations, grantsPointer),
-          ),
-        );
-      }
-    }
-    final Object? raw_owner = rawMap['owner'];
-    Owner? _owner;
-    if (raw_owner != null) {
-      final map_owner = _boundaryObject(raw_owner, ownerPointer, violations);
-      if (map_owner != null) {
-        Owner.fromWire(
-          map_owner,
-          mode: mode,
-          depth: depth + 1,
-          maxDepth: maxDepth,
-        ).fold(
-          (value) {
-            _owner = value;
-          },
-          (error) => violations.addAll(
-            _boundaryPrefix(error.violations, ownerPointer),
-          ),
-        );
-      }
-    }
-    if (violations.isNotEmpty) {
-      return BoundaryErr<AccessControlPolicy>(
-        targetType: 'AccessControlPolicy',
-        violations: violations,
-      );
-    }
-    return BoundaryOk<AccessControlPolicy>(
-      AccessControlPolicy.fromTrusted(grants: _grants, owner: _owner),
-    );
-  }
-
-  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
-    if (depth > maxDepth) {
-      throw StateError(
-        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding AccessControlPolicy',
-      );
-    }
-    final map = <String, Object?>{};
-    final _grants = this.grants;
-    if (_grants != null) {
-      map['grants'] = _grants.toWire(depth: depth + 1, maxDepth: maxDepth);
-    }
-    final _owner = this.owner;
-    if (_owner != null) {
-      map['owner'] = _owner.toWire(depth: depth + 1, maxDepth: maxDepth);
-    }
-    return map;
-  }
-
-  static ZorphyBoundaryResult<AccessControlPolicy> fromJson(
-    Map<String, dynamic> json,
-  ) {
-    return AccessControlPolicy.fromWire(json);
-  }
-
-  Map<String, dynamic> toJson() {
-    return toWire();
-  }
-
-  /// Resolves a JSON Pointer into a [ZorphyLens] over [AccessControlPolicy].
-  ///
-  /// One switch step per segment, so a pointer costs O(depth)
-  /// — no regex, no mirrors, no reflective lookup.
-  ///
-  /// A pointer this node does not carry answers `null`.
-  static ZorphyLens<AccessControlPolicy, Object?>? resolvePath(String pointer) {
-    return switch (pointer) {
-      grantsPointer => ZorphyLens<AccessControlPolicy, Object?>(
-        path: grantsPointer,
-        get: (root) => root.grants,
-        set: (root, value) => root.copyWith(grants: value as Grant?),
-      ),
-      ownerPointer => ZorphyLens<AccessControlPolicy, Object?>(
-        path: ownerPointer,
-        get: (root) => root.owner,
-        set: (root, value) => root.copyWith(owner: value as Owner?),
-      ),
-      _ => null,
-    };
-  }
-}
-
-abstract interface class AccessControlPolicyCopyWith {
-  AccessControlPolicy call({Grant? grants, Owner? owner});
-}
-
-final class _AccessControlPolicyCopyWith
-    implements AccessControlPolicyCopyWith {
-  const _AccessControlPolicyCopyWith(this._value);
-
-  final AccessControlPolicy _value;
-
-  @override
-  AccessControlPolicy call({
-    Object? grants = _sentinel,
-    Object? owner = _sentinel,
-  }) {
-    _value;
-    return AccessControlPolicy.fromTrusted(
-      grants: _zorphyCopyWithIdentical(grants, _sentinel)
-          ? _value.grants
-          : grants as Grant?,
-      owner: _zorphyCopyWithIdentical(owner, _sentinel)
-          ? _value.owner
-          : owner as Owner?,
-    );
-  }
-}
-
-class AccessControlPolicyMockData {
-  AccessControlPolicyMockData._();
-
-  static AccessControlPolicy single({int seed = 0, int depth = 0}) {
-    if (depth > 8) {
-      throw UnsupportedError(
-        'AccessControlPolicyMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
-      );
-    }
-    return AccessControlPolicy.fromTrusted(
-      grants: GrantMockData.maybeSingle(seed: seed, depth: depth + 1),
-      owner: OwnerMockData.maybeSingle(seed: seed, depth: depth + 1),
-    );
-  }
-
-  static AccessControlPolicy? maybeSingle({int seed = 0, int depth = 0}) {
-    try {
-      return single(seed: seed, depth: depth);
-    } on UnsupportedError {
-      return null;
-    }
-  }
-
-  static List<AccessControlPolicy> list({int count = 10}) {
-    return List<AccessControlPolicy>.generate(
-      count,
-      (index) => single(seed: index),
-    );
-  }
-}
-
-final class AccessControlTranslation
-    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
-  const AccessControlTranslation.fromTrusted({this.owner});
-
-  final String? owner;
-
-  static const AccessControlTranslationLenses lenses =
-      AccessControlTranslationLenses();
-
-  static const ZorphyValueDescriptor<AccessControlTranslation> descriptor =
-      _AccessControlTranslationDescriptor._();
-
-  static const String ownerPointer = '/owner';
-
-  AccessControlTranslationCopyWith get copyWith =>
-      _AccessControlTranslationCopyWith(this);
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is AccessControlTranslation && this.owner == other.owner;
-  }
-
-  @override
-  int get hashCode => Object.hashAll([owner]);
-
-  @override
-  String toString() => 'AccessControlTranslation(owner: ${owner})';
-
-  static ZorphyBoundaryResult<AccessControlTranslation> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-    int depth = 0,
-    int maxDepth = 64,
-  }) {
-    final violations = <FieldViolation>[];
-    var rawMap = raw;
-    final persistedVersion = rawMap['schemaVersion'] ?? 1;
-    if (persistedVersion is! int) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion > 1) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int <= 1',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion < 1) {
-      rawMap = rawMap;
-    }
-    if (rawMap.containsKey('schemaVersion')) {
-      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
-    }
-    if (depth > maxDepth) {
-      return BoundaryErr<AccessControlTranslation>(
-        targetType: 'AccessControlTranslation',
-        violations: <FieldViolation>[
-          FieldViolation(
-            path: '',
-            expected: 'depth <= $maxDepth',
-            actual: 'depth $depth',
-            code: 'max_depth_exceeded',
-          ),
-        ],
-      );
-    }
-    if (mode == ZorphyWireMode.strict) {
-      for (final key in rawMap.keys) {
-        if (!<String>{'owner'}.contains(key)) {
-          violations.add(
-            FieldViolation(
-              path: '/${ZorphyPatchWire.pointerToken(key)}',
-              expected: 'a declared field',
-              actual: 'unknown key',
-              code: 'unknown_field',
-            ),
-          );
-        }
-      }
-    }
-    final Object? raw_owner = rawMap['owner'];
-    String? _owner;
-    if (raw_owner != null) {
-      _owner = _boundaryAs<String>(raw_owner, ownerPointer, violations);
-    }
-    if (violations.isNotEmpty) {
-      return BoundaryErr<AccessControlTranslation>(
-        targetType: 'AccessControlTranslation',
-        violations: violations,
-      );
-    }
-    return BoundaryOk<AccessControlTranslation>(
-      AccessControlTranslation.fromTrusted(owner: _owner),
-    );
-  }
-
-  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
-    if (depth > maxDepth) {
-      throw StateError(
-        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding AccessControlTranslation',
-      );
-    }
-    final map = <String, Object?>{};
-    final _owner = this.owner;
-    if (_owner != null) {
-      map['owner'] = _owner;
-    }
-    return map;
-  }
-
-  static ZorphyBoundaryResult<AccessControlTranslation> fromJson(
-    Map<String, dynamic> json,
-  ) {
-    return AccessControlTranslation.fromWire(json);
-  }
-
-  Map<String, dynamic> toJson() {
-    return toWire();
-  }
-
-  /// Resolves a JSON Pointer into a [ZorphyLens] over [AccessControlTranslation].
-  ///
-  /// One switch step per segment, so a pointer costs O(depth)
-  /// — no regex, no mirrors, no reflective lookup.
-  ///
-  /// A pointer this node does not carry answers `null`.
-  static ZorphyLens<AccessControlTranslation, Object?>? resolvePath(
-    String pointer,
-  ) {
-    return switch (pointer) {
-      ownerPointer => ZorphyLens<AccessControlTranslation, Object?>(
-        path: ownerPointer,
-        get: (root) => root.owner,
-        set: (root, value) => root.copyWith(owner: value as String?),
-      ),
-      _ => null,
-    };
-  }
-}
-
-abstract interface class AccessControlTranslationCopyWith {
-  AccessControlTranslation call({String? owner});
-}
-
-final class _AccessControlTranslationCopyWith
-    implements AccessControlTranslationCopyWith {
-  const _AccessControlTranslationCopyWith(this._value);
-
-  final AccessControlTranslation _value;
-
-  @override
-  AccessControlTranslation call({Object? owner = _sentinel}) {
-    _value;
-    return AccessControlTranslation.fromTrusted(
-      owner: _zorphyCopyWithIdentical(owner, _sentinel)
-          ? _value.owner
-          : owner as String?,
-    );
-  }
-}
-
-class AccessControlTranslationMockData {
-  AccessControlTranslationMockData._();
-
-  static AccessControlTranslation single({int seed = 0, int depth = 0}) {
-    return AccessControlTranslation.fromTrusted(owner: 'owner-${seed}');
-  }
-
-  static AccessControlTranslation? maybeSingle({int seed = 0, int depth = 0}) {
-    try {
-      return single(seed: seed, depth: depth);
-    } on UnsupportedError {
-      return null;
-    }
-  }
-
-  static List<AccessControlTranslation> list({int count = 10}) {
-    return List<AccessControlTranslation>.generate(
-      count,
-      (index) => single(seed: index),
-    );
-  }
-}
-
 final class AnalyticsAndOperator
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const AnalyticsAndOperator.fromTrusted({this.prefix, this.tags});
@@ -2206,6 +1362,850 @@ class AnalyticsS3BucketDestinationMockData {
   }
 }
 
+final class AbortIncompleteMultipartUpload
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
+  const AbortIncompleteMultipartUpload.fromTrusted({this.daysAfterInitiation});
+
+  final int? daysAfterInitiation;
+
+  static const AbortIncompleteMultipartUploadLenses lenses =
+      AbortIncompleteMultipartUploadLenses();
+
+  static const ZorphyValueDescriptor<AbortIncompleteMultipartUpload>
+  descriptor = _AbortIncompleteMultipartUploadDescriptor._();
+
+  static const String daysAfterInitiationPointer = '/daysAfterInitiation';
+
+  AbortIncompleteMultipartUploadCopyWith get copyWith =>
+      _AbortIncompleteMultipartUploadCopyWith(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is AbortIncompleteMultipartUpload &&
+        this.daysAfterInitiation == other.daysAfterInitiation;
+  }
+
+  @override
+  int get hashCode => Object.hashAll([daysAfterInitiation]);
+
+  @override
+  String toString() =>
+      'AbortIncompleteMultipartUpload(daysAfterInitiation: ${daysAfterInitiation})';
+
+  static ZorphyBoundaryResult<AbortIncompleteMultipartUpload> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<AbortIncompleteMultipartUpload>(
+        targetType: 'AbortIncompleteMultipartUpload',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'daysAfterInitiation'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_daysAfterInitiation = rawMap['daysAfterInitiation'];
+    int? _daysAfterInitiation;
+    if (raw_daysAfterInitiation != null) {
+      _daysAfterInitiation = _boundaryAs<int>(
+        raw_daysAfterInitiation,
+        daysAfterInitiationPointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<AbortIncompleteMultipartUpload>(
+        targetType: 'AbortIncompleteMultipartUpload',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<AbortIncompleteMultipartUpload>(
+      AbortIncompleteMultipartUpload.fromTrusted(
+        daysAfterInitiation: _daysAfterInitiation,
+      ),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding AbortIncompleteMultipartUpload',
+      );
+    }
+    final map = <String, Object?>{};
+    final _daysAfterInitiation = this.daysAfterInitiation;
+    if (_daysAfterInitiation != null) {
+      map['daysAfterInitiation'] = _daysAfterInitiation;
+    }
+    return map;
+  }
+
+  static ZorphyBoundaryResult<AbortIncompleteMultipartUpload> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return AbortIncompleteMultipartUpload.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [AbortIncompleteMultipartUpload].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<AbortIncompleteMultipartUpload, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      daysAfterInitiationPointer =>
+        ZorphyLens<AbortIncompleteMultipartUpload, Object?>(
+          path: daysAfterInitiationPointer,
+          get: (root) => root.daysAfterInitiation,
+          set: (root, value) =>
+              root.copyWith(daysAfterInitiation: value as int?),
+        ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class AbortIncompleteMultipartUploadCopyWith {
+  AbortIncompleteMultipartUpload call({int? daysAfterInitiation});
+}
+
+final class _AbortIncompleteMultipartUploadCopyWith
+    implements AbortIncompleteMultipartUploadCopyWith {
+  const _AbortIncompleteMultipartUploadCopyWith(this._value);
+
+  final AbortIncompleteMultipartUpload _value;
+
+  @override
+  AbortIncompleteMultipartUpload call({
+    Object? daysAfterInitiation = _sentinel,
+  }) {
+    _value;
+    return AbortIncompleteMultipartUpload.fromTrusted(
+      daysAfterInitiation:
+          _zorphyCopyWithIdentical(daysAfterInitiation, _sentinel)
+          ? _value.daysAfterInitiation
+          : daysAfterInitiation as int?,
+    );
+  }
+}
+
+class AbortIncompleteMultipartUploadMockData {
+  AbortIncompleteMultipartUploadMockData._();
+
+  static AbortIncompleteMultipartUpload single({int seed = 0, int depth = 0}) {
+    return AbortIncompleteMultipartUpload.fromTrusted(
+      daysAfterInitiation: seed % 97 + 449,
+    );
+  }
+
+  static AbortIncompleteMultipartUpload? maybeSingle({
+    int seed = 0,
+    int depth = 0,
+  }) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<AbortIncompleteMultipartUpload> list({int count = 10}) {
+    return List<AbortIncompleteMultipartUpload>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+final class AccelerateConfiguration
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
+  const AccelerateConfiguration.fromTrusted({this.status});
+
+  final String? status;
+
+  static const AccelerateConfigurationLenses lenses =
+      AccelerateConfigurationLenses();
+
+  static const ZorphyValueDescriptor<AccelerateConfiguration> descriptor =
+      _AccelerateConfigurationDescriptor._();
+
+  static const String statusPointer = '/status';
+
+  AccelerateConfigurationCopyWith get copyWith =>
+      _AccelerateConfigurationCopyWith(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is AccelerateConfiguration && this.status == other.status;
+  }
+
+  @override
+  int get hashCode => Object.hashAll([status]);
+
+  @override
+  String toString() => 'AccelerateConfiguration(status: ${status})';
+
+  static ZorphyBoundaryResult<AccelerateConfiguration> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<AccelerateConfiguration>(
+        targetType: 'AccelerateConfiguration',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'status'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_status = rawMap['status'];
+    String? _status;
+    if (raw_status != null) {
+      _status = _boundaryAs<String>(raw_status, statusPointer, violations);
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<AccelerateConfiguration>(
+        targetType: 'AccelerateConfiguration',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<AccelerateConfiguration>(
+      AccelerateConfiguration.fromTrusted(status: _status),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding AccelerateConfiguration',
+      );
+    }
+    final map = <String, Object?>{};
+    final _status = this.status;
+    if (_status != null) {
+      map['status'] = _status;
+    }
+    return map;
+  }
+
+  static ZorphyBoundaryResult<AccelerateConfiguration> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return AccelerateConfiguration.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [AccelerateConfiguration].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<AccelerateConfiguration, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      statusPointer => ZorphyLens<AccelerateConfiguration, Object?>(
+        path: statusPointer,
+        get: (root) => root.status,
+        set: (root, value) => root.copyWith(status: value as String?),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class AccelerateConfigurationCopyWith {
+  AccelerateConfiguration call({String? status});
+}
+
+final class _AccelerateConfigurationCopyWith
+    implements AccelerateConfigurationCopyWith {
+  const _AccelerateConfigurationCopyWith(this._value);
+
+  final AccelerateConfiguration _value;
+
+  @override
+  AccelerateConfiguration call({Object? status = _sentinel}) {
+    _value;
+    return AccelerateConfiguration.fromTrusted(
+      status: _zorphyCopyWithIdentical(status, _sentinel)
+          ? _value.status
+          : status as String?,
+    );
+  }
+}
+
+class AccelerateConfigurationMockData {
+  AccelerateConfigurationMockData._();
+
+  static AccelerateConfiguration single({int seed = 0, int depth = 0}) {
+    return AccelerateConfiguration.fromTrusted(status: 'status-${seed}');
+  }
+
+  static AccelerateConfiguration? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<AccelerateConfiguration> list({int count = 10}) {
+    return List<AccelerateConfiguration>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+final class AccessControlPolicy
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
+  const AccessControlPolicy.fromTrusted({this.grants, this.owner});
+
+  final Grant? grants;
+
+  final Owner? owner;
+
+  static const AccessControlPolicyLenses lenses = AccessControlPolicyLenses();
+
+  static const ZorphyValueDescriptor<AccessControlPolicy> descriptor =
+      _AccessControlPolicyDescriptor._();
+
+  static const String grantsPointer = '/grants';
+
+  static const String ownerPointer = '/owner';
+
+  AccessControlPolicyCopyWith get copyWith =>
+      _AccessControlPolicyCopyWith(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is AccessControlPolicy &&
+        this.grants == other.grants &&
+        this.owner == other.owner;
+  }
+
+  @override
+  int get hashCode => Object.hashAll([grants, owner]);
+
+  @override
+  String toString() =>
+      'AccessControlPolicy(grants: ${grants}, owner: ${owner})';
+
+  static ZorphyBoundaryResult<AccessControlPolicy> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<AccessControlPolicy>(
+        targetType: 'AccessControlPolicy',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'grants', 'owner'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_grants = rawMap['grants'];
+    Grant? _grants;
+    if (raw_grants != null) {
+      final map_grants = _boundaryObject(raw_grants, grantsPointer, violations);
+      if (map_grants != null) {
+        Grant.fromWire(
+          map_grants,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _grants = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, grantsPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_owner = rawMap['owner'];
+    Owner? _owner;
+    if (raw_owner != null) {
+      final map_owner = _boundaryObject(raw_owner, ownerPointer, violations);
+      if (map_owner != null) {
+        Owner.fromWire(
+          map_owner,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _owner = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, ownerPointer),
+          ),
+        );
+      }
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<AccessControlPolicy>(
+        targetType: 'AccessControlPolicy',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<AccessControlPolicy>(
+      AccessControlPolicy.fromTrusted(grants: _grants, owner: _owner),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding AccessControlPolicy',
+      );
+    }
+    final map = <String, Object?>{};
+    final _grants = this.grants;
+    if (_grants != null) {
+      map['grants'] = _grants.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _owner = this.owner;
+    if (_owner != null) {
+      map['owner'] = _owner.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    return map;
+  }
+
+  static ZorphyBoundaryResult<AccessControlPolicy> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return AccessControlPolicy.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [AccessControlPolicy].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<AccessControlPolicy, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      grantsPointer => ZorphyLens<AccessControlPolicy, Object?>(
+        path: grantsPointer,
+        get: (root) => root.grants,
+        set: (root, value) => root.copyWith(grants: value as Grant?),
+      ),
+      ownerPointer => ZorphyLens<AccessControlPolicy, Object?>(
+        path: ownerPointer,
+        get: (root) => root.owner,
+        set: (root, value) => root.copyWith(owner: value as Owner?),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class AccessControlPolicyCopyWith {
+  AccessControlPolicy call({Grant? grants, Owner? owner});
+}
+
+final class _AccessControlPolicyCopyWith
+    implements AccessControlPolicyCopyWith {
+  const _AccessControlPolicyCopyWith(this._value);
+
+  final AccessControlPolicy _value;
+
+  @override
+  AccessControlPolicy call({
+    Object? grants = _sentinel,
+    Object? owner = _sentinel,
+  }) {
+    _value;
+    return AccessControlPolicy.fromTrusted(
+      grants: _zorphyCopyWithIdentical(grants, _sentinel)
+          ? _value.grants
+          : grants as Grant?,
+      owner: _zorphyCopyWithIdentical(owner, _sentinel)
+          ? _value.owner
+          : owner as Owner?,
+    );
+  }
+}
+
+class AccessControlPolicyMockData {
+  AccessControlPolicyMockData._();
+
+  static AccessControlPolicy single({int seed = 0, int depth = 0}) {
+    if (depth > 8) {
+      throw UnsupportedError(
+        'AccessControlPolicyMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return AccessControlPolicy.fromTrusted(
+      grants: GrantMockData.maybeSingle(seed: seed, depth: depth + 1),
+      owner: OwnerMockData.maybeSingle(seed: seed, depth: depth + 1),
+    );
+  }
+
+  static AccessControlPolicy? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<AccessControlPolicy> list({int count = 10}) {
+    return List<AccessControlPolicy>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+final class AccessControlTranslation
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
+  const AccessControlTranslation.fromTrusted({this.owner});
+
+  final String? owner;
+
+  static const AccessControlTranslationLenses lenses =
+      AccessControlTranslationLenses();
+
+  static const ZorphyValueDescriptor<AccessControlTranslation> descriptor =
+      _AccessControlTranslationDescriptor._();
+
+  static const String ownerPointer = '/owner';
+
+  AccessControlTranslationCopyWith get copyWith =>
+      _AccessControlTranslationCopyWith(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is AccessControlTranslation && this.owner == other.owner;
+  }
+
+  @override
+  int get hashCode => Object.hashAll([owner]);
+
+  @override
+  String toString() => 'AccessControlTranslation(owner: ${owner})';
+
+  static ZorphyBoundaryResult<AccessControlTranslation> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<AccessControlTranslation>(
+        targetType: 'AccessControlTranslation',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'owner'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_owner = rawMap['owner'];
+    String? _owner;
+    if (raw_owner != null) {
+      _owner = _boundaryAs<String>(raw_owner, ownerPointer, violations);
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<AccessControlTranslation>(
+        targetType: 'AccessControlTranslation',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<AccessControlTranslation>(
+      AccessControlTranslation.fromTrusted(owner: _owner),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding AccessControlTranslation',
+      );
+    }
+    final map = <String, Object?>{};
+    final _owner = this.owner;
+    if (_owner != null) {
+      map['owner'] = _owner;
+    }
+    return map;
+  }
+
+  static ZorphyBoundaryResult<AccessControlTranslation> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return AccessControlTranslation.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [AccessControlTranslation].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<AccessControlTranslation, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      ownerPointer => ZorphyLens<AccessControlTranslation, Object?>(
+        path: ownerPointer,
+        get: (root) => root.owner,
+        set: (root, value) => root.copyWith(owner: value as String?),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class AccessControlTranslationCopyWith {
+  AccessControlTranslation call({String? owner});
+}
+
+final class _AccessControlTranslationCopyWith
+    implements AccessControlTranslationCopyWith {
+  const _AccessControlTranslationCopyWith(this._value);
+
+  final AccessControlTranslation _value;
+
+  @override
+  AccessControlTranslation call({Object? owner = _sentinel}) {
+    _value;
+    return AccessControlTranslation.fromTrusted(
+      owner: _zorphyCopyWithIdentical(owner, _sentinel)
+          ? _value.owner
+          : owner as String?,
+    );
+  }
+}
+
+class AccessControlTranslationMockData {
+  AccessControlTranslationMockData._();
+
+  static AccessControlTranslation single({int seed = 0, int depth = 0}) {
+    return AccessControlTranslation.fromTrusted(owner: 'owner-${seed}');
+  }
+
+  static AccessControlTranslation? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<AccessControlTranslation> list({int count = 10}) {
+    return List<AccessControlTranslation>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
 final class Bucket implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const Bucket.fromTrusted({this.creationDate, required this.name});
 
@@ -2840,6 +2840,2273 @@ class BucketLoggingStatusMockData {
 
   static List<BucketLoggingStatus> list({int count = 10}) {
     return List<BucketLoggingStatus>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+final class LifecycleConfiguration
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
+  const LifecycleConfiguration.fromTrusted({this.rules});
+
+  final Rule? rules;
+
+  static const LifecycleConfigurationLenses lenses =
+      LifecycleConfigurationLenses();
+
+  static const ZorphyValueDescriptor<LifecycleConfiguration> descriptor =
+      _LifecycleConfigurationDescriptor._();
+
+  static const String rulesPointer = '/rules';
+
+  LifecycleConfigurationCopyWith get copyWith =>
+      _LifecycleConfigurationCopyWith(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is LifecycleConfiguration && this.rules == other.rules;
+  }
+
+  @override
+  int get hashCode => Object.hashAll([rules]);
+
+  @override
+  String toString() => 'LifecycleConfiguration(rules: ${rules})';
+
+  static ZorphyBoundaryResult<LifecycleConfiguration> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<LifecycleConfiguration>(
+        targetType: 'LifecycleConfiguration',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'rules'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_rules = rawMap['rules'];
+    Rule? _rules;
+    if (raw_rules != null) {
+      final map_rules = _boundaryObject(raw_rules, rulesPointer, violations);
+      if (map_rules != null) {
+        Rule.fromWire(
+          map_rules,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _rules = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, rulesPointer),
+          ),
+        );
+      }
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<LifecycleConfiguration>(
+        targetType: 'LifecycleConfiguration',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<LifecycleConfiguration>(
+      LifecycleConfiguration.fromTrusted(rules: _rules),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding LifecycleConfiguration',
+      );
+    }
+    final map = <String, Object?>{};
+    final _rules = this.rules;
+    if (_rules != null) {
+      map['rules'] = _rules.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    return map;
+  }
+
+  static ZorphyBoundaryResult<LifecycleConfiguration> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return LifecycleConfiguration.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [LifecycleConfiguration].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<LifecycleConfiguration, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      rulesPointer => ZorphyLens<LifecycleConfiguration, Object?>(
+        path: rulesPointer,
+        get: (root) => root.rules,
+        set: (root, value) => root.copyWith(rules: value as Rule?),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class LifecycleConfigurationCopyWith {
+  LifecycleConfiguration call({Rule? rules});
+}
+
+final class _LifecycleConfigurationCopyWith
+    implements LifecycleConfigurationCopyWith {
+  const _LifecycleConfigurationCopyWith(this._value);
+
+  final LifecycleConfiguration _value;
+
+  @override
+  LifecycleConfiguration call({Object? rules = _sentinel}) {
+    _value;
+    return LifecycleConfiguration.fromTrusted(
+      rules: _zorphyCopyWithIdentical(rules, _sentinel)
+          ? _value.rules
+          : rules as Rule?,
+    );
+  }
+}
+
+class LifecycleConfigurationMockData {
+  LifecycleConfigurationMockData._();
+
+  static LifecycleConfiguration single({int seed = 0, int depth = 0}) {
+    if (depth > 8) {
+      throw UnsupportedError(
+        'LifecycleConfigurationMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return LifecycleConfiguration.fromTrusted(
+      rules: RuleMockData.maybeSingle(seed: seed, depth: depth + 1),
+    );
+  }
+
+  static LifecycleConfiguration? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<LifecycleConfiguration> list({int count = 10}) {
+    return List<LifecycleConfiguration>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+final class LifecycleExpiration
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
+  const LifecycleExpiration.fromTrusted({
+    this.date,
+    this.days,
+    this.expiredObjectDeleteMarker,
+  });
+
+  final DateTime? date;
+
+  final int? days;
+
+  final bool? expiredObjectDeleteMarker;
+
+  static const LifecycleExpirationLenses lenses = LifecycleExpirationLenses();
+
+  static const ZorphyValueDescriptor<LifecycleExpiration> descriptor =
+      _LifecycleExpirationDescriptor._();
+
+  static const String datePointer = '/date';
+
+  static const String daysPointer = '/days';
+
+  static const String expiredObjectDeleteMarkerPointer =
+      '/expiredObjectDeleteMarker';
+
+  LifecycleExpirationCopyWith get copyWith =>
+      _LifecycleExpirationCopyWith(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is LifecycleExpiration &&
+        this.date == other.date &&
+        this.days == other.days &&
+        this.expiredObjectDeleteMarker == other.expiredObjectDeleteMarker;
+  }
+
+  @override
+  int get hashCode => Object.hashAll([date, days, expiredObjectDeleteMarker]);
+
+  @override
+  String toString() =>
+      'LifecycleExpiration(date: ${date}, days: ${days}, expiredObjectDeleteMarker: ${expiredObjectDeleteMarker})';
+
+  static ZorphyBoundaryResult<LifecycleExpiration> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<LifecycleExpiration>(
+        targetType: 'LifecycleExpiration',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'date',
+          'days',
+          'expiredObjectDeleteMarker',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_date = rawMap['date'];
+    DateTime? _date;
+    if (raw_date != null) {
+      _date = _boundaryDateTime(raw_date, datePointer, violations);
+    }
+    final Object? raw_days = rawMap['days'];
+    int? _days;
+    if (raw_days != null) {
+      _days = _boundaryAs<int>(raw_days, daysPointer, violations);
+    }
+    final Object? raw_expiredObjectDeleteMarker =
+        rawMap['expiredObjectDeleteMarker'];
+    bool? _expiredObjectDeleteMarker;
+    if (raw_expiredObjectDeleteMarker != null) {
+      _expiredObjectDeleteMarker = _boundaryAs<bool>(
+        raw_expiredObjectDeleteMarker,
+        expiredObjectDeleteMarkerPointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<LifecycleExpiration>(
+        targetType: 'LifecycleExpiration',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<LifecycleExpiration>(
+      LifecycleExpiration.fromTrusted(
+        date: _date,
+        days: _days,
+        expiredObjectDeleteMarker: _expiredObjectDeleteMarker,
+      ),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding LifecycleExpiration',
+      );
+    }
+    final map = <String, Object?>{};
+    final _date = this.date;
+    if (_date != null) {
+      map['date'] = _date.toIso8601String();
+    }
+    final _days = this.days;
+    if (_days != null) {
+      map['days'] = _days;
+    }
+    final _expiredObjectDeleteMarker = this.expiredObjectDeleteMarker;
+    if (_expiredObjectDeleteMarker != null) {
+      map['expiredObjectDeleteMarker'] = _expiredObjectDeleteMarker;
+    }
+    return map;
+  }
+
+  static ZorphyBoundaryResult<LifecycleExpiration> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return LifecycleExpiration.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [LifecycleExpiration].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<LifecycleExpiration, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      datePointer => ZorphyLens<LifecycleExpiration, Object?>(
+        path: datePointer,
+        get: (root) => root.date,
+        set: (root, value) => root.copyWith(date: value as DateTime?),
+      ),
+      daysPointer => ZorphyLens<LifecycleExpiration, Object?>(
+        path: daysPointer,
+        get: (root) => root.days,
+        set: (root, value) => root.copyWith(days: value as int?),
+      ),
+      expiredObjectDeleteMarkerPointer =>
+        ZorphyLens<LifecycleExpiration, Object?>(
+          path: expiredObjectDeleteMarkerPointer,
+          get: (root) => root.expiredObjectDeleteMarker,
+          set: (root, value) =>
+              root.copyWith(expiredObjectDeleteMarker: value as bool?),
+        ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class LifecycleExpirationCopyWith {
+  LifecycleExpiration call({
+    DateTime? date,
+    int? days,
+    bool? expiredObjectDeleteMarker,
+  });
+}
+
+final class _LifecycleExpirationCopyWith
+    implements LifecycleExpirationCopyWith {
+  const _LifecycleExpirationCopyWith(this._value);
+
+  final LifecycleExpiration _value;
+
+  @override
+  LifecycleExpiration call({
+    Object? date = _sentinel,
+    Object? days = _sentinel,
+    Object? expiredObjectDeleteMarker = _sentinel,
+  }) {
+    _value;
+    return LifecycleExpiration.fromTrusted(
+      date: _zorphyCopyWithIdentical(date, _sentinel)
+          ? _value.date
+          : date as DateTime?,
+      days: _zorphyCopyWithIdentical(days, _sentinel)
+          ? _value.days
+          : days as int?,
+      expiredObjectDeleteMarker:
+          _zorphyCopyWithIdentical(expiredObjectDeleteMarker, _sentinel)
+          ? _value.expiredObjectDeleteMarker
+          : expiredObjectDeleteMarker as bool?,
+    );
+  }
+}
+
+class LifecycleExpirationMockData {
+  LifecycleExpirationMockData._();
+
+  static LifecycleExpiration single({int seed = 0, int depth = 0}) {
+    return LifecycleExpiration.fromTrusted(
+      date: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 14)),
+      days: seed % 97 + 183,
+      expiredObjectDeleteMarker: (seed + 17) % 2 == 0,
+    );
+  }
+
+  static LifecycleExpiration? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<LifecycleExpiration> list({int count = 10}) {
+    return List<LifecycleExpiration>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+final class LifecycleRule
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
+  const LifecycleRule.fromTrusted({
+    this.abortIncompleteMultipartUpload,
+    this.expiration,
+    this.filter,
+    this.iD,
+    this.noncurrentVersionExpiration,
+    this.noncurrentVersionTransitions,
+    this.prefix,
+    this.status,
+    this.transitions,
+  });
+
+  final AbortIncompleteMultipartUpload? abortIncompleteMultipartUpload;
+
+  final LifecycleExpiration? expiration;
+
+  final LifecycleRuleFilter? filter;
+
+  final String? iD;
+
+  final NoncurrentVersionExpiration? noncurrentVersionExpiration;
+
+  final NoncurrentVersionTransition? noncurrentVersionTransitions;
+
+  final String? prefix;
+
+  final String? status;
+
+  final Transition? transitions;
+
+  static const LifecycleRuleLenses lenses = LifecycleRuleLenses();
+
+  static const ZorphyValueDescriptor<LifecycleRule> descriptor =
+      _LifecycleRuleDescriptor._();
+
+  static const String abortIncompleteMultipartUploadPointer =
+      '/abortIncompleteMultipartUpload';
+
+  static const String expirationPointer = '/expiration';
+
+  static const String filterPointer = '/filter';
+
+  static const String iDPointer = '/iD';
+
+  static const String noncurrentVersionExpirationPointer =
+      '/noncurrentVersionExpiration';
+
+  static const String noncurrentVersionTransitionsPointer =
+      '/noncurrentVersionTransitions';
+
+  static const String prefixPointer = '/prefix';
+
+  static const String statusPointer = '/status';
+
+  static const String transitionsPointer = '/transitions';
+
+  LifecycleRuleCopyWith get copyWith => _LifecycleRuleCopyWith(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is LifecycleRule &&
+        this.abortIncompleteMultipartUpload ==
+            other.abortIncompleteMultipartUpload &&
+        this.expiration == other.expiration &&
+        this.filter == other.filter &&
+        this.iD == other.iD &&
+        this.noncurrentVersionExpiration == other.noncurrentVersionExpiration &&
+        this.noncurrentVersionTransitions ==
+            other.noncurrentVersionTransitions &&
+        this.prefix == other.prefix &&
+        this.status == other.status &&
+        this.transitions == other.transitions;
+  }
+
+  @override
+  int get hashCode => Object.hashAll([
+    abortIncompleteMultipartUpload,
+    expiration,
+    filter,
+    iD,
+    noncurrentVersionExpiration,
+    noncurrentVersionTransitions,
+    prefix,
+    status,
+    transitions,
+  ]);
+
+  @override
+  String toString() =>
+      'LifecycleRule(abortIncompleteMultipartUpload: ${abortIncompleteMultipartUpload}, expiration: ${expiration}, filter: ${filter}, iD: ${iD}, noncurrentVersionExpiration: ${noncurrentVersionExpiration}, noncurrentVersionTransitions: ${noncurrentVersionTransitions}, prefix: ${prefix}, status: ${status}, transitions: ${transitions})';
+
+  static ZorphyBoundaryResult<LifecycleRule> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<LifecycleRule>(
+        targetType: 'LifecycleRule',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'abortIncompleteMultipartUpload',
+          'expiration',
+          'filter',
+          'iD',
+          'noncurrentVersionExpiration',
+          'noncurrentVersionTransitions',
+          'prefix',
+          'status',
+          'transitions',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_abortIncompleteMultipartUpload =
+        rawMap['abortIncompleteMultipartUpload'];
+    AbortIncompleteMultipartUpload? _abortIncompleteMultipartUpload;
+    if (raw_abortIncompleteMultipartUpload != null) {
+      final map_abortIncompleteMultipartUpload = _boundaryObject(
+        raw_abortIncompleteMultipartUpload,
+        abortIncompleteMultipartUploadPointer,
+        violations,
+      );
+      if (map_abortIncompleteMultipartUpload != null) {
+        AbortIncompleteMultipartUpload.fromWire(
+          map_abortIncompleteMultipartUpload,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _abortIncompleteMultipartUpload = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(
+              error.violations,
+              abortIncompleteMultipartUploadPointer,
+            ),
+          ),
+        );
+      }
+    }
+    final Object? raw_expiration = rawMap['expiration'];
+    LifecycleExpiration? _expiration;
+    if (raw_expiration != null) {
+      final map_expiration = _boundaryObject(
+        raw_expiration,
+        expirationPointer,
+        violations,
+      );
+      if (map_expiration != null) {
+        LifecycleExpiration.fromWire(
+          map_expiration,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _expiration = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, expirationPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_filter = rawMap['filter'];
+    LifecycleRuleFilter? _filter;
+    if (raw_filter != null) {
+      final map_filter = _boundaryObject(raw_filter, filterPointer, violations);
+      if (map_filter != null) {
+        LifecycleRuleFilter.fromWire(
+          map_filter,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _filter = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, filterPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_iD = rawMap['iD'];
+    String? _iD;
+    if (raw_iD != null) {
+      _iD = _boundaryAs<String>(raw_iD, iDPointer, violations);
+    }
+    final Object? raw_noncurrentVersionExpiration =
+        rawMap['noncurrentVersionExpiration'];
+    NoncurrentVersionExpiration? _noncurrentVersionExpiration;
+    if (raw_noncurrentVersionExpiration != null) {
+      final map_noncurrentVersionExpiration = _boundaryObject(
+        raw_noncurrentVersionExpiration,
+        noncurrentVersionExpirationPointer,
+        violations,
+      );
+      if (map_noncurrentVersionExpiration != null) {
+        NoncurrentVersionExpiration.fromWire(
+          map_noncurrentVersionExpiration,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _noncurrentVersionExpiration = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(
+              error.violations,
+              noncurrentVersionExpirationPointer,
+            ),
+          ),
+        );
+      }
+    }
+    final Object? raw_noncurrentVersionTransitions =
+        rawMap['noncurrentVersionTransitions'];
+    NoncurrentVersionTransition? _noncurrentVersionTransitions;
+    if (raw_noncurrentVersionTransitions != null) {
+      final map_noncurrentVersionTransitions = _boundaryObject(
+        raw_noncurrentVersionTransitions,
+        noncurrentVersionTransitionsPointer,
+        violations,
+      );
+      if (map_noncurrentVersionTransitions != null) {
+        NoncurrentVersionTransition.fromWire(
+          map_noncurrentVersionTransitions,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _noncurrentVersionTransitions = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(
+              error.violations,
+              noncurrentVersionTransitionsPointer,
+            ),
+          ),
+        );
+      }
+    }
+    final Object? raw_prefix = rawMap['prefix'];
+    String? _prefix;
+    if (raw_prefix != null) {
+      _prefix = _boundaryAs<String>(raw_prefix, prefixPointer, violations);
+    }
+    final Object? raw_status = rawMap['status'];
+    String? _status;
+    if (raw_status != null) {
+      _status = _boundaryAs<String>(raw_status, statusPointer, violations);
+    }
+    final Object? raw_transitions = rawMap['transitions'];
+    Transition? _transitions;
+    if (raw_transitions != null) {
+      final map_transitions = _boundaryObject(
+        raw_transitions,
+        transitionsPointer,
+        violations,
+      );
+      if (map_transitions != null) {
+        Transition.fromWire(
+          map_transitions,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _transitions = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, transitionsPointer),
+          ),
+        );
+      }
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<LifecycleRule>(
+        targetType: 'LifecycleRule',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<LifecycleRule>(
+      LifecycleRule.fromTrusted(
+        abortIncompleteMultipartUpload: _abortIncompleteMultipartUpload,
+        expiration: _expiration,
+        filter: _filter,
+        iD: _iD,
+        noncurrentVersionExpiration: _noncurrentVersionExpiration,
+        noncurrentVersionTransitions: _noncurrentVersionTransitions,
+        prefix: _prefix,
+        status: _status,
+        transitions: _transitions,
+      ),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding LifecycleRule',
+      );
+    }
+    final map = <String, Object?>{};
+    final _abortIncompleteMultipartUpload = this.abortIncompleteMultipartUpload;
+    if (_abortIncompleteMultipartUpload != null) {
+      map['abortIncompleteMultipartUpload'] = _abortIncompleteMultipartUpload
+          .toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _expiration = this.expiration;
+    if (_expiration != null) {
+      map['expiration'] = _expiration.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    final _filter = this.filter;
+    if (_filter != null) {
+      map['filter'] = _filter.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _iD = this.iD;
+    if (_iD != null) {
+      map['iD'] = _iD;
+    }
+    final _noncurrentVersionExpiration = this.noncurrentVersionExpiration;
+    if (_noncurrentVersionExpiration != null) {
+      map['noncurrentVersionExpiration'] = _noncurrentVersionExpiration.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    final _noncurrentVersionTransitions = this.noncurrentVersionTransitions;
+    if (_noncurrentVersionTransitions != null) {
+      map['noncurrentVersionTransitions'] = _noncurrentVersionTransitions
+          .toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _prefix = this.prefix;
+    if (_prefix != null) {
+      map['prefix'] = _prefix;
+    }
+    final _status = this.status;
+    if (_status != null) {
+      map['status'] = _status;
+    }
+    final _transitions = this.transitions;
+    if (_transitions != null) {
+      map['transitions'] = _transitions.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    return map;
+  }
+
+  static ZorphyBoundaryResult<LifecycleRule> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return LifecycleRule.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [LifecycleRule].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<LifecycleRule, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      abortIncompleteMultipartUploadPointer =>
+        ZorphyLens<LifecycleRule, Object?>(
+          path: abortIncompleteMultipartUploadPointer,
+          get: (root) => root.abortIncompleteMultipartUpload,
+          set: (root, value) => root.copyWith(
+            abortIncompleteMultipartUpload:
+                value as AbortIncompleteMultipartUpload?,
+          ),
+        ),
+      expirationPointer => ZorphyLens<LifecycleRule, Object?>(
+        path: expirationPointer,
+        get: (root) => root.expiration,
+        set: (root, value) =>
+            root.copyWith(expiration: value as LifecycleExpiration?),
+      ),
+      filterPointer => ZorphyLens<LifecycleRule, Object?>(
+        path: filterPointer,
+        get: (root) => root.filter,
+        set: (root, value) =>
+            root.copyWith(filter: value as LifecycleRuleFilter?),
+      ),
+      iDPointer => ZorphyLens<LifecycleRule, Object?>(
+        path: iDPointer,
+        get: (root) => root.iD,
+        set: (root, value) => root.copyWith(iD: value as String?),
+      ),
+      noncurrentVersionExpirationPointer => ZorphyLens<LifecycleRule, Object?>(
+        path: noncurrentVersionExpirationPointer,
+        get: (root) => root.noncurrentVersionExpiration,
+        set: (root, value) => root.copyWith(
+          noncurrentVersionExpiration: value as NoncurrentVersionExpiration?,
+        ),
+      ),
+      noncurrentVersionTransitionsPointer => ZorphyLens<LifecycleRule, Object?>(
+        path: noncurrentVersionTransitionsPointer,
+        get: (root) => root.noncurrentVersionTransitions,
+        set: (root, value) => root.copyWith(
+          noncurrentVersionTransitions: value as NoncurrentVersionTransition?,
+        ),
+      ),
+      prefixPointer => ZorphyLens<LifecycleRule, Object?>(
+        path: prefixPointer,
+        get: (root) => root.prefix,
+        set: (root, value) => root.copyWith(prefix: value as String?),
+      ),
+      statusPointer => ZorphyLens<LifecycleRule, Object?>(
+        path: statusPointer,
+        get: (root) => root.status,
+        set: (root, value) => root.copyWith(status: value as String?),
+      ),
+      transitionsPointer => ZorphyLens<LifecycleRule, Object?>(
+        path: transitionsPointer,
+        get: (root) => root.transitions,
+        set: (root, value) => root.copyWith(transitions: value as Transition?),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class LifecycleRuleCopyWith {
+  LifecycleRule call({
+    AbortIncompleteMultipartUpload? abortIncompleteMultipartUpload,
+    LifecycleExpiration? expiration,
+    LifecycleRuleFilter? filter,
+    String? iD,
+    NoncurrentVersionExpiration? noncurrentVersionExpiration,
+    NoncurrentVersionTransition? noncurrentVersionTransitions,
+    String? prefix,
+    String? status,
+    Transition? transitions,
+  });
+}
+
+final class _LifecycleRuleCopyWith implements LifecycleRuleCopyWith {
+  const _LifecycleRuleCopyWith(this._value);
+
+  final LifecycleRule _value;
+
+  @override
+  LifecycleRule call({
+    Object? abortIncompleteMultipartUpload = _sentinel,
+    Object? expiration = _sentinel,
+    Object? filter = _sentinel,
+    Object? iD = _sentinel,
+    Object? noncurrentVersionExpiration = _sentinel,
+    Object? noncurrentVersionTransitions = _sentinel,
+    Object? prefix = _sentinel,
+    Object? status = _sentinel,
+    Object? transitions = _sentinel,
+  }) {
+    _value;
+    return LifecycleRule.fromTrusted(
+      abortIncompleteMultipartUpload:
+          _zorphyCopyWithIdentical(abortIncompleteMultipartUpload, _sentinel)
+          ? _value.abortIncompleteMultipartUpload
+          : abortIncompleteMultipartUpload as AbortIncompleteMultipartUpload?,
+      expiration: _zorphyCopyWithIdentical(expiration, _sentinel)
+          ? _value.expiration
+          : expiration as LifecycleExpiration?,
+      filter: _zorphyCopyWithIdentical(filter, _sentinel)
+          ? _value.filter
+          : filter as LifecycleRuleFilter?,
+      iD: _zorphyCopyWithIdentical(iD, _sentinel) ? _value.iD : iD as String?,
+      noncurrentVersionExpiration:
+          _zorphyCopyWithIdentical(noncurrentVersionExpiration, _sentinel)
+          ? _value.noncurrentVersionExpiration
+          : noncurrentVersionExpiration as NoncurrentVersionExpiration?,
+      noncurrentVersionTransitions:
+          _zorphyCopyWithIdentical(noncurrentVersionTransitions, _sentinel)
+          ? _value.noncurrentVersionTransitions
+          : noncurrentVersionTransitions as NoncurrentVersionTransition?,
+      prefix: _zorphyCopyWithIdentical(prefix, _sentinel)
+          ? _value.prefix
+          : prefix as String?,
+      status: _zorphyCopyWithIdentical(status, _sentinel)
+          ? _value.status
+          : status as String?,
+      transitions: _zorphyCopyWithIdentical(transitions, _sentinel)
+          ? _value.transitions
+          : transitions as Transition?,
+    );
+  }
+}
+
+class LifecycleRuleMockData {
+  LifecycleRuleMockData._();
+
+  static LifecycleRule single({int seed = 0, int depth = 0}) {
+    if (depth > 8) {
+      throw UnsupportedError(
+        'LifecycleRuleMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return LifecycleRule.fromTrusted(
+      abortIncompleteMultipartUpload:
+          AbortIncompleteMultipartUploadMockData.maybeSingle(
+            seed: seed,
+            depth: depth + 1,
+          ),
+      expiration: LifecycleExpirationMockData.maybeSingle(
+        seed: seed,
+        depth: depth + 1,
+      ),
+      filter: LifecycleRuleFilterMockData.maybeSingle(
+        seed: seed,
+        depth: depth + 1,
+      ),
+      iD: 'id-${seed}',
+      noncurrentVersionExpiration:
+          NoncurrentVersionExpirationMockData.maybeSingle(
+            seed: seed,
+            depth: depth + 1,
+          ),
+      noncurrentVersionTransitions:
+          NoncurrentVersionTransitionMockData.maybeSingle(
+            seed: seed,
+            depth: depth + 1,
+          ),
+      prefix: 'prefix-${seed}',
+      status: 'status-${seed}',
+      transitions: TransitionMockData.maybeSingle(seed: seed, depth: depth + 1),
+    );
+  }
+
+  static LifecycleRule? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<LifecycleRule> list({int count = 10}) {
+    return List<LifecycleRule>.generate(count, (index) => single(seed: index));
+  }
+}
+
+final class LifecycleRuleAndOperator
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
+  const LifecycleRuleAndOperator.fromTrusted({this.prefix, this.tags});
+
+  final String? prefix;
+
+  final Tag? tags;
+
+  static const LifecycleRuleAndOperatorLenses lenses =
+      LifecycleRuleAndOperatorLenses();
+
+  static const ZorphyValueDescriptor<LifecycleRuleAndOperator> descriptor =
+      _LifecycleRuleAndOperatorDescriptor._();
+
+  static const String prefixPointer = '/prefix';
+
+  static const String tagsPointer = '/tags';
+
+  LifecycleRuleAndOperatorCopyWith get copyWith =>
+      _LifecycleRuleAndOperatorCopyWith(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is LifecycleRuleAndOperator &&
+        this.prefix == other.prefix &&
+        this.tags == other.tags;
+  }
+
+  @override
+  int get hashCode => Object.hashAll([prefix, tags]);
+
+  @override
+  String toString() =>
+      'LifecycleRuleAndOperator(prefix: ${prefix}, tags: ${tags})';
+
+  static ZorphyBoundaryResult<LifecycleRuleAndOperator> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<LifecycleRuleAndOperator>(
+        targetType: 'LifecycleRuleAndOperator',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'prefix', 'tags'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_prefix = rawMap['prefix'];
+    String? _prefix;
+    if (raw_prefix != null) {
+      _prefix = _boundaryAs<String>(raw_prefix, prefixPointer, violations);
+    }
+    final Object? raw_tags = rawMap['tags'];
+    Tag? _tags;
+    if (raw_tags != null) {
+      final map_tags = _boundaryObject(raw_tags, tagsPointer, violations);
+      if (map_tags != null) {
+        Tag.fromWire(
+          map_tags,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _tags = value;
+          },
+          (error) =>
+              violations.addAll(_boundaryPrefix(error.violations, tagsPointer)),
+        );
+      }
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<LifecycleRuleAndOperator>(
+        targetType: 'LifecycleRuleAndOperator',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<LifecycleRuleAndOperator>(
+      LifecycleRuleAndOperator.fromTrusted(prefix: _prefix, tags: _tags),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding LifecycleRuleAndOperator',
+      );
+    }
+    final map = <String, Object?>{};
+    final _prefix = this.prefix;
+    if (_prefix != null) {
+      map['prefix'] = _prefix;
+    }
+    final _tags = this.tags;
+    if (_tags != null) {
+      map['tags'] = _tags.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    return map;
+  }
+
+  static ZorphyBoundaryResult<LifecycleRuleAndOperator> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return LifecycleRuleAndOperator.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [LifecycleRuleAndOperator].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<LifecycleRuleAndOperator, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      prefixPointer => ZorphyLens<LifecycleRuleAndOperator, Object?>(
+        path: prefixPointer,
+        get: (root) => root.prefix,
+        set: (root, value) => root.copyWith(prefix: value as String?),
+      ),
+      tagsPointer => ZorphyLens<LifecycleRuleAndOperator, Object?>(
+        path: tagsPointer,
+        get: (root) => root.tags,
+        set: (root, value) => root.copyWith(tags: value as Tag?),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class LifecycleRuleAndOperatorCopyWith {
+  LifecycleRuleAndOperator call({String? prefix, Tag? tags});
+}
+
+final class _LifecycleRuleAndOperatorCopyWith
+    implements LifecycleRuleAndOperatorCopyWith {
+  const _LifecycleRuleAndOperatorCopyWith(this._value);
+
+  final LifecycleRuleAndOperator _value;
+
+  @override
+  LifecycleRuleAndOperator call({
+    Object? prefix = _sentinel,
+    Object? tags = _sentinel,
+  }) {
+    _value;
+    return LifecycleRuleAndOperator.fromTrusted(
+      prefix: _zorphyCopyWithIdentical(prefix, _sentinel)
+          ? _value.prefix
+          : prefix as String?,
+      tags: _zorphyCopyWithIdentical(tags, _sentinel)
+          ? _value.tags
+          : tags as Tag?,
+    );
+  }
+}
+
+class LifecycleRuleAndOperatorMockData {
+  LifecycleRuleAndOperatorMockData._();
+
+  static LifecycleRuleAndOperator single({int seed = 0, int depth = 0}) {
+    if (depth > 8) {
+      throw UnsupportedError(
+        'LifecycleRuleAndOperatorMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return LifecycleRuleAndOperator.fromTrusted(
+      prefix: 'prefix-${seed}',
+      tags: TagMockData.maybeSingle(seed: seed, depth: depth + 1),
+    );
+  }
+
+  static LifecycleRuleAndOperator? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<LifecycleRuleAndOperator> list({int count = 10}) {
+    return List<LifecycleRuleAndOperator>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+final class LifecycleRuleFilter
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
+  const LifecycleRuleFilter.fromTrusted({this.and, this.prefix, this.tag});
+
+  final LifecycleRuleAndOperator? and;
+
+  final String? prefix;
+
+  final Tag? tag;
+
+  static const LifecycleRuleFilterLenses lenses = LifecycleRuleFilterLenses();
+
+  static const ZorphyValueDescriptor<LifecycleRuleFilter> descriptor =
+      _LifecycleRuleFilterDescriptor._();
+
+  static const String andPointer = '/and';
+
+  static const String prefixPointer = '/prefix';
+
+  static const String tagPointer = '/tag';
+
+  LifecycleRuleFilterCopyWith get copyWith =>
+      _LifecycleRuleFilterCopyWith(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is LifecycleRuleFilter &&
+        this.and == other.and &&
+        this.prefix == other.prefix &&
+        this.tag == other.tag;
+  }
+
+  @override
+  int get hashCode => Object.hashAll([and, prefix, tag]);
+
+  @override
+  String toString() =>
+      'LifecycleRuleFilter(and: ${and}, prefix: ${prefix}, tag: ${tag})';
+
+  static ZorphyBoundaryResult<LifecycleRuleFilter> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<LifecycleRuleFilter>(
+        targetType: 'LifecycleRuleFilter',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'and', 'prefix', 'tag'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_and = rawMap['and'];
+    LifecycleRuleAndOperator? _and;
+    if (raw_and != null) {
+      final map_and = _boundaryObject(raw_and, andPointer, violations);
+      if (map_and != null) {
+        LifecycleRuleAndOperator.fromWire(
+          map_and,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _and = value;
+          },
+          (error) =>
+              violations.addAll(_boundaryPrefix(error.violations, andPointer)),
+        );
+      }
+    }
+    final Object? raw_prefix = rawMap['prefix'];
+    String? _prefix;
+    if (raw_prefix != null) {
+      _prefix = _boundaryAs<String>(raw_prefix, prefixPointer, violations);
+    }
+    final Object? raw_tag = rawMap['tag'];
+    Tag? _tag;
+    if (raw_tag != null) {
+      final map_tag = _boundaryObject(raw_tag, tagPointer, violations);
+      if (map_tag != null) {
+        Tag.fromWire(
+          map_tag,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _tag = value;
+          },
+          (error) =>
+              violations.addAll(_boundaryPrefix(error.violations, tagPointer)),
+        );
+      }
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<LifecycleRuleFilter>(
+        targetType: 'LifecycleRuleFilter',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<LifecycleRuleFilter>(
+      LifecycleRuleFilter.fromTrusted(and: _and, prefix: _prefix, tag: _tag),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding LifecycleRuleFilter',
+      );
+    }
+    final map = <String, Object?>{};
+    final _and = this.and;
+    if (_and != null) {
+      map['and'] = _and.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    final _prefix = this.prefix;
+    if (_prefix != null) {
+      map['prefix'] = _prefix;
+    }
+    final _tag = this.tag;
+    if (_tag != null) {
+      map['tag'] = _tag.toWire(depth: depth + 1, maxDepth: maxDepth);
+    }
+    return map;
+  }
+
+  static ZorphyBoundaryResult<LifecycleRuleFilter> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return LifecycleRuleFilter.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [LifecycleRuleFilter].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<LifecycleRuleFilter, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      andPointer => ZorphyLens<LifecycleRuleFilter, Object?>(
+        path: andPointer,
+        get: (root) => root.and,
+        set: (root, value) =>
+            root.copyWith(and: value as LifecycleRuleAndOperator?),
+      ),
+      prefixPointer => ZorphyLens<LifecycleRuleFilter, Object?>(
+        path: prefixPointer,
+        get: (root) => root.prefix,
+        set: (root, value) => root.copyWith(prefix: value as String?),
+      ),
+      tagPointer => ZorphyLens<LifecycleRuleFilter, Object?>(
+        path: tagPointer,
+        get: (root) => root.tag,
+        set: (root, value) => root.copyWith(tag: value as Tag?),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class LifecycleRuleFilterCopyWith {
+  LifecycleRuleFilter call({
+    LifecycleRuleAndOperator? and,
+    String? prefix,
+    Tag? tag,
+  });
+}
+
+final class _LifecycleRuleFilterCopyWith
+    implements LifecycleRuleFilterCopyWith {
+  const _LifecycleRuleFilterCopyWith(this._value);
+
+  final LifecycleRuleFilter _value;
+
+  @override
+  LifecycleRuleFilter call({
+    Object? and = _sentinel,
+    Object? prefix = _sentinel,
+    Object? tag = _sentinel,
+  }) {
+    _value;
+    return LifecycleRuleFilter.fromTrusted(
+      and: _zorphyCopyWithIdentical(and, _sentinel)
+          ? _value.and
+          : and as LifecycleRuleAndOperator?,
+      prefix: _zorphyCopyWithIdentical(prefix, _sentinel)
+          ? _value.prefix
+          : prefix as String?,
+      tag: _zorphyCopyWithIdentical(tag, _sentinel) ? _value.tag : tag as Tag?,
+    );
+  }
+}
+
+class LifecycleRuleFilterMockData {
+  LifecycleRuleFilterMockData._();
+
+  static LifecycleRuleFilter single({int seed = 0, int depth = 0}) {
+    if (depth > 8) {
+      throw UnsupportedError(
+        'LifecycleRuleFilterMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return LifecycleRuleFilter.fromTrusted(
+      and: LifecycleRuleAndOperatorMockData.maybeSingle(
+        seed: seed,
+        depth: depth + 1,
+      ),
+      prefix: 'prefix-${seed}',
+      tag: TagMockData.maybeSingle(seed: seed, depth: depth + 1),
+    );
+  }
+
+  static LifecycleRuleFilter? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<LifecycleRuleFilter> list({int count = 10}) {
+    return List<LifecycleRuleFilter>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+final class NoncurrentVersionExpiration
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
+  const NoncurrentVersionExpiration.fromTrusted({this.noncurrentDays});
+
+  final int? noncurrentDays;
+
+  static const NoncurrentVersionExpirationLenses lenses =
+      NoncurrentVersionExpirationLenses();
+
+  static const ZorphyValueDescriptor<NoncurrentVersionExpiration> descriptor =
+      _NoncurrentVersionExpirationDescriptor._();
+
+  static const String noncurrentDaysPointer = '/noncurrentDays';
+
+  NoncurrentVersionExpirationCopyWith get copyWith =>
+      _NoncurrentVersionExpirationCopyWith(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is NoncurrentVersionExpiration &&
+        this.noncurrentDays == other.noncurrentDays;
+  }
+
+  @override
+  int get hashCode => Object.hashAll([noncurrentDays]);
+
+  @override
+  String toString() =>
+      'NoncurrentVersionExpiration(noncurrentDays: ${noncurrentDays})';
+
+  static ZorphyBoundaryResult<NoncurrentVersionExpiration> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<NoncurrentVersionExpiration>(
+        targetType: 'NoncurrentVersionExpiration',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'noncurrentDays'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_noncurrentDays = rawMap['noncurrentDays'];
+    int? _noncurrentDays;
+    if (raw_noncurrentDays != null) {
+      _noncurrentDays = _boundaryAs<int>(
+        raw_noncurrentDays,
+        noncurrentDaysPointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<NoncurrentVersionExpiration>(
+        targetType: 'NoncurrentVersionExpiration',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<NoncurrentVersionExpiration>(
+      NoncurrentVersionExpiration.fromTrusted(noncurrentDays: _noncurrentDays),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding NoncurrentVersionExpiration',
+      );
+    }
+    final map = <String, Object?>{};
+    final _noncurrentDays = this.noncurrentDays;
+    if (_noncurrentDays != null) {
+      map['noncurrentDays'] = _noncurrentDays;
+    }
+    return map;
+  }
+
+  static ZorphyBoundaryResult<NoncurrentVersionExpiration> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return NoncurrentVersionExpiration.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [NoncurrentVersionExpiration].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<NoncurrentVersionExpiration, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      noncurrentDaysPointer => ZorphyLens<NoncurrentVersionExpiration, Object?>(
+        path: noncurrentDaysPointer,
+        get: (root) => root.noncurrentDays,
+        set: (root, value) => root.copyWith(noncurrentDays: value as int?),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class NoncurrentVersionExpirationCopyWith {
+  NoncurrentVersionExpiration call({int? noncurrentDays});
+}
+
+final class _NoncurrentVersionExpirationCopyWith
+    implements NoncurrentVersionExpirationCopyWith {
+  const _NoncurrentVersionExpirationCopyWith(this._value);
+
+  final NoncurrentVersionExpiration _value;
+
+  @override
+  NoncurrentVersionExpiration call({Object? noncurrentDays = _sentinel}) {
+    _value;
+    return NoncurrentVersionExpiration.fromTrusted(
+      noncurrentDays: _zorphyCopyWithIdentical(noncurrentDays, _sentinel)
+          ? _value.noncurrentDays
+          : noncurrentDays as int?,
+    );
+  }
+}
+
+class NoncurrentVersionExpirationMockData {
+  NoncurrentVersionExpirationMockData._();
+
+  static NoncurrentVersionExpiration single({int seed = 0, int depth = 0}) {
+    return NoncurrentVersionExpiration.fromTrusted(
+      noncurrentDays: seed % 97 + 323,
+    );
+  }
+
+  static NoncurrentVersionExpiration? maybeSingle({
+    int seed = 0,
+    int depth = 0,
+  }) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<NoncurrentVersionExpiration> list({int count = 10}) {
+    return List<NoncurrentVersionExpiration>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+final class NoncurrentVersionTransition
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
+  const NoncurrentVersionTransition.fromTrusted({
+    this.noncurrentDays,
+    this.storageClass,
+  });
+
+  final int? noncurrentDays;
+
+  final String? storageClass;
+
+  static const NoncurrentVersionTransitionLenses lenses =
+      NoncurrentVersionTransitionLenses();
+
+  static const ZorphyValueDescriptor<NoncurrentVersionTransition> descriptor =
+      _NoncurrentVersionTransitionDescriptor._();
+
+  static const String noncurrentDaysPointer = '/noncurrentDays';
+
+  static const String storageClassPointer = '/storageClass';
+
+  NoncurrentVersionTransitionCopyWith get copyWith =>
+      _NoncurrentVersionTransitionCopyWith(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is NoncurrentVersionTransition &&
+        this.noncurrentDays == other.noncurrentDays &&
+        this.storageClass == other.storageClass;
+  }
+
+  @override
+  int get hashCode => Object.hashAll([noncurrentDays, storageClass]);
+
+  @override
+  String toString() =>
+      'NoncurrentVersionTransition(noncurrentDays: ${noncurrentDays}, storageClass: ${storageClass})';
+
+  static ZorphyBoundaryResult<NoncurrentVersionTransition> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<NoncurrentVersionTransition>(
+        targetType: 'NoncurrentVersionTransition',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'noncurrentDays', 'storageClass'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_noncurrentDays = rawMap['noncurrentDays'];
+    int? _noncurrentDays;
+    if (raw_noncurrentDays != null) {
+      _noncurrentDays = _boundaryAs<int>(
+        raw_noncurrentDays,
+        noncurrentDaysPointer,
+        violations,
+      );
+    }
+    final Object? raw_storageClass = rawMap['storageClass'];
+    String? _storageClass;
+    if (raw_storageClass != null) {
+      _storageClass = _boundaryAs<String>(
+        raw_storageClass,
+        storageClassPointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<NoncurrentVersionTransition>(
+        targetType: 'NoncurrentVersionTransition',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<NoncurrentVersionTransition>(
+      NoncurrentVersionTransition.fromTrusted(
+        noncurrentDays: _noncurrentDays,
+        storageClass: _storageClass,
+      ),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding NoncurrentVersionTransition',
+      );
+    }
+    final map = <String, Object?>{};
+    final _noncurrentDays = this.noncurrentDays;
+    if (_noncurrentDays != null) {
+      map['noncurrentDays'] = _noncurrentDays;
+    }
+    final _storageClass = this.storageClass;
+    if (_storageClass != null) {
+      map['storageClass'] = _storageClass;
+    }
+    return map;
+  }
+
+  static ZorphyBoundaryResult<NoncurrentVersionTransition> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return NoncurrentVersionTransition.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [NoncurrentVersionTransition].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<NoncurrentVersionTransition, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      noncurrentDaysPointer => ZorphyLens<NoncurrentVersionTransition, Object?>(
+        path: noncurrentDaysPointer,
+        get: (root) => root.noncurrentDays,
+        set: (root, value) => root.copyWith(noncurrentDays: value as int?),
+      ),
+      storageClassPointer => ZorphyLens<NoncurrentVersionTransition, Object?>(
+        path: storageClassPointer,
+        get: (root) => root.storageClass,
+        set: (root, value) => root.copyWith(storageClass: value as String?),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class NoncurrentVersionTransitionCopyWith {
+  NoncurrentVersionTransition call({int? noncurrentDays, String? storageClass});
+}
+
+final class _NoncurrentVersionTransitionCopyWith
+    implements NoncurrentVersionTransitionCopyWith {
+  const _NoncurrentVersionTransitionCopyWith(this._value);
+
+  final NoncurrentVersionTransition _value;
+
+  @override
+  NoncurrentVersionTransition call({
+    Object? noncurrentDays = _sentinel,
+    Object? storageClass = _sentinel,
+  }) {
+    _value;
+    return NoncurrentVersionTransition.fromTrusted(
+      noncurrentDays: _zorphyCopyWithIdentical(noncurrentDays, _sentinel)
+          ? _value.noncurrentDays
+          : noncurrentDays as int?,
+      storageClass: _zorphyCopyWithIdentical(storageClass, _sentinel)
+          ? _value.storageClass
+          : storageClass as String?,
+    );
+  }
+}
+
+class NoncurrentVersionTransitionMockData {
+  NoncurrentVersionTransitionMockData._();
+
+  static NoncurrentVersionTransition single({int seed = 0, int depth = 0}) {
+    return NoncurrentVersionTransition.fromTrusted(
+      noncurrentDays: seed % 97 + 323,
+      storageClass: 'storageclass-${seed}',
+    );
+  }
+
+  static NoncurrentVersionTransition? maybeSingle({
+    int seed = 0,
+    int depth = 0,
+  }) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<NoncurrentVersionTransition> list({int count = 10}) {
+    return List<NoncurrentVersionTransition>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+final class StorageClassAnalysis
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
+  const StorageClassAnalysis.fromTrusted({this.dataExport});
+
+  final StorageClassAnalysisDataExport? dataExport;
+
+  static const StorageClassAnalysisLenses lenses = StorageClassAnalysisLenses();
+
+  static const ZorphyValueDescriptor<StorageClassAnalysis> descriptor =
+      _StorageClassAnalysisDescriptor._();
+
+  static const String dataExportPointer = '/dataExport';
+
+  StorageClassAnalysisCopyWith get copyWith =>
+      _StorageClassAnalysisCopyWith(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is StorageClassAnalysis && this.dataExport == other.dataExport;
+  }
+
+  @override
+  int get hashCode => Object.hashAll([dataExport]);
+
+  @override
+  String toString() => 'StorageClassAnalysis(dataExport: ${dataExport})';
+
+  static ZorphyBoundaryResult<StorageClassAnalysis> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<StorageClassAnalysis>(
+        targetType: 'StorageClassAnalysis',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'dataExport'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_dataExport = rawMap['dataExport'];
+    StorageClassAnalysisDataExport? _dataExport;
+    if (raw_dataExport != null) {
+      final map_dataExport = _boundaryObject(
+        raw_dataExport,
+        dataExportPointer,
+        violations,
+      );
+      if (map_dataExport != null) {
+        StorageClassAnalysisDataExport.fromWire(
+          map_dataExport,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _dataExport = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, dataExportPointer),
+          ),
+        );
+      }
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<StorageClassAnalysis>(
+        targetType: 'StorageClassAnalysis',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<StorageClassAnalysis>(
+      StorageClassAnalysis.fromTrusted(dataExport: _dataExport),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding StorageClassAnalysis',
+      );
+    }
+    final map = <String, Object?>{};
+    final _dataExport = this.dataExport;
+    if (_dataExport != null) {
+      map['dataExport'] = _dataExport.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    return map;
+  }
+
+  static ZorphyBoundaryResult<StorageClassAnalysis> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return StorageClassAnalysis.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [StorageClassAnalysis].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<StorageClassAnalysis, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      dataExportPointer => ZorphyLens<StorageClassAnalysis, Object?>(
+        path: dataExportPointer,
+        get: (root) => root.dataExport,
+        set: (root, value) =>
+            root.copyWith(dataExport: value as StorageClassAnalysisDataExport?),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class StorageClassAnalysisCopyWith {
+  StorageClassAnalysis call({StorageClassAnalysisDataExport? dataExport});
+}
+
+final class _StorageClassAnalysisCopyWith
+    implements StorageClassAnalysisCopyWith {
+  const _StorageClassAnalysisCopyWith(this._value);
+
+  final StorageClassAnalysis _value;
+
+  @override
+  StorageClassAnalysis call({Object? dataExport = _sentinel}) {
+    _value;
+    return StorageClassAnalysis.fromTrusted(
+      dataExport: _zorphyCopyWithIdentical(dataExport, _sentinel)
+          ? _value.dataExport
+          : dataExport as StorageClassAnalysisDataExport?,
+    );
+  }
+}
+
+class StorageClassAnalysisMockData {
+  StorageClassAnalysisMockData._();
+
+  static StorageClassAnalysis single({int seed = 0, int depth = 0}) {
+    if (depth > 8) {
+      throw UnsupportedError(
+        'StorageClassAnalysisMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return StorageClassAnalysis.fromTrusted(
+      dataExport: StorageClassAnalysisDataExportMockData.maybeSingle(
+        seed: seed,
+        depth: depth + 1,
+      ),
+    );
+  }
+
+  static StorageClassAnalysis? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<StorageClassAnalysis> list({int count = 10}) {
+    return List<StorageClassAnalysis>.generate(
       count,
       (index) => single(seed: index),
     );
@@ -4615,6 +6882,519 @@ class CopyPartResultMockData {
 
   static List<CopyPartResult> list({int count = 10}) {
     return List<CopyPartResult>.generate(count, (index) => single(seed: index));
+  }
+}
+
+final class StorageClassAnalysisDataExport
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
+  const StorageClassAnalysisDataExport.fromTrusted({
+    this.destination,
+    this.outputSchemaVersion,
+  });
+
+  final AnalyticsExportDestination? destination;
+
+  final String? outputSchemaVersion;
+
+  static const StorageClassAnalysisDataExportLenses lenses =
+      StorageClassAnalysisDataExportLenses();
+
+  static const ZorphyValueDescriptor<StorageClassAnalysisDataExport>
+  descriptor = _StorageClassAnalysisDataExportDescriptor._();
+
+  static const String destinationPointer = '/destination';
+
+  static const String outputSchemaVersionPointer = '/outputSchemaVersion';
+
+  StorageClassAnalysisDataExportCopyWith get copyWith =>
+      _StorageClassAnalysisDataExportCopyWith(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is StorageClassAnalysisDataExport &&
+        this.destination == other.destination &&
+        this.outputSchemaVersion == other.outputSchemaVersion;
+  }
+
+  @override
+  int get hashCode => Object.hashAll([destination, outputSchemaVersion]);
+
+  @override
+  String toString() =>
+      'StorageClassAnalysisDataExport(destination: ${destination}, outputSchemaVersion: ${outputSchemaVersion})';
+
+  static ZorphyBoundaryResult<StorageClassAnalysisDataExport> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<StorageClassAnalysisDataExport>(
+        targetType: 'StorageClassAnalysisDataExport',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'destination', 'outputSchemaVersion'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_destination = rawMap['destination'];
+    AnalyticsExportDestination? _destination;
+    if (raw_destination != null) {
+      final map_destination = _boundaryObject(
+        raw_destination,
+        destinationPointer,
+        violations,
+      );
+      if (map_destination != null) {
+        AnalyticsExportDestination.fromWire(
+          map_destination,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _destination = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, destinationPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_outputSchemaVersion = rawMap['outputSchemaVersion'];
+    String? _outputSchemaVersion;
+    if (raw_outputSchemaVersion != null) {
+      _outputSchemaVersion = _boundaryAs<String>(
+        raw_outputSchemaVersion,
+        outputSchemaVersionPointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<StorageClassAnalysisDataExport>(
+        targetType: 'StorageClassAnalysisDataExport',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<StorageClassAnalysisDataExport>(
+      StorageClassAnalysisDataExport.fromTrusted(
+        destination: _destination,
+        outputSchemaVersion: _outputSchemaVersion,
+      ),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding StorageClassAnalysisDataExport',
+      );
+    }
+    final map = <String, Object?>{};
+    final _destination = this.destination;
+    if (_destination != null) {
+      map['destination'] = _destination.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    final _outputSchemaVersion = this.outputSchemaVersion;
+    if (_outputSchemaVersion != null) {
+      map['outputSchemaVersion'] = _outputSchemaVersion;
+    }
+    return map;
+  }
+
+  static ZorphyBoundaryResult<StorageClassAnalysisDataExport> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return StorageClassAnalysisDataExport.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [StorageClassAnalysisDataExport].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<StorageClassAnalysisDataExport, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      destinationPointer => ZorphyLens<StorageClassAnalysisDataExport, Object?>(
+        path: destinationPointer,
+        get: (root) => root.destination,
+        set: (root, value) =>
+            root.copyWith(destination: value as AnalyticsExportDestination?),
+      ),
+      outputSchemaVersionPointer =>
+        ZorphyLens<StorageClassAnalysisDataExport, Object?>(
+          path: outputSchemaVersionPointer,
+          get: (root) => root.outputSchemaVersion,
+          set: (root, value) =>
+              root.copyWith(outputSchemaVersion: value as String?),
+        ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class StorageClassAnalysisDataExportCopyWith {
+  StorageClassAnalysisDataExport call({
+    AnalyticsExportDestination? destination,
+    String? outputSchemaVersion,
+  });
+}
+
+final class _StorageClassAnalysisDataExportCopyWith
+    implements StorageClassAnalysisDataExportCopyWith {
+  const _StorageClassAnalysisDataExportCopyWith(this._value);
+
+  final StorageClassAnalysisDataExport _value;
+
+  @override
+  StorageClassAnalysisDataExport call({
+    Object? destination = _sentinel,
+    Object? outputSchemaVersion = _sentinel,
+  }) {
+    _value;
+    return StorageClassAnalysisDataExport.fromTrusted(
+      destination: _zorphyCopyWithIdentical(destination, _sentinel)
+          ? _value.destination
+          : destination as AnalyticsExportDestination?,
+      outputSchemaVersion:
+          _zorphyCopyWithIdentical(outputSchemaVersion, _sentinel)
+          ? _value.outputSchemaVersion
+          : outputSchemaVersion as String?,
+    );
+  }
+}
+
+class StorageClassAnalysisDataExportMockData {
+  StorageClassAnalysisDataExportMockData._();
+
+  static StorageClassAnalysisDataExport single({int seed = 0, int depth = 0}) {
+    if (depth > 8) {
+      throw UnsupportedError(
+        'StorageClassAnalysisDataExportMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return StorageClassAnalysisDataExport.fromTrusted(
+      destination: AnalyticsExportDestinationMockData.maybeSingle(
+        seed: seed,
+        depth: depth + 1,
+      ),
+      outputSchemaVersion: 'outputschemaversion-${seed}',
+    );
+  }
+
+  static StorageClassAnalysisDataExport? maybeSingle({
+    int seed = 0,
+    int depth = 0,
+  }) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<StorageClassAnalysisDataExport> list({int count = 10}) {
+    return List<StorageClassAnalysisDataExport>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+final class Transition implements ZorphyValueBase, ZorphyBoundedWireEncodable {
+  const Transition.fromTrusted({this.date, this.days, this.storageClass});
+
+  final DateTime? date;
+
+  final int? days;
+
+  final String? storageClass;
+
+  static const TransitionLenses lenses = TransitionLenses();
+
+  static const ZorphyValueDescriptor<Transition> descriptor =
+      _TransitionDescriptor._();
+
+  static const String datePointer = '/date';
+
+  static const String daysPointer = '/days';
+
+  static const String storageClassPointer = '/storageClass';
+
+  TransitionCopyWith get copyWith => _TransitionCopyWith(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is Transition &&
+        this.date == other.date &&
+        this.days == other.days &&
+        this.storageClass == other.storageClass;
+  }
+
+  @override
+  int get hashCode => Object.hashAll([date, days, storageClass]);
+
+  @override
+  String toString() =>
+      'Transition(date: ${date}, days: ${days}, storageClass: ${storageClass})';
+
+  static ZorphyBoundaryResult<Transition> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<Transition>(
+        targetType: 'Transition',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'date', 'days', 'storageClass'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_date = rawMap['date'];
+    DateTime? _date;
+    if (raw_date != null) {
+      _date = _boundaryDateTime(raw_date, datePointer, violations);
+    }
+    final Object? raw_days = rawMap['days'];
+    int? _days;
+    if (raw_days != null) {
+      _days = _boundaryAs<int>(raw_days, daysPointer, violations);
+    }
+    final Object? raw_storageClass = rawMap['storageClass'];
+    String? _storageClass;
+    if (raw_storageClass != null) {
+      _storageClass = _boundaryAs<String>(
+        raw_storageClass,
+        storageClassPointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<Transition>(
+        targetType: 'Transition',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<Transition>(
+      Transition.fromTrusted(
+        date: _date,
+        days: _days,
+        storageClass: _storageClass,
+      ),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding Transition',
+      );
+    }
+    final map = <String, Object?>{};
+    final _date = this.date;
+    if (_date != null) {
+      map['date'] = _date.toIso8601String();
+    }
+    final _days = this.days;
+    if (_days != null) {
+      map['days'] = _days;
+    }
+    final _storageClass = this.storageClass;
+    if (_storageClass != null) {
+      map['storageClass'] = _storageClass;
+    }
+    return map;
+  }
+
+  static ZorphyBoundaryResult<Transition> fromJson(Map<String, dynamic> json) {
+    return Transition.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [Transition].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<Transition, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      datePointer => ZorphyLens<Transition, Object?>(
+        path: datePointer,
+        get: (root) => root.date,
+        set: (root, value) => root.copyWith(date: value as DateTime?),
+      ),
+      daysPointer => ZorphyLens<Transition, Object?>(
+        path: daysPointer,
+        get: (root) => root.days,
+        set: (root, value) => root.copyWith(days: value as int?),
+      ),
+      storageClassPointer => ZorphyLens<Transition, Object?>(
+        path: storageClassPointer,
+        get: (root) => root.storageClass,
+        set: (root, value) => root.copyWith(storageClass: value as String?),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class TransitionCopyWith {
+  Transition call({DateTime? date, int? days, String? storageClass});
+}
+
+final class _TransitionCopyWith implements TransitionCopyWith {
+  const _TransitionCopyWith(this._value);
+
+  final Transition _value;
+
+  @override
+  Transition call({
+    Object? date = _sentinel,
+    Object? days = _sentinel,
+    Object? storageClass = _sentinel,
+  }) {
+    _value;
+    return Transition.fromTrusted(
+      date: _zorphyCopyWithIdentical(date, _sentinel)
+          ? _value.date
+          : date as DateTime?,
+      days: _zorphyCopyWithIdentical(days, _sentinel)
+          ? _value.days
+          : days as int?,
+      storageClass: _zorphyCopyWithIdentical(storageClass, _sentinel)
+          ? _value.storageClass
+          : storageClass as String?,
+    );
+  }
+}
+
+class TransitionMockData {
+  TransitionMockData._();
+
+  static Transition single({int seed = 0, int depth = 0}) {
+    return Transition.fromTrusted(
+      date: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 14)),
+      days: seed % 97 + 183,
+      storageClass: 'storageclass-${seed}',
+    );
+  }
+
+  static Transition? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<Transition> list({int count = 10}) {
+    return List<Transition>.generate(count, (index) => single(seed: index));
   }
 }
 
@@ -12490,6 +15270,508 @@ class InventoryScheduleMockData {
   }
 }
 
+final class LoggingEnabled
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
+  const LoggingEnabled.fromTrusted({
+    this.targetBucket,
+    this.targetGrants,
+    this.targetPrefix,
+  });
+
+  final String? targetBucket;
+
+  final TargetGrant? targetGrants;
+
+  final String? targetPrefix;
+
+  static const LoggingEnabledLenses lenses = LoggingEnabledLenses();
+
+  static const ZorphyValueDescriptor<LoggingEnabled> descriptor =
+      _LoggingEnabledDescriptor._();
+
+  static const String targetBucketPointer = '/targetBucket';
+
+  static const String targetGrantsPointer = '/targetGrants';
+
+  static const String targetPrefixPointer = '/targetPrefix';
+
+  LoggingEnabledCopyWith get copyWith => _LoggingEnabledCopyWith(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is LoggingEnabled &&
+        this.targetBucket == other.targetBucket &&
+        this.targetGrants == other.targetGrants &&
+        this.targetPrefix == other.targetPrefix;
+  }
+
+  @override
+  int get hashCode =>
+      Object.hashAll([targetBucket, targetGrants, targetPrefix]);
+
+  @override
+  String toString() =>
+      'LoggingEnabled(targetBucket: ${targetBucket}, targetGrants: ${targetGrants}, targetPrefix: ${targetPrefix})';
+
+  static ZorphyBoundaryResult<LoggingEnabled> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<LoggingEnabled>(
+        targetType: 'LoggingEnabled',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'targetBucket',
+          'targetGrants',
+          'targetPrefix',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_targetBucket = rawMap['targetBucket'];
+    String? _targetBucket;
+    if (raw_targetBucket != null) {
+      _targetBucket = _boundaryAs<String>(
+        raw_targetBucket,
+        targetBucketPointer,
+        violations,
+      );
+    }
+    final Object? raw_targetGrants = rawMap['targetGrants'];
+    TargetGrant? _targetGrants;
+    if (raw_targetGrants != null) {
+      final map_targetGrants = _boundaryObject(
+        raw_targetGrants,
+        targetGrantsPointer,
+        violations,
+      );
+      if (map_targetGrants != null) {
+        TargetGrant.fromWire(
+          map_targetGrants,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _targetGrants = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, targetGrantsPointer),
+          ),
+        );
+      }
+    }
+    final Object? raw_targetPrefix = rawMap['targetPrefix'];
+    String? _targetPrefix;
+    if (raw_targetPrefix != null) {
+      _targetPrefix = _boundaryAs<String>(
+        raw_targetPrefix,
+        targetPrefixPointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<LoggingEnabled>(
+        targetType: 'LoggingEnabled',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<LoggingEnabled>(
+      LoggingEnabled.fromTrusted(
+        targetBucket: _targetBucket,
+        targetGrants: _targetGrants,
+        targetPrefix: _targetPrefix,
+      ),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding LoggingEnabled',
+      );
+    }
+    final map = <String, Object?>{};
+    final _targetBucket = this.targetBucket;
+    if (_targetBucket != null) {
+      map['targetBucket'] = _targetBucket;
+    }
+    final _targetGrants = this.targetGrants;
+    if (_targetGrants != null) {
+      map['targetGrants'] = _targetGrants.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    final _targetPrefix = this.targetPrefix;
+    if (_targetPrefix != null) {
+      map['targetPrefix'] = _targetPrefix;
+    }
+    return map;
+  }
+
+  static ZorphyBoundaryResult<LoggingEnabled> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return LoggingEnabled.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [LoggingEnabled].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<LoggingEnabled, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      targetBucketPointer => ZorphyLens<LoggingEnabled, Object?>(
+        path: targetBucketPointer,
+        get: (root) => root.targetBucket,
+        set: (root, value) => root.copyWith(targetBucket: value as String?),
+      ),
+      targetGrantsPointer => ZorphyLens<LoggingEnabled, Object?>(
+        path: targetGrantsPointer,
+        get: (root) => root.targetGrants,
+        set: (root, value) =>
+            root.copyWith(targetGrants: value as TargetGrant?),
+      ),
+      targetPrefixPointer => ZorphyLens<LoggingEnabled, Object?>(
+        path: targetPrefixPointer,
+        get: (root) => root.targetPrefix,
+        set: (root, value) => root.copyWith(targetPrefix: value as String?),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class LoggingEnabledCopyWith {
+  LoggingEnabled call({
+    String? targetBucket,
+    TargetGrant? targetGrants,
+    String? targetPrefix,
+  });
+}
+
+final class _LoggingEnabledCopyWith implements LoggingEnabledCopyWith {
+  const _LoggingEnabledCopyWith(this._value);
+
+  final LoggingEnabled _value;
+
+  @override
+  LoggingEnabled call({
+    Object? targetBucket = _sentinel,
+    Object? targetGrants = _sentinel,
+    Object? targetPrefix = _sentinel,
+  }) {
+    _value;
+    return LoggingEnabled.fromTrusted(
+      targetBucket: _zorphyCopyWithIdentical(targetBucket, _sentinel)
+          ? _value.targetBucket
+          : targetBucket as String?,
+      targetGrants: _zorphyCopyWithIdentical(targetGrants, _sentinel)
+          ? _value.targetGrants
+          : targetGrants as TargetGrant?,
+      targetPrefix: _zorphyCopyWithIdentical(targetPrefix, _sentinel)
+          ? _value.targetPrefix
+          : targetPrefix as String?,
+    );
+  }
+}
+
+class LoggingEnabledMockData {
+  LoggingEnabledMockData._();
+
+  static LoggingEnabled single({int seed = 0, int depth = 0}) {
+    if (depth > 8) {
+      throw UnsupportedError(
+        'LoggingEnabledMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return LoggingEnabled.fromTrusted(
+      targetBucket: 'targetbucket-${seed}',
+      targetGrants: TargetGrantMockData.maybeSingle(
+        seed: seed,
+        depth: depth + 1,
+      ),
+      targetPrefix: 'targetprefix-${seed}',
+    );
+  }
+
+  static LoggingEnabled? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<LoggingEnabled> list({int count = 10}) {
+    return List<LoggingEnabled>.generate(count, (index) => single(seed: index));
+  }
+}
+
+final class MetadataEntry
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
+  const MetadataEntry.fromTrusted({this.name, this.value});
+
+  final String? name;
+
+  final String? value;
+
+  static const MetadataEntryLenses lenses = MetadataEntryLenses();
+
+  static const ZorphyValueDescriptor<MetadataEntry> descriptor =
+      _MetadataEntryDescriptor._();
+
+  static const String namePointer = '/name';
+
+  static const String valuePointer = '/value';
+
+  MetadataEntryCopyWith get copyWith => _MetadataEntryCopyWith(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is MetadataEntry &&
+        this.name == other.name &&
+        this.value == other.value;
+  }
+
+  @override
+  int get hashCode => Object.hashAll([name, value]);
+
+  @override
+  String toString() => 'MetadataEntry(name: ${name}, value: ${value})';
+
+  static ZorphyBoundaryResult<MetadataEntry> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<MetadataEntry>(
+        targetType: 'MetadataEntry',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'name', 'value'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_name = rawMap['name'];
+    String? _name;
+    if (raw_name != null) {
+      _name = _boundaryAs<String>(raw_name, namePointer, violations);
+    }
+    final Object? raw_value = rawMap['value'];
+    String? _value;
+    if (raw_value != null) {
+      _value = _boundaryAs<String>(raw_value, valuePointer, violations);
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<MetadataEntry>(
+        targetType: 'MetadataEntry',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<MetadataEntry>(
+      MetadataEntry.fromTrusted(name: _name, value: _value),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding MetadataEntry',
+      );
+    }
+    final map = <String, Object?>{};
+    final _name = this.name;
+    if (_name != null) {
+      map['name'] = _name;
+    }
+    final _value = this.value;
+    if (_value != null) {
+      map['value'] = _value;
+    }
+    return map;
+  }
+
+  static ZorphyBoundaryResult<MetadataEntry> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return MetadataEntry.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [MetadataEntry].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<MetadataEntry, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      namePointer => ZorphyLens<MetadataEntry, Object?>(
+        path: namePointer,
+        get: (root) => root.name,
+        set: (root, value) => root.copyWith(name: value as String?),
+      ),
+      valuePointer => ZorphyLens<MetadataEntry, Object?>(
+        path: valuePointer,
+        get: (root) => root.value,
+        set: (root, value) => root.copyWith(value: value as String?),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class MetadataEntryCopyWith {
+  MetadataEntry call({String? name, String? value});
+}
+
+final class _MetadataEntryCopyWith implements MetadataEntryCopyWith {
+  const _MetadataEntryCopyWith(this._value);
+
+  final MetadataEntry _value;
+
+  @override
+  MetadataEntry call({Object? name = _sentinel, Object? value = _sentinel}) {
+    _value;
+    return MetadataEntry.fromTrusted(
+      name: _zorphyCopyWithIdentical(name, _sentinel)
+          ? _value.name
+          : name as String?,
+      value: _zorphyCopyWithIdentical(value, _sentinel)
+          ? _value.value
+          : value as String?,
+    );
+  }
+}
+
+class MetadataEntryMockData {
+  MetadataEntryMockData._();
+
+  static MetadataEntry single({int seed = 0, int depth = 0}) {
+    return MetadataEntry.fromTrusted(
+      name: 'name-${seed}',
+      value: 'value-${seed}',
+    );
+  }
+
+  static MetadataEntry? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<MetadataEntry> list({int count = 10}) {
+    return List<MetadataEntry>.generate(count, (index) => single(seed: index));
+  }
+}
+
 final class JSONInput implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const JSONInput.fromTrusted({this.type});
 
@@ -13192,581 +16474,75 @@ class LambdaFunctionConfigurationMockData {
   }
 }
 
-final class LifecycleConfiguration
+final class MultipartUpload
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
-  const LifecycleConfiguration.fromTrusted({this.rules});
+  const MultipartUpload.fromTrusted({
+    this.initiated,
+    this.initiator,
+    this.key,
+    this.owner,
+    this.storageClass,
+    this.uploadId,
+  });
 
-  final Rule? rules;
+  final DateTime? initiated;
 
-  static const LifecycleConfigurationLenses lenses =
-      LifecycleConfigurationLenses();
+  final Initiator? initiator;
 
-  static const ZorphyValueDescriptor<LifecycleConfiguration> descriptor =
-      _LifecycleConfigurationDescriptor._();
+  final String? key;
 
-  static const String rulesPointer = '/rules';
+  final Owner? owner;
 
-  LifecycleConfigurationCopyWith get copyWith =>
-      _LifecycleConfigurationCopyWith(this);
+  final String? storageClass;
+
+  final String? uploadId;
+
+  static const MultipartUploadLenses lenses = MultipartUploadLenses();
+
+  static const ZorphyValueDescriptor<MultipartUpload> descriptor =
+      _MultipartUploadDescriptor._();
+
+  static const String initiatedPointer = '/initiated';
+
+  static const String initiatorPointer = '/initiator';
+
+  static const String keyPointer = '/key';
+
+  static const String ownerPointer = '/owner';
+
+  static const String storageClassPointer = '/storageClass';
+
+  static const String uploadIdPointer = '/uploadId';
+
+  MultipartUploadCopyWith get copyWith => _MultipartUploadCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
-    return other is LifecycleConfiguration && this.rules == other.rules;
-  }
-
-  @override
-  int get hashCode => Object.hashAll([rules]);
-
-  @override
-  String toString() => 'LifecycleConfiguration(rules: ${rules})';
-
-  static ZorphyBoundaryResult<LifecycleConfiguration> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-    int depth = 0,
-    int maxDepth = 64,
-  }) {
-    final violations = <FieldViolation>[];
-    var rawMap = raw;
-    final persistedVersion = rawMap['schemaVersion'] ?? 1;
-    if (persistedVersion is! int) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion > 1) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int <= 1',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion < 1) {
-      rawMap = rawMap;
-    }
-    if (rawMap.containsKey('schemaVersion')) {
-      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
-    }
-    if (depth > maxDepth) {
-      return BoundaryErr<LifecycleConfiguration>(
-        targetType: 'LifecycleConfiguration',
-        violations: <FieldViolation>[
-          FieldViolation(
-            path: '',
-            expected: 'depth <= $maxDepth',
-            actual: 'depth $depth',
-            code: 'max_depth_exceeded',
-          ),
-        ],
-      );
-    }
-    if (mode == ZorphyWireMode.strict) {
-      for (final key in rawMap.keys) {
-        if (!<String>{'rules'}.contains(key)) {
-          violations.add(
-            FieldViolation(
-              path: '/${ZorphyPatchWire.pointerToken(key)}',
-              expected: 'a declared field',
-              actual: 'unknown key',
-              code: 'unknown_field',
-            ),
-          );
-        }
-      }
-    }
-    final Object? raw_rules = rawMap['rules'];
-    Rule? _rules;
-    if (raw_rules != null) {
-      final map_rules = _boundaryObject(raw_rules, rulesPointer, violations);
-      if (map_rules != null) {
-        Rule.fromWire(
-          map_rules,
-          mode: mode,
-          depth: depth + 1,
-          maxDepth: maxDepth,
-        ).fold(
-          (value) {
-            _rules = value;
-          },
-          (error) => violations.addAll(
-            _boundaryPrefix(error.violations, rulesPointer),
-          ),
-        );
-      }
-    }
-    if (violations.isNotEmpty) {
-      return BoundaryErr<LifecycleConfiguration>(
-        targetType: 'LifecycleConfiguration',
-        violations: violations,
-      );
-    }
-    return BoundaryOk<LifecycleConfiguration>(
-      LifecycleConfiguration.fromTrusted(rules: _rules),
-    );
-  }
-
-  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
-    if (depth > maxDepth) {
-      throw StateError(
-        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding LifecycleConfiguration',
-      );
-    }
-    final map = <String, Object?>{};
-    final _rules = this.rules;
-    if (_rules != null) {
-      map['rules'] = _rules.toWire(depth: depth + 1, maxDepth: maxDepth);
-    }
-    return map;
-  }
-
-  static ZorphyBoundaryResult<LifecycleConfiguration> fromJson(
-    Map<String, dynamic> json,
-  ) {
-    return LifecycleConfiguration.fromWire(json);
-  }
-
-  Map<String, dynamic> toJson() {
-    return toWire();
-  }
-
-  /// Resolves a JSON Pointer into a [ZorphyLens] over [LifecycleConfiguration].
-  ///
-  /// One switch step per segment, so a pointer costs O(depth)
-  /// — no regex, no mirrors, no reflective lookup.
-  ///
-  /// A pointer this node does not carry answers `null`.
-  static ZorphyLens<LifecycleConfiguration, Object?>? resolvePath(
-    String pointer,
-  ) {
-    return switch (pointer) {
-      rulesPointer => ZorphyLens<LifecycleConfiguration, Object?>(
-        path: rulesPointer,
-        get: (root) => root.rules,
-        set: (root, value) => root.copyWith(rules: value as Rule?),
-      ),
-      _ => null,
-    };
-  }
-}
-
-abstract interface class LifecycleConfigurationCopyWith {
-  LifecycleConfiguration call({Rule? rules});
-}
-
-final class _LifecycleConfigurationCopyWith
-    implements LifecycleConfigurationCopyWith {
-  const _LifecycleConfigurationCopyWith(this._value);
-
-  final LifecycleConfiguration _value;
-
-  @override
-  LifecycleConfiguration call({Object? rules = _sentinel}) {
-    _value;
-    return LifecycleConfiguration.fromTrusted(
-      rules: _zorphyCopyWithIdentical(rules, _sentinel)
-          ? _value.rules
-          : rules as Rule?,
-    );
-  }
-}
-
-class LifecycleConfigurationMockData {
-  LifecycleConfigurationMockData._();
-
-  static LifecycleConfiguration single({int seed = 0, int depth = 0}) {
-    if (depth > 8) {
-      throw UnsupportedError(
-        'LifecycleConfigurationMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
-      );
-    }
-    return LifecycleConfiguration.fromTrusted(
-      rules: RuleMockData.maybeSingle(seed: seed, depth: depth + 1),
-    );
-  }
-
-  static LifecycleConfiguration? maybeSingle({int seed = 0, int depth = 0}) {
-    try {
-      return single(seed: seed, depth: depth);
-    } on UnsupportedError {
-      return null;
-    }
-  }
-
-  static List<LifecycleConfiguration> list({int count = 10}) {
-    return List<LifecycleConfiguration>.generate(
-      count,
-      (index) => single(seed: index),
-    );
-  }
-}
-
-final class LifecycleExpiration
-    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
-  const LifecycleExpiration.fromTrusted({
-    this.date,
-    this.days,
-    this.expiredObjectDeleteMarker,
-  });
-
-  final DateTime? date;
-
-  final int? days;
-
-  final bool? expiredObjectDeleteMarker;
-
-  static const LifecycleExpirationLenses lenses = LifecycleExpirationLenses();
-
-  static const ZorphyValueDescriptor<LifecycleExpiration> descriptor =
-      _LifecycleExpirationDescriptor._();
-
-  static const String datePointer = '/date';
-
-  static const String daysPointer = '/days';
-
-  static const String expiredObjectDeleteMarkerPointer =
-      '/expiredObjectDeleteMarker';
-
-  LifecycleExpirationCopyWith get copyWith =>
-      _LifecycleExpirationCopyWith(this);
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is LifecycleExpiration &&
-        this.date == other.date &&
-        this.days == other.days &&
-        this.expiredObjectDeleteMarker == other.expiredObjectDeleteMarker;
-  }
-
-  @override
-  int get hashCode => Object.hashAll([date, days, expiredObjectDeleteMarker]);
-
-  @override
-  String toString() =>
-      'LifecycleExpiration(date: ${date}, days: ${days}, expiredObjectDeleteMarker: ${expiredObjectDeleteMarker})';
-
-  static ZorphyBoundaryResult<LifecycleExpiration> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-    int depth = 0,
-    int maxDepth = 64,
-  }) {
-    final violations = <FieldViolation>[];
-    var rawMap = raw;
-    final persistedVersion = rawMap['schemaVersion'] ?? 1;
-    if (persistedVersion is! int) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion > 1) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int <= 1',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion < 1) {
-      rawMap = rawMap;
-    }
-    if (rawMap.containsKey('schemaVersion')) {
-      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
-    }
-    if (depth > maxDepth) {
-      return BoundaryErr<LifecycleExpiration>(
-        targetType: 'LifecycleExpiration',
-        violations: <FieldViolation>[
-          FieldViolation(
-            path: '',
-            expected: 'depth <= $maxDepth',
-            actual: 'depth $depth',
-            code: 'max_depth_exceeded',
-          ),
-        ],
-      );
-    }
-    if (mode == ZorphyWireMode.strict) {
-      for (final key in rawMap.keys) {
-        if (!<String>{
-          'date',
-          'days',
-          'expiredObjectDeleteMarker',
-        }.contains(key)) {
-          violations.add(
-            FieldViolation(
-              path: '/${ZorphyPatchWire.pointerToken(key)}',
-              expected: 'a declared field',
-              actual: 'unknown key',
-              code: 'unknown_field',
-            ),
-          );
-        }
-      }
-    }
-    final Object? raw_date = rawMap['date'];
-    DateTime? _date;
-    if (raw_date != null) {
-      _date = _boundaryDateTime(raw_date, datePointer, violations);
-    }
-    final Object? raw_days = rawMap['days'];
-    int? _days;
-    if (raw_days != null) {
-      _days = _boundaryAs<int>(raw_days, daysPointer, violations);
-    }
-    final Object? raw_expiredObjectDeleteMarker =
-        rawMap['expiredObjectDeleteMarker'];
-    bool? _expiredObjectDeleteMarker;
-    if (raw_expiredObjectDeleteMarker != null) {
-      _expiredObjectDeleteMarker = _boundaryAs<bool>(
-        raw_expiredObjectDeleteMarker,
-        expiredObjectDeleteMarkerPointer,
-        violations,
-      );
-    }
-    if (violations.isNotEmpty) {
-      return BoundaryErr<LifecycleExpiration>(
-        targetType: 'LifecycleExpiration',
-        violations: violations,
-      );
-    }
-    return BoundaryOk<LifecycleExpiration>(
-      LifecycleExpiration.fromTrusted(
-        date: _date,
-        days: _days,
-        expiredObjectDeleteMarker: _expiredObjectDeleteMarker,
-      ),
-    );
-  }
-
-  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
-    if (depth > maxDepth) {
-      throw StateError(
-        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding LifecycleExpiration',
-      );
-    }
-    final map = <String, Object?>{};
-    final _date = this.date;
-    if (_date != null) {
-      map['date'] = _date.toIso8601String();
-    }
-    final _days = this.days;
-    if (_days != null) {
-      map['days'] = _days;
-    }
-    final _expiredObjectDeleteMarker = this.expiredObjectDeleteMarker;
-    if (_expiredObjectDeleteMarker != null) {
-      map['expiredObjectDeleteMarker'] = _expiredObjectDeleteMarker;
-    }
-    return map;
-  }
-
-  static ZorphyBoundaryResult<LifecycleExpiration> fromJson(
-    Map<String, dynamic> json,
-  ) {
-    return LifecycleExpiration.fromWire(json);
-  }
-
-  Map<String, dynamic> toJson() {
-    return toWire();
-  }
-
-  /// Resolves a JSON Pointer into a [ZorphyLens] over [LifecycleExpiration].
-  ///
-  /// One switch step per segment, so a pointer costs O(depth)
-  /// — no regex, no mirrors, no reflective lookup.
-  ///
-  /// A pointer this node does not carry answers `null`.
-  static ZorphyLens<LifecycleExpiration, Object?>? resolvePath(String pointer) {
-    return switch (pointer) {
-      datePointer => ZorphyLens<LifecycleExpiration, Object?>(
-        path: datePointer,
-        get: (root) => root.date,
-        set: (root, value) => root.copyWith(date: value as DateTime?),
-      ),
-      daysPointer => ZorphyLens<LifecycleExpiration, Object?>(
-        path: daysPointer,
-        get: (root) => root.days,
-        set: (root, value) => root.copyWith(days: value as int?),
-      ),
-      expiredObjectDeleteMarkerPointer =>
-        ZorphyLens<LifecycleExpiration, Object?>(
-          path: expiredObjectDeleteMarkerPointer,
-          get: (root) => root.expiredObjectDeleteMarker,
-          set: (root, value) =>
-              root.copyWith(expiredObjectDeleteMarker: value as bool?),
-        ),
-      _ => null,
-    };
-  }
-}
-
-abstract interface class LifecycleExpirationCopyWith {
-  LifecycleExpiration call({
-    DateTime? date,
-    int? days,
-    bool? expiredObjectDeleteMarker,
-  });
-}
-
-final class _LifecycleExpirationCopyWith
-    implements LifecycleExpirationCopyWith {
-  const _LifecycleExpirationCopyWith(this._value);
-
-  final LifecycleExpiration _value;
-
-  @override
-  LifecycleExpiration call({
-    Object? date = _sentinel,
-    Object? days = _sentinel,
-    Object? expiredObjectDeleteMarker = _sentinel,
-  }) {
-    _value;
-    return LifecycleExpiration.fromTrusted(
-      date: _zorphyCopyWithIdentical(date, _sentinel)
-          ? _value.date
-          : date as DateTime?,
-      days: _zorphyCopyWithIdentical(days, _sentinel)
-          ? _value.days
-          : days as int?,
-      expiredObjectDeleteMarker:
-          _zorphyCopyWithIdentical(expiredObjectDeleteMarker, _sentinel)
-          ? _value.expiredObjectDeleteMarker
-          : expiredObjectDeleteMarker as bool?,
-    );
-  }
-}
-
-class LifecycleExpirationMockData {
-  LifecycleExpirationMockData._();
-
-  static LifecycleExpiration single({int seed = 0, int depth = 0}) {
-    return LifecycleExpiration.fromTrusted(
-      date: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 14)),
-      days: seed % 97 + 183,
-      expiredObjectDeleteMarker: (seed + 17) % 2 == 0,
-    );
-  }
-
-  static LifecycleExpiration? maybeSingle({int seed = 0, int depth = 0}) {
-    try {
-      return single(seed: seed, depth: depth);
-    } on UnsupportedError {
-      return null;
-    }
-  }
-
-  static List<LifecycleExpiration> list({int count = 10}) {
-    return List<LifecycleExpiration>.generate(
-      count,
-      (index) => single(seed: index),
-    );
-  }
-}
-
-final class LifecycleRule
-    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
-  const LifecycleRule.fromTrusted({
-    this.abortIncompleteMultipartUpload,
-    this.expiration,
-    this.filter,
-    this.iD,
-    this.noncurrentVersionExpiration,
-    this.noncurrentVersionTransitions,
-    this.prefix,
-    this.status,
-    this.transitions,
-  });
-
-  final AbortIncompleteMultipartUpload? abortIncompleteMultipartUpload;
-
-  final LifecycleExpiration? expiration;
-
-  final LifecycleRuleFilter? filter;
-
-  final String? iD;
-
-  final NoncurrentVersionExpiration? noncurrentVersionExpiration;
-
-  final NoncurrentVersionTransition? noncurrentVersionTransitions;
-
-  final String? prefix;
-
-  final String? status;
-
-  final Transition? transitions;
-
-  static const LifecycleRuleLenses lenses = LifecycleRuleLenses();
-
-  static const ZorphyValueDescriptor<LifecycleRule> descriptor =
-      _LifecycleRuleDescriptor._();
-
-  static const String abortIncompleteMultipartUploadPointer =
-      '/abortIncompleteMultipartUpload';
-
-  static const String expirationPointer = '/expiration';
-
-  static const String filterPointer = '/filter';
-
-  static const String iDPointer = '/iD';
-
-  static const String noncurrentVersionExpirationPointer =
-      '/noncurrentVersionExpiration';
-
-  static const String noncurrentVersionTransitionsPointer =
-      '/noncurrentVersionTransitions';
-
-  static const String prefixPointer = '/prefix';
-
-  static const String statusPointer = '/status';
-
-  static const String transitionsPointer = '/transitions';
-
-  LifecycleRuleCopyWith get copyWith => _LifecycleRuleCopyWith(this);
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is LifecycleRule &&
-        this.abortIncompleteMultipartUpload ==
-            other.abortIncompleteMultipartUpload &&
-        this.expiration == other.expiration &&
-        this.filter == other.filter &&
-        this.iD == other.iD &&
-        this.noncurrentVersionExpiration == other.noncurrentVersionExpiration &&
-        this.noncurrentVersionTransitions ==
-            other.noncurrentVersionTransitions &&
-        this.prefix == other.prefix &&
-        this.status == other.status &&
-        this.transitions == other.transitions;
+    return other is MultipartUpload &&
+        this.initiated == other.initiated &&
+        this.initiator == other.initiator &&
+        this.key == other.key &&
+        this.owner == other.owner &&
+        this.storageClass == other.storageClass &&
+        this.uploadId == other.uploadId;
   }
 
   @override
   int get hashCode => Object.hashAll([
-    abortIncompleteMultipartUpload,
-    expiration,
-    filter,
-    iD,
-    noncurrentVersionExpiration,
-    noncurrentVersionTransitions,
-    prefix,
-    status,
-    transitions,
+    initiated,
+    initiator,
+    key,
+    owner,
+    storageClass,
+    uploadId,
   ]);
 
   @override
   String toString() =>
-      'LifecycleRule(abortIncompleteMultipartUpload: ${abortIncompleteMultipartUpload}, expiration: ${expiration}, filter: ${filter}, iD: ${iD}, noncurrentVersionExpiration: ${noncurrentVersionExpiration}, noncurrentVersionTransitions: ${noncurrentVersionTransitions}, prefix: ${prefix}, status: ${status}, transitions: ${transitions})';
+      'MultipartUpload(initiated: ${initiated}, initiator: ${initiator}, key: ${key}, owner: ${owner}, storageClass: ${storageClass}, uploadId: ${uploadId})';
 
-  static ZorphyBoundaryResult<LifecycleRule> fromWire(
+  static ZorphyBoundaryResult<MultipartUpload> fromWire(
     Map<String, Object?> raw, {
     ZorphyWireMode mode = ZorphyWireMode.tolerant,
     int depth = 0,
@@ -13798,8 +16574,8 @@ final class LifecycleRule
       rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
     }
     if (depth > maxDepth) {
-      return BoundaryErr<LifecycleRule>(
-        targetType: 'LifecycleRule',
+      return BoundaryErr<MultipartUpload>(
+        targetType: 'MultipartUpload',
         violations: <FieldViolation>[
           FieldViolation(
             path: '',
@@ -13813,15 +16589,12 @@ final class LifecycleRule
     if (mode == ZorphyWireMode.strict) {
       for (final key in rawMap.keys) {
         if (!<String>{
-          'abortIncompleteMultipartUpload',
-          'expiration',
-          'filter',
-          'iD',
-          'noncurrentVersionExpiration',
-          'noncurrentVersionTransitions',
-          'prefix',
-          'status',
-          'transitions',
+          'initiated',
+          'initiator',
+          'key',
+          'owner',
+          'storageClass',
+          'uploadId',
         }.contains(key)) {
           violations.add(
             FieldViolation(
@@ -13834,190 +16607,96 @@ final class LifecycleRule
         }
       }
     }
-    final Object? raw_abortIncompleteMultipartUpload =
-        rawMap['abortIncompleteMultipartUpload'];
-    AbortIncompleteMultipartUpload? _abortIncompleteMultipartUpload;
-    if (raw_abortIncompleteMultipartUpload != null) {
-      final map_abortIncompleteMultipartUpload = _boundaryObject(
-        raw_abortIncompleteMultipartUpload,
-        abortIncompleteMultipartUploadPointer,
+    final Object? raw_initiated = rawMap['initiated'];
+    DateTime? _initiated;
+    if (raw_initiated != null) {
+      _initiated = _boundaryDateTime(
+        raw_initiated,
+        initiatedPointer,
         violations,
       );
-      if (map_abortIncompleteMultipartUpload != null) {
-        AbortIncompleteMultipartUpload.fromWire(
-          map_abortIncompleteMultipartUpload,
-          mode: mode,
-          depth: depth + 1,
-          maxDepth: maxDepth,
-        ).fold(
-          (value) {
-            _abortIncompleteMultipartUpload = value;
-          },
-          (error) => violations.addAll(
-            _boundaryPrefix(
-              error.violations,
-              abortIncompleteMultipartUploadPointer,
-            ),
-          ),
-        );
-      }
     }
-    final Object? raw_expiration = rawMap['expiration'];
-    LifecycleExpiration? _expiration;
-    if (raw_expiration != null) {
-      final map_expiration = _boundaryObject(
-        raw_expiration,
-        expirationPointer,
+    final Object? raw_initiator = rawMap['initiator'];
+    Initiator? _initiator;
+    if (raw_initiator != null) {
+      final map_initiator = _boundaryObject(
+        raw_initiator,
+        initiatorPointer,
         violations,
       );
-      if (map_expiration != null) {
-        LifecycleExpiration.fromWire(
-          map_expiration,
+      if (map_initiator != null) {
+        Initiator.fromWire(
+          map_initiator,
           mode: mode,
           depth: depth + 1,
           maxDepth: maxDepth,
         ).fold(
           (value) {
-            _expiration = value;
+            _initiator = value;
           },
           (error) => violations.addAll(
-            _boundaryPrefix(error.violations, expirationPointer),
+            _boundaryPrefix(error.violations, initiatorPointer),
           ),
         );
       }
     }
-    final Object? raw_filter = rawMap['filter'];
-    LifecycleRuleFilter? _filter;
-    if (raw_filter != null) {
-      final map_filter = _boundaryObject(raw_filter, filterPointer, violations);
-      if (map_filter != null) {
-        LifecycleRuleFilter.fromWire(
-          map_filter,
+    final Object? raw_key = rawMap['key'];
+    String? _key;
+    if (raw_key != null) {
+      _key = _boundaryAs<String>(raw_key, keyPointer, violations);
+    }
+    final Object? raw_owner = rawMap['owner'];
+    Owner? _owner;
+    if (raw_owner != null) {
+      final map_owner = _boundaryObject(raw_owner, ownerPointer, violations);
+      if (map_owner != null) {
+        Owner.fromWire(
+          map_owner,
           mode: mode,
           depth: depth + 1,
           maxDepth: maxDepth,
         ).fold(
           (value) {
-            _filter = value;
+            _owner = value;
           },
           (error) => violations.addAll(
-            _boundaryPrefix(error.violations, filterPointer),
+            _boundaryPrefix(error.violations, ownerPointer),
           ),
         );
       }
     }
-    final Object? raw_iD = rawMap['iD'];
-    String? _iD;
-    if (raw_iD != null) {
-      _iD = _boundaryAs<String>(raw_iD, iDPointer, violations);
-    }
-    final Object? raw_noncurrentVersionExpiration =
-        rawMap['noncurrentVersionExpiration'];
-    NoncurrentVersionExpiration? _noncurrentVersionExpiration;
-    if (raw_noncurrentVersionExpiration != null) {
-      final map_noncurrentVersionExpiration = _boundaryObject(
-        raw_noncurrentVersionExpiration,
-        noncurrentVersionExpirationPointer,
+    final Object? raw_storageClass = rawMap['storageClass'];
+    String? _storageClass;
+    if (raw_storageClass != null) {
+      _storageClass = _boundaryAs<String>(
+        raw_storageClass,
+        storageClassPointer,
         violations,
       );
-      if (map_noncurrentVersionExpiration != null) {
-        NoncurrentVersionExpiration.fromWire(
-          map_noncurrentVersionExpiration,
-          mode: mode,
-          depth: depth + 1,
-          maxDepth: maxDepth,
-        ).fold(
-          (value) {
-            _noncurrentVersionExpiration = value;
-          },
-          (error) => violations.addAll(
-            _boundaryPrefix(
-              error.violations,
-              noncurrentVersionExpirationPointer,
-            ),
-          ),
-        );
-      }
     }
-    final Object? raw_noncurrentVersionTransitions =
-        rawMap['noncurrentVersionTransitions'];
-    NoncurrentVersionTransition? _noncurrentVersionTransitions;
-    if (raw_noncurrentVersionTransitions != null) {
-      final map_noncurrentVersionTransitions = _boundaryObject(
-        raw_noncurrentVersionTransitions,
-        noncurrentVersionTransitionsPointer,
+    final Object? raw_uploadId = rawMap['uploadId'];
+    String? _uploadId;
+    if (raw_uploadId != null) {
+      _uploadId = _boundaryAs<String>(
+        raw_uploadId,
+        uploadIdPointer,
         violations,
       );
-      if (map_noncurrentVersionTransitions != null) {
-        NoncurrentVersionTransition.fromWire(
-          map_noncurrentVersionTransitions,
-          mode: mode,
-          depth: depth + 1,
-          maxDepth: maxDepth,
-        ).fold(
-          (value) {
-            _noncurrentVersionTransitions = value;
-          },
-          (error) => violations.addAll(
-            _boundaryPrefix(
-              error.violations,
-              noncurrentVersionTransitionsPointer,
-            ),
-          ),
-        );
-      }
-    }
-    final Object? raw_prefix = rawMap['prefix'];
-    String? _prefix;
-    if (raw_prefix != null) {
-      _prefix = _boundaryAs<String>(raw_prefix, prefixPointer, violations);
-    }
-    final Object? raw_status = rawMap['status'];
-    String? _status;
-    if (raw_status != null) {
-      _status = _boundaryAs<String>(raw_status, statusPointer, violations);
-    }
-    final Object? raw_transitions = rawMap['transitions'];
-    Transition? _transitions;
-    if (raw_transitions != null) {
-      final map_transitions = _boundaryObject(
-        raw_transitions,
-        transitionsPointer,
-        violations,
-      );
-      if (map_transitions != null) {
-        Transition.fromWire(
-          map_transitions,
-          mode: mode,
-          depth: depth + 1,
-          maxDepth: maxDepth,
-        ).fold(
-          (value) {
-            _transitions = value;
-          },
-          (error) => violations.addAll(
-            _boundaryPrefix(error.violations, transitionsPointer),
-          ),
-        );
-      }
     }
     if (violations.isNotEmpty) {
-      return BoundaryErr<LifecycleRule>(
-        targetType: 'LifecycleRule',
+      return BoundaryErr<MultipartUpload>(
+        targetType: 'MultipartUpload',
         violations: violations,
       );
     }
-    return BoundaryOk<LifecycleRule>(
-      LifecycleRule.fromTrusted(
-        abortIncompleteMultipartUpload: _abortIncompleteMultipartUpload,
-        expiration: _expiration,
-        filter: _filter,
-        iD: _iD,
-        noncurrentVersionExpiration: _noncurrentVersionExpiration,
-        noncurrentVersionTransitions: _noncurrentVersionTransitions,
-        prefix: _prefix,
-        status: _status,
-        transitions: _transitions,
+    return BoundaryOk<MultipartUpload>(
+      MultipartUpload.fromTrusted(
+        initiated: _initiated,
+        initiator: _initiator,
+        key: _key,
+        owner: _owner,
+        storageClass: _storageClass,
+        uploadId: _uploadId,
       ),
     );
   }
@@ -14025,244 +16704,162 @@ final class LifecycleRule
   Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
     if (depth > maxDepth) {
       throw StateError(
-        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding LifecycleRule',
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding MultipartUpload',
       );
     }
     final map = <String, Object?>{};
-    final _abortIncompleteMultipartUpload = this.abortIncompleteMultipartUpload;
-    if (_abortIncompleteMultipartUpload != null) {
-      map['abortIncompleteMultipartUpload'] = _abortIncompleteMultipartUpload
-          .toWire(depth: depth + 1, maxDepth: maxDepth);
+    final _initiated = this.initiated;
+    if (_initiated != null) {
+      map['initiated'] = _initiated.toIso8601String();
     }
-    final _expiration = this.expiration;
-    if (_expiration != null) {
-      map['expiration'] = _expiration.toWire(
+    final _initiator = this.initiator;
+    if (_initiator != null) {
+      map['initiator'] = _initiator.toWire(
         depth: depth + 1,
         maxDepth: maxDepth,
       );
     }
-    final _filter = this.filter;
-    if (_filter != null) {
-      map['filter'] = _filter.toWire(depth: depth + 1, maxDepth: maxDepth);
+    final _key = this.key;
+    if (_key != null) {
+      map['key'] = _key;
     }
-    final _iD = this.iD;
-    if (_iD != null) {
-      map['iD'] = _iD;
+    final _owner = this.owner;
+    if (_owner != null) {
+      map['owner'] = _owner.toWire(depth: depth + 1, maxDepth: maxDepth);
     }
-    final _noncurrentVersionExpiration = this.noncurrentVersionExpiration;
-    if (_noncurrentVersionExpiration != null) {
-      map['noncurrentVersionExpiration'] = _noncurrentVersionExpiration.toWire(
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      );
+    final _storageClass = this.storageClass;
+    if (_storageClass != null) {
+      map['storageClass'] = _storageClass;
     }
-    final _noncurrentVersionTransitions = this.noncurrentVersionTransitions;
-    if (_noncurrentVersionTransitions != null) {
-      map['noncurrentVersionTransitions'] = _noncurrentVersionTransitions
-          .toWire(depth: depth + 1, maxDepth: maxDepth);
-    }
-    final _prefix = this.prefix;
-    if (_prefix != null) {
-      map['prefix'] = _prefix;
-    }
-    final _status = this.status;
-    if (_status != null) {
-      map['status'] = _status;
-    }
-    final _transitions = this.transitions;
-    if (_transitions != null) {
-      map['transitions'] = _transitions.toWire(
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      );
+    final _uploadId = this.uploadId;
+    if (_uploadId != null) {
+      map['uploadId'] = _uploadId;
     }
     return map;
   }
 
-  static ZorphyBoundaryResult<LifecycleRule> fromJson(
+  static ZorphyBoundaryResult<MultipartUpload> fromJson(
     Map<String, dynamic> json,
   ) {
-    return LifecycleRule.fromWire(json);
+    return MultipartUpload.fromWire(json);
   }
 
   Map<String, dynamic> toJson() {
     return toWire();
   }
 
-  /// Resolves a JSON Pointer into a [ZorphyLens] over [LifecycleRule].
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [MultipartUpload].
   ///
   /// One switch step per segment, so a pointer costs O(depth)
   /// — no regex, no mirrors, no reflective lookup.
   ///
   /// A pointer this node does not carry answers `null`.
-  static ZorphyLens<LifecycleRule, Object?>? resolvePath(String pointer) {
+  static ZorphyLens<MultipartUpload, Object?>? resolvePath(String pointer) {
     return switch (pointer) {
-      abortIncompleteMultipartUploadPointer =>
-        ZorphyLens<LifecycleRule, Object?>(
-          path: abortIncompleteMultipartUploadPointer,
-          get: (root) => root.abortIncompleteMultipartUpload,
-          set: (root, value) => root.copyWith(
-            abortIncompleteMultipartUpload:
-                value as AbortIncompleteMultipartUpload?,
-          ),
-        ),
-      expirationPointer => ZorphyLens<LifecycleRule, Object?>(
-        path: expirationPointer,
-        get: (root) => root.expiration,
-        set: (root, value) =>
-            root.copyWith(expiration: value as LifecycleExpiration?),
+      initiatedPointer => ZorphyLens<MultipartUpload, Object?>(
+        path: initiatedPointer,
+        get: (root) => root.initiated,
+        set: (root, value) => root.copyWith(initiated: value as DateTime?),
       ),
-      filterPointer => ZorphyLens<LifecycleRule, Object?>(
-        path: filterPointer,
-        get: (root) => root.filter,
-        set: (root, value) =>
-            root.copyWith(filter: value as LifecycleRuleFilter?),
+      initiatorPointer => ZorphyLens<MultipartUpload, Object?>(
+        path: initiatorPointer,
+        get: (root) => root.initiator,
+        set: (root, value) => root.copyWith(initiator: value as Initiator?),
       ),
-      iDPointer => ZorphyLens<LifecycleRule, Object?>(
-        path: iDPointer,
-        get: (root) => root.iD,
-        set: (root, value) => root.copyWith(iD: value as String?),
+      keyPointer => ZorphyLens<MultipartUpload, Object?>(
+        path: keyPointer,
+        get: (root) => root.key,
+        set: (root, value) => root.copyWith(key: value as String?),
       ),
-      noncurrentVersionExpirationPointer => ZorphyLens<LifecycleRule, Object?>(
-        path: noncurrentVersionExpirationPointer,
-        get: (root) => root.noncurrentVersionExpiration,
-        set: (root, value) => root.copyWith(
-          noncurrentVersionExpiration: value as NoncurrentVersionExpiration?,
-        ),
+      ownerPointer => ZorphyLens<MultipartUpload, Object?>(
+        path: ownerPointer,
+        get: (root) => root.owner,
+        set: (root, value) => root.copyWith(owner: value as Owner?),
       ),
-      noncurrentVersionTransitionsPointer => ZorphyLens<LifecycleRule, Object?>(
-        path: noncurrentVersionTransitionsPointer,
-        get: (root) => root.noncurrentVersionTransitions,
-        set: (root, value) => root.copyWith(
-          noncurrentVersionTransitions: value as NoncurrentVersionTransition?,
-        ),
+      storageClassPointer => ZorphyLens<MultipartUpload, Object?>(
+        path: storageClassPointer,
+        get: (root) => root.storageClass,
+        set: (root, value) => root.copyWith(storageClass: value as String?),
       ),
-      prefixPointer => ZorphyLens<LifecycleRule, Object?>(
-        path: prefixPointer,
-        get: (root) => root.prefix,
-        set: (root, value) => root.copyWith(prefix: value as String?),
-      ),
-      statusPointer => ZorphyLens<LifecycleRule, Object?>(
-        path: statusPointer,
-        get: (root) => root.status,
-        set: (root, value) => root.copyWith(status: value as String?),
-      ),
-      transitionsPointer => ZorphyLens<LifecycleRule, Object?>(
-        path: transitionsPointer,
-        get: (root) => root.transitions,
-        set: (root, value) => root.copyWith(transitions: value as Transition?),
+      uploadIdPointer => ZorphyLens<MultipartUpload, Object?>(
+        path: uploadIdPointer,
+        get: (root) => root.uploadId,
+        set: (root, value) => root.copyWith(uploadId: value as String?),
       ),
       _ => null,
     };
   }
 }
 
-abstract interface class LifecycleRuleCopyWith {
-  LifecycleRule call({
-    AbortIncompleteMultipartUpload? abortIncompleteMultipartUpload,
-    LifecycleExpiration? expiration,
-    LifecycleRuleFilter? filter,
-    String? iD,
-    NoncurrentVersionExpiration? noncurrentVersionExpiration,
-    NoncurrentVersionTransition? noncurrentVersionTransitions,
-    String? prefix,
-    String? status,
-    Transition? transitions,
+abstract interface class MultipartUploadCopyWith {
+  MultipartUpload call({
+    DateTime? initiated,
+    Initiator? initiator,
+    String? key,
+    Owner? owner,
+    String? storageClass,
+    String? uploadId,
   });
 }
 
-final class _LifecycleRuleCopyWith implements LifecycleRuleCopyWith {
-  const _LifecycleRuleCopyWith(this._value);
+final class _MultipartUploadCopyWith implements MultipartUploadCopyWith {
+  const _MultipartUploadCopyWith(this._value);
 
-  final LifecycleRule _value;
+  final MultipartUpload _value;
 
   @override
-  LifecycleRule call({
-    Object? abortIncompleteMultipartUpload = _sentinel,
-    Object? expiration = _sentinel,
-    Object? filter = _sentinel,
-    Object? iD = _sentinel,
-    Object? noncurrentVersionExpiration = _sentinel,
-    Object? noncurrentVersionTransitions = _sentinel,
-    Object? prefix = _sentinel,
-    Object? status = _sentinel,
-    Object? transitions = _sentinel,
+  MultipartUpload call({
+    Object? initiated = _sentinel,
+    Object? initiator = _sentinel,
+    Object? key = _sentinel,
+    Object? owner = _sentinel,
+    Object? storageClass = _sentinel,
+    Object? uploadId = _sentinel,
   }) {
     _value;
-    return LifecycleRule.fromTrusted(
-      abortIncompleteMultipartUpload:
-          _zorphyCopyWithIdentical(abortIncompleteMultipartUpload, _sentinel)
-          ? _value.abortIncompleteMultipartUpload
-          : abortIncompleteMultipartUpload as AbortIncompleteMultipartUpload?,
-      expiration: _zorphyCopyWithIdentical(expiration, _sentinel)
-          ? _value.expiration
-          : expiration as LifecycleExpiration?,
-      filter: _zorphyCopyWithIdentical(filter, _sentinel)
-          ? _value.filter
-          : filter as LifecycleRuleFilter?,
-      iD: _zorphyCopyWithIdentical(iD, _sentinel) ? _value.iD : iD as String?,
-      noncurrentVersionExpiration:
-          _zorphyCopyWithIdentical(noncurrentVersionExpiration, _sentinel)
-          ? _value.noncurrentVersionExpiration
-          : noncurrentVersionExpiration as NoncurrentVersionExpiration?,
-      noncurrentVersionTransitions:
-          _zorphyCopyWithIdentical(noncurrentVersionTransitions, _sentinel)
-          ? _value.noncurrentVersionTransitions
-          : noncurrentVersionTransitions as NoncurrentVersionTransition?,
-      prefix: _zorphyCopyWithIdentical(prefix, _sentinel)
-          ? _value.prefix
-          : prefix as String?,
-      status: _zorphyCopyWithIdentical(status, _sentinel)
-          ? _value.status
-          : status as String?,
-      transitions: _zorphyCopyWithIdentical(transitions, _sentinel)
-          ? _value.transitions
-          : transitions as Transition?,
+    return MultipartUpload.fromTrusted(
+      initiated: _zorphyCopyWithIdentical(initiated, _sentinel)
+          ? _value.initiated
+          : initiated as DateTime?,
+      initiator: _zorphyCopyWithIdentical(initiator, _sentinel)
+          ? _value.initiator
+          : initiator as Initiator?,
+      key: _zorphyCopyWithIdentical(key, _sentinel)
+          ? _value.key
+          : key as String?,
+      owner: _zorphyCopyWithIdentical(owner, _sentinel)
+          ? _value.owner
+          : owner as Owner?,
+      storageClass: _zorphyCopyWithIdentical(storageClass, _sentinel)
+          ? _value.storageClass
+          : storageClass as String?,
+      uploadId: _zorphyCopyWithIdentical(uploadId, _sentinel)
+          ? _value.uploadId
+          : uploadId as String?,
     );
   }
 }
 
-class LifecycleRuleMockData {
-  LifecycleRuleMockData._();
+class MultipartUploadMockData {
+  MultipartUploadMockData._();
 
-  static LifecycleRule single({int seed = 0, int depth = 0}) {
+  static MultipartUpload single({int seed = 0, int depth = 0}) {
     if (depth > 8) {
       throw UnsupportedError(
-        'LifecycleRuleMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+        'MultipartUploadMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
       );
     }
-    return LifecycleRule.fromTrusted(
-      abortIncompleteMultipartUpload:
-          AbortIncompleteMultipartUploadMockData.maybeSingle(
-            seed: seed,
-            depth: depth + 1,
-          ),
-      expiration: LifecycleExpirationMockData.maybeSingle(
-        seed: seed,
-        depth: depth + 1,
-      ),
-      filter: LifecycleRuleFilterMockData.maybeSingle(
-        seed: seed,
-        depth: depth + 1,
-      ),
-      iD: 'id-${seed}',
-      noncurrentVersionExpiration:
-          NoncurrentVersionExpirationMockData.maybeSingle(
-            seed: seed,
-            depth: depth + 1,
-          ),
-      noncurrentVersionTransitions:
-          NoncurrentVersionTransitionMockData.maybeSingle(
-            seed: seed,
-            depth: depth + 1,
-          ),
-      prefix: 'prefix-${seed}',
-      status: 'status-${seed}',
-      transitions: TransitionMockData.maybeSingle(seed: seed, depth: depth + 1),
+    return MultipartUpload.fromTrusted(
+      initiated: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 675)),
+      initiator: InitiatorMockData.maybeSingle(seed: seed, depth: depth + 1),
+      key: 'key-${seed}',
+      owner: OwnerMockData.maybeSingle(seed: seed, depth: depth + 1),
+      storageClass: 'storageclass-${seed}',
+      uploadId: 'uploadid-${seed}',
     );
   }
 
-  static LifecycleRule? maybeSingle({int seed = 0, int depth = 0}) {
+  static MultipartUpload? maybeSingle({int seed = 0, int depth = 0}) {
     try {
       return single(seed: seed, depth: depth);
     } on UnsupportedError {
@@ -14270,1031 +16867,11 @@ class LifecycleRuleMockData {
     }
   }
 
-  static List<LifecycleRule> list({int count = 10}) {
-    return List<LifecycleRule>.generate(count, (index) => single(seed: index));
-  }
-}
-
-final class LifecycleRuleAndOperator
-    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
-  const LifecycleRuleAndOperator.fromTrusted({this.prefix, this.tags});
-
-  final String? prefix;
-
-  final Tag? tags;
-
-  static const LifecycleRuleAndOperatorLenses lenses =
-      LifecycleRuleAndOperatorLenses();
-
-  static const ZorphyValueDescriptor<LifecycleRuleAndOperator> descriptor =
-      _LifecycleRuleAndOperatorDescriptor._();
-
-  static const String prefixPointer = '/prefix';
-
-  static const String tagsPointer = '/tags';
-
-  LifecycleRuleAndOperatorCopyWith get copyWith =>
-      _LifecycleRuleAndOperatorCopyWith(this);
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is LifecycleRuleAndOperator &&
-        this.prefix == other.prefix &&
-        this.tags == other.tags;
-  }
-
-  @override
-  int get hashCode => Object.hashAll([prefix, tags]);
-
-  @override
-  String toString() =>
-      'LifecycleRuleAndOperator(prefix: ${prefix}, tags: ${tags})';
-
-  static ZorphyBoundaryResult<LifecycleRuleAndOperator> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-    int depth = 0,
-    int maxDepth = 64,
-  }) {
-    final violations = <FieldViolation>[];
-    var rawMap = raw;
-    final persistedVersion = rawMap['schemaVersion'] ?? 1;
-    if (persistedVersion is! int) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion > 1) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int <= 1',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion < 1) {
-      rawMap = rawMap;
-    }
-    if (rawMap.containsKey('schemaVersion')) {
-      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
-    }
-    if (depth > maxDepth) {
-      return BoundaryErr<LifecycleRuleAndOperator>(
-        targetType: 'LifecycleRuleAndOperator',
-        violations: <FieldViolation>[
-          FieldViolation(
-            path: '',
-            expected: 'depth <= $maxDepth',
-            actual: 'depth $depth',
-            code: 'max_depth_exceeded',
-          ),
-        ],
-      );
-    }
-    if (mode == ZorphyWireMode.strict) {
-      for (final key in rawMap.keys) {
-        if (!<String>{'prefix', 'tags'}.contains(key)) {
-          violations.add(
-            FieldViolation(
-              path: '/${ZorphyPatchWire.pointerToken(key)}',
-              expected: 'a declared field',
-              actual: 'unknown key',
-              code: 'unknown_field',
-            ),
-          );
-        }
-      }
-    }
-    final Object? raw_prefix = rawMap['prefix'];
-    String? _prefix;
-    if (raw_prefix != null) {
-      _prefix = _boundaryAs<String>(raw_prefix, prefixPointer, violations);
-    }
-    final Object? raw_tags = rawMap['tags'];
-    Tag? _tags;
-    if (raw_tags != null) {
-      final map_tags = _boundaryObject(raw_tags, tagsPointer, violations);
-      if (map_tags != null) {
-        Tag.fromWire(
-          map_tags,
-          mode: mode,
-          depth: depth + 1,
-          maxDepth: maxDepth,
-        ).fold(
-          (value) {
-            _tags = value;
-          },
-          (error) =>
-              violations.addAll(_boundaryPrefix(error.violations, tagsPointer)),
-        );
-      }
-    }
-    if (violations.isNotEmpty) {
-      return BoundaryErr<LifecycleRuleAndOperator>(
-        targetType: 'LifecycleRuleAndOperator',
-        violations: violations,
-      );
-    }
-    return BoundaryOk<LifecycleRuleAndOperator>(
-      LifecycleRuleAndOperator.fromTrusted(prefix: _prefix, tags: _tags),
-    );
-  }
-
-  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
-    if (depth > maxDepth) {
-      throw StateError(
-        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding LifecycleRuleAndOperator',
-      );
-    }
-    final map = <String, Object?>{};
-    final _prefix = this.prefix;
-    if (_prefix != null) {
-      map['prefix'] = _prefix;
-    }
-    final _tags = this.tags;
-    if (_tags != null) {
-      map['tags'] = _tags.toWire(depth: depth + 1, maxDepth: maxDepth);
-    }
-    return map;
-  }
-
-  static ZorphyBoundaryResult<LifecycleRuleAndOperator> fromJson(
-    Map<String, dynamic> json,
-  ) {
-    return LifecycleRuleAndOperator.fromWire(json);
-  }
-
-  Map<String, dynamic> toJson() {
-    return toWire();
-  }
-
-  /// Resolves a JSON Pointer into a [ZorphyLens] over [LifecycleRuleAndOperator].
-  ///
-  /// One switch step per segment, so a pointer costs O(depth)
-  /// — no regex, no mirrors, no reflective lookup.
-  ///
-  /// A pointer this node does not carry answers `null`.
-  static ZorphyLens<LifecycleRuleAndOperator, Object?>? resolvePath(
-    String pointer,
-  ) {
-    return switch (pointer) {
-      prefixPointer => ZorphyLens<LifecycleRuleAndOperator, Object?>(
-        path: prefixPointer,
-        get: (root) => root.prefix,
-        set: (root, value) => root.copyWith(prefix: value as String?),
-      ),
-      tagsPointer => ZorphyLens<LifecycleRuleAndOperator, Object?>(
-        path: tagsPointer,
-        get: (root) => root.tags,
-        set: (root, value) => root.copyWith(tags: value as Tag?),
-      ),
-      _ => null,
-    };
-  }
-}
-
-abstract interface class LifecycleRuleAndOperatorCopyWith {
-  LifecycleRuleAndOperator call({String? prefix, Tag? tags});
-}
-
-final class _LifecycleRuleAndOperatorCopyWith
-    implements LifecycleRuleAndOperatorCopyWith {
-  const _LifecycleRuleAndOperatorCopyWith(this._value);
-
-  final LifecycleRuleAndOperator _value;
-
-  @override
-  LifecycleRuleAndOperator call({
-    Object? prefix = _sentinel,
-    Object? tags = _sentinel,
-  }) {
-    _value;
-    return LifecycleRuleAndOperator.fromTrusted(
-      prefix: _zorphyCopyWithIdentical(prefix, _sentinel)
-          ? _value.prefix
-          : prefix as String?,
-      tags: _zorphyCopyWithIdentical(tags, _sentinel)
-          ? _value.tags
-          : tags as Tag?,
-    );
-  }
-}
-
-class LifecycleRuleAndOperatorMockData {
-  LifecycleRuleAndOperatorMockData._();
-
-  static LifecycleRuleAndOperator single({int seed = 0, int depth = 0}) {
-    if (depth > 8) {
-      throw UnsupportedError(
-        'LifecycleRuleAndOperatorMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
-      );
-    }
-    return LifecycleRuleAndOperator.fromTrusted(
-      prefix: 'prefix-${seed}',
-      tags: TagMockData.maybeSingle(seed: seed, depth: depth + 1),
-    );
-  }
-
-  static LifecycleRuleAndOperator? maybeSingle({int seed = 0, int depth = 0}) {
-    try {
-      return single(seed: seed, depth: depth);
-    } on UnsupportedError {
-      return null;
-    }
-  }
-
-  static List<LifecycleRuleAndOperator> list({int count = 10}) {
-    return List<LifecycleRuleAndOperator>.generate(
+  static List<MultipartUpload> list({int count = 10}) {
+    return List<MultipartUpload>.generate(
       count,
       (index) => single(seed: index),
     );
-  }
-}
-
-final class LifecycleRuleFilter
-    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
-  const LifecycleRuleFilter.fromTrusted({this.and, this.prefix, this.tag});
-
-  final LifecycleRuleAndOperator? and;
-
-  final String? prefix;
-
-  final Tag? tag;
-
-  static const LifecycleRuleFilterLenses lenses = LifecycleRuleFilterLenses();
-
-  static const ZorphyValueDescriptor<LifecycleRuleFilter> descriptor =
-      _LifecycleRuleFilterDescriptor._();
-
-  static const String andPointer = '/and';
-
-  static const String prefixPointer = '/prefix';
-
-  static const String tagPointer = '/tag';
-
-  LifecycleRuleFilterCopyWith get copyWith =>
-      _LifecycleRuleFilterCopyWith(this);
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is LifecycleRuleFilter &&
-        this.and == other.and &&
-        this.prefix == other.prefix &&
-        this.tag == other.tag;
-  }
-
-  @override
-  int get hashCode => Object.hashAll([and, prefix, tag]);
-
-  @override
-  String toString() =>
-      'LifecycleRuleFilter(and: ${and}, prefix: ${prefix}, tag: ${tag})';
-
-  static ZorphyBoundaryResult<LifecycleRuleFilter> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-    int depth = 0,
-    int maxDepth = 64,
-  }) {
-    final violations = <FieldViolation>[];
-    var rawMap = raw;
-    final persistedVersion = rawMap['schemaVersion'] ?? 1;
-    if (persistedVersion is! int) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion > 1) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int <= 1',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion < 1) {
-      rawMap = rawMap;
-    }
-    if (rawMap.containsKey('schemaVersion')) {
-      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
-    }
-    if (depth > maxDepth) {
-      return BoundaryErr<LifecycleRuleFilter>(
-        targetType: 'LifecycleRuleFilter',
-        violations: <FieldViolation>[
-          FieldViolation(
-            path: '',
-            expected: 'depth <= $maxDepth',
-            actual: 'depth $depth',
-            code: 'max_depth_exceeded',
-          ),
-        ],
-      );
-    }
-    if (mode == ZorphyWireMode.strict) {
-      for (final key in rawMap.keys) {
-        if (!<String>{'and', 'prefix', 'tag'}.contains(key)) {
-          violations.add(
-            FieldViolation(
-              path: '/${ZorphyPatchWire.pointerToken(key)}',
-              expected: 'a declared field',
-              actual: 'unknown key',
-              code: 'unknown_field',
-            ),
-          );
-        }
-      }
-    }
-    final Object? raw_and = rawMap['and'];
-    LifecycleRuleAndOperator? _and;
-    if (raw_and != null) {
-      final map_and = _boundaryObject(raw_and, andPointer, violations);
-      if (map_and != null) {
-        LifecycleRuleAndOperator.fromWire(
-          map_and,
-          mode: mode,
-          depth: depth + 1,
-          maxDepth: maxDepth,
-        ).fold(
-          (value) {
-            _and = value;
-          },
-          (error) =>
-              violations.addAll(_boundaryPrefix(error.violations, andPointer)),
-        );
-      }
-    }
-    final Object? raw_prefix = rawMap['prefix'];
-    String? _prefix;
-    if (raw_prefix != null) {
-      _prefix = _boundaryAs<String>(raw_prefix, prefixPointer, violations);
-    }
-    final Object? raw_tag = rawMap['tag'];
-    Tag? _tag;
-    if (raw_tag != null) {
-      final map_tag = _boundaryObject(raw_tag, tagPointer, violations);
-      if (map_tag != null) {
-        Tag.fromWire(
-          map_tag,
-          mode: mode,
-          depth: depth + 1,
-          maxDepth: maxDepth,
-        ).fold(
-          (value) {
-            _tag = value;
-          },
-          (error) =>
-              violations.addAll(_boundaryPrefix(error.violations, tagPointer)),
-        );
-      }
-    }
-    if (violations.isNotEmpty) {
-      return BoundaryErr<LifecycleRuleFilter>(
-        targetType: 'LifecycleRuleFilter',
-        violations: violations,
-      );
-    }
-    return BoundaryOk<LifecycleRuleFilter>(
-      LifecycleRuleFilter.fromTrusted(and: _and, prefix: _prefix, tag: _tag),
-    );
-  }
-
-  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
-    if (depth > maxDepth) {
-      throw StateError(
-        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding LifecycleRuleFilter',
-      );
-    }
-    final map = <String, Object?>{};
-    final _and = this.and;
-    if (_and != null) {
-      map['and'] = _and.toWire(depth: depth + 1, maxDepth: maxDepth);
-    }
-    final _prefix = this.prefix;
-    if (_prefix != null) {
-      map['prefix'] = _prefix;
-    }
-    final _tag = this.tag;
-    if (_tag != null) {
-      map['tag'] = _tag.toWire(depth: depth + 1, maxDepth: maxDepth);
-    }
-    return map;
-  }
-
-  static ZorphyBoundaryResult<LifecycleRuleFilter> fromJson(
-    Map<String, dynamic> json,
-  ) {
-    return LifecycleRuleFilter.fromWire(json);
-  }
-
-  Map<String, dynamic> toJson() {
-    return toWire();
-  }
-
-  /// Resolves a JSON Pointer into a [ZorphyLens] over [LifecycleRuleFilter].
-  ///
-  /// One switch step per segment, so a pointer costs O(depth)
-  /// — no regex, no mirrors, no reflective lookup.
-  ///
-  /// A pointer this node does not carry answers `null`.
-  static ZorphyLens<LifecycleRuleFilter, Object?>? resolvePath(String pointer) {
-    return switch (pointer) {
-      andPointer => ZorphyLens<LifecycleRuleFilter, Object?>(
-        path: andPointer,
-        get: (root) => root.and,
-        set: (root, value) =>
-            root.copyWith(and: value as LifecycleRuleAndOperator?),
-      ),
-      prefixPointer => ZorphyLens<LifecycleRuleFilter, Object?>(
-        path: prefixPointer,
-        get: (root) => root.prefix,
-        set: (root, value) => root.copyWith(prefix: value as String?),
-      ),
-      tagPointer => ZorphyLens<LifecycleRuleFilter, Object?>(
-        path: tagPointer,
-        get: (root) => root.tag,
-        set: (root, value) => root.copyWith(tag: value as Tag?),
-      ),
-      _ => null,
-    };
-  }
-}
-
-abstract interface class LifecycleRuleFilterCopyWith {
-  LifecycleRuleFilter call({
-    LifecycleRuleAndOperator? and,
-    String? prefix,
-    Tag? tag,
-  });
-}
-
-final class _LifecycleRuleFilterCopyWith
-    implements LifecycleRuleFilterCopyWith {
-  const _LifecycleRuleFilterCopyWith(this._value);
-
-  final LifecycleRuleFilter _value;
-
-  @override
-  LifecycleRuleFilter call({
-    Object? and = _sentinel,
-    Object? prefix = _sentinel,
-    Object? tag = _sentinel,
-  }) {
-    _value;
-    return LifecycleRuleFilter.fromTrusted(
-      and: _zorphyCopyWithIdentical(and, _sentinel)
-          ? _value.and
-          : and as LifecycleRuleAndOperator?,
-      prefix: _zorphyCopyWithIdentical(prefix, _sentinel)
-          ? _value.prefix
-          : prefix as String?,
-      tag: _zorphyCopyWithIdentical(tag, _sentinel) ? _value.tag : tag as Tag?,
-    );
-  }
-}
-
-class LifecycleRuleFilterMockData {
-  LifecycleRuleFilterMockData._();
-
-  static LifecycleRuleFilter single({int seed = 0, int depth = 0}) {
-    if (depth > 8) {
-      throw UnsupportedError(
-        'LifecycleRuleFilterMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
-      );
-    }
-    return LifecycleRuleFilter.fromTrusted(
-      and: LifecycleRuleAndOperatorMockData.maybeSingle(
-        seed: seed,
-        depth: depth + 1,
-      ),
-      prefix: 'prefix-${seed}',
-      tag: TagMockData.maybeSingle(seed: seed, depth: depth + 1),
-    );
-  }
-
-  static LifecycleRuleFilter? maybeSingle({int seed = 0, int depth = 0}) {
-    try {
-      return single(seed: seed, depth: depth);
-    } on UnsupportedError {
-      return null;
-    }
-  }
-
-  static List<LifecycleRuleFilter> list({int count = 10}) {
-    return List<LifecycleRuleFilter>.generate(
-      count,
-      (index) => single(seed: index),
-    );
-  }
-}
-
-final class LoggingEnabled
-    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
-  const LoggingEnabled.fromTrusted({
-    this.targetBucket,
-    this.targetGrants,
-    this.targetPrefix,
-  });
-
-  final String? targetBucket;
-
-  final TargetGrant? targetGrants;
-
-  final String? targetPrefix;
-
-  static const LoggingEnabledLenses lenses = LoggingEnabledLenses();
-
-  static const ZorphyValueDescriptor<LoggingEnabled> descriptor =
-      _LoggingEnabledDescriptor._();
-
-  static const String targetBucketPointer = '/targetBucket';
-
-  static const String targetGrantsPointer = '/targetGrants';
-
-  static const String targetPrefixPointer = '/targetPrefix';
-
-  LoggingEnabledCopyWith get copyWith => _LoggingEnabledCopyWith(this);
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is LoggingEnabled &&
-        this.targetBucket == other.targetBucket &&
-        this.targetGrants == other.targetGrants &&
-        this.targetPrefix == other.targetPrefix;
-  }
-
-  @override
-  int get hashCode =>
-      Object.hashAll([targetBucket, targetGrants, targetPrefix]);
-
-  @override
-  String toString() =>
-      'LoggingEnabled(targetBucket: ${targetBucket}, targetGrants: ${targetGrants}, targetPrefix: ${targetPrefix})';
-
-  static ZorphyBoundaryResult<LoggingEnabled> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-    int depth = 0,
-    int maxDepth = 64,
-  }) {
-    final violations = <FieldViolation>[];
-    var rawMap = raw;
-    final persistedVersion = rawMap['schemaVersion'] ?? 1;
-    if (persistedVersion is! int) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion > 1) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int <= 1',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion < 1) {
-      rawMap = rawMap;
-    }
-    if (rawMap.containsKey('schemaVersion')) {
-      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
-    }
-    if (depth > maxDepth) {
-      return BoundaryErr<LoggingEnabled>(
-        targetType: 'LoggingEnabled',
-        violations: <FieldViolation>[
-          FieldViolation(
-            path: '',
-            expected: 'depth <= $maxDepth',
-            actual: 'depth $depth',
-            code: 'max_depth_exceeded',
-          ),
-        ],
-      );
-    }
-    if (mode == ZorphyWireMode.strict) {
-      for (final key in rawMap.keys) {
-        if (!<String>{
-          'targetBucket',
-          'targetGrants',
-          'targetPrefix',
-        }.contains(key)) {
-          violations.add(
-            FieldViolation(
-              path: '/${ZorphyPatchWire.pointerToken(key)}',
-              expected: 'a declared field',
-              actual: 'unknown key',
-              code: 'unknown_field',
-            ),
-          );
-        }
-      }
-    }
-    final Object? raw_targetBucket = rawMap['targetBucket'];
-    String? _targetBucket;
-    if (raw_targetBucket != null) {
-      _targetBucket = _boundaryAs<String>(
-        raw_targetBucket,
-        targetBucketPointer,
-        violations,
-      );
-    }
-    final Object? raw_targetGrants = rawMap['targetGrants'];
-    TargetGrant? _targetGrants;
-    if (raw_targetGrants != null) {
-      final map_targetGrants = _boundaryObject(
-        raw_targetGrants,
-        targetGrantsPointer,
-        violations,
-      );
-      if (map_targetGrants != null) {
-        TargetGrant.fromWire(
-          map_targetGrants,
-          mode: mode,
-          depth: depth + 1,
-          maxDepth: maxDepth,
-        ).fold(
-          (value) {
-            _targetGrants = value;
-          },
-          (error) => violations.addAll(
-            _boundaryPrefix(error.violations, targetGrantsPointer),
-          ),
-        );
-      }
-    }
-    final Object? raw_targetPrefix = rawMap['targetPrefix'];
-    String? _targetPrefix;
-    if (raw_targetPrefix != null) {
-      _targetPrefix = _boundaryAs<String>(
-        raw_targetPrefix,
-        targetPrefixPointer,
-        violations,
-      );
-    }
-    if (violations.isNotEmpty) {
-      return BoundaryErr<LoggingEnabled>(
-        targetType: 'LoggingEnabled',
-        violations: violations,
-      );
-    }
-    return BoundaryOk<LoggingEnabled>(
-      LoggingEnabled.fromTrusted(
-        targetBucket: _targetBucket,
-        targetGrants: _targetGrants,
-        targetPrefix: _targetPrefix,
-      ),
-    );
-  }
-
-  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
-    if (depth > maxDepth) {
-      throw StateError(
-        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding LoggingEnabled',
-      );
-    }
-    final map = <String, Object?>{};
-    final _targetBucket = this.targetBucket;
-    if (_targetBucket != null) {
-      map['targetBucket'] = _targetBucket;
-    }
-    final _targetGrants = this.targetGrants;
-    if (_targetGrants != null) {
-      map['targetGrants'] = _targetGrants.toWire(
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      );
-    }
-    final _targetPrefix = this.targetPrefix;
-    if (_targetPrefix != null) {
-      map['targetPrefix'] = _targetPrefix;
-    }
-    return map;
-  }
-
-  static ZorphyBoundaryResult<LoggingEnabled> fromJson(
-    Map<String, dynamic> json,
-  ) {
-    return LoggingEnabled.fromWire(json);
-  }
-
-  Map<String, dynamic> toJson() {
-    return toWire();
-  }
-
-  /// Resolves a JSON Pointer into a [ZorphyLens] over [LoggingEnabled].
-  ///
-  /// One switch step per segment, so a pointer costs O(depth)
-  /// — no regex, no mirrors, no reflective lookup.
-  ///
-  /// A pointer this node does not carry answers `null`.
-  static ZorphyLens<LoggingEnabled, Object?>? resolvePath(String pointer) {
-    return switch (pointer) {
-      targetBucketPointer => ZorphyLens<LoggingEnabled, Object?>(
-        path: targetBucketPointer,
-        get: (root) => root.targetBucket,
-        set: (root, value) => root.copyWith(targetBucket: value as String?),
-      ),
-      targetGrantsPointer => ZorphyLens<LoggingEnabled, Object?>(
-        path: targetGrantsPointer,
-        get: (root) => root.targetGrants,
-        set: (root, value) =>
-            root.copyWith(targetGrants: value as TargetGrant?),
-      ),
-      targetPrefixPointer => ZorphyLens<LoggingEnabled, Object?>(
-        path: targetPrefixPointer,
-        get: (root) => root.targetPrefix,
-        set: (root, value) => root.copyWith(targetPrefix: value as String?),
-      ),
-      _ => null,
-    };
-  }
-}
-
-abstract interface class LoggingEnabledCopyWith {
-  LoggingEnabled call({
-    String? targetBucket,
-    TargetGrant? targetGrants,
-    String? targetPrefix,
-  });
-}
-
-final class _LoggingEnabledCopyWith implements LoggingEnabledCopyWith {
-  const _LoggingEnabledCopyWith(this._value);
-
-  final LoggingEnabled _value;
-
-  @override
-  LoggingEnabled call({
-    Object? targetBucket = _sentinel,
-    Object? targetGrants = _sentinel,
-    Object? targetPrefix = _sentinel,
-  }) {
-    _value;
-    return LoggingEnabled.fromTrusted(
-      targetBucket: _zorphyCopyWithIdentical(targetBucket, _sentinel)
-          ? _value.targetBucket
-          : targetBucket as String?,
-      targetGrants: _zorphyCopyWithIdentical(targetGrants, _sentinel)
-          ? _value.targetGrants
-          : targetGrants as TargetGrant?,
-      targetPrefix: _zorphyCopyWithIdentical(targetPrefix, _sentinel)
-          ? _value.targetPrefix
-          : targetPrefix as String?,
-    );
-  }
-}
-
-class LoggingEnabledMockData {
-  LoggingEnabledMockData._();
-
-  static LoggingEnabled single({int seed = 0, int depth = 0}) {
-    if (depth > 8) {
-      throw UnsupportedError(
-        'LoggingEnabledMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
-      );
-    }
-    return LoggingEnabled.fromTrusted(
-      targetBucket: 'targetbucket-${seed}',
-      targetGrants: TargetGrantMockData.maybeSingle(
-        seed: seed,
-        depth: depth + 1,
-      ),
-      targetPrefix: 'targetprefix-${seed}',
-    );
-  }
-
-  static LoggingEnabled? maybeSingle({int seed = 0, int depth = 0}) {
-    try {
-      return single(seed: seed, depth: depth);
-    } on UnsupportedError {
-      return null;
-    }
-  }
-
-  static List<LoggingEnabled> list({int count = 10}) {
-    return List<LoggingEnabled>.generate(count, (index) => single(seed: index));
-  }
-}
-
-final class MetadataEntry
-    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
-  const MetadataEntry.fromTrusted({this.name, this.value});
-
-  final String? name;
-
-  final String? value;
-
-  static const MetadataEntryLenses lenses = MetadataEntryLenses();
-
-  static const ZorphyValueDescriptor<MetadataEntry> descriptor =
-      _MetadataEntryDescriptor._();
-
-  static const String namePointer = '/name';
-
-  static const String valuePointer = '/value';
-
-  MetadataEntryCopyWith get copyWith => _MetadataEntryCopyWith(this);
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is MetadataEntry &&
-        this.name == other.name &&
-        this.value == other.value;
-  }
-
-  @override
-  int get hashCode => Object.hashAll([name, value]);
-
-  @override
-  String toString() => 'MetadataEntry(name: ${name}, value: ${value})';
-
-  static ZorphyBoundaryResult<MetadataEntry> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-    int depth = 0,
-    int maxDepth = 64,
-  }) {
-    final violations = <FieldViolation>[];
-    var rawMap = raw;
-    final persistedVersion = rawMap['schemaVersion'] ?? 1;
-    if (persistedVersion is! int) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion > 1) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int <= 1',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion < 1) {
-      rawMap = rawMap;
-    }
-    if (rawMap.containsKey('schemaVersion')) {
-      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
-    }
-    if (depth > maxDepth) {
-      return BoundaryErr<MetadataEntry>(
-        targetType: 'MetadataEntry',
-        violations: <FieldViolation>[
-          FieldViolation(
-            path: '',
-            expected: 'depth <= $maxDepth',
-            actual: 'depth $depth',
-            code: 'max_depth_exceeded',
-          ),
-        ],
-      );
-    }
-    if (mode == ZorphyWireMode.strict) {
-      for (final key in rawMap.keys) {
-        if (!<String>{'name', 'value'}.contains(key)) {
-          violations.add(
-            FieldViolation(
-              path: '/${ZorphyPatchWire.pointerToken(key)}',
-              expected: 'a declared field',
-              actual: 'unknown key',
-              code: 'unknown_field',
-            ),
-          );
-        }
-      }
-    }
-    final Object? raw_name = rawMap['name'];
-    String? _name;
-    if (raw_name != null) {
-      _name = _boundaryAs<String>(raw_name, namePointer, violations);
-    }
-    final Object? raw_value = rawMap['value'];
-    String? _value;
-    if (raw_value != null) {
-      _value = _boundaryAs<String>(raw_value, valuePointer, violations);
-    }
-    if (violations.isNotEmpty) {
-      return BoundaryErr<MetadataEntry>(
-        targetType: 'MetadataEntry',
-        violations: violations,
-      );
-    }
-    return BoundaryOk<MetadataEntry>(
-      MetadataEntry.fromTrusted(name: _name, value: _value),
-    );
-  }
-
-  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
-    if (depth > maxDepth) {
-      throw StateError(
-        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding MetadataEntry',
-      );
-    }
-    final map = <String, Object?>{};
-    final _name = this.name;
-    if (_name != null) {
-      map['name'] = _name;
-    }
-    final _value = this.value;
-    if (_value != null) {
-      map['value'] = _value;
-    }
-    return map;
-  }
-
-  static ZorphyBoundaryResult<MetadataEntry> fromJson(
-    Map<String, dynamic> json,
-  ) {
-    return MetadataEntry.fromWire(json);
-  }
-
-  Map<String, dynamic> toJson() {
-    return toWire();
-  }
-
-  /// Resolves a JSON Pointer into a [ZorphyLens] over [MetadataEntry].
-  ///
-  /// One switch step per segment, so a pointer costs O(depth)
-  /// — no regex, no mirrors, no reflective lookup.
-  ///
-  /// A pointer this node does not carry answers `null`.
-  static ZorphyLens<MetadataEntry, Object?>? resolvePath(String pointer) {
-    return switch (pointer) {
-      namePointer => ZorphyLens<MetadataEntry, Object?>(
-        path: namePointer,
-        get: (root) => root.name,
-        set: (root, value) => root.copyWith(name: value as String?),
-      ),
-      valuePointer => ZorphyLens<MetadataEntry, Object?>(
-        path: valuePointer,
-        get: (root) => root.value,
-        set: (root, value) => root.copyWith(value: value as String?),
-      ),
-      _ => null,
-    };
-  }
-}
-
-abstract interface class MetadataEntryCopyWith {
-  MetadataEntry call({String? name, String? value});
-}
-
-final class _MetadataEntryCopyWith implements MetadataEntryCopyWith {
-  const _MetadataEntryCopyWith(this._value);
-
-  final MetadataEntry _value;
-
-  @override
-  MetadataEntry call({Object? name = _sentinel, Object? value = _sentinel}) {
-    _value;
-    return MetadataEntry.fromTrusted(
-      name: _zorphyCopyWithIdentical(name, _sentinel)
-          ? _value.name
-          : name as String?,
-      value: _zorphyCopyWithIdentical(value, _sentinel)
-          ? _value.value
-          : value as String?,
-    );
-  }
-}
-
-class MetadataEntryMockData {
-  MetadataEntryMockData._();
-
-  static MetadataEntry single({int seed = 0, int depth = 0}) {
-    return MetadataEntry.fromTrusted(
-      name: 'name-${seed}',
-      value: 'value-${seed}',
-    );
-  }
-
-  static MetadataEntry? maybeSingle({int seed = 0, int depth = 0}) {
-    try {
-      return single(seed: seed, depth: depth);
-    } on UnsupportedError {
-      return null;
-    }
-  }
-
-  static List<MetadataEntry> list({int count = 10}) {
-    return List<MetadataEntry>.generate(count, (index) => single(seed: index));
   }
 }
 
@@ -16275,847 +17852,6 @@ class MetricsFilterMockData {
 
   static List<MetricsFilter> list({int count = 10}) {
     return List<MetricsFilter>.generate(count, (index) => single(seed: index));
-  }
-}
-
-final class MultipartUpload
-    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
-  const MultipartUpload.fromTrusted({
-    this.initiated,
-    this.initiator,
-    this.key,
-    this.owner,
-    this.storageClass,
-    this.uploadId,
-  });
-
-  final DateTime? initiated;
-
-  final Initiator? initiator;
-
-  final String? key;
-
-  final Owner? owner;
-
-  final String? storageClass;
-
-  final String? uploadId;
-
-  static const MultipartUploadLenses lenses = MultipartUploadLenses();
-
-  static const ZorphyValueDescriptor<MultipartUpload> descriptor =
-      _MultipartUploadDescriptor._();
-
-  static const String initiatedPointer = '/initiated';
-
-  static const String initiatorPointer = '/initiator';
-
-  static const String keyPointer = '/key';
-
-  static const String ownerPointer = '/owner';
-
-  static const String storageClassPointer = '/storageClass';
-
-  static const String uploadIdPointer = '/uploadId';
-
-  MultipartUploadCopyWith get copyWith => _MultipartUploadCopyWith(this);
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is MultipartUpload &&
-        this.initiated == other.initiated &&
-        this.initiator == other.initiator &&
-        this.key == other.key &&
-        this.owner == other.owner &&
-        this.storageClass == other.storageClass &&
-        this.uploadId == other.uploadId;
-  }
-
-  @override
-  int get hashCode => Object.hashAll([
-    initiated,
-    initiator,
-    key,
-    owner,
-    storageClass,
-    uploadId,
-  ]);
-
-  @override
-  String toString() =>
-      'MultipartUpload(initiated: ${initiated}, initiator: ${initiator}, key: ${key}, owner: ${owner}, storageClass: ${storageClass}, uploadId: ${uploadId})';
-
-  static ZorphyBoundaryResult<MultipartUpload> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-    int depth = 0,
-    int maxDepth = 64,
-  }) {
-    final violations = <FieldViolation>[];
-    var rawMap = raw;
-    final persistedVersion = rawMap['schemaVersion'] ?? 1;
-    if (persistedVersion is! int) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion > 1) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int <= 1',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion < 1) {
-      rawMap = rawMap;
-    }
-    if (rawMap.containsKey('schemaVersion')) {
-      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
-    }
-    if (depth > maxDepth) {
-      return BoundaryErr<MultipartUpload>(
-        targetType: 'MultipartUpload',
-        violations: <FieldViolation>[
-          FieldViolation(
-            path: '',
-            expected: 'depth <= $maxDepth',
-            actual: 'depth $depth',
-            code: 'max_depth_exceeded',
-          ),
-        ],
-      );
-    }
-    if (mode == ZorphyWireMode.strict) {
-      for (final key in rawMap.keys) {
-        if (!<String>{
-          'initiated',
-          'initiator',
-          'key',
-          'owner',
-          'storageClass',
-          'uploadId',
-        }.contains(key)) {
-          violations.add(
-            FieldViolation(
-              path: '/${ZorphyPatchWire.pointerToken(key)}',
-              expected: 'a declared field',
-              actual: 'unknown key',
-              code: 'unknown_field',
-            ),
-          );
-        }
-      }
-    }
-    final Object? raw_initiated = rawMap['initiated'];
-    DateTime? _initiated;
-    if (raw_initiated != null) {
-      _initiated = _boundaryDateTime(
-        raw_initiated,
-        initiatedPointer,
-        violations,
-      );
-    }
-    final Object? raw_initiator = rawMap['initiator'];
-    Initiator? _initiator;
-    if (raw_initiator != null) {
-      final map_initiator = _boundaryObject(
-        raw_initiator,
-        initiatorPointer,
-        violations,
-      );
-      if (map_initiator != null) {
-        Initiator.fromWire(
-          map_initiator,
-          mode: mode,
-          depth: depth + 1,
-          maxDepth: maxDepth,
-        ).fold(
-          (value) {
-            _initiator = value;
-          },
-          (error) => violations.addAll(
-            _boundaryPrefix(error.violations, initiatorPointer),
-          ),
-        );
-      }
-    }
-    final Object? raw_key = rawMap['key'];
-    String? _key;
-    if (raw_key != null) {
-      _key = _boundaryAs<String>(raw_key, keyPointer, violations);
-    }
-    final Object? raw_owner = rawMap['owner'];
-    Owner? _owner;
-    if (raw_owner != null) {
-      final map_owner = _boundaryObject(raw_owner, ownerPointer, violations);
-      if (map_owner != null) {
-        Owner.fromWire(
-          map_owner,
-          mode: mode,
-          depth: depth + 1,
-          maxDepth: maxDepth,
-        ).fold(
-          (value) {
-            _owner = value;
-          },
-          (error) => violations.addAll(
-            _boundaryPrefix(error.violations, ownerPointer),
-          ),
-        );
-      }
-    }
-    final Object? raw_storageClass = rawMap['storageClass'];
-    String? _storageClass;
-    if (raw_storageClass != null) {
-      _storageClass = _boundaryAs<String>(
-        raw_storageClass,
-        storageClassPointer,
-        violations,
-      );
-    }
-    final Object? raw_uploadId = rawMap['uploadId'];
-    String? _uploadId;
-    if (raw_uploadId != null) {
-      _uploadId = _boundaryAs<String>(
-        raw_uploadId,
-        uploadIdPointer,
-        violations,
-      );
-    }
-    if (violations.isNotEmpty) {
-      return BoundaryErr<MultipartUpload>(
-        targetType: 'MultipartUpload',
-        violations: violations,
-      );
-    }
-    return BoundaryOk<MultipartUpload>(
-      MultipartUpload.fromTrusted(
-        initiated: _initiated,
-        initiator: _initiator,
-        key: _key,
-        owner: _owner,
-        storageClass: _storageClass,
-        uploadId: _uploadId,
-      ),
-    );
-  }
-
-  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
-    if (depth > maxDepth) {
-      throw StateError(
-        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding MultipartUpload',
-      );
-    }
-    final map = <String, Object?>{};
-    final _initiated = this.initiated;
-    if (_initiated != null) {
-      map['initiated'] = _initiated.toIso8601String();
-    }
-    final _initiator = this.initiator;
-    if (_initiator != null) {
-      map['initiator'] = _initiator.toWire(
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      );
-    }
-    final _key = this.key;
-    if (_key != null) {
-      map['key'] = _key;
-    }
-    final _owner = this.owner;
-    if (_owner != null) {
-      map['owner'] = _owner.toWire(depth: depth + 1, maxDepth: maxDepth);
-    }
-    final _storageClass = this.storageClass;
-    if (_storageClass != null) {
-      map['storageClass'] = _storageClass;
-    }
-    final _uploadId = this.uploadId;
-    if (_uploadId != null) {
-      map['uploadId'] = _uploadId;
-    }
-    return map;
-  }
-
-  static ZorphyBoundaryResult<MultipartUpload> fromJson(
-    Map<String, dynamic> json,
-  ) {
-    return MultipartUpload.fromWire(json);
-  }
-
-  Map<String, dynamic> toJson() {
-    return toWire();
-  }
-
-  /// Resolves a JSON Pointer into a [ZorphyLens] over [MultipartUpload].
-  ///
-  /// One switch step per segment, so a pointer costs O(depth)
-  /// — no regex, no mirrors, no reflective lookup.
-  ///
-  /// A pointer this node does not carry answers `null`.
-  static ZorphyLens<MultipartUpload, Object?>? resolvePath(String pointer) {
-    return switch (pointer) {
-      initiatedPointer => ZorphyLens<MultipartUpload, Object?>(
-        path: initiatedPointer,
-        get: (root) => root.initiated,
-        set: (root, value) => root.copyWith(initiated: value as DateTime?),
-      ),
-      initiatorPointer => ZorphyLens<MultipartUpload, Object?>(
-        path: initiatorPointer,
-        get: (root) => root.initiator,
-        set: (root, value) => root.copyWith(initiator: value as Initiator?),
-      ),
-      keyPointer => ZorphyLens<MultipartUpload, Object?>(
-        path: keyPointer,
-        get: (root) => root.key,
-        set: (root, value) => root.copyWith(key: value as String?),
-      ),
-      ownerPointer => ZorphyLens<MultipartUpload, Object?>(
-        path: ownerPointer,
-        get: (root) => root.owner,
-        set: (root, value) => root.copyWith(owner: value as Owner?),
-      ),
-      storageClassPointer => ZorphyLens<MultipartUpload, Object?>(
-        path: storageClassPointer,
-        get: (root) => root.storageClass,
-        set: (root, value) => root.copyWith(storageClass: value as String?),
-      ),
-      uploadIdPointer => ZorphyLens<MultipartUpload, Object?>(
-        path: uploadIdPointer,
-        get: (root) => root.uploadId,
-        set: (root, value) => root.copyWith(uploadId: value as String?),
-      ),
-      _ => null,
-    };
-  }
-}
-
-abstract interface class MultipartUploadCopyWith {
-  MultipartUpload call({
-    DateTime? initiated,
-    Initiator? initiator,
-    String? key,
-    Owner? owner,
-    String? storageClass,
-    String? uploadId,
-  });
-}
-
-final class _MultipartUploadCopyWith implements MultipartUploadCopyWith {
-  const _MultipartUploadCopyWith(this._value);
-
-  final MultipartUpload _value;
-
-  @override
-  MultipartUpload call({
-    Object? initiated = _sentinel,
-    Object? initiator = _sentinel,
-    Object? key = _sentinel,
-    Object? owner = _sentinel,
-    Object? storageClass = _sentinel,
-    Object? uploadId = _sentinel,
-  }) {
-    _value;
-    return MultipartUpload.fromTrusted(
-      initiated: _zorphyCopyWithIdentical(initiated, _sentinel)
-          ? _value.initiated
-          : initiated as DateTime?,
-      initiator: _zorphyCopyWithIdentical(initiator, _sentinel)
-          ? _value.initiator
-          : initiator as Initiator?,
-      key: _zorphyCopyWithIdentical(key, _sentinel)
-          ? _value.key
-          : key as String?,
-      owner: _zorphyCopyWithIdentical(owner, _sentinel)
-          ? _value.owner
-          : owner as Owner?,
-      storageClass: _zorphyCopyWithIdentical(storageClass, _sentinel)
-          ? _value.storageClass
-          : storageClass as String?,
-      uploadId: _zorphyCopyWithIdentical(uploadId, _sentinel)
-          ? _value.uploadId
-          : uploadId as String?,
-    );
-  }
-}
-
-class MultipartUploadMockData {
-  MultipartUploadMockData._();
-
-  static MultipartUpload single({int seed = 0, int depth = 0}) {
-    if (depth > 8) {
-      throw UnsupportedError(
-        'MultipartUploadMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
-      );
-    }
-    return MultipartUpload.fromTrusted(
-      initiated: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 675)),
-      initiator: InitiatorMockData.maybeSingle(seed: seed, depth: depth + 1),
-      key: 'key-${seed}',
-      owner: OwnerMockData.maybeSingle(seed: seed, depth: depth + 1),
-      storageClass: 'storageclass-${seed}',
-      uploadId: 'uploadid-${seed}',
-    );
-  }
-
-  static MultipartUpload? maybeSingle({int seed = 0, int depth = 0}) {
-    try {
-      return single(seed: seed, depth: depth);
-    } on UnsupportedError {
-      return null;
-    }
-  }
-
-  static List<MultipartUpload> list({int count = 10}) {
-    return List<MultipartUpload>.generate(
-      count,
-      (index) => single(seed: index),
-    );
-  }
-}
-
-final class NoncurrentVersionExpiration
-    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
-  const NoncurrentVersionExpiration.fromTrusted({this.noncurrentDays});
-
-  final int? noncurrentDays;
-
-  static const NoncurrentVersionExpirationLenses lenses =
-      NoncurrentVersionExpirationLenses();
-
-  static const ZorphyValueDescriptor<NoncurrentVersionExpiration> descriptor =
-      _NoncurrentVersionExpirationDescriptor._();
-
-  static const String noncurrentDaysPointer = '/noncurrentDays';
-
-  NoncurrentVersionExpirationCopyWith get copyWith =>
-      _NoncurrentVersionExpirationCopyWith(this);
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is NoncurrentVersionExpiration &&
-        this.noncurrentDays == other.noncurrentDays;
-  }
-
-  @override
-  int get hashCode => Object.hashAll([noncurrentDays]);
-
-  @override
-  String toString() =>
-      'NoncurrentVersionExpiration(noncurrentDays: ${noncurrentDays})';
-
-  static ZorphyBoundaryResult<NoncurrentVersionExpiration> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-    int depth = 0,
-    int maxDepth = 64,
-  }) {
-    final violations = <FieldViolation>[];
-    var rawMap = raw;
-    final persistedVersion = rawMap['schemaVersion'] ?? 1;
-    if (persistedVersion is! int) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion > 1) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int <= 1',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion < 1) {
-      rawMap = rawMap;
-    }
-    if (rawMap.containsKey('schemaVersion')) {
-      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
-    }
-    if (depth > maxDepth) {
-      return BoundaryErr<NoncurrentVersionExpiration>(
-        targetType: 'NoncurrentVersionExpiration',
-        violations: <FieldViolation>[
-          FieldViolation(
-            path: '',
-            expected: 'depth <= $maxDepth',
-            actual: 'depth $depth',
-            code: 'max_depth_exceeded',
-          ),
-        ],
-      );
-    }
-    if (mode == ZorphyWireMode.strict) {
-      for (final key in rawMap.keys) {
-        if (!<String>{'noncurrentDays'}.contains(key)) {
-          violations.add(
-            FieldViolation(
-              path: '/${ZorphyPatchWire.pointerToken(key)}',
-              expected: 'a declared field',
-              actual: 'unknown key',
-              code: 'unknown_field',
-            ),
-          );
-        }
-      }
-    }
-    final Object? raw_noncurrentDays = rawMap['noncurrentDays'];
-    int? _noncurrentDays;
-    if (raw_noncurrentDays != null) {
-      _noncurrentDays = _boundaryAs<int>(
-        raw_noncurrentDays,
-        noncurrentDaysPointer,
-        violations,
-      );
-    }
-    if (violations.isNotEmpty) {
-      return BoundaryErr<NoncurrentVersionExpiration>(
-        targetType: 'NoncurrentVersionExpiration',
-        violations: violations,
-      );
-    }
-    return BoundaryOk<NoncurrentVersionExpiration>(
-      NoncurrentVersionExpiration.fromTrusted(noncurrentDays: _noncurrentDays),
-    );
-  }
-
-  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
-    if (depth > maxDepth) {
-      throw StateError(
-        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding NoncurrentVersionExpiration',
-      );
-    }
-    final map = <String, Object?>{};
-    final _noncurrentDays = this.noncurrentDays;
-    if (_noncurrentDays != null) {
-      map['noncurrentDays'] = _noncurrentDays;
-    }
-    return map;
-  }
-
-  static ZorphyBoundaryResult<NoncurrentVersionExpiration> fromJson(
-    Map<String, dynamic> json,
-  ) {
-    return NoncurrentVersionExpiration.fromWire(json);
-  }
-
-  Map<String, dynamic> toJson() {
-    return toWire();
-  }
-
-  /// Resolves a JSON Pointer into a [ZorphyLens] over [NoncurrentVersionExpiration].
-  ///
-  /// One switch step per segment, so a pointer costs O(depth)
-  /// — no regex, no mirrors, no reflective lookup.
-  ///
-  /// A pointer this node does not carry answers `null`.
-  static ZorphyLens<NoncurrentVersionExpiration, Object?>? resolvePath(
-    String pointer,
-  ) {
-    return switch (pointer) {
-      noncurrentDaysPointer => ZorphyLens<NoncurrentVersionExpiration, Object?>(
-        path: noncurrentDaysPointer,
-        get: (root) => root.noncurrentDays,
-        set: (root, value) => root.copyWith(noncurrentDays: value as int?),
-      ),
-      _ => null,
-    };
-  }
-}
-
-abstract interface class NoncurrentVersionExpirationCopyWith {
-  NoncurrentVersionExpiration call({int? noncurrentDays});
-}
-
-final class _NoncurrentVersionExpirationCopyWith
-    implements NoncurrentVersionExpirationCopyWith {
-  const _NoncurrentVersionExpirationCopyWith(this._value);
-
-  final NoncurrentVersionExpiration _value;
-
-  @override
-  NoncurrentVersionExpiration call({Object? noncurrentDays = _sentinel}) {
-    _value;
-    return NoncurrentVersionExpiration.fromTrusted(
-      noncurrentDays: _zorphyCopyWithIdentical(noncurrentDays, _sentinel)
-          ? _value.noncurrentDays
-          : noncurrentDays as int?,
-    );
-  }
-}
-
-class NoncurrentVersionExpirationMockData {
-  NoncurrentVersionExpirationMockData._();
-
-  static NoncurrentVersionExpiration single({int seed = 0, int depth = 0}) {
-    return NoncurrentVersionExpiration.fromTrusted(
-      noncurrentDays: seed % 97 + 323,
-    );
-  }
-
-  static NoncurrentVersionExpiration? maybeSingle({
-    int seed = 0,
-    int depth = 0,
-  }) {
-    try {
-      return single(seed: seed, depth: depth);
-    } on UnsupportedError {
-      return null;
-    }
-  }
-
-  static List<NoncurrentVersionExpiration> list({int count = 10}) {
-    return List<NoncurrentVersionExpiration>.generate(
-      count,
-      (index) => single(seed: index),
-    );
-  }
-}
-
-final class NoncurrentVersionTransition
-    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
-  const NoncurrentVersionTransition.fromTrusted({
-    this.noncurrentDays,
-    this.storageClass,
-  });
-
-  final int? noncurrentDays;
-
-  final String? storageClass;
-
-  static const NoncurrentVersionTransitionLenses lenses =
-      NoncurrentVersionTransitionLenses();
-
-  static const ZorphyValueDescriptor<NoncurrentVersionTransition> descriptor =
-      _NoncurrentVersionTransitionDescriptor._();
-
-  static const String noncurrentDaysPointer = '/noncurrentDays';
-
-  static const String storageClassPointer = '/storageClass';
-
-  NoncurrentVersionTransitionCopyWith get copyWith =>
-      _NoncurrentVersionTransitionCopyWith(this);
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is NoncurrentVersionTransition &&
-        this.noncurrentDays == other.noncurrentDays &&
-        this.storageClass == other.storageClass;
-  }
-
-  @override
-  int get hashCode => Object.hashAll([noncurrentDays, storageClass]);
-
-  @override
-  String toString() =>
-      'NoncurrentVersionTransition(noncurrentDays: ${noncurrentDays}, storageClass: ${storageClass})';
-
-  static ZorphyBoundaryResult<NoncurrentVersionTransition> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-    int depth = 0,
-    int maxDepth = 64,
-  }) {
-    final violations = <FieldViolation>[];
-    var rawMap = raw;
-    final persistedVersion = rawMap['schemaVersion'] ?? 1;
-    if (persistedVersion is! int) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion > 1) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int <= 1',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion < 1) {
-      rawMap = rawMap;
-    }
-    if (rawMap.containsKey('schemaVersion')) {
-      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
-    }
-    if (depth > maxDepth) {
-      return BoundaryErr<NoncurrentVersionTransition>(
-        targetType: 'NoncurrentVersionTransition',
-        violations: <FieldViolation>[
-          FieldViolation(
-            path: '',
-            expected: 'depth <= $maxDepth',
-            actual: 'depth $depth',
-            code: 'max_depth_exceeded',
-          ),
-        ],
-      );
-    }
-    if (mode == ZorphyWireMode.strict) {
-      for (final key in rawMap.keys) {
-        if (!<String>{'noncurrentDays', 'storageClass'}.contains(key)) {
-          violations.add(
-            FieldViolation(
-              path: '/${ZorphyPatchWire.pointerToken(key)}',
-              expected: 'a declared field',
-              actual: 'unknown key',
-              code: 'unknown_field',
-            ),
-          );
-        }
-      }
-    }
-    final Object? raw_noncurrentDays = rawMap['noncurrentDays'];
-    int? _noncurrentDays;
-    if (raw_noncurrentDays != null) {
-      _noncurrentDays = _boundaryAs<int>(
-        raw_noncurrentDays,
-        noncurrentDaysPointer,
-        violations,
-      );
-    }
-    final Object? raw_storageClass = rawMap['storageClass'];
-    String? _storageClass;
-    if (raw_storageClass != null) {
-      _storageClass = _boundaryAs<String>(
-        raw_storageClass,
-        storageClassPointer,
-        violations,
-      );
-    }
-    if (violations.isNotEmpty) {
-      return BoundaryErr<NoncurrentVersionTransition>(
-        targetType: 'NoncurrentVersionTransition',
-        violations: violations,
-      );
-    }
-    return BoundaryOk<NoncurrentVersionTransition>(
-      NoncurrentVersionTransition.fromTrusted(
-        noncurrentDays: _noncurrentDays,
-        storageClass: _storageClass,
-      ),
-    );
-  }
-
-  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
-    if (depth > maxDepth) {
-      throw StateError(
-        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding NoncurrentVersionTransition',
-      );
-    }
-    final map = <String, Object?>{};
-    final _noncurrentDays = this.noncurrentDays;
-    if (_noncurrentDays != null) {
-      map['noncurrentDays'] = _noncurrentDays;
-    }
-    final _storageClass = this.storageClass;
-    if (_storageClass != null) {
-      map['storageClass'] = _storageClass;
-    }
-    return map;
-  }
-
-  static ZorphyBoundaryResult<NoncurrentVersionTransition> fromJson(
-    Map<String, dynamic> json,
-  ) {
-    return NoncurrentVersionTransition.fromWire(json);
-  }
-
-  Map<String, dynamic> toJson() {
-    return toWire();
-  }
-
-  /// Resolves a JSON Pointer into a [ZorphyLens] over [NoncurrentVersionTransition].
-  ///
-  /// One switch step per segment, so a pointer costs O(depth)
-  /// — no regex, no mirrors, no reflective lookup.
-  ///
-  /// A pointer this node does not carry answers `null`.
-  static ZorphyLens<NoncurrentVersionTransition, Object?>? resolvePath(
-    String pointer,
-  ) {
-    return switch (pointer) {
-      noncurrentDaysPointer => ZorphyLens<NoncurrentVersionTransition, Object?>(
-        path: noncurrentDaysPointer,
-        get: (root) => root.noncurrentDays,
-        set: (root, value) => root.copyWith(noncurrentDays: value as int?),
-      ),
-      storageClassPointer => ZorphyLens<NoncurrentVersionTransition, Object?>(
-        path: storageClassPointer,
-        get: (root) => root.storageClass,
-        set: (root, value) => root.copyWith(storageClass: value as String?),
-      ),
-      _ => null,
-    };
-  }
-}
-
-abstract interface class NoncurrentVersionTransitionCopyWith {
-  NoncurrentVersionTransition call({int? noncurrentDays, String? storageClass});
-}
-
-final class _NoncurrentVersionTransitionCopyWith
-    implements NoncurrentVersionTransitionCopyWith {
-  const _NoncurrentVersionTransitionCopyWith(this._value);
-
-  final NoncurrentVersionTransition _value;
-
-  @override
-  NoncurrentVersionTransition call({
-    Object? noncurrentDays = _sentinel,
-    Object? storageClass = _sentinel,
-  }) {
-    _value;
-    return NoncurrentVersionTransition.fromTrusted(
-      noncurrentDays: _zorphyCopyWithIdentical(noncurrentDays, _sentinel)
-          ? _value.noncurrentDays
-          : noncurrentDays as int?,
-      storageClass: _zorphyCopyWithIdentical(storageClass, _sentinel)
-          ? _value.storageClass
-          : storageClass as String?,
-    );
-  }
-}
-
-class NoncurrentVersionTransitionMockData {
-  NoncurrentVersionTransitionMockData._();
-
-  static NoncurrentVersionTransition single({int seed = 0, int depth = 0}) {
-    return NoncurrentVersionTransition.fromTrusted(
-      noncurrentDays: seed % 97 + 323,
-      storageClass: 'storageclass-${seed}',
-    );
-  }
-
-  static NoncurrentVersionTransition? maybeSingle({
-    int seed = 0,
-    int depth = 0,
-  }) {
-    try {
-      return single(seed: seed, depth: depth);
-    } on UnsupportedError {
-      return null;
-    }
-  }
-
-  static List<NoncurrentVersionTransition> list({int count = 10}) {
-    return List<NoncurrentVersionTransition>.generate(
-      count,
-      (index) => single(seed: index),
-    );
   }
 }
 
@@ -30464,500 +31200,6 @@ class StatsEventMockData {
   }
 }
 
-final class StorageClassAnalysis
-    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
-  const StorageClassAnalysis.fromTrusted({this.dataExport});
-
-  final StorageClassAnalysisDataExport? dataExport;
-
-  static const StorageClassAnalysisLenses lenses = StorageClassAnalysisLenses();
-
-  static const ZorphyValueDescriptor<StorageClassAnalysis> descriptor =
-      _StorageClassAnalysisDescriptor._();
-
-  static const String dataExportPointer = '/dataExport';
-
-  StorageClassAnalysisCopyWith get copyWith =>
-      _StorageClassAnalysisCopyWith(this);
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is StorageClassAnalysis && this.dataExport == other.dataExport;
-  }
-
-  @override
-  int get hashCode => Object.hashAll([dataExport]);
-
-  @override
-  String toString() => 'StorageClassAnalysis(dataExport: ${dataExport})';
-
-  static ZorphyBoundaryResult<StorageClassAnalysis> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-    int depth = 0,
-    int maxDepth = 64,
-  }) {
-    final violations = <FieldViolation>[];
-    var rawMap = raw;
-    final persistedVersion = rawMap['schemaVersion'] ?? 1;
-    if (persistedVersion is! int) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion > 1) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int <= 1',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion < 1) {
-      rawMap = rawMap;
-    }
-    if (rawMap.containsKey('schemaVersion')) {
-      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
-    }
-    if (depth > maxDepth) {
-      return BoundaryErr<StorageClassAnalysis>(
-        targetType: 'StorageClassAnalysis',
-        violations: <FieldViolation>[
-          FieldViolation(
-            path: '',
-            expected: 'depth <= $maxDepth',
-            actual: 'depth $depth',
-            code: 'max_depth_exceeded',
-          ),
-        ],
-      );
-    }
-    if (mode == ZorphyWireMode.strict) {
-      for (final key in rawMap.keys) {
-        if (!<String>{'dataExport'}.contains(key)) {
-          violations.add(
-            FieldViolation(
-              path: '/${ZorphyPatchWire.pointerToken(key)}',
-              expected: 'a declared field',
-              actual: 'unknown key',
-              code: 'unknown_field',
-            ),
-          );
-        }
-      }
-    }
-    final Object? raw_dataExport = rawMap['dataExport'];
-    StorageClassAnalysisDataExport? _dataExport;
-    if (raw_dataExport != null) {
-      final map_dataExport = _boundaryObject(
-        raw_dataExport,
-        dataExportPointer,
-        violations,
-      );
-      if (map_dataExport != null) {
-        StorageClassAnalysisDataExport.fromWire(
-          map_dataExport,
-          mode: mode,
-          depth: depth + 1,
-          maxDepth: maxDepth,
-        ).fold(
-          (value) {
-            _dataExport = value;
-          },
-          (error) => violations.addAll(
-            _boundaryPrefix(error.violations, dataExportPointer),
-          ),
-        );
-      }
-    }
-    if (violations.isNotEmpty) {
-      return BoundaryErr<StorageClassAnalysis>(
-        targetType: 'StorageClassAnalysis',
-        violations: violations,
-      );
-    }
-    return BoundaryOk<StorageClassAnalysis>(
-      StorageClassAnalysis.fromTrusted(dataExport: _dataExport),
-    );
-  }
-
-  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
-    if (depth > maxDepth) {
-      throw StateError(
-        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding StorageClassAnalysis',
-      );
-    }
-    final map = <String, Object?>{};
-    final _dataExport = this.dataExport;
-    if (_dataExport != null) {
-      map['dataExport'] = _dataExport.toWire(
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      );
-    }
-    return map;
-  }
-
-  static ZorphyBoundaryResult<StorageClassAnalysis> fromJson(
-    Map<String, dynamic> json,
-  ) {
-    return StorageClassAnalysis.fromWire(json);
-  }
-
-  Map<String, dynamic> toJson() {
-    return toWire();
-  }
-
-  /// Resolves a JSON Pointer into a [ZorphyLens] over [StorageClassAnalysis].
-  ///
-  /// One switch step per segment, so a pointer costs O(depth)
-  /// — no regex, no mirrors, no reflective lookup.
-  ///
-  /// A pointer this node does not carry answers `null`.
-  static ZorphyLens<StorageClassAnalysis, Object?>? resolvePath(
-    String pointer,
-  ) {
-    return switch (pointer) {
-      dataExportPointer => ZorphyLens<StorageClassAnalysis, Object?>(
-        path: dataExportPointer,
-        get: (root) => root.dataExport,
-        set: (root, value) =>
-            root.copyWith(dataExport: value as StorageClassAnalysisDataExport?),
-      ),
-      _ => null,
-    };
-  }
-}
-
-abstract interface class StorageClassAnalysisCopyWith {
-  StorageClassAnalysis call({StorageClassAnalysisDataExport? dataExport});
-}
-
-final class _StorageClassAnalysisCopyWith
-    implements StorageClassAnalysisCopyWith {
-  const _StorageClassAnalysisCopyWith(this._value);
-
-  final StorageClassAnalysis _value;
-
-  @override
-  StorageClassAnalysis call({Object? dataExport = _sentinel}) {
-    _value;
-    return StorageClassAnalysis.fromTrusted(
-      dataExport: _zorphyCopyWithIdentical(dataExport, _sentinel)
-          ? _value.dataExport
-          : dataExport as StorageClassAnalysisDataExport?,
-    );
-  }
-}
-
-class StorageClassAnalysisMockData {
-  StorageClassAnalysisMockData._();
-
-  static StorageClassAnalysis single({int seed = 0, int depth = 0}) {
-    if (depth > 8) {
-      throw UnsupportedError(
-        'StorageClassAnalysisMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
-      );
-    }
-    return StorageClassAnalysis.fromTrusted(
-      dataExport: StorageClassAnalysisDataExportMockData.maybeSingle(
-        seed: seed,
-        depth: depth + 1,
-      ),
-    );
-  }
-
-  static StorageClassAnalysis? maybeSingle({int seed = 0, int depth = 0}) {
-    try {
-      return single(seed: seed, depth: depth);
-    } on UnsupportedError {
-      return null;
-    }
-  }
-
-  static List<StorageClassAnalysis> list({int count = 10}) {
-    return List<StorageClassAnalysis>.generate(
-      count,
-      (index) => single(seed: index),
-    );
-  }
-}
-
-final class StorageClassAnalysisDataExport
-    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
-  const StorageClassAnalysisDataExport.fromTrusted({
-    this.destination,
-    this.outputSchemaVersion,
-  });
-
-  final AnalyticsExportDestination? destination;
-
-  final String? outputSchemaVersion;
-
-  static const StorageClassAnalysisDataExportLenses lenses =
-      StorageClassAnalysisDataExportLenses();
-
-  static const ZorphyValueDescriptor<StorageClassAnalysisDataExport>
-  descriptor = _StorageClassAnalysisDataExportDescriptor._();
-
-  static const String destinationPointer = '/destination';
-
-  static const String outputSchemaVersionPointer = '/outputSchemaVersion';
-
-  StorageClassAnalysisDataExportCopyWith get copyWith =>
-      _StorageClassAnalysisDataExportCopyWith(this);
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is StorageClassAnalysisDataExport &&
-        this.destination == other.destination &&
-        this.outputSchemaVersion == other.outputSchemaVersion;
-  }
-
-  @override
-  int get hashCode => Object.hashAll([destination, outputSchemaVersion]);
-
-  @override
-  String toString() =>
-      'StorageClassAnalysisDataExport(destination: ${destination}, outputSchemaVersion: ${outputSchemaVersion})';
-
-  static ZorphyBoundaryResult<StorageClassAnalysisDataExport> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-    int depth = 0,
-    int maxDepth = 64,
-  }) {
-    final violations = <FieldViolation>[];
-    var rawMap = raw;
-    final persistedVersion = rawMap['schemaVersion'] ?? 1;
-    if (persistedVersion is! int) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion > 1) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int <= 1',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion < 1) {
-      rawMap = rawMap;
-    }
-    if (rawMap.containsKey('schemaVersion')) {
-      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
-    }
-    if (depth > maxDepth) {
-      return BoundaryErr<StorageClassAnalysisDataExport>(
-        targetType: 'StorageClassAnalysisDataExport',
-        violations: <FieldViolation>[
-          FieldViolation(
-            path: '',
-            expected: 'depth <= $maxDepth',
-            actual: 'depth $depth',
-            code: 'max_depth_exceeded',
-          ),
-        ],
-      );
-    }
-    if (mode == ZorphyWireMode.strict) {
-      for (final key in rawMap.keys) {
-        if (!<String>{'destination', 'outputSchemaVersion'}.contains(key)) {
-          violations.add(
-            FieldViolation(
-              path: '/${ZorphyPatchWire.pointerToken(key)}',
-              expected: 'a declared field',
-              actual: 'unknown key',
-              code: 'unknown_field',
-            ),
-          );
-        }
-      }
-    }
-    final Object? raw_destination = rawMap['destination'];
-    AnalyticsExportDestination? _destination;
-    if (raw_destination != null) {
-      final map_destination = _boundaryObject(
-        raw_destination,
-        destinationPointer,
-        violations,
-      );
-      if (map_destination != null) {
-        AnalyticsExportDestination.fromWire(
-          map_destination,
-          mode: mode,
-          depth: depth + 1,
-          maxDepth: maxDepth,
-        ).fold(
-          (value) {
-            _destination = value;
-          },
-          (error) => violations.addAll(
-            _boundaryPrefix(error.violations, destinationPointer),
-          ),
-        );
-      }
-    }
-    final Object? raw_outputSchemaVersion = rawMap['outputSchemaVersion'];
-    String? _outputSchemaVersion;
-    if (raw_outputSchemaVersion != null) {
-      _outputSchemaVersion = _boundaryAs<String>(
-        raw_outputSchemaVersion,
-        outputSchemaVersionPointer,
-        violations,
-      );
-    }
-    if (violations.isNotEmpty) {
-      return BoundaryErr<StorageClassAnalysisDataExport>(
-        targetType: 'StorageClassAnalysisDataExport',
-        violations: violations,
-      );
-    }
-    return BoundaryOk<StorageClassAnalysisDataExport>(
-      StorageClassAnalysisDataExport.fromTrusted(
-        destination: _destination,
-        outputSchemaVersion: _outputSchemaVersion,
-      ),
-    );
-  }
-
-  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
-    if (depth > maxDepth) {
-      throw StateError(
-        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding StorageClassAnalysisDataExport',
-      );
-    }
-    final map = <String, Object?>{};
-    final _destination = this.destination;
-    if (_destination != null) {
-      map['destination'] = _destination.toWire(
-        depth: depth + 1,
-        maxDepth: maxDepth,
-      );
-    }
-    final _outputSchemaVersion = this.outputSchemaVersion;
-    if (_outputSchemaVersion != null) {
-      map['outputSchemaVersion'] = _outputSchemaVersion;
-    }
-    return map;
-  }
-
-  static ZorphyBoundaryResult<StorageClassAnalysisDataExport> fromJson(
-    Map<String, dynamic> json,
-  ) {
-    return StorageClassAnalysisDataExport.fromWire(json);
-  }
-
-  Map<String, dynamic> toJson() {
-    return toWire();
-  }
-
-  /// Resolves a JSON Pointer into a [ZorphyLens] over [StorageClassAnalysisDataExport].
-  ///
-  /// One switch step per segment, so a pointer costs O(depth)
-  /// — no regex, no mirrors, no reflective lookup.
-  ///
-  /// A pointer this node does not carry answers `null`.
-  static ZorphyLens<StorageClassAnalysisDataExport, Object?>? resolvePath(
-    String pointer,
-  ) {
-    return switch (pointer) {
-      destinationPointer => ZorphyLens<StorageClassAnalysisDataExport, Object?>(
-        path: destinationPointer,
-        get: (root) => root.destination,
-        set: (root, value) =>
-            root.copyWith(destination: value as AnalyticsExportDestination?),
-      ),
-      outputSchemaVersionPointer =>
-        ZorphyLens<StorageClassAnalysisDataExport, Object?>(
-          path: outputSchemaVersionPointer,
-          get: (root) => root.outputSchemaVersion,
-          set: (root, value) =>
-              root.copyWith(outputSchemaVersion: value as String?),
-        ),
-      _ => null,
-    };
-  }
-}
-
-abstract interface class StorageClassAnalysisDataExportCopyWith {
-  StorageClassAnalysisDataExport call({
-    AnalyticsExportDestination? destination,
-    String? outputSchemaVersion,
-  });
-}
-
-final class _StorageClassAnalysisDataExportCopyWith
-    implements StorageClassAnalysisDataExportCopyWith {
-  const _StorageClassAnalysisDataExportCopyWith(this._value);
-
-  final StorageClassAnalysisDataExport _value;
-
-  @override
-  StorageClassAnalysisDataExport call({
-    Object? destination = _sentinel,
-    Object? outputSchemaVersion = _sentinel,
-  }) {
-    _value;
-    return StorageClassAnalysisDataExport.fromTrusted(
-      destination: _zorphyCopyWithIdentical(destination, _sentinel)
-          ? _value.destination
-          : destination as AnalyticsExportDestination?,
-      outputSchemaVersion:
-          _zorphyCopyWithIdentical(outputSchemaVersion, _sentinel)
-          ? _value.outputSchemaVersion
-          : outputSchemaVersion as String?,
-    );
-  }
-}
-
-class StorageClassAnalysisDataExportMockData {
-  StorageClassAnalysisDataExportMockData._();
-
-  static StorageClassAnalysisDataExport single({int seed = 0, int depth = 0}) {
-    if (depth > 8) {
-      throw UnsupportedError(
-        'StorageClassAnalysisDataExportMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
-      );
-    }
-    return StorageClassAnalysisDataExport.fromTrusted(
-      destination: AnalyticsExportDestinationMockData.maybeSingle(
-        seed: seed,
-        depth: depth + 1,
-      ),
-      outputSchemaVersion: 'outputschemaversion-${seed}',
-    );
-  }
-
-  static StorageClassAnalysisDataExport? maybeSingle({
-    int seed = 0,
-    int depth = 0,
-  }) {
-    try {
-      return single(seed: seed, depth: depth);
-    } on UnsupportedError {
-      return null;
-    }
-  }
-
-  static List<StorageClassAnalysisDataExport> list({int count = 10}) {
-    return List<StorageClassAnalysisDataExport>.generate(
-      count,
-      (index) => single(seed: index),
-    );
-  }
-}
-
 final class Tag implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const Tag.fromTrusted({this.key, this.value});
 
@@ -32197,248 +32439,6 @@ class TopicConfigurationDeprecatedMockData {
   }
 }
 
-final class Transition implements ZorphyValueBase, ZorphyBoundedWireEncodable {
-  const Transition.fromTrusted({this.date, this.days, this.storageClass});
-
-  final DateTime? date;
-
-  final int? days;
-
-  final String? storageClass;
-
-  static const TransitionLenses lenses = TransitionLenses();
-
-  static const ZorphyValueDescriptor<Transition> descriptor =
-      _TransitionDescriptor._();
-
-  static const String datePointer = '/date';
-
-  static const String daysPointer = '/days';
-
-  static const String storageClassPointer = '/storageClass';
-
-  TransitionCopyWith get copyWith => _TransitionCopyWith(this);
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is Transition &&
-        this.date == other.date &&
-        this.days == other.days &&
-        this.storageClass == other.storageClass;
-  }
-
-  @override
-  int get hashCode => Object.hashAll([date, days, storageClass]);
-
-  @override
-  String toString() =>
-      'Transition(date: ${date}, days: ${days}, storageClass: ${storageClass})';
-
-  static ZorphyBoundaryResult<Transition> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-    int depth = 0,
-    int maxDepth = 64,
-  }) {
-    final violations = <FieldViolation>[];
-    var rawMap = raw;
-    final persistedVersion = rawMap['schemaVersion'] ?? 1;
-    if (persistedVersion is! int) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion > 1) {
-      violations.add(
-        FieldViolation(
-          path: '/schemaVersion',
-          expected: 'int <= 1',
-          actual: _boundaryDescribe(persistedVersion),
-        ),
-      );
-    } else if (persistedVersion < 1) {
-      rawMap = rawMap;
-    }
-    if (rawMap.containsKey('schemaVersion')) {
-      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
-    }
-    if (depth > maxDepth) {
-      return BoundaryErr<Transition>(
-        targetType: 'Transition',
-        violations: <FieldViolation>[
-          FieldViolation(
-            path: '',
-            expected: 'depth <= $maxDepth',
-            actual: 'depth $depth',
-            code: 'max_depth_exceeded',
-          ),
-        ],
-      );
-    }
-    if (mode == ZorphyWireMode.strict) {
-      for (final key in rawMap.keys) {
-        if (!<String>{'date', 'days', 'storageClass'}.contains(key)) {
-          violations.add(
-            FieldViolation(
-              path: '/${ZorphyPatchWire.pointerToken(key)}',
-              expected: 'a declared field',
-              actual: 'unknown key',
-              code: 'unknown_field',
-            ),
-          );
-        }
-      }
-    }
-    final Object? raw_date = rawMap['date'];
-    DateTime? _date;
-    if (raw_date != null) {
-      _date = _boundaryDateTime(raw_date, datePointer, violations);
-    }
-    final Object? raw_days = rawMap['days'];
-    int? _days;
-    if (raw_days != null) {
-      _days = _boundaryAs<int>(raw_days, daysPointer, violations);
-    }
-    final Object? raw_storageClass = rawMap['storageClass'];
-    String? _storageClass;
-    if (raw_storageClass != null) {
-      _storageClass = _boundaryAs<String>(
-        raw_storageClass,
-        storageClassPointer,
-        violations,
-      );
-    }
-    if (violations.isNotEmpty) {
-      return BoundaryErr<Transition>(
-        targetType: 'Transition',
-        violations: violations,
-      );
-    }
-    return BoundaryOk<Transition>(
-      Transition.fromTrusted(
-        date: _date,
-        days: _days,
-        storageClass: _storageClass,
-      ),
-    );
-  }
-
-  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
-    if (depth > maxDepth) {
-      throw StateError(
-        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding Transition',
-      );
-    }
-    final map = <String, Object?>{};
-    final _date = this.date;
-    if (_date != null) {
-      map['date'] = _date.toIso8601String();
-    }
-    final _days = this.days;
-    if (_days != null) {
-      map['days'] = _days;
-    }
-    final _storageClass = this.storageClass;
-    if (_storageClass != null) {
-      map['storageClass'] = _storageClass;
-    }
-    return map;
-  }
-
-  static ZorphyBoundaryResult<Transition> fromJson(Map<String, dynamic> json) {
-    return Transition.fromWire(json);
-  }
-
-  Map<String, dynamic> toJson() {
-    return toWire();
-  }
-
-  /// Resolves a JSON Pointer into a [ZorphyLens] over [Transition].
-  ///
-  /// One switch step per segment, so a pointer costs O(depth)
-  /// — no regex, no mirrors, no reflective lookup.
-  ///
-  /// A pointer this node does not carry answers `null`.
-  static ZorphyLens<Transition, Object?>? resolvePath(String pointer) {
-    return switch (pointer) {
-      datePointer => ZorphyLens<Transition, Object?>(
-        path: datePointer,
-        get: (root) => root.date,
-        set: (root, value) => root.copyWith(date: value as DateTime?),
-      ),
-      daysPointer => ZorphyLens<Transition, Object?>(
-        path: daysPointer,
-        get: (root) => root.days,
-        set: (root, value) => root.copyWith(days: value as int?),
-      ),
-      storageClassPointer => ZorphyLens<Transition, Object?>(
-        path: storageClassPointer,
-        get: (root) => root.storageClass,
-        set: (root, value) => root.copyWith(storageClass: value as String?),
-      ),
-      _ => null,
-    };
-  }
-}
-
-abstract interface class TransitionCopyWith {
-  Transition call({DateTime? date, int? days, String? storageClass});
-}
-
-final class _TransitionCopyWith implements TransitionCopyWith {
-  const _TransitionCopyWith(this._value);
-
-  final Transition _value;
-
-  @override
-  Transition call({
-    Object? date = _sentinel,
-    Object? days = _sentinel,
-    Object? storageClass = _sentinel,
-  }) {
-    _value;
-    return Transition.fromTrusted(
-      date: _zorphyCopyWithIdentical(date, _sentinel)
-          ? _value.date
-          : date as DateTime?,
-      days: _zorphyCopyWithIdentical(days, _sentinel)
-          ? _value.days
-          : days as int?,
-      storageClass: _zorphyCopyWithIdentical(storageClass, _sentinel)
-          ? _value.storageClass
-          : storageClass as String?,
-    );
-  }
-}
-
-class TransitionMockData {
-  TransitionMockData._();
-
-  static Transition single({int seed = 0, int depth = 0}) {
-    return Transition.fromTrusted(
-      date: DateTime.utc(2026, 1, 1).add(Duration(hours: seed + 14)),
-      days: seed % 97 + 183,
-      storageClass: 'storageclass-${seed}',
-    );
-  }
-
-  static Transition? maybeSingle({int seed = 0, int depth = 0}) {
-    try {
-      return single(seed: seed, depth: depth);
-    } on UnsupportedError {
-      return null;
-    }
-  }
-
-  static List<Transition> list({int count = 10}) {
-    return List<Transition>.generate(count, (index) => single(seed: index));
-  }
-}
-
 final class VersioningConfiguration
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const VersioningConfiguration.fromTrusted({this.mFADelete, this.status});
@@ -33173,109 +33173,6 @@ DateTime? _boundaryDateTime(
   return null;
 }
 
-/// Typed lenses over [AbortIncompleteMultipartUpload] — one per writable field.
-///
-/// Compose with `then` to reach a nested value:
-/// `AbortIncompleteMultipartUpload.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
-final class AbortIncompleteMultipartUploadLenses {
-  const AbortIncompleteMultipartUploadLenses();
-
-  ZorphyLens<AbortIncompleteMultipartUpload, int?> get daysAfterInitiation =>
-      const ZorphyLens<AbortIncompleteMultipartUpload, int?>(
-        path: AbortIncompleteMultipartUpload.daysAfterInitiationPointer,
-        get: _getDaysAfterInitiation,
-        set: _setDaysAfterInitiation,
-      );
-
-  static int? _getDaysAfterInitiation(AbortIncompleteMultipartUpload root) =>
-      root.daysAfterInitiation;
-
-  static AbortIncompleteMultipartUpload _setDaysAfterInitiation(
-    AbortIncompleteMultipartUpload root,
-    int? value,
-  ) => root.copyWith(daysAfterInitiation: value);
-}
-
-/// Typed lenses over [AccelerateConfiguration] — one per writable field.
-///
-/// Compose with `then` to reach a nested value:
-/// `AccelerateConfiguration.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
-final class AccelerateConfigurationLenses {
-  const AccelerateConfigurationLenses();
-
-  ZorphyLens<AccelerateConfiguration, String?> get status =>
-      const ZorphyLens<AccelerateConfiguration, String?>(
-        path: AccelerateConfiguration.statusPointer,
-        get: _getStatus,
-        set: _setStatus,
-      );
-
-  static String? _getStatus(AccelerateConfiguration root) => root.status;
-
-  static AccelerateConfiguration _setStatus(
-    AccelerateConfiguration root,
-    String? value,
-  ) => root.copyWith(status: value);
-}
-
-/// Typed lenses over [AccessControlPolicy] — one per writable field.
-///
-/// Compose with `then` to reach a nested value:
-/// `AccessControlPolicy.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
-final class AccessControlPolicyLenses {
-  const AccessControlPolicyLenses();
-
-  ZorphyLens<AccessControlPolicy, Grant?> get grants =>
-      const ZorphyLens<AccessControlPolicy, Grant?>(
-        path: AccessControlPolicy.grantsPointer,
-        get: _getGrants,
-        set: _setGrants,
-      );
-
-  static Grant? _getGrants(AccessControlPolicy root) => root.grants;
-
-  static AccessControlPolicy _setGrants(
-    AccessControlPolicy root,
-    Grant? value,
-  ) => root.copyWith(grants: value);
-
-  ZorphyLens<AccessControlPolicy, Owner?> get owner =>
-      const ZorphyLens<AccessControlPolicy, Owner?>(
-        path: AccessControlPolicy.ownerPointer,
-        get: _getOwner,
-        set: _setOwner,
-      );
-
-  static Owner? _getOwner(AccessControlPolicy root) => root.owner;
-
-  static AccessControlPolicy _setOwner(
-    AccessControlPolicy root,
-    Owner? value,
-  ) => root.copyWith(owner: value);
-}
-
-/// Typed lenses over [AccessControlTranslation] — one per writable field.
-///
-/// Compose with `then` to reach a nested value:
-/// `AccessControlTranslation.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
-final class AccessControlTranslationLenses {
-  const AccessControlTranslationLenses();
-
-  ZorphyLens<AccessControlTranslation, String?> get owner =>
-      const ZorphyLens<AccessControlTranslation, String?>(
-        path: AccessControlTranslation.ownerPointer,
-        get: _getOwner,
-        set: _setOwner,
-      );
-
-  static String? _getOwner(AccessControlTranslation root) => root.owner;
-
-  static AccessControlTranslation _setOwner(
-    AccessControlTranslation root,
-    String? value,
-  ) => root.copyWith(owner: value);
-}
-
 /// Typed lenses over [AnalyticsAndOperator] — one per writable field.
 ///
 /// Compose with `then` to reach a nested value:
@@ -33503,6 +33400,109 @@ final class AnalyticsS3BucketDestinationLenses {
   ) => root.copyWith(prefix: value);
 }
 
+/// Typed lenses over [AbortIncompleteMultipartUpload] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `AbortIncompleteMultipartUpload.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class AbortIncompleteMultipartUploadLenses {
+  const AbortIncompleteMultipartUploadLenses();
+
+  ZorphyLens<AbortIncompleteMultipartUpload, int?> get daysAfterInitiation =>
+      const ZorphyLens<AbortIncompleteMultipartUpload, int?>(
+        path: AbortIncompleteMultipartUpload.daysAfterInitiationPointer,
+        get: _getDaysAfterInitiation,
+        set: _setDaysAfterInitiation,
+      );
+
+  static int? _getDaysAfterInitiation(AbortIncompleteMultipartUpload root) =>
+      root.daysAfterInitiation;
+
+  static AbortIncompleteMultipartUpload _setDaysAfterInitiation(
+    AbortIncompleteMultipartUpload root,
+    int? value,
+  ) => root.copyWith(daysAfterInitiation: value);
+}
+
+/// Typed lenses over [AccelerateConfiguration] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `AccelerateConfiguration.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class AccelerateConfigurationLenses {
+  const AccelerateConfigurationLenses();
+
+  ZorphyLens<AccelerateConfiguration, String?> get status =>
+      const ZorphyLens<AccelerateConfiguration, String?>(
+        path: AccelerateConfiguration.statusPointer,
+        get: _getStatus,
+        set: _setStatus,
+      );
+
+  static String? _getStatus(AccelerateConfiguration root) => root.status;
+
+  static AccelerateConfiguration _setStatus(
+    AccelerateConfiguration root,
+    String? value,
+  ) => root.copyWith(status: value);
+}
+
+/// Typed lenses over [AccessControlPolicy] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `AccessControlPolicy.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class AccessControlPolicyLenses {
+  const AccessControlPolicyLenses();
+
+  ZorphyLens<AccessControlPolicy, Grant?> get grants =>
+      const ZorphyLens<AccessControlPolicy, Grant?>(
+        path: AccessControlPolicy.grantsPointer,
+        get: _getGrants,
+        set: _setGrants,
+      );
+
+  static Grant? _getGrants(AccessControlPolicy root) => root.grants;
+
+  static AccessControlPolicy _setGrants(
+    AccessControlPolicy root,
+    Grant? value,
+  ) => root.copyWith(grants: value);
+
+  ZorphyLens<AccessControlPolicy, Owner?> get owner =>
+      const ZorphyLens<AccessControlPolicy, Owner?>(
+        path: AccessControlPolicy.ownerPointer,
+        get: _getOwner,
+        set: _setOwner,
+      );
+
+  static Owner? _getOwner(AccessControlPolicy root) => root.owner;
+
+  static AccessControlPolicy _setOwner(
+    AccessControlPolicy root,
+    Owner? value,
+  ) => root.copyWith(owner: value);
+}
+
+/// Typed lenses over [AccessControlTranslation] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `AccessControlTranslation.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class AccessControlTranslationLenses {
+  const AccessControlTranslationLenses();
+
+  ZorphyLens<AccessControlTranslation, String?> get owner =>
+      const ZorphyLens<AccessControlTranslation, String?>(
+        path: AccessControlTranslation.ownerPointer,
+        get: _getOwner,
+        set: _setOwner,
+      );
+
+  static String? _getOwner(AccessControlTranslation root) => root.owner;
+
+  static AccessControlTranslation _setOwner(
+    AccessControlTranslation root,
+    String? value,
+  ) => root.copyWith(owner: value);
+}
+
 /// Typed lenses over [Bucket] — one per writable field.
 ///
 /// Compose with `then` to reach a nested value:
@@ -33578,6 +33578,384 @@ final class BucketLoggingStatusLenses {
     BucketLoggingStatus root,
     LoggingEnabled? value,
   ) => root.copyWith(loggingEnabled: value);
+}
+
+/// Typed lenses over [LifecycleConfiguration] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `LifecycleConfiguration.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class LifecycleConfigurationLenses {
+  const LifecycleConfigurationLenses();
+
+  ZorphyLens<LifecycleConfiguration, Rule?> get rules =>
+      const ZorphyLens<LifecycleConfiguration, Rule?>(
+        path: LifecycleConfiguration.rulesPointer,
+        get: _getRules,
+        set: _setRules,
+      );
+
+  static Rule? _getRules(LifecycleConfiguration root) => root.rules;
+
+  static LifecycleConfiguration _setRules(
+    LifecycleConfiguration root,
+    Rule? value,
+  ) => root.copyWith(rules: value);
+}
+
+/// Typed lenses over [LifecycleExpiration] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `LifecycleExpiration.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class LifecycleExpirationLenses {
+  const LifecycleExpirationLenses();
+
+  ZorphyLens<LifecycleExpiration, DateTime?> get date =>
+      const ZorphyLens<LifecycleExpiration, DateTime?>(
+        path: LifecycleExpiration.datePointer,
+        get: _getDate,
+        set: _setDate,
+      );
+
+  static DateTime? _getDate(LifecycleExpiration root) => root.date;
+
+  static LifecycleExpiration _setDate(
+    LifecycleExpiration root,
+    DateTime? value,
+  ) => root.copyWith(date: value);
+
+  ZorphyLens<LifecycleExpiration, int?> get days =>
+      const ZorphyLens<LifecycleExpiration, int?>(
+        path: LifecycleExpiration.daysPointer,
+        get: _getDays,
+        set: _setDays,
+      );
+
+  static int? _getDays(LifecycleExpiration root) => root.days;
+
+  static LifecycleExpiration _setDays(LifecycleExpiration root, int? value) =>
+      root.copyWith(days: value);
+
+  ZorphyLens<LifecycleExpiration, bool?> get expiredObjectDeleteMarker =>
+      const ZorphyLens<LifecycleExpiration, bool?>(
+        path: LifecycleExpiration.expiredObjectDeleteMarkerPointer,
+        get: _getExpiredObjectDeleteMarker,
+        set: _setExpiredObjectDeleteMarker,
+      );
+
+  static bool? _getExpiredObjectDeleteMarker(LifecycleExpiration root) =>
+      root.expiredObjectDeleteMarker;
+
+  static LifecycleExpiration _setExpiredObjectDeleteMarker(
+    LifecycleExpiration root,
+    bool? value,
+  ) => root.copyWith(expiredObjectDeleteMarker: value);
+}
+
+/// Typed lenses over [LifecycleRule] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `LifecycleRule.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class LifecycleRuleLenses {
+  const LifecycleRuleLenses();
+
+  ZorphyLens<LifecycleRule, AbortIncompleteMultipartUpload?>
+  get abortIncompleteMultipartUpload =>
+      const ZorphyLens<LifecycleRule, AbortIncompleteMultipartUpload?>(
+        path: LifecycleRule.abortIncompleteMultipartUploadPointer,
+        get: _getAbortIncompleteMultipartUpload,
+        set: _setAbortIncompleteMultipartUpload,
+      );
+
+  static AbortIncompleteMultipartUpload? _getAbortIncompleteMultipartUpload(
+    LifecycleRule root,
+  ) => root.abortIncompleteMultipartUpload;
+
+  static LifecycleRule _setAbortIncompleteMultipartUpload(
+    LifecycleRule root,
+    AbortIncompleteMultipartUpload? value,
+  ) => root.copyWith(abortIncompleteMultipartUpload: value);
+
+  ZorphyLens<LifecycleRule, LifecycleExpiration?> get expiration =>
+      const ZorphyLens<LifecycleRule, LifecycleExpiration?>(
+        path: LifecycleRule.expirationPointer,
+        get: _getExpiration,
+        set: _setExpiration,
+      );
+
+  static LifecycleExpiration? _getExpiration(LifecycleRule root) =>
+      root.expiration;
+
+  static LifecycleRule _setExpiration(
+    LifecycleRule root,
+    LifecycleExpiration? value,
+  ) => root.copyWith(expiration: value);
+
+  ZorphyLens<LifecycleRule, LifecycleRuleFilter?> get filter =>
+      const ZorphyLens<LifecycleRule, LifecycleRuleFilter?>(
+        path: LifecycleRule.filterPointer,
+        get: _getFilter,
+        set: _setFilter,
+      );
+
+  static LifecycleRuleFilter? _getFilter(LifecycleRule root) => root.filter;
+
+  static LifecycleRule _setFilter(
+    LifecycleRule root,
+    LifecycleRuleFilter? value,
+  ) => root.copyWith(filter: value);
+
+  ZorphyLens<LifecycleRule, String?> get iD =>
+      const ZorphyLens<LifecycleRule, String?>(
+        path: LifecycleRule.iDPointer,
+        get: _getID,
+        set: _setID,
+      );
+
+  static String? _getID(LifecycleRule root) => root.iD;
+
+  static LifecycleRule _setID(LifecycleRule root, String? value) =>
+      root.copyWith(iD: value);
+
+  ZorphyLens<LifecycleRule, NoncurrentVersionExpiration?>
+  get noncurrentVersionExpiration =>
+      const ZorphyLens<LifecycleRule, NoncurrentVersionExpiration?>(
+        path: LifecycleRule.noncurrentVersionExpirationPointer,
+        get: _getNoncurrentVersionExpiration,
+        set: _setNoncurrentVersionExpiration,
+      );
+
+  static NoncurrentVersionExpiration? _getNoncurrentVersionExpiration(
+    LifecycleRule root,
+  ) => root.noncurrentVersionExpiration;
+
+  static LifecycleRule _setNoncurrentVersionExpiration(
+    LifecycleRule root,
+    NoncurrentVersionExpiration? value,
+  ) => root.copyWith(noncurrentVersionExpiration: value);
+
+  ZorphyLens<LifecycleRule, NoncurrentVersionTransition?>
+  get noncurrentVersionTransitions =>
+      const ZorphyLens<LifecycleRule, NoncurrentVersionTransition?>(
+        path: LifecycleRule.noncurrentVersionTransitionsPointer,
+        get: _getNoncurrentVersionTransitions,
+        set: _setNoncurrentVersionTransitions,
+      );
+
+  static NoncurrentVersionTransition? _getNoncurrentVersionTransitions(
+    LifecycleRule root,
+  ) => root.noncurrentVersionTransitions;
+
+  static LifecycleRule _setNoncurrentVersionTransitions(
+    LifecycleRule root,
+    NoncurrentVersionTransition? value,
+  ) => root.copyWith(noncurrentVersionTransitions: value);
+
+  ZorphyLens<LifecycleRule, String?> get prefix =>
+      const ZorphyLens<LifecycleRule, String?>(
+        path: LifecycleRule.prefixPointer,
+        get: _getPrefix,
+        set: _setPrefix,
+      );
+
+  static String? _getPrefix(LifecycleRule root) => root.prefix;
+
+  static LifecycleRule _setPrefix(LifecycleRule root, String? value) =>
+      root.copyWith(prefix: value);
+
+  ZorphyLens<LifecycleRule, String?> get status =>
+      const ZorphyLens<LifecycleRule, String?>(
+        path: LifecycleRule.statusPointer,
+        get: _getStatus,
+        set: _setStatus,
+      );
+
+  static String? _getStatus(LifecycleRule root) => root.status;
+
+  static LifecycleRule _setStatus(LifecycleRule root, String? value) =>
+      root.copyWith(status: value);
+
+  ZorphyLens<LifecycleRule, Transition?> get transitions =>
+      const ZorphyLens<LifecycleRule, Transition?>(
+        path: LifecycleRule.transitionsPointer,
+        get: _getTransitions,
+        set: _setTransitions,
+      );
+
+  static Transition? _getTransitions(LifecycleRule root) => root.transitions;
+
+  static LifecycleRule _setTransitions(LifecycleRule root, Transition? value) =>
+      root.copyWith(transitions: value);
+}
+
+/// Typed lenses over [LifecycleRuleAndOperator] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `LifecycleRuleAndOperator.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class LifecycleRuleAndOperatorLenses {
+  const LifecycleRuleAndOperatorLenses();
+
+  ZorphyLens<LifecycleRuleAndOperator, String?> get prefix =>
+      const ZorphyLens<LifecycleRuleAndOperator, String?>(
+        path: LifecycleRuleAndOperator.prefixPointer,
+        get: _getPrefix,
+        set: _setPrefix,
+      );
+
+  static String? _getPrefix(LifecycleRuleAndOperator root) => root.prefix;
+
+  static LifecycleRuleAndOperator _setPrefix(
+    LifecycleRuleAndOperator root,
+    String? value,
+  ) => root.copyWith(prefix: value);
+
+  ZorphyLens<LifecycleRuleAndOperator, Tag?> get tags =>
+      const ZorphyLens<LifecycleRuleAndOperator, Tag?>(
+        path: LifecycleRuleAndOperator.tagsPointer,
+        get: _getTags,
+        set: _setTags,
+      );
+
+  static Tag? _getTags(LifecycleRuleAndOperator root) => root.tags;
+
+  static LifecycleRuleAndOperator _setTags(
+    LifecycleRuleAndOperator root,
+    Tag? value,
+  ) => root.copyWith(tags: value);
+}
+
+/// Typed lenses over [LifecycleRuleFilter] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `LifecycleRuleFilter.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class LifecycleRuleFilterLenses {
+  const LifecycleRuleFilterLenses();
+
+  ZorphyLens<LifecycleRuleFilter, LifecycleRuleAndOperator?> get and =>
+      const ZorphyLens<LifecycleRuleFilter, LifecycleRuleAndOperator?>(
+        path: LifecycleRuleFilter.andPointer,
+        get: _getAnd,
+        set: _setAnd,
+      );
+
+  static LifecycleRuleAndOperator? _getAnd(LifecycleRuleFilter root) =>
+      root.and;
+
+  static LifecycleRuleFilter _setAnd(
+    LifecycleRuleFilter root,
+    LifecycleRuleAndOperator? value,
+  ) => root.copyWith(and: value);
+
+  ZorphyLens<LifecycleRuleFilter, String?> get prefix =>
+      const ZorphyLens<LifecycleRuleFilter, String?>(
+        path: LifecycleRuleFilter.prefixPointer,
+        get: _getPrefix,
+        set: _setPrefix,
+      );
+
+  static String? _getPrefix(LifecycleRuleFilter root) => root.prefix;
+
+  static LifecycleRuleFilter _setPrefix(
+    LifecycleRuleFilter root,
+    String? value,
+  ) => root.copyWith(prefix: value);
+
+  ZorphyLens<LifecycleRuleFilter, Tag?> get tag =>
+      const ZorphyLens<LifecycleRuleFilter, Tag?>(
+        path: LifecycleRuleFilter.tagPointer,
+        get: _getTag,
+        set: _setTag,
+      );
+
+  static Tag? _getTag(LifecycleRuleFilter root) => root.tag;
+
+  static LifecycleRuleFilter _setTag(LifecycleRuleFilter root, Tag? value) =>
+      root.copyWith(tag: value);
+}
+
+/// Typed lenses over [NoncurrentVersionExpiration] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `NoncurrentVersionExpiration.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class NoncurrentVersionExpirationLenses {
+  const NoncurrentVersionExpirationLenses();
+
+  ZorphyLens<NoncurrentVersionExpiration, int?> get noncurrentDays =>
+      const ZorphyLens<NoncurrentVersionExpiration, int?>(
+        path: NoncurrentVersionExpiration.noncurrentDaysPointer,
+        get: _getNoncurrentDays,
+        set: _setNoncurrentDays,
+      );
+
+  static int? _getNoncurrentDays(NoncurrentVersionExpiration root) =>
+      root.noncurrentDays;
+
+  static NoncurrentVersionExpiration _setNoncurrentDays(
+    NoncurrentVersionExpiration root,
+    int? value,
+  ) => root.copyWith(noncurrentDays: value);
+}
+
+/// Typed lenses over [NoncurrentVersionTransition] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `NoncurrentVersionTransition.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class NoncurrentVersionTransitionLenses {
+  const NoncurrentVersionTransitionLenses();
+
+  ZorphyLens<NoncurrentVersionTransition, int?> get noncurrentDays =>
+      const ZorphyLens<NoncurrentVersionTransition, int?>(
+        path: NoncurrentVersionTransition.noncurrentDaysPointer,
+        get: _getNoncurrentDays,
+        set: _setNoncurrentDays,
+      );
+
+  static int? _getNoncurrentDays(NoncurrentVersionTransition root) =>
+      root.noncurrentDays;
+
+  static NoncurrentVersionTransition _setNoncurrentDays(
+    NoncurrentVersionTransition root,
+    int? value,
+  ) => root.copyWith(noncurrentDays: value);
+
+  ZorphyLens<NoncurrentVersionTransition, String?> get storageClass =>
+      const ZorphyLens<NoncurrentVersionTransition, String?>(
+        path: NoncurrentVersionTransition.storageClassPointer,
+        get: _getStorageClass,
+        set: _setStorageClass,
+      );
+
+  static String? _getStorageClass(NoncurrentVersionTransition root) =>
+      root.storageClass;
+
+  static NoncurrentVersionTransition _setStorageClass(
+    NoncurrentVersionTransition root,
+    String? value,
+  ) => root.copyWith(storageClass: value);
+}
+
+/// Typed lenses over [StorageClassAnalysis] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `StorageClassAnalysis.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class StorageClassAnalysisLenses {
+  const StorageClassAnalysisLenses();
+
+  ZorphyLens<StorageClassAnalysis, StorageClassAnalysisDataExport?>
+  get dataExport =>
+      const ZorphyLens<StorageClassAnalysis, StorageClassAnalysisDataExport?>(
+        path: StorageClassAnalysis.dataExportPointer,
+        get: _getDataExport,
+        set: _setDataExport,
+      );
+
+  static StorageClassAnalysisDataExport? _getDataExport(
+    StorageClassAnalysis root,
+  ) => root.dataExport;
+
+  static StorageClassAnalysis _setDataExport(
+    StorageClassAnalysis root,
+    StorageClassAnalysisDataExport? value,
+  ) => root.copyWith(dataExport: value);
 }
 
 /// Typed lenses over [CloudFunctionConfiguration] — one per writable field.
@@ -33835,6 +34213,92 @@ final class CopyPartResultLenses {
     CopyPartResult root,
     DateTime? value,
   ) => root.copyWith(lastModified: value);
+}
+
+/// Typed lenses over [StorageClassAnalysisDataExport] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `StorageClassAnalysisDataExport.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class StorageClassAnalysisDataExportLenses {
+  const StorageClassAnalysisDataExportLenses();
+
+  ZorphyLens<StorageClassAnalysisDataExport, AnalyticsExportDestination?>
+  get destination =>
+      const ZorphyLens<
+        StorageClassAnalysisDataExport,
+        AnalyticsExportDestination?
+      >(
+        path: StorageClassAnalysisDataExport.destinationPointer,
+        get: _getDestination,
+        set: _setDestination,
+      );
+
+  static AnalyticsExportDestination? _getDestination(
+    StorageClassAnalysisDataExport root,
+  ) => root.destination;
+
+  static StorageClassAnalysisDataExport _setDestination(
+    StorageClassAnalysisDataExport root,
+    AnalyticsExportDestination? value,
+  ) => root.copyWith(destination: value);
+
+  ZorphyLens<StorageClassAnalysisDataExport, String?> get outputSchemaVersion =>
+      const ZorphyLens<StorageClassAnalysisDataExport, String?>(
+        path: StorageClassAnalysisDataExport.outputSchemaVersionPointer,
+        get: _getOutputSchemaVersion,
+        set: _setOutputSchemaVersion,
+      );
+
+  static String? _getOutputSchemaVersion(StorageClassAnalysisDataExport root) =>
+      root.outputSchemaVersion;
+
+  static StorageClassAnalysisDataExport _setOutputSchemaVersion(
+    StorageClassAnalysisDataExport root,
+    String? value,
+  ) => root.copyWith(outputSchemaVersion: value);
+}
+
+/// Typed lenses over [Transition] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `Transition.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class TransitionLenses {
+  const TransitionLenses();
+
+  ZorphyLens<Transition, DateTime?> get date =>
+      const ZorphyLens<Transition, DateTime?>(
+        path: Transition.datePointer,
+        get: _getDate,
+        set: _setDate,
+      );
+
+  static DateTime? _getDate(Transition root) => root.date;
+
+  static Transition _setDate(Transition root, DateTime? value) =>
+      root.copyWith(date: value);
+
+  ZorphyLens<Transition, int?> get days => const ZorphyLens<Transition, int?>(
+    path: Transition.daysPointer,
+    get: _getDays,
+    set: _setDays,
+  );
+
+  static int? _getDays(Transition root) => root.days;
+
+  static Transition _setDays(Transition root, int? value) =>
+      root.copyWith(days: value);
+
+  ZorphyLens<Transition, String?> get storageClass =>
+      const ZorphyLens<Transition, String?>(
+        path: Transition.storageClassPointer,
+        get: _getStorageClass,
+        set: _setStorageClass,
+      );
+
+  static String? _getStorageClass(Transition root) => root.storageClass;
+
+  static Transition _setStorageClass(Transition root, String? value) =>
+      root.copyWith(storageClass: value);
 }
 
 /// Typed lenses over [CORSConfiguration] — one per writable field.
@@ -35166,6 +35630,85 @@ final class InventoryScheduleLenses {
   ) => root.copyWith(frequency: value);
 }
 
+/// Typed lenses over [LoggingEnabled] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `LoggingEnabled.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class LoggingEnabledLenses {
+  const LoggingEnabledLenses();
+
+  ZorphyLens<LoggingEnabled, String?> get targetBucket =>
+      const ZorphyLens<LoggingEnabled, String?>(
+        path: LoggingEnabled.targetBucketPointer,
+        get: _getTargetBucket,
+        set: _setTargetBucket,
+      );
+
+  static String? _getTargetBucket(LoggingEnabled root) => root.targetBucket;
+
+  static LoggingEnabled _setTargetBucket(LoggingEnabled root, String? value) =>
+      root.copyWith(targetBucket: value);
+
+  ZorphyLens<LoggingEnabled, TargetGrant?> get targetGrants =>
+      const ZorphyLens<LoggingEnabled, TargetGrant?>(
+        path: LoggingEnabled.targetGrantsPointer,
+        get: _getTargetGrants,
+        set: _setTargetGrants,
+      );
+
+  static TargetGrant? _getTargetGrants(LoggingEnabled root) =>
+      root.targetGrants;
+
+  static LoggingEnabled _setTargetGrants(
+    LoggingEnabled root,
+    TargetGrant? value,
+  ) => root.copyWith(targetGrants: value);
+
+  ZorphyLens<LoggingEnabled, String?> get targetPrefix =>
+      const ZorphyLens<LoggingEnabled, String?>(
+        path: LoggingEnabled.targetPrefixPointer,
+        get: _getTargetPrefix,
+        set: _setTargetPrefix,
+      );
+
+  static String? _getTargetPrefix(LoggingEnabled root) => root.targetPrefix;
+
+  static LoggingEnabled _setTargetPrefix(LoggingEnabled root, String? value) =>
+      root.copyWith(targetPrefix: value);
+}
+
+/// Typed lenses over [MetadataEntry] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `MetadataEntry.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class MetadataEntryLenses {
+  const MetadataEntryLenses();
+
+  ZorphyLens<MetadataEntry, String?> get name =>
+      const ZorphyLens<MetadataEntry, String?>(
+        path: MetadataEntry.namePointer,
+        get: _getName,
+        set: _setName,
+      );
+
+  static String? _getName(MetadataEntry root) => root.name;
+
+  static MetadataEntry _setName(MetadataEntry root, String? value) =>
+      root.copyWith(name: value);
+
+  ZorphyLens<MetadataEntry, String?> get value =>
+      const ZorphyLens<MetadataEntry, String?>(
+        path: MetadataEntry.valuePointer,
+        get: _getValue,
+        set: _setValue,
+      );
+
+  static String? _getValue(MetadataEntry root) => root.value;
+
+  static MetadataEntry _setValue(MetadataEntry root, String? value) =>
+      root.copyWith(value: value);
+}
+
 /// Typed lenses over [JSONInput] — one per writable field.
 ///
 /// Compose with `then` to reach a nested value:
@@ -35278,375 +35821,88 @@ final class LambdaFunctionConfigurationLenses {
   ) => root.copyWith(lambdaFunctionArn: value);
 }
 
-/// Typed lenses over [LifecycleConfiguration] — one per writable field.
+/// Typed lenses over [MultipartUpload] — one per writable field.
 ///
 /// Compose with `then` to reach a nested value:
-/// `LifecycleConfiguration.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
-final class LifecycleConfigurationLenses {
-  const LifecycleConfigurationLenses();
+/// `MultipartUpload.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class MultipartUploadLenses {
+  const MultipartUploadLenses();
 
-  ZorphyLens<LifecycleConfiguration, Rule?> get rules =>
-      const ZorphyLens<LifecycleConfiguration, Rule?>(
-        path: LifecycleConfiguration.rulesPointer,
-        get: _getRules,
-        set: _setRules,
+  ZorphyLens<MultipartUpload, DateTime?> get initiated =>
+      const ZorphyLens<MultipartUpload, DateTime?>(
+        path: MultipartUpload.initiatedPointer,
+        get: _getInitiated,
+        set: _setInitiated,
       );
 
-  static Rule? _getRules(LifecycleConfiguration root) => root.rules;
+  static DateTime? _getInitiated(MultipartUpload root) => root.initiated;
 
-  static LifecycleConfiguration _setRules(
-    LifecycleConfiguration root,
-    Rule? value,
-  ) => root.copyWith(rules: value);
-}
+  static MultipartUpload _setInitiated(MultipartUpload root, DateTime? value) =>
+      root.copyWith(initiated: value);
 
-/// Typed lenses over [LifecycleExpiration] — one per writable field.
-///
-/// Compose with `then` to reach a nested value:
-/// `LifecycleExpiration.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
-final class LifecycleExpirationLenses {
-  const LifecycleExpirationLenses();
-
-  ZorphyLens<LifecycleExpiration, DateTime?> get date =>
-      const ZorphyLens<LifecycleExpiration, DateTime?>(
-        path: LifecycleExpiration.datePointer,
-        get: _getDate,
-        set: _setDate,
+  ZorphyLens<MultipartUpload, Initiator?> get initiator =>
+      const ZorphyLens<MultipartUpload, Initiator?>(
+        path: MultipartUpload.initiatorPointer,
+        get: _getInitiator,
+        set: _setInitiator,
       );
 
-  static DateTime? _getDate(LifecycleExpiration root) => root.date;
+  static Initiator? _getInitiator(MultipartUpload root) => root.initiator;
 
-  static LifecycleExpiration _setDate(
-    LifecycleExpiration root,
-    DateTime? value,
-  ) => root.copyWith(date: value);
+  static MultipartUpload _setInitiator(
+    MultipartUpload root,
+    Initiator? value,
+  ) => root.copyWith(initiator: value);
 
-  ZorphyLens<LifecycleExpiration, int?> get days =>
-      const ZorphyLens<LifecycleExpiration, int?>(
-        path: LifecycleExpiration.daysPointer,
-        get: _getDays,
-        set: _setDays,
+  ZorphyLens<MultipartUpload, String?> get key =>
+      const ZorphyLens<MultipartUpload, String?>(
+        path: MultipartUpload.keyPointer,
+        get: _getKey,
+        set: _setKey,
       );
 
-  static int? _getDays(LifecycleExpiration root) => root.days;
+  static String? _getKey(MultipartUpload root) => root.key;
 
-  static LifecycleExpiration _setDays(LifecycleExpiration root, int? value) =>
-      root.copyWith(days: value);
+  static MultipartUpload _setKey(MultipartUpload root, String? value) =>
+      root.copyWith(key: value);
 
-  ZorphyLens<LifecycleExpiration, bool?> get expiredObjectDeleteMarker =>
-      const ZorphyLens<LifecycleExpiration, bool?>(
-        path: LifecycleExpiration.expiredObjectDeleteMarkerPointer,
-        get: _getExpiredObjectDeleteMarker,
-        set: _setExpiredObjectDeleteMarker,
+  ZorphyLens<MultipartUpload, Owner?> get owner =>
+      const ZorphyLens<MultipartUpload, Owner?>(
+        path: MultipartUpload.ownerPointer,
+        get: _getOwner,
+        set: _setOwner,
       );
 
-  static bool? _getExpiredObjectDeleteMarker(LifecycleExpiration root) =>
-      root.expiredObjectDeleteMarker;
+  static Owner? _getOwner(MultipartUpload root) => root.owner;
 
-  static LifecycleExpiration _setExpiredObjectDeleteMarker(
-    LifecycleExpiration root,
-    bool? value,
-  ) => root.copyWith(expiredObjectDeleteMarker: value);
-}
+  static MultipartUpload _setOwner(MultipartUpload root, Owner? value) =>
+      root.copyWith(owner: value);
 
-/// Typed lenses over [LifecycleRule] — one per writable field.
-///
-/// Compose with `then` to reach a nested value:
-/// `LifecycleRule.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
-final class LifecycleRuleLenses {
-  const LifecycleRuleLenses();
-
-  ZorphyLens<LifecycleRule, AbortIncompleteMultipartUpload?>
-  get abortIncompleteMultipartUpload =>
-      const ZorphyLens<LifecycleRule, AbortIncompleteMultipartUpload?>(
-        path: LifecycleRule.abortIncompleteMultipartUploadPointer,
-        get: _getAbortIncompleteMultipartUpload,
-        set: _setAbortIncompleteMultipartUpload,
+  ZorphyLens<MultipartUpload, String?> get storageClass =>
+      const ZorphyLens<MultipartUpload, String?>(
+        path: MultipartUpload.storageClassPointer,
+        get: _getStorageClass,
+        set: _setStorageClass,
       );
 
-  static AbortIncompleteMultipartUpload? _getAbortIncompleteMultipartUpload(
-    LifecycleRule root,
-  ) => root.abortIncompleteMultipartUpload;
+  static String? _getStorageClass(MultipartUpload root) => root.storageClass;
 
-  static LifecycleRule _setAbortIncompleteMultipartUpload(
-    LifecycleRule root,
-    AbortIncompleteMultipartUpload? value,
-  ) => root.copyWith(abortIncompleteMultipartUpload: value);
-
-  ZorphyLens<LifecycleRule, LifecycleExpiration?> get expiration =>
-      const ZorphyLens<LifecycleRule, LifecycleExpiration?>(
-        path: LifecycleRule.expirationPointer,
-        get: _getExpiration,
-        set: _setExpiration,
-      );
-
-  static LifecycleExpiration? _getExpiration(LifecycleRule root) =>
-      root.expiration;
-
-  static LifecycleRule _setExpiration(
-    LifecycleRule root,
-    LifecycleExpiration? value,
-  ) => root.copyWith(expiration: value);
-
-  ZorphyLens<LifecycleRule, LifecycleRuleFilter?> get filter =>
-      const ZorphyLens<LifecycleRule, LifecycleRuleFilter?>(
-        path: LifecycleRule.filterPointer,
-        get: _getFilter,
-        set: _setFilter,
-      );
-
-  static LifecycleRuleFilter? _getFilter(LifecycleRule root) => root.filter;
-
-  static LifecycleRule _setFilter(
-    LifecycleRule root,
-    LifecycleRuleFilter? value,
-  ) => root.copyWith(filter: value);
-
-  ZorphyLens<LifecycleRule, String?> get iD =>
-      const ZorphyLens<LifecycleRule, String?>(
-        path: LifecycleRule.iDPointer,
-        get: _getID,
-        set: _setID,
-      );
-
-  static String? _getID(LifecycleRule root) => root.iD;
-
-  static LifecycleRule _setID(LifecycleRule root, String? value) =>
-      root.copyWith(iD: value);
-
-  ZorphyLens<LifecycleRule, NoncurrentVersionExpiration?>
-  get noncurrentVersionExpiration =>
-      const ZorphyLens<LifecycleRule, NoncurrentVersionExpiration?>(
-        path: LifecycleRule.noncurrentVersionExpirationPointer,
-        get: _getNoncurrentVersionExpiration,
-        set: _setNoncurrentVersionExpiration,
-      );
-
-  static NoncurrentVersionExpiration? _getNoncurrentVersionExpiration(
-    LifecycleRule root,
-  ) => root.noncurrentVersionExpiration;
-
-  static LifecycleRule _setNoncurrentVersionExpiration(
-    LifecycleRule root,
-    NoncurrentVersionExpiration? value,
-  ) => root.copyWith(noncurrentVersionExpiration: value);
-
-  ZorphyLens<LifecycleRule, NoncurrentVersionTransition?>
-  get noncurrentVersionTransitions =>
-      const ZorphyLens<LifecycleRule, NoncurrentVersionTransition?>(
-        path: LifecycleRule.noncurrentVersionTransitionsPointer,
-        get: _getNoncurrentVersionTransitions,
-        set: _setNoncurrentVersionTransitions,
-      );
-
-  static NoncurrentVersionTransition? _getNoncurrentVersionTransitions(
-    LifecycleRule root,
-  ) => root.noncurrentVersionTransitions;
-
-  static LifecycleRule _setNoncurrentVersionTransitions(
-    LifecycleRule root,
-    NoncurrentVersionTransition? value,
-  ) => root.copyWith(noncurrentVersionTransitions: value);
-
-  ZorphyLens<LifecycleRule, String?> get prefix =>
-      const ZorphyLens<LifecycleRule, String?>(
-        path: LifecycleRule.prefixPointer,
-        get: _getPrefix,
-        set: _setPrefix,
-      );
-
-  static String? _getPrefix(LifecycleRule root) => root.prefix;
-
-  static LifecycleRule _setPrefix(LifecycleRule root, String? value) =>
-      root.copyWith(prefix: value);
-
-  ZorphyLens<LifecycleRule, String?> get status =>
-      const ZorphyLens<LifecycleRule, String?>(
-        path: LifecycleRule.statusPointer,
-        get: _getStatus,
-        set: _setStatus,
-      );
-
-  static String? _getStatus(LifecycleRule root) => root.status;
-
-  static LifecycleRule _setStatus(LifecycleRule root, String? value) =>
-      root.copyWith(status: value);
-
-  ZorphyLens<LifecycleRule, Transition?> get transitions =>
-      const ZorphyLens<LifecycleRule, Transition?>(
-        path: LifecycleRule.transitionsPointer,
-        get: _getTransitions,
-        set: _setTransitions,
-      );
-
-  static Transition? _getTransitions(LifecycleRule root) => root.transitions;
-
-  static LifecycleRule _setTransitions(LifecycleRule root, Transition? value) =>
-      root.copyWith(transitions: value);
-}
-
-/// Typed lenses over [LifecycleRuleAndOperator] — one per writable field.
-///
-/// Compose with `then` to reach a nested value:
-/// `LifecycleRuleAndOperator.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
-final class LifecycleRuleAndOperatorLenses {
-  const LifecycleRuleAndOperatorLenses();
-
-  ZorphyLens<LifecycleRuleAndOperator, String?> get prefix =>
-      const ZorphyLens<LifecycleRuleAndOperator, String?>(
-        path: LifecycleRuleAndOperator.prefixPointer,
-        get: _getPrefix,
-        set: _setPrefix,
-      );
-
-  static String? _getPrefix(LifecycleRuleAndOperator root) => root.prefix;
-
-  static LifecycleRuleAndOperator _setPrefix(
-    LifecycleRuleAndOperator root,
+  static MultipartUpload _setStorageClass(
+    MultipartUpload root,
     String? value,
-  ) => root.copyWith(prefix: value);
+  ) => root.copyWith(storageClass: value);
 
-  ZorphyLens<LifecycleRuleAndOperator, Tag?> get tags =>
-      const ZorphyLens<LifecycleRuleAndOperator, Tag?>(
-        path: LifecycleRuleAndOperator.tagsPointer,
-        get: _getTags,
-        set: _setTags,
+  ZorphyLens<MultipartUpload, String?> get uploadId =>
+      const ZorphyLens<MultipartUpload, String?>(
+        path: MultipartUpload.uploadIdPointer,
+        get: _getUploadId,
+        set: _setUploadId,
       );
 
-  static Tag? _getTags(LifecycleRuleAndOperator root) => root.tags;
+  static String? _getUploadId(MultipartUpload root) => root.uploadId;
 
-  static LifecycleRuleAndOperator _setTags(
-    LifecycleRuleAndOperator root,
-    Tag? value,
-  ) => root.copyWith(tags: value);
-}
-
-/// Typed lenses over [LifecycleRuleFilter] — one per writable field.
-///
-/// Compose with `then` to reach a nested value:
-/// `LifecycleRuleFilter.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
-final class LifecycleRuleFilterLenses {
-  const LifecycleRuleFilterLenses();
-
-  ZorphyLens<LifecycleRuleFilter, LifecycleRuleAndOperator?> get and =>
-      const ZorphyLens<LifecycleRuleFilter, LifecycleRuleAndOperator?>(
-        path: LifecycleRuleFilter.andPointer,
-        get: _getAnd,
-        set: _setAnd,
-      );
-
-  static LifecycleRuleAndOperator? _getAnd(LifecycleRuleFilter root) =>
-      root.and;
-
-  static LifecycleRuleFilter _setAnd(
-    LifecycleRuleFilter root,
-    LifecycleRuleAndOperator? value,
-  ) => root.copyWith(and: value);
-
-  ZorphyLens<LifecycleRuleFilter, String?> get prefix =>
-      const ZorphyLens<LifecycleRuleFilter, String?>(
-        path: LifecycleRuleFilter.prefixPointer,
-        get: _getPrefix,
-        set: _setPrefix,
-      );
-
-  static String? _getPrefix(LifecycleRuleFilter root) => root.prefix;
-
-  static LifecycleRuleFilter _setPrefix(
-    LifecycleRuleFilter root,
-    String? value,
-  ) => root.copyWith(prefix: value);
-
-  ZorphyLens<LifecycleRuleFilter, Tag?> get tag =>
-      const ZorphyLens<LifecycleRuleFilter, Tag?>(
-        path: LifecycleRuleFilter.tagPointer,
-        get: _getTag,
-        set: _setTag,
-      );
-
-  static Tag? _getTag(LifecycleRuleFilter root) => root.tag;
-
-  static LifecycleRuleFilter _setTag(LifecycleRuleFilter root, Tag? value) =>
-      root.copyWith(tag: value);
-}
-
-/// Typed lenses over [LoggingEnabled] — one per writable field.
-///
-/// Compose with `then` to reach a nested value:
-/// `LoggingEnabled.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
-final class LoggingEnabledLenses {
-  const LoggingEnabledLenses();
-
-  ZorphyLens<LoggingEnabled, String?> get targetBucket =>
-      const ZorphyLens<LoggingEnabled, String?>(
-        path: LoggingEnabled.targetBucketPointer,
-        get: _getTargetBucket,
-        set: _setTargetBucket,
-      );
-
-  static String? _getTargetBucket(LoggingEnabled root) => root.targetBucket;
-
-  static LoggingEnabled _setTargetBucket(LoggingEnabled root, String? value) =>
-      root.copyWith(targetBucket: value);
-
-  ZorphyLens<LoggingEnabled, TargetGrant?> get targetGrants =>
-      const ZorphyLens<LoggingEnabled, TargetGrant?>(
-        path: LoggingEnabled.targetGrantsPointer,
-        get: _getTargetGrants,
-        set: _setTargetGrants,
-      );
-
-  static TargetGrant? _getTargetGrants(LoggingEnabled root) =>
-      root.targetGrants;
-
-  static LoggingEnabled _setTargetGrants(
-    LoggingEnabled root,
-    TargetGrant? value,
-  ) => root.copyWith(targetGrants: value);
-
-  ZorphyLens<LoggingEnabled, String?> get targetPrefix =>
-      const ZorphyLens<LoggingEnabled, String?>(
-        path: LoggingEnabled.targetPrefixPointer,
-        get: _getTargetPrefix,
-        set: _setTargetPrefix,
-      );
-
-  static String? _getTargetPrefix(LoggingEnabled root) => root.targetPrefix;
-
-  static LoggingEnabled _setTargetPrefix(LoggingEnabled root, String? value) =>
-      root.copyWith(targetPrefix: value);
-}
-
-/// Typed lenses over [MetadataEntry] — one per writable field.
-///
-/// Compose with `then` to reach a nested value:
-/// `MetadataEntry.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
-final class MetadataEntryLenses {
-  const MetadataEntryLenses();
-
-  ZorphyLens<MetadataEntry, String?> get name =>
-      const ZorphyLens<MetadataEntry, String?>(
-        path: MetadataEntry.namePointer,
-        get: _getName,
-        set: _setName,
-      );
-
-  static String? _getName(MetadataEntry root) => root.name;
-
-  static MetadataEntry _setName(MetadataEntry root, String? value) =>
-      root.copyWith(name: value);
-
-  ZorphyLens<MetadataEntry, String?> get value =>
-      const ZorphyLens<MetadataEntry, String?>(
-        path: MetadataEntry.valuePointer,
-        get: _getValue,
-        set: _setValue,
-      );
-
-  static String? _getValue(MetadataEntry root) => root.value;
-
-  static MetadataEntry _setValue(MetadataEntry root, String? value) =>
-      root.copyWith(value: value);
+  static MultipartUpload _setUploadId(MultipartUpload root, String? value) =>
+      root.copyWith(uploadId: value);
 }
 
 /// Typed lenses over [Metrics] — one per writable field.
@@ -35795,151 +36051,6 @@ final class MetricsFilterLenses {
 
   static MetricsFilter _setTag(MetricsFilter root, Tag? value) =>
       root.copyWith(tag: value);
-}
-
-/// Typed lenses over [MultipartUpload] — one per writable field.
-///
-/// Compose with `then` to reach a nested value:
-/// `MultipartUpload.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
-final class MultipartUploadLenses {
-  const MultipartUploadLenses();
-
-  ZorphyLens<MultipartUpload, DateTime?> get initiated =>
-      const ZorphyLens<MultipartUpload, DateTime?>(
-        path: MultipartUpload.initiatedPointer,
-        get: _getInitiated,
-        set: _setInitiated,
-      );
-
-  static DateTime? _getInitiated(MultipartUpload root) => root.initiated;
-
-  static MultipartUpload _setInitiated(MultipartUpload root, DateTime? value) =>
-      root.copyWith(initiated: value);
-
-  ZorphyLens<MultipartUpload, Initiator?> get initiator =>
-      const ZorphyLens<MultipartUpload, Initiator?>(
-        path: MultipartUpload.initiatorPointer,
-        get: _getInitiator,
-        set: _setInitiator,
-      );
-
-  static Initiator? _getInitiator(MultipartUpload root) => root.initiator;
-
-  static MultipartUpload _setInitiator(
-    MultipartUpload root,
-    Initiator? value,
-  ) => root.copyWith(initiator: value);
-
-  ZorphyLens<MultipartUpload, String?> get key =>
-      const ZorphyLens<MultipartUpload, String?>(
-        path: MultipartUpload.keyPointer,
-        get: _getKey,
-        set: _setKey,
-      );
-
-  static String? _getKey(MultipartUpload root) => root.key;
-
-  static MultipartUpload _setKey(MultipartUpload root, String? value) =>
-      root.copyWith(key: value);
-
-  ZorphyLens<MultipartUpload, Owner?> get owner =>
-      const ZorphyLens<MultipartUpload, Owner?>(
-        path: MultipartUpload.ownerPointer,
-        get: _getOwner,
-        set: _setOwner,
-      );
-
-  static Owner? _getOwner(MultipartUpload root) => root.owner;
-
-  static MultipartUpload _setOwner(MultipartUpload root, Owner? value) =>
-      root.copyWith(owner: value);
-
-  ZorphyLens<MultipartUpload, String?> get storageClass =>
-      const ZorphyLens<MultipartUpload, String?>(
-        path: MultipartUpload.storageClassPointer,
-        get: _getStorageClass,
-        set: _setStorageClass,
-      );
-
-  static String? _getStorageClass(MultipartUpload root) => root.storageClass;
-
-  static MultipartUpload _setStorageClass(
-    MultipartUpload root,
-    String? value,
-  ) => root.copyWith(storageClass: value);
-
-  ZorphyLens<MultipartUpload, String?> get uploadId =>
-      const ZorphyLens<MultipartUpload, String?>(
-        path: MultipartUpload.uploadIdPointer,
-        get: _getUploadId,
-        set: _setUploadId,
-      );
-
-  static String? _getUploadId(MultipartUpload root) => root.uploadId;
-
-  static MultipartUpload _setUploadId(MultipartUpload root, String? value) =>
-      root.copyWith(uploadId: value);
-}
-
-/// Typed lenses over [NoncurrentVersionExpiration] — one per writable field.
-///
-/// Compose with `then` to reach a nested value:
-/// `NoncurrentVersionExpiration.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
-final class NoncurrentVersionExpirationLenses {
-  const NoncurrentVersionExpirationLenses();
-
-  ZorphyLens<NoncurrentVersionExpiration, int?> get noncurrentDays =>
-      const ZorphyLens<NoncurrentVersionExpiration, int?>(
-        path: NoncurrentVersionExpiration.noncurrentDaysPointer,
-        get: _getNoncurrentDays,
-        set: _setNoncurrentDays,
-      );
-
-  static int? _getNoncurrentDays(NoncurrentVersionExpiration root) =>
-      root.noncurrentDays;
-
-  static NoncurrentVersionExpiration _setNoncurrentDays(
-    NoncurrentVersionExpiration root,
-    int? value,
-  ) => root.copyWith(noncurrentDays: value);
-}
-
-/// Typed lenses over [NoncurrentVersionTransition] — one per writable field.
-///
-/// Compose with `then` to reach a nested value:
-/// `NoncurrentVersionTransition.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
-final class NoncurrentVersionTransitionLenses {
-  const NoncurrentVersionTransitionLenses();
-
-  ZorphyLens<NoncurrentVersionTransition, int?> get noncurrentDays =>
-      const ZorphyLens<NoncurrentVersionTransition, int?>(
-        path: NoncurrentVersionTransition.noncurrentDaysPointer,
-        get: _getNoncurrentDays,
-        set: _setNoncurrentDays,
-      );
-
-  static int? _getNoncurrentDays(NoncurrentVersionTransition root) =>
-      root.noncurrentDays;
-
-  static NoncurrentVersionTransition _setNoncurrentDays(
-    NoncurrentVersionTransition root,
-    int? value,
-  ) => root.copyWith(noncurrentDays: value);
-
-  ZorphyLens<NoncurrentVersionTransition, String?> get storageClass =>
-      const ZorphyLens<NoncurrentVersionTransition, String?>(
-        path: NoncurrentVersionTransition.storageClassPointer,
-        get: _getStorageClass,
-        set: _setStorageClass,
-      );
-
-  static String? _getStorageClass(NoncurrentVersionTransition root) =>
-      root.storageClass;
-
-  static NoncurrentVersionTransition _setStorageClass(
-    NoncurrentVersionTransition root,
-    String? value,
-  ) => root.copyWith(storageClass: value);
 }
 
 /// Typed lenses over [NotificationConfiguration] — one per writable field.
@@ -38098,74 +38209,6 @@ final class StatsEventLenses {
       root.copyWith(details: value);
 }
 
-/// Typed lenses over [StorageClassAnalysis] — one per writable field.
-///
-/// Compose with `then` to reach a nested value:
-/// `StorageClassAnalysis.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
-final class StorageClassAnalysisLenses {
-  const StorageClassAnalysisLenses();
-
-  ZorphyLens<StorageClassAnalysis, StorageClassAnalysisDataExport?>
-  get dataExport =>
-      const ZorphyLens<StorageClassAnalysis, StorageClassAnalysisDataExport?>(
-        path: StorageClassAnalysis.dataExportPointer,
-        get: _getDataExport,
-        set: _setDataExport,
-      );
-
-  static StorageClassAnalysisDataExport? _getDataExport(
-    StorageClassAnalysis root,
-  ) => root.dataExport;
-
-  static StorageClassAnalysis _setDataExport(
-    StorageClassAnalysis root,
-    StorageClassAnalysisDataExport? value,
-  ) => root.copyWith(dataExport: value);
-}
-
-/// Typed lenses over [StorageClassAnalysisDataExport] — one per writable field.
-///
-/// Compose with `then` to reach a nested value:
-/// `StorageClassAnalysisDataExport.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
-final class StorageClassAnalysisDataExportLenses {
-  const StorageClassAnalysisDataExportLenses();
-
-  ZorphyLens<StorageClassAnalysisDataExport, AnalyticsExportDestination?>
-  get destination =>
-      const ZorphyLens<
-        StorageClassAnalysisDataExport,
-        AnalyticsExportDestination?
-      >(
-        path: StorageClassAnalysisDataExport.destinationPointer,
-        get: _getDestination,
-        set: _setDestination,
-      );
-
-  static AnalyticsExportDestination? _getDestination(
-    StorageClassAnalysisDataExport root,
-  ) => root.destination;
-
-  static StorageClassAnalysisDataExport _setDestination(
-    StorageClassAnalysisDataExport root,
-    AnalyticsExportDestination? value,
-  ) => root.copyWith(destination: value);
-
-  ZorphyLens<StorageClassAnalysisDataExport, String?> get outputSchemaVersion =>
-      const ZorphyLens<StorageClassAnalysisDataExport, String?>(
-        path: StorageClassAnalysisDataExport.outputSchemaVersionPointer,
-        get: _getOutputSchemaVersion,
-        set: _setOutputSchemaVersion,
-      );
-
-  static String? _getOutputSchemaVersion(StorageClassAnalysisDataExport root) =>
-      root.outputSchemaVersion;
-
-  static StorageClassAnalysisDataExport _setOutputSchemaVersion(
-    StorageClassAnalysisDataExport root,
-    String? value,
-  ) => root.copyWith(outputSchemaVersion: value);
-}
-
 /// Typed lenses over [Tag] — one per writable field.
 ///
 /// Compose with `then` to reach a nested value:
@@ -38372,49 +38415,6 @@ final class TopicConfigurationDeprecatedLenses {
   ) => root.copyWith(topic: value);
 }
 
-/// Typed lenses over [Transition] — one per writable field.
-///
-/// Compose with `then` to reach a nested value:
-/// `Transition.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
-final class TransitionLenses {
-  const TransitionLenses();
-
-  ZorphyLens<Transition, DateTime?> get date =>
-      const ZorphyLens<Transition, DateTime?>(
-        path: Transition.datePointer,
-        get: _getDate,
-        set: _setDate,
-      );
-
-  static DateTime? _getDate(Transition root) => root.date;
-
-  static Transition _setDate(Transition root, DateTime? value) =>
-      root.copyWith(date: value);
-
-  ZorphyLens<Transition, int?> get days => const ZorphyLens<Transition, int?>(
-    path: Transition.daysPointer,
-    get: _getDays,
-    set: _setDays,
-  );
-
-  static int? _getDays(Transition root) => root.days;
-
-  static Transition _setDays(Transition root, int? value) =>
-      root.copyWith(days: value);
-
-  ZorphyLens<Transition, String?> get storageClass =>
-      const ZorphyLens<Transition, String?>(
-        path: Transition.storageClassPointer,
-        get: _getStorageClass,
-        set: _setStorageClass,
-      );
-
-  static String? _getStorageClass(Transition root) => root.storageClass;
-
-  static Transition _setStorageClass(Transition root, String? value) =>
-      root.copyWith(storageClass: value);
-}
-
 /// Typed lenses over [VersioningConfiguration] — one per writable field.
 ///
 /// Compose with `then` to reach a nested value:
@@ -38519,135 +38519,6 @@ final class WebsiteConfigurationLenses {
     WebsiteConfiguration root,
     RoutingRule? value,
   ) => root.copyWith(routingRules: value);
-}
-
-/// Typed field descriptors over [AbortIncompleteMultipartUpload] — one
-/// `ZorphyField` per payload field, inherited fields
-/// included (issue #247).
-///
-/// Query with the predicate methods, sort with `asc` /
-/// `desc`, resolve wire pointers through
-/// `AbortIncompleteMultipartUploadFields.all`.
-abstract final class AbortIncompleteMultipartUploadFields {
-  static const ZorphyField<AbortIncompleteMultipartUpload, int?>
-  daysAfterInitiation = ZorphyField<AbortIncompleteMultipartUpload, int?>(
-    name: 'daysAfterInitiation',
-    jsonKey: 'daysAfterInitiation',
-    pointer: AbortIncompleteMultipartUpload.daysAfterInitiationPointer,
-    get: _getDaysAfterInitiation,
-    set: _setDaysAfterInitiation,
-  );
-
-  static final List<ZorphyField<AbortIncompleteMultipartUpload, Object?>> all =
-      List.unmodifiable([daysAfterInitiation.asObject]);
-
-  static int? _getDaysAfterInitiation(AbortIncompleteMultipartUpload root) =>
-      root.daysAfterInitiation;
-
-  static AbortIncompleteMultipartUpload _setDaysAfterInitiation(
-    AbortIncompleteMultipartUpload root,
-    int? value,
-  ) => root.copyWith(daysAfterInitiation: value);
-}
-
-/// Typed field descriptors over [AccelerateConfiguration] — one
-/// `ZorphyField` per payload field, inherited fields
-/// included (issue #247).
-///
-/// Query with the predicate methods, sort with `asc` /
-/// `desc`, resolve wire pointers through
-/// `AccelerateConfigurationFields.all`.
-abstract final class AccelerateConfigurationFields {
-  static const ZorphyField<AccelerateConfiguration, String?> status =
-      ZorphyField<AccelerateConfiguration, String?>(
-        name: 'status',
-        jsonKey: 'status',
-        pointer: AccelerateConfiguration.statusPointer,
-        get: _getStatus,
-        set: _setStatus,
-      );
-
-  static final List<ZorphyField<AccelerateConfiguration, Object?>> all =
-      List.unmodifiable([status.asObject]);
-
-  static String? _getStatus(AccelerateConfiguration root) => root.status;
-
-  static AccelerateConfiguration _setStatus(
-    AccelerateConfiguration root,
-    String? value,
-  ) => root.copyWith(status: value);
-}
-
-/// Typed field descriptors over [AccessControlPolicy] — one
-/// `ZorphyField` per payload field, inherited fields
-/// included (issue #247).
-///
-/// Query with the predicate methods, sort with `asc` /
-/// `desc`, resolve wire pointers through
-/// `AccessControlPolicyFields.all`.
-abstract final class AccessControlPolicyFields {
-  static const ZorphyField<AccessControlPolicy, Grant?> grants =
-      ZorphyField<AccessControlPolicy, Grant?>(
-        name: 'grants',
-        jsonKey: 'grants',
-        pointer: AccessControlPolicy.grantsPointer,
-        get: _getGrants,
-        set: _setGrants,
-      );
-
-  static const ZorphyField<AccessControlPolicy, Owner?> owner =
-      ZorphyField<AccessControlPolicy, Owner?>(
-        name: 'owner',
-        jsonKey: 'owner',
-        pointer: AccessControlPolicy.ownerPointer,
-        get: _getOwner,
-        set: _setOwner,
-      );
-
-  static final List<ZorphyField<AccessControlPolicy, Object?>> all =
-      List.unmodifiable([grants.asObject, owner.asObject]);
-
-  static Grant? _getGrants(AccessControlPolicy root) => root.grants;
-
-  static AccessControlPolicy _setGrants(
-    AccessControlPolicy root,
-    Grant? value,
-  ) => root.copyWith(grants: value);
-
-  static Owner? _getOwner(AccessControlPolicy root) => root.owner;
-
-  static AccessControlPolicy _setOwner(
-    AccessControlPolicy root,
-    Owner? value,
-  ) => root.copyWith(owner: value);
-}
-
-/// Typed field descriptors over [AccessControlTranslation] — one
-/// `ZorphyField` per payload field, inherited fields
-/// included (issue #247).
-///
-/// Query with the predicate methods, sort with `asc` /
-/// `desc`, resolve wire pointers through
-/// `AccessControlTranslationFields.all`.
-abstract final class AccessControlTranslationFields {
-  static const ZorphyField<AccessControlTranslation, String?> owner =
-      ZorphyField<AccessControlTranslation, String?>(
-        name: 'owner',
-        jsonKey: 'owner',
-        pointer: AccessControlTranslation.ownerPointer,
-        get: _getOwner,
-        set: _setOwner,
-      );
-
-  static final List<ZorphyField<AccessControlTranslation, Object?>> all =
-      List.unmodifiable([owner.asObject]);
-
-  static String? _getOwner(AccessControlTranslation root) => root.owner;
-
-  static AccessControlTranslation _setOwner(
-    AccessControlTranslation root,
-    String? value,
-  ) => root.copyWith(owner: value);
 }
 
 /// Typed field descriptors over [AnalyticsAndOperator] — one
@@ -38932,6 +38803,135 @@ abstract final class AnalyticsS3BucketDestinationFields {
   ) => root.copyWith(prefix: value);
 }
 
+/// Typed field descriptors over [AbortIncompleteMultipartUpload] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `AbortIncompleteMultipartUploadFields.all`.
+abstract final class AbortIncompleteMultipartUploadFields {
+  static const ZorphyField<AbortIncompleteMultipartUpload, int?>
+  daysAfterInitiation = ZorphyField<AbortIncompleteMultipartUpload, int?>(
+    name: 'daysAfterInitiation',
+    jsonKey: 'daysAfterInitiation',
+    pointer: AbortIncompleteMultipartUpload.daysAfterInitiationPointer,
+    get: _getDaysAfterInitiation,
+    set: _setDaysAfterInitiation,
+  );
+
+  static final List<ZorphyField<AbortIncompleteMultipartUpload, Object?>> all =
+      List.unmodifiable([daysAfterInitiation.asObject]);
+
+  static int? _getDaysAfterInitiation(AbortIncompleteMultipartUpload root) =>
+      root.daysAfterInitiation;
+
+  static AbortIncompleteMultipartUpload _setDaysAfterInitiation(
+    AbortIncompleteMultipartUpload root,
+    int? value,
+  ) => root.copyWith(daysAfterInitiation: value);
+}
+
+/// Typed field descriptors over [AccelerateConfiguration] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `AccelerateConfigurationFields.all`.
+abstract final class AccelerateConfigurationFields {
+  static const ZorphyField<AccelerateConfiguration, String?> status =
+      ZorphyField<AccelerateConfiguration, String?>(
+        name: 'status',
+        jsonKey: 'status',
+        pointer: AccelerateConfiguration.statusPointer,
+        get: _getStatus,
+        set: _setStatus,
+      );
+
+  static final List<ZorphyField<AccelerateConfiguration, Object?>> all =
+      List.unmodifiable([status.asObject]);
+
+  static String? _getStatus(AccelerateConfiguration root) => root.status;
+
+  static AccelerateConfiguration _setStatus(
+    AccelerateConfiguration root,
+    String? value,
+  ) => root.copyWith(status: value);
+}
+
+/// Typed field descriptors over [AccessControlPolicy] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `AccessControlPolicyFields.all`.
+abstract final class AccessControlPolicyFields {
+  static const ZorphyField<AccessControlPolicy, Grant?> grants =
+      ZorphyField<AccessControlPolicy, Grant?>(
+        name: 'grants',
+        jsonKey: 'grants',
+        pointer: AccessControlPolicy.grantsPointer,
+        get: _getGrants,
+        set: _setGrants,
+      );
+
+  static const ZorphyField<AccessControlPolicy, Owner?> owner =
+      ZorphyField<AccessControlPolicy, Owner?>(
+        name: 'owner',
+        jsonKey: 'owner',
+        pointer: AccessControlPolicy.ownerPointer,
+        get: _getOwner,
+        set: _setOwner,
+      );
+
+  static final List<ZorphyField<AccessControlPolicy, Object?>> all =
+      List.unmodifiable([grants.asObject, owner.asObject]);
+
+  static Grant? _getGrants(AccessControlPolicy root) => root.grants;
+
+  static AccessControlPolicy _setGrants(
+    AccessControlPolicy root,
+    Grant? value,
+  ) => root.copyWith(grants: value);
+
+  static Owner? _getOwner(AccessControlPolicy root) => root.owner;
+
+  static AccessControlPolicy _setOwner(
+    AccessControlPolicy root,
+    Owner? value,
+  ) => root.copyWith(owner: value);
+}
+
+/// Typed field descriptors over [AccessControlTranslation] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `AccessControlTranslationFields.all`.
+abstract final class AccessControlTranslationFields {
+  static const ZorphyField<AccessControlTranslation, String?> owner =
+      ZorphyField<AccessControlTranslation, String?>(
+        name: 'owner',
+        jsonKey: 'owner',
+        pointer: AccessControlTranslation.ownerPointer,
+        get: _getOwner,
+        set: _setOwner,
+      );
+
+  static final List<ZorphyField<AccessControlTranslation, Object?>> all =
+      List.unmodifiable([owner.asObject]);
+
+  static String? _getOwner(AccessControlTranslation root) => root.owner;
+
+  static AccessControlTranslation _setOwner(
+    AccessControlTranslation root,
+    String? value,
+  ) => root.copyWith(owner: value);
+}
+
 /// Typed field descriptors over [Bucket] — one
 /// `ZorphyField` per payload field, inherited fields
 /// included (issue #247).
@@ -39029,6 +39029,477 @@ abstract final class BucketLoggingStatusFields {
     BucketLoggingStatus root,
     LoggingEnabled? value,
   ) => root.copyWith(loggingEnabled: value);
+}
+
+/// Typed field descriptors over [LifecycleConfiguration] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `LifecycleConfigurationFields.all`.
+abstract final class LifecycleConfigurationFields {
+  static const ZorphyField<LifecycleConfiguration, Rule?> rules =
+      ZorphyField<LifecycleConfiguration, Rule?>(
+        name: 'rules',
+        jsonKey: 'rules',
+        pointer: LifecycleConfiguration.rulesPointer,
+        get: _getRules,
+        set: _setRules,
+      );
+
+  static final List<ZorphyField<LifecycleConfiguration, Object?>> all =
+      List.unmodifiable([rules.asObject]);
+
+  static Rule? _getRules(LifecycleConfiguration root) => root.rules;
+
+  static LifecycleConfiguration _setRules(
+    LifecycleConfiguration root,
+    Rule? value,
+  ) => root.copyWith(rules: value);
+}
+
+/// Typed field descriptors over [LifecycleExpiration] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `LifecycleExpirationFields.all`.
+abstract final class LifecycleExpirationFields {
+  static const ZorphyField<LifecycleExpiration, DateTime?> date =
+      ZorphyField<LifecycleExpiration, DateTime?>(
+        name: 'date',
+        jsonKey: 'date',
+        pointer: LifecycleExpiration.datePointer,
+        get: _getDate,
+        set: _setDate,
+      );
+
+  static const ZorphyField<LifecycleExpiration, int?> days =
+      ZorphyField<LifecycleExpiration, int?>(
+        name: 'days',
+        jsonKey: 'days',
+        pointer: LifecycleExpiration.daysPointer,
+        get: _getDays,
+        set: _setDays,
+      );
+
+  static const ZorphyField<LifecycleExpiration, bool?>
+  expiredObjectDeleteMarker = ZorphyField<LifecycleExpiration, bool?>(
+    name: 'expiredObjectDeleteMarker',
+    jsonKey: 'expiredObjectDeleteMarker',
+    pointer: LifecycleExpiration.expiredObjectDeleteMarkerPointer,
+    get: _getExpiredObjectDeleteMarker,
+    set: _setExpiredObjectDeleteMarker,
+  );
+
+  static final List<ZorphyField<LifecycleExpiration, Object?>> all =
+      List.unmodifiable([
+        date.asObject,
+        days.asObject,
+        expiredObjectDeleteMarker.asObject,
+      ]);
+
+  static DateTime? _getDate(LifecycleExpiration root) => root.date;
+
+  static LifecycleExpiration _setDate(
+    LifecycleExpiration root,
+    DateTime? value,
+  ) => root.copyWith(date: value);
+
+  static int? _getDays(LifecycleExpiration root) => root.days;
+
+  static LifecycleExpiration _setDays(LifecycleExpiration root, int? value) =>
+      root.copyWith(days: value);
+
+  static bool? _getExpiredObjectDeleteMarker(LifecycleExpiration root) =>
+      root.expiredObjectDeleteMarker;
+
+  static LifecycleExpiration _setExpiredObjectDeleteMarker(
+    LifecycleExpiration root,
+    bool? value,
+  ) => root.copyWith(expiredObjectDeleteMarker: value);
+}
+
+/// Typed field descriptors over [LifecycleRule] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `LifecycleRuleFields.all`.
+abstract final class LifecycleRuleFields {
+  static const ZorphyField<LifecycleRule, AbortIncompleteMultipartUpload?>
+  abortIncompleteMultipartUpload =
+      ZorphyField<LifecycleRule, AbortIncompleteMultipartUpload?>(
+        name: 'abortIncompleteMultipartUpload',
+        jsonKey: 'abortIncompleteMultipartUpload',
+        pointer: LifecycleRule.abortIncompleteMultipartUploadPointer,
+        get: _getAbortIncompleteMultipartUpload,
+        set: _setAbortIncompleteMultipartUpload,
+      );
+
+  static const ZorphyField<LifecycleRule, LifecycleExpiration?> expiration =
+      ZorphyField<LifecycleRule, LifecycleExpiration?>(
+        name: 'expiration',
+        jsonKey: 'expiration',
+        pointer: LifecycleRule.expirationPointer,
+        get: _getExpiration,
+        set: _setExpiration,
+      );
+
+  static const ZorphyField<LifecycleRule, LifecycleRuleFilter?> filter =
+      ZorphyField<LifecycleRule, LifecycleRuleFilter?>(
+        name: 'filter',
+        jsonKey: 'filter',
+        pointer: LifecycleRule.filterPointer,
+        get: _getFilter,
+        set: _setFilter,
+      );
+
+  static const ZorphyField<LifecycleRule, String?> iD =
+      ZorphyField<LifecycleRule, String?>(
+        name: 'iD',
+        jsonKey: 'iD',
+        pointer: LifecycleRule.iDPointer,
+        get: _getID,
+        set: _setID,
+      );
+
+  static const ZorphyField<LifecycleRule, NoncurrentVersionExpiration?>
+  noncurrentVersionExpiration =
+      ZorphyField<LifecycleRule, NoncurrentVersionExpiration?>(
+        name: 'noncurrentVersionExpiration',
+        jsonKey: 'noncurrentVersionExpiration',
+        pointer: LifecycleRule.noncurrentVersionExpirationPointer,
+        get: _getNoncurrentVersionExpiration,
+        set: _setNoncurrentVersionExpiration,
+      );
+
+  static const ZorphyField<LifecycleRule, NoncurrentVersionTransition?>
+  noncurrentVersionTransitions =
+      ZorphyField<LifecycleRule, NoncurrentVersionTransition?>(
+        name: 'noncurrentVersionTransitions',
+        jsonKey: 'noncurrentVersionTransitions',
+        pointer: LifecycleRule.noncurrentVersionTransitionsPointer,
+        get: _getNoncurrentVersionTransitions,
+        set: _setNoncurrentVersionTransitions,
+      );
+
+  static const ZorphyField<LifecycleRule, String?> prefix =
+      ZorphyField<LifecycleRule, String?>(
+        name: 'prefix',
+        jsonKey: 'prefix',
+        pointer: LifecycleRule.prefixPointer,
+        get: _getPrefix,
+        set: _setPrefix,
+      );
+
+  static const ZorphyField<LifecycleRule, String?> status =
+      ZorphyField<LifecycleRule, String?>(
+        name: 'status',
+        jsonKey: 'status',
+        pointer: LifecycleRule.statusPointer,
+        get: _getStatus,
+        set: _setStatus,
+      );
+
+  static const ZorphyField<LifecycleRule, Transition?> transitions =
+      ZorphyField<LifecycleRule, Transition?>(
+        name: 'transitions',
+        jsonKey: 'transitions',
+        pointer: LifecycleRule.transitionsPointer,
+        get: _getTransitions,
+        set: _setTransitions,
+      );
+
+  static final List<ZorphyField<LifecycleRule, Object?>> all =
+      List.unmodifiable([
+        abortIncompleteMultipartUpload.asObject,
+        expiration.asObject,
+        filter.asObject,
+        iD.asObject,
+        noncurrentVersionExpiration.asObject,
+        noncurrentVersionTransitions.asObject,
+        prefix.asObject,
+        status.asObject,
+        transitions.asObject,
+      ]);
+
+  static AbortIncompleteMultipartUpload? _getAbortIncompleteMultipartUpload(
+    LifecycleRule root,
+  ) => root.abortIncompleteMultipartUpload;
+
+  static LifecycleRule _setAbortIncompleteMultipartUpload(
+    LifecycleRule root,
+    AbortIncompleteMultipartUpload? value,
+  ) => root.copyWith(abortIncompleteMultipartUpload: value);
+
+  static LifecycleExpiration? _getExpiration(LifecycleRule root) =>
+      root.expiration;
+
+  static LifecycleRule _setExpiration(
+    LifecycleRule root,
+    LifecycleExpiration? value,
+  ) => root.copyWith(expiration: value);
+
+  static LifecycleRuleFilter? _getFilter(LifecycleRule root) => root.filter;
+
+  static LifecycleRule _setFilter(
+    LifecycleRule root,
+    LifecycleRuleFilter? value,
+  ) => root.copyWith(filter: value);
+
+  static String? _getID(LifecycleRule root) => root.iD;
+
+  static LifecycleRule _setID(LifecycleRule root, String? value) =>
+      root.copyWith(iD: value);
+
+  static NoncurrentVersionExpiration? _getNoncurrentVersionExpiration(
+    LifecycleRule root,
+  ) => root.noncurrentVersionExpiration;
+
+  static LifecycleRule _setNoncurrentVersionExpiration(
+    LifecycleRule root,
+    NoncurrentVersionExpiration? value,
+  ) => root.copyWith(noncurrentVersionExpiration: value);
+
+  static NoncurrentVersionTransition? _getNoncurrentVersionTransitions(
+    LifecycleRule root,
+  ) => root.noncurrentVersionTransitions;
+
+  static LifecycleRule _setNoncurrentVersionTransitions(
+    LifecycleRule root,
+    NoncurrentVersionTransition? value,
+  ) => root.copyWith(noncurrentVersionTransitions: value);
+
+  static String? _getPrefix(LifecycleRule root) => root.prefix;
+
+  static LifecycleRule _setPrefix(LifecycleRule root, String? value) =>
+      root.copyWith(prefix: value);
+
+  static String? _getStatus(LifecycleRule root) => root.status;
+
+  static LifecycleRule _setStatus(LifecycleRule root, String? value) =>
+      root.copyWith(status: value);
+
+  static Transition? _getTransitions(LifecycleRule root) => root.transitions;
+
+  static LifecycleRule _setTransitions(LifecycleRule root, Transition? value) =>
+      root.copyWith(transitions: value);
+}
+
+/// Typed field descriptors over [LifecycleRuleAndOperator] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `LifecycleRuleAndOperatorFields.all`.
+abstract final class LifecycleRuleAndOperatorFields {
+  static const ZorphyField<LifecycleRuleAndOperator, String?> prefix =
+      ZorphyField<LifecycleRuleAndOperator, String?>(
+        name: 'prefix',
+        jsonKey: 'prefix',
+        pointer: LifecycleRuleAndOperator.prefixPointer,
+        get: _getPrefix,
+        set: _setPrefix,
+      );
+
+  static const ZorphyField<LifecycleRuleAndOperator, Tag?> tags =
+      ZorphyField<LifecycleRuleAndOperator, Tag?>(
+        name: 'tags',
+        jsonKey: 'tags',
+        pointer: LifecycleRuleAndOperator.tagsPointer,
+        get: _getTags,
+        set: _setTags,
+      );
+
+  static final List<ZorphyField<LifecycleRuleAndOperator, Object?>> all =
+      List.unmodifiable([prefix.asObject, tags.asObject]);
+
+  static String? _getPrefix(LifecycleRuleAndOperator root) => root.prefix;
+
+  static LifecycleRuleAndOperator _setPrefix(
+    LifecycleRuleAndOperator root,
+    String? value,
+  ) => root.copyWith(prefix: value);
+
+  static Tag? _getTags(LifecycleRuleAndOperator root) => root.tags;
+
+  static LifecycleRuleAndOperator _setTags(
+    LifecycleRuleAndOperator root,
+    Tag? value,
+  ) => root.copyWith(tags: value);
+}
+
+/// Typed field descriptors over [LifecycleRuleFilter] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `LifecycleRuleFilterFields.all`.
+abstract final class LifecycleRuleFilterFields {
+  static const ZorphyField<LifecycleRuleFilter, LifecycleRuleAndOperator?> and =
+      ZorphyField<LifecycleRuleFilter, LifecycleRuleAndOperator?>(
+        name: 'and',
+        jsonKey: 'and',
+        pointer: LifecycleRuleFilter.andPointer,
+        get: _getAnd,
+        set: _setAnd,
+      );
+
+  static const ZorphyField<LifecycleRuleFilter, String?> prefix =
+      ZorphyField<LifecycleRuleFilter, String?>(
+        name: 'prefix',
+        jsonKey: 'prefix',
+        pointer: LifecycleRuleFilter.prefixPointer,
+        get: _getPrefix,
+        set: _setPrefix,
+      );
+
+  static const ZorphyField<LifecycleRuleFilter, Tag?> tag =
+      ZorphyField<LifecycleRuleFilter, Tag?>(
+        name: 'tag',
+        jsonKey: 'tag',
+        pointer: LifecycleRuleFilter.tagPointer,
+        get: _getTag,
+        set: _setTag,
+      );
+
+  static final List<ZorphyField<LifecycleRuleFilter, Object?>> all =
+      List.unmodifiable([and.asObject, prefix.asObject, tag.asObject]);
+
+  static LifecycleRuleAndOperator? _getAnd(LifecycleRuleFilter root) =>
+      root.and;
+
+  static LifecycleRuleFilter _setAnd(
+    LifecycleRuleFilter root,
+    LifecycleRuleAndOperator? value,
+  ) => root.copyWith(and: value);
+
+  static String? _getPrefix(LifecycleRuleFilter root) => root.prefix;
+
+  static LifecycleRuleFilter _setPrefix(
+    LifecycleRuleFilter root,
+    String? value,
+  ) => root.copyWith(prefix: value);
+
+  static Tag? _getTag(LifecycleRuleFilter root) => root.tag;
+
+  static LifecycleRuleFilter _setTag(LifecycleRuleFilter root, Tag? value) =>
+      root.copyWith(tag: value);
+}
+
+/// Typed field descriptors over [NoncurrentVersionExpiration] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `NoncurrentVersionExpirationFields.all`.
+abstract final class NoncurrentVersionExpirationFields {
+  static const ZorphyField<NoncurrentVersionExpiration, int?> noncurrentDays =
+      ZorphyField<NoncurrentVersionExpiration, int?>(
+        name: 'noncurrentDays',
+        jsonKey: 'noncurrentDays',
+        pointer: NoncurrentVersionExpiration.noncurrentDaysPointer,
+        get: _getNoncurrentDays,
+        set: _setNoncurrentDays,
+      );
+
+  static final List<ZorphyField<NoncurrentVersionExpiration, Object?>> all =
+      List.unmodifiable([noncurrentDays.asObject]);
+
+  static int? _getNoncurrentDays(NoncurrentVersionExpiration root) =>
+      root.noncurrentDays;
+
+  static NoncurrentVersionExpiration _setNoncurrentDays(
+    NoncurrentVersionExpiration root,
+    int? value,
+  ) => root.copyWith(noncurrentDays: value);
+}
+
+/// Typed field descriptors over [NoncurrentVersionTransition] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `NoncurrentVersionTransitionFields.all`.
+abstract final class NoncurrentVersionTransitionFields {
+  static const ZorphyField<NoncurrentVersionTransition, int?> noncurrentDays =
+      ZorphyField<NoncurrentVersionTransition, int?>(
+        name: 'noncurrentDays',
+        jsonKey: 'noncurrentDays',
+        pointer: NoncurrentVersionTransition.noncurrentDaysPointer,
+        get: _getNoncurrentDays,
+        set: _setNoncurrentDays,
+      );
+
+  static const ZorphyField<NoncurrentVersionTransition, String?> storageClass =
+      ZorphyField<NoncurrentVersionTransition, String?>(
+        name: 'storageClass',
+        jsonKey: 'storageClass',
+        pointer: NoncurrentVersionTransition.storageClassPointer,
+        get: _getStorageClass,
+        set: _setStorageClass,
+      );
+
+  static final List<ZorphyField<NoncurrentVersionTransition, Object?>> all =
+      List.unmodifiable([noncurrentDays.asObject, storageClass.asObject]);
+
+  static int? _getNoncurrentDays(NoncurrentVersionTransition root) =>
+      root.noncurrentDays;
+
+  static NoncurrentVersionTransition _setNoncurrentDays(
+    NoncurrentVersionTransition root,
+    int? value,
+  ) => root.copyWith(noncurrentDays: value);
+
+  static String? _getStorageClass(NoncurrentVersionTransition root) =>
+      root.storageClass;
+
+  static NoncurrentVersionTransition _setStorageClass(
+    NoncurrentVersionTransition root,
+    String? value,
+  ) => root.copyWith(storageClass: value);
+}
+
+/// Typed field descriptors over [StorageClassAnalysis] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `StorageClassAnalysisFields.all`.
+abstract final class StorageClassAnalysisFields {
+  static const ZorphyField<
+    StorageClassAnalysis,
+    StorageClassAnalysisDataExport?
+  >
+  dataExport =
+      ZorphyField<StorageClassAnalysis, StorageClassAnalysisDataExport?>(
+        name: 'dataExport',
+        jsonKey: 'dataExport',
+        pointer: StorageClassAnalysis.dataExportPointer,
+        get: _getDataExport,
+        set: _setDataExport,
+      );
+
+  static final List<ZorphyField<StorageClassAnalysis, Object?>> all =
+      List.unmodifiable([dataExport.asObject]);
+
+  static StorageClassAnalysisDataExport? _getDataExport(
+    StorageClassAnalysis root,
+  ) => root.dataExport;
+
+  static StorageClassAnalysis _setDataExport(
+    StorageClassAnalysis root,
+    StorageClassAnalysisDataExport? value,
+  ) => root.copyWith(dataExport: value);
 }
 
 /// Typed field descriptors over [CloudFunctionConfiguration] — one
@@ -39353,6 +39824,114 @@ abstract final class CopyPartResultFields {
     CopyPartResult root,
     DateTime? value,
   ) => root.copyWith(lastModified: value);
+}
+
+/// Typed field descriptors over [StorageClassAnalysisDataExport] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `StorageClassAnalysisDataExportFields.all`.
+abstract final class StorageClassAnalysisDataExportFields {
+  static const ZorphyField<
+    StorageClassAnalysisDataExport,
+    AnalyticsExportDestination?
+  >
+  destination =
+      ZorphyField<StorageClassAnalysisDataExport, AnalyticsExportDestination?>(
+        name: 'destination',
+        jsonKey: 'destination',
+        pointer: StorageClassAnalysisDataExport.destinationPointer,
+        get: _getDestination,
+        set: _setDestination,
+      );
+
+  static const ZorphyField<StorageClassAnalysisDataExport, String?>
+  outputSchemaVersion = ZorphyField<StorageClassAnalysisDataExport, String?>(
+    name: 'outputSchemaVersion',
+    jsonKey: 'outputSchemaVersion',
+    pointer: StorageClassAnalysisDataExport.outputSchemaVersionPointer,
+    get: _getOutputSchemaVersion,
+    set: _setOutputSchemaVersion,
+  );
+
+  static final List<ZorphyField<StorageClassAnalysisDataExport, Object?>> all =
+      List.unmodifiable([destination.asObject, outputSchemaVersion.asObject]);
+
+  static AnalyticsExportDestination? _getDestination(
+    StorageClassAnalysisDataExport root,
+  ) => root.destination;
+
+  static StorageClassAnalysisDataExport _setDestination(
+    StorageClassAnalysisDataExport root,
+    AnalyticsExportDestination? value,
+  ) => root.copyWith(destination: value);
+
+  static String? _getOutputSchemaVersion(StorageClassAnalysisDataExport root) =>
+      root.outputSchemaVersion;
+
+  static StorageClassAnalysisDataExport _setOutputSchemaVersion(
+    StorageClassAnalysisDataExport root,
+    String? value,
+  ) => root.copyWith(outputSchemaVersion: value);
+}
+
+/// Typed field descriptors over [Transition] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `TransitionFields.all`.
+abstract final class TransitionFields {
+  static const ZorphyField<Transition, DateTime?> date =
+      ZorphyField<Transition, DateTime?>(
+        name: 'date',
+        jsonKey: 'date',
+        pointer: Transition.datePointer,
+        get: _getDate,
+        set: _setDate,
+      );
+
+  static const ZorphyField<Transition, int?> days =
+      ZorphyField<Transition, int?>(
+        name: 'days',
+        jsonKey: 'days',
+        pointer: Transition.daysPointer,
+        get: _getDays,
+        set: _setDays,
+      );
+
+  static const ZorphyField<Transition, String?> storageClass =
+      ZorphyField<Transition, String?>(
+        name: 'storageClass',
+        jsonKey: 'storageClass',
+        pointer: Transition.storageClassPointer,
+        get: _getStorageClass,
+        set: _setStorageClass,
+      );
+
+  static final List<ZorphyField<Transition, Object?>> all = List.unmodifiable([
+    date.asObject,
+    days.asObject,
+    storageClass.asObject,
+  ]);
+
+  static DateTime? _getDate(Transition root) => root.date;
+
+  static Transition _setDate(Transition root, DateTime? value) =>
+      root.copyWith(date: value);
+
+  static int? _getDays(Transition root) => root.days;
+
+  static Transition _setDays(Transition root, int? value) =>
+      root.copyWith(days: value);
+
+  static String? _getStorageClass(Transition root) => root.storageClass;
+
+  static Transition _setStorageClass(Transition root, String? value) =>
+      root.copyWith(storageClass: value);
 }
 
 /// Typed field descriptors over [CORSConfiguration] — one
@@ -41049,6 +41628,107 @@ abstract final class InventoryScheduleFields {
   ) => root.copyWith(frequency: value);
 }
 
+/// Typed field descriptors over [LoggingEnabled] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `LoggingEnabledFields.all`.
+abstract final class LoggingEnabledFields {
+  static const ZorphyField<LoggingEnabled, String?> targetBucket =
+      ZorphyField<LoggingEnabled, String?>(
+        name: 'targetBucket',
+        jsonKey: 'targetBucket',
+        pointer: LoggingEnabled.targetBucketPointer,
+        get: _getTargetBucket,
+        set: _setTargetBucket,
+      );
+
+  static const ZorphyField<LoggingEnabled, TargetGrant?> targetGrants =
+      ZorphyField<LoggingEnabled, TargetGrant?>(
+        name: 'targetGrants',
+        jsonKey: 'targetGrants',
+        pointer: LoggingEnabled.targetGrantsPointer,
+        get: _getTargetGrants,
+        set: _setTargetGrants,
+      );
+
+  static const ZorphyField<LoggingEnabled, String?> targetPrefix =
+      ZorphyField<LoggingEnabled, String?>(
+        name: 'targetPrefix',
+        jsonKey: 'targetPrefix',
+        pointer: LoggingEnabled.targetPrefixPointer,
+        get: _getTargetPrefix,
+        set: _setTargetPrefix,
+      );
+
+  static final List<ZorphyField<LoggingEnabled, Object?>> all =
+      List.unmodifiable([
+        targetBucket.asObject,
+        targetGrants.asObject,
+        targetPrefix.asObject,
+      ]);
+
+  static String? _getTargetBucket(LoggingEnabled root) => root.targetBucket;
+
+  static LoggingEnabled _setTargetBucket(LoggingEnabled root, String? value) =>
+      root.copyWith(targetBucket: value);
+
+  static TargetGrant? _getTargetGrants(LoggingEnabled root) =>
+      root.targetGrants;
+
+  static LoggingEnabled _setTargetGrants(
+    LoggingEnabled root,
+    TargetGrant? value,
+  ) => root.copyWith(targetGrants: value);
+
+  static String? _getTargetPrefix(LoggingEnabled root) => root.targetPrefix;
+
+  static LoggingEnabled _setTargetPrefix(LoggingEnabled root, String? value) =>
+      root.copyWith(targetPrefix: value);
+}
+
+/// Typed field descriptors over [MetadataEntry] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `MetadataEntryFields.all`.
+abstract final class MetadataEntryFields {
+  static const ZorphyField<MetadataEntry, String?> name =
+      ZorphyField<MetadataEntry, String?>(
+        name: 'name',
+        jsonKey: 'name',
+        pointer: MetadataEntry.namePointer,
+        get: _getName,
+        set: _setName,
+      );
+
+  static const ZorphyField<MetadataEntry, String?> value =
+      ZorphyField<MetadataEntry, String?>(
+        name: 'value',
+        jsonKey: 'value',
+        pointer: MetadataEntry.valuePointer,
+        get: _getValue,
+        set: _setValue,
+      );
+
+  static final List<ZorphyField<MetadataEntry, Object?>> all =
+      List.unmodifiable([name.asObject, value.asObject]);
+
+  static String? _getName(MetadataEntry root) => root.name;
+
+  static MetadataEntry _setName(MetadataEntry root, String? value) =>
+      root.copyWith(name: value);
+
+  static String? _getValue(MetadataEntry root) => root.value;
+
+  static MetadataEntry _setValue(MetadataEntry root, String? value) =>
+      root.copyWith(value: value);
+}
+
 /// Typed field descriptors over [JSONInput] — one
 /// `ZorphyField` per payload field, inherited fields
 /// included (issue #247).
@@ -41195,467 +41875,111 @@ abstract final class LambdaFunctionConfigurationFields {
   ) => root.copyWith(lambdaFunctionArn: value);
 }
 
-/// Typed field descriptors over [LifecycleConfiguration] — one
+/// Typed field descriptors over [MultipartUpload] — one
 /// `ZorphyField` per payload field, inherited fields
 /// included (issue #247).
 ///
 /// Query with the predicate methods, sort with `asc` /
 /// `desc`, resolve wire pointers through
-/// `LifecycleConfigurationFields.all`.
-abstract final class LifecycleConfigurationFields {
-  static const ZorphyField<LifecycleConfiguration, Rule?> rules =
-      ZorphyField<LifecycleConfiguration, Rule?>(
-        name: 'rules',
-        jsonKey: 'rules',
-        pointer: LifecycleConfiguration.rulesPointer,
-        get: _getRules,
-        set: _setRules,
+/// `MultipartUploadFields.all`.
+abstract final class MultipartUploadFields {
+  static const ZorphyField<MultipartUpload, DateTime?> initiated =
+      ZorphyField<MultipartUpload, DateTime?>(
+        name: 'initiated',
+        jsonKey: 'initiated',
+        pointer: MultipartUpload.initiatedPointer,
+        get: _getInitiated,
+        set: _setInitiated,
       );
 
-  static final List<ZorphyField<LifecycleConfiguration, Object?>> all =
-      List.unmodifiable([rules.asObject]);
-
-  static Rule? _getRules(LifecycleConfiguration root) => root.rules;
-
-  static LifecycleConfiguration _setRules(
-    LifecycleConfiguration root,
-    Rule? value,
-  ) => root.copyWith(rules: value);
-}
-
-/// Typed field descriptors over [LifecycleExpiration] — one
-/// `ZorphyField` per payload field, inherited fields
-/// included (issue #247).
-///
-/// Query with the predicate methods, sort with `asc` /
-/// `desc`, resolve wire pointers through
-/// `LifecycleExpirationFields.all`.
-abstract final class LifecycleExpirationFields {
-  static const ZorphyField<LifecycleExpiration, DateTime?> date =
-      ZorphyField<LifecycleExpiration, DateTime?>(
-        name: 'date',
-        jsonKey: 'date',
-        pointer: LifecycleExpiration.datePointer,
-        get: _getDate,
-        set: _setDate,
+  static const ZorphyField<MultipartUpload, Initiator?> initiator =
+      ZorphyField<MultipartUpload, Initiator?>(
+        name: 'initiator',
+        jsonKey: 'initiator',
+        pointer: MultipartUpload.initiatorPointer,
+        get: _getInitiator,
+        set: _setInitiator,
       );
 
-  static const ZorphyField<LifecycleExpiration, int?> days =
-      ZorphyField<LifecycleExpiration, int?>(
-        name: 'days',
-        jsonKey: 'days',
-        pointer: LifecycleExpiration.daysPointer,
-        get: _getDays,
-        set: _setDays,
+  static const ZorphyField<MultipartUpload, String?> key =
+      ZorphyField<MultipartUpload, String?>(
+        name: 'key',
+        jsonKey: 'key',
+        pointer: MultipartUpload.keyPointer,
+        get: _getKey,
+        set: _setKey,
       );
 
-  static const ZorphyField<LifecycleExpiration, bool?>
-  expiredObjectDeleteMarker = ZorphyField<LifecycleExpiration, bool?>(
-    name: 'expiredObjectDeleteMarker',
-    jsonKey: 'expiredObjectDeleteMarker',
-    pointer: LifecycleExpiration.expiredObjectDeleteMarkerPointer,
-    get: _getExpiredObjectDeleteMarker,
-    set: _setExpiredObjectDeleteMarker,
-  );
+  static const ZorphyField<MultipartUpload, Owner?> owner =
+      ZorphyField<MultipartUpload, Owner?>(
+        name: 'owner',
+        jsonKey: 'owner',
+        pointer: MultipartUpload.ownerPointer,
+        get: _getOwner,
+        set: _setOwner,
+      );
 
-  static final List<ZorphyField<LifecycleExpiration, Object?>> all =
+  static const ZorphyField<MultipartUpload, String?> storageClass =
+      ZorphyField<MultipartUpload, String?>(
+        name: 'storageClass',
+        jsonKey: 'storageClass',
+        pointer: MultipartUpload.storageClassPointer,
+        get: _getStorageClass,
+        set: _setStorageClass,
+      );
+
+  static const ZorphyField<MultipartUpload, String?> uploadId =
+      ZorphyField<MultipartUpload, String?>(
+        name: 'uploadId',
+        jsonKey: 'uploadId',
+        pointer: MultipartUpload.uploadIdPointer,
+        get: _getUploadId,
+        set: _setUploadId,
+      );
+
+  static final List<ZorphyField<MultipartUpload, Object?>> all =
       List.unmodifiable([
-        date.asObject,
-        days.asObject,
-        expiredObjectDeleteMarker.asObject,
+        initiated.asObject,
+        initiator.asObject,
+        key.asObject,
+        owner.asObject,
+        storageClass.asObject,
+        uploadId.asObject,
       ]);
 
-  static DateTime? _getDate(LifecycleExpiration root) => root.date;
+  static DateTime? _getInitiated(MultipartUpload root) => root.initiated;
 
-  static LifecycleExpiration _setDate(
-    LifecycleExpiration root,
-    DateTime? value,
-  ) => root.copyWith(date: value);
+  static MultipartUpload _setInitiated(MultipartUpload root, DateTime? value) =>
+      root.copyWith(initiated: value);
 
-  static int? _getDays(LifecycleExpiration root) => root.days;
+  static Initiator? _getInitiator(MultipartUpload root) => root.initiator;
 
-  static LifecycleExpiration _setDays(LifecycleExpiration root, int? value) =>
-      root.copyWith(days: value);
+  static MultipartUpload _setInitiator(
+    MultipartUpload root,
+    Initiator? value,
+  ) => root.copyWith(initiator: value);
 
-  static bool? _getExpiredObjectDeleteMarker(LifecycleExpiration root) =>
-      root.expiredObjectDeleteMarker;
+  static String? _getKey(MultipartUpload root) => root.key;
 
-  static LifecycleExpiration _setExpiredObjectDeleteMarker(
-    LifecycleExpiration root,
-    bool? value,
-  ) => root.copyWith(expiredObjectDeleteMarker: value);
-}
+  static MultipartUpload _setKey(MultipartUpload root, String? value) =>
+      root.copyWith(key: value);
 
-/// Typed field descriptors over [LifecycleRule] — one
-/// `ZorphyField` per payload field, inherited fields
-/// included (issue #247).
-///
-/// Query with the predicate methods, sort with `asc` /
-/// `desc`, resolve wire pointers through
-/// `LifecycleRuleFields.all`.
-abstract final class LifecycleRuleFields {
-  static const ZorphyField<LifecycleRule, AbortIncompleteMultipartUpload?>
-  abortIncompleteMultipartUpload =
-      ZorphyField<LifecycleRule, AbortIncompleteMultipartUpload?>(
-        name: 'abortIncompleteMultipartUpload',
-        jsonKey: 'abortIncompleteMultipartUpload',
-        pointer: LifecycleRule.abortIncompleteMultipartUploadPointer,
-        get: _getAbortIncompleteMultipartUpload,
-        set: _setAbortIncompleteMultipartUpload,
-      );
+  static Owner? _getOwner(MultipartUpload root) => root.owner;
 
-  static const ZorphyField<LifecycleRule, LifecycleExpiration?> expiration =
-      ZorphyField<LifecycleRule, LifecycleExpiration?>(
-        name: 'expiration',
-        jsonKey: 'expiration',
-        pointer: LifecycleRule.expirationPointer,
-        get: _getExpiration,
-        set: _setExpiration,
-      );
+  static MultipartUpload _setOwner(MultipartUpload root, Owner? value) =>
+      root.copyWith(owner: value);
 
-  static const ZorphyField<LifecycleRule, LifecycleRuleFilter?> filter =
-      ZorphyField<LifecycleRule, LifecycleRuleFilter?>(
-        name: 'filter',
-        jsonKey: 'filter',
-        pointer: LifecycleRule.filterPointer,
-        get: _getFilter,
-        set: _setFilter,
-      );
+  static String? _getStorageClass(MultipartUpload root) => root.storageClass;
 
-  static const ZorphyField<LifecycleRule, String?> iD =
-      ZorphyField<LifecycleRule, String?>(
-        name: 'iD',
-        jsonKey: 'iD',
-        pointer: LifecycleRule.iDPointer,
-        get: _getID,
-        set: _setID,
-      );
-
-  static const ZorphyField<LifecycleRule, NoncurrentVersionExpiration?>
-  noncurrentVersionExpiration =
-      ZorphyField<LifecycleRule, NoncurrentVersionExpiration?>(
-        name: 'noncurrentVersionExpiration',
-        jsonKey: 'noncurrentVersionExpiration',
-        pointer: LifecycleRule.noncurrentVersionExpirationPointer,
-        get: _getNoncurrentVersionExpiration,
-        set: _setNoncurrentVersionExpiration,
-      );
-
-  static const ZorphyField<LifecycleRule, NoncurrentVersionTransition?>
-  noncurrentVersionTransitions =
-      ZorphyField<LifecycleRule, NoncurrentVersionTransition?>(
-        name: 'noncurrentVersionTransitions',
-        jsonKey: 'noncurrentVersionTransitions',
-        pointer: LifecycleRule.noncurrentVersionTransitionsPointer,
-        get: _getNoncurrentVersionTransitions,
-        set: _setNoncurrentVersionTransitions,
-      );
-
-  static const ZorphyField<LifecycleRule, String?> prefix =
-      ZorphyField<LifecycleRule, String?>(
-        name: 'prefix',
-        jsonKey: 'prefix',
-        pointer: LifecycleRule.prefixPointer,
-        get: _getPrefix,
-        set: _setPrefix,
-      );
-
-  static const ZorphyField<LifecycleRule, String?> status =
-      ZorphyField<LifecycleRule, String?>(
-        name: 'status',
-        jsonKey: 'status',
-        pointer: LifecycleRule.statusPointer,
-        get: _getStatus,
-        set: _setStatus,
-      );
-
-  static const ZorphyField<LifecycleRule, Transition?> transitions =
-      ZorphyField<LifecycleRule, Transition?>(
-        name: 'transitions',
-        jsonKey: 'transitions',
-        pointer: LifecycleRule.transitionsPointer,
-        get: _getTransitions,
-        set: _setTransitions,
-      );
-
-  static final List<ZorphyField<LifecycleRule, Object?>> all =
-      List.unmodifiable([
-        abortIncompleteMultipartUpload.asObject,
-        expiration.asObject,
-        filter.asObject,
-        iD.asObject,
-        noncurrentVersionExpiration.asObject,
-        noncurrentVersionTransitions.asObject,
-        prefix.asObject,
-        status.asObject,
-        transitions.asObject,
-      ]);
-
-  static AbortIncompleteMultipartUpload? _getAbortIncompleteMultipartUpload(
-    LifecycleRule root,
-  ) => root.abortIncompleteMultipartUpload;
-
-  static LifecycleRule _setAbortIncompleteMultipartUpload(
-    LifecycleRule root,
-    AbortIncompleteMultipartUpload? value,
-  ) => root.copyWith(abortIncompleteMultipartUpload: value);
-
-  static LifecycleExpiration? _getExpiration(LifecycleRule root) =>
-      root.expiration;
-
-  static LifecycleRule _setExpiration(
-    LifecycleRule root,
-    LifecycleExpiration? value,
-  ) => root.copyWith(expiration: value);
-
-  static LifecycleRuleFilter? _getFilter(LifecycleRule root) => root.filter;
-
-  static LifecycleRule _setFilter(
-    LifecycleRule root,
-    LifecycleRuleFilter? value,
-  ) => root.copyWith(filter: value);
-
-  static String? _getID(LifecycleRule root) => root.iD;
-
-  static LifecycleRule _setID(LifecycleRule root, String? value) =>
-      root.copyWith(iD: value);
-
-  static NoncurrentVersionExpiration? _getNoncurrentVersionExpiration(
-    LifecycleRule root,
-  ) => root.noncurrentVersionExpiration;
-
-  static LifecycleRule _setNoncurrentVersionExpiration(
-    LifecycleRule root,
-    NoncurrentVersionExpiration? value,
-  ) => root.copyWith(noncurrentVersionExpiration: value);
-
-  static NoncurrentVersionTransition? _getNoncurrentVersionTransitions(
-    LifecycleRule root,
-  ) => root.noncurrentVersionTransitions;
-
-  static LifecycleRule _setNoncurrentVersionTransitions(
-    LifecycleRule root,
-    NoncurrentVersionTransition? value,
-  ) => root.copyWith(noncurrentVersionTransitions: value);
-
-  static String? _getPrefix(LifecycleRule root) => root.prefix;
-
-  static LifecycleRule _setPrefix(LifecycleRule root, String? value) =>
-      root.copyWith(prefix: value);
-
-  static String? _getStatus(LifecycleRule root) => root.status;
-
-  static LifecycleRule _setStatus(LifecycleRule root, String? value) =>
-      root.copyWith(status: value);
-
-  static Transition? _getTransitions(LifecycleRule root) => root.transitions;
-
-  static LifecycleRule _setTransitions(LifecycleRule root, Transition? value) =>
-      root.copyWith(transitions: value);
-}
-
-/// Typed field descriptors over [LifecycleRuleAndOperator] — one
-/// `ZorphyField` per payload field, inherited fields
-/// included (issue #247).
-///
-/// Query with the predicate methods, sort with `asc` /
-/// `desc`, resolve wire pointers through
-/// `LifecycleRuleAndOperatorFields.all`.
-abstract final class LifecycleRuleAndOperatorFields {
-  static const ZorphyField<LifecycleRuleAndOperator, String?> prefix =
-      ZorphyField<LifecycleRuleAndOperator, String?>(
-        name: 'prefix',
-        jsonKey: 'prefix',
-        pointer: LifecycleRuleAndOperator.prefixPointer,
-        get: _getPrefix,
-        set: _setPrefix,
-      );
-
-  static const ZorphyField<LifecycleRuleAndOperator, Tag?> tags =
-      ZorphyField<LifecycleRuleAndOperator, Tag?>(
-        name: 'tags',
-        jsonKey: 'tags',
-        pointer: LifecycleRuleAndOperator.tagsPointer,
-        get: _getTags,
-        set: _setTags,
-      );
-
-  static final List<ZorphyField<LifecycleRuleAndOperator, Object?>> all =
-      List.unmodifiable([prefix.asObject, tags.asObject]);
-
-  static String? _getPrefix(LifecycleRuleAndOperator root) => root.prefix;
-
-  static LifecycleRuleAndOperator _setPrefix(
-    LifecycleRuleAndOperator root,
+  static MultipartUpload _setStorageClass(
+    MultipartUpload root,
     String? value,
-  ) => root.copyWith(prefix: value);
+  ) => root.copyWith(storageClass: value);
 
-  static Tag? _getTags(LifecycleRuleAndOperator root) => root.tags;
+  static String? _getUploadId(MultipartUpload root) => root.uploadId;
 
-  static LifecycleRuleAndOperator _setTags(
-    LifecycleRuleAndOperator root,
-    Tag? value,
-  ) => root.copyWith(tags: value);
-}
-
-/// Typed field descriptors over [LifecycleRuleFilter] — one
-/// `ZorphyField` per payload field, inherited fields
-/// included (issue #247).
-///
-/// Query with the predicate methods, sort with `asc` /
-/// `desc`, resolve wire pointers through
-/// `LifecycleRuleFilterFields.all`.
-abstract final class LifecycleRuleFilterFields {
-  static const ZorphyField<LifecycleRuleFilter, LifecycleRuleAndOperator?> and =
-      ZorphyField<LifecycleRuleFilter, LifecycleRuleAndOperator?>(
-        name: 'and',
-        jsonKey: 'and',
-        pointer: LifecycleRuleFilter.andPointer,
-        get: _getAnd,
-        set: _setAnd,
-      );
-
-  static const ZorphyField<LifecycleRuleFilter, String?> prefix =
-      ZorphyField<LifecycleRuleFilter, String?>(
-        name: 'prefix',
-        jsonKey: 'prefix',
-        pointer: LifecycleRuleFilter.prefixPointer,
-        get: _getPrefix,
-        set: _setPrefix,
-      );
-
-  static const ZorphyField<LifecycleRuleFilter, Tag?> tag =
-      ZorphyField<LifecycleRuleFilter, Tag?>(
-        name: 'tag',
-        jsonKey: 'tag',
-        pointer: LifecycleRuleFilter.tagPointer,
-        get: _getTag,
-        set: _setTag,
-      );
-
-  static final List<ZorphyField<LifecycleRuleFilter, Object?>> all =
-      List.unmodifiable([and.asObject, prefix.asObject, tag.asObject]);
-
-  static LifecycleRuleAndOperator? _getAnd(LifecycleRuleFilter root) =>
-      root.and;
-
-  static LifecycleRuleFilter _setAnd(
-    LifecycleRuleFilter root,
-    LifecycleRuleAndOperator? value,
-  ) => root.copyWith(and: value);
-
-  static String? _getPrefix(LifecycleRuleFilter root) => root.prefix;
-
-  static LifecycleRuleFilter _setPrefix(
-    LifecycleRuleFilter root,
-    String? value,
-  ) => root.copyWith(prefix: value);
-
-  static Tag? _getTag(LifecycleRuleFilter root) => root.tag;
-
-  static LifecycleRuleFilter _setTag(LifecycleRuleFilter root, Tag? value) =>
-      root.copyWith(tag: value);
-}
-
-/// Typed field descriptors over [LoggingEnabled] — one
-/// `ZorphyField` per payload field, inherited fields
-/// included (issue #247).
-///
-/// Query with the predicate methods, sort with `asc` /
-/// `desc`, resolve wire pointers through
-/// `LoggingEnabledFields.all`.
-abstract final class LoggingEnabledFields {
-  static const ZorphyField<LoggingEnabled, String?> targetBucket =
-      ZorphyField<LoggingEnabled, String?>(
-        name: 'targetBucket',
-        jsonKey: 'targetBucket',
-        pointer: LoggingEnabled.targetBucketPointer,
-        get: _getTargetBucket,
-        set: _setTargetBucket,
-      );
-
-  static const ZorphyField<LoggingEnabled, TargetGrant?> targetGrants =
-      ZorphyField<LoggingEnabled, TargetGrant?>(
-        name: 'targetGrants',
-        jsonKey: 'targetGrants',
-        pointer: LoggingEnabled.targetGrantsPointer,
-        get: _getTargetGrants,
-        set: _setTargetGrants,
-      );
-
-  static const ZorphyField<LoggingEnabled, String?> targetPrefix =
-      ZorphyField<LoggingEnabled, String?>(
-        name: 'targetPrefix',
-        jsonKey: 'targetPrefix',
-        pointer: LoggingEnabled.targetPrefixPointer,
-        get: _getTargetPrefix,
-        set: _setTargetPrefix,
-      );
-
-  static final List<ZorphyField<LoggingEnabled, Object?>> all =
-      List.unmodifiable([
-        targetBucket.asObject,
-        targetGrants.asObject,
-        targetPrefix.asObject,
-      ]);
-
-  static String? _getTargetBucket(LoggingEnabled root) => root.targetBucket;
-
-  static LoggingEnabled _setTargetBucket(LoggingEnabled root, String? value) =>
-      root.copyWith(targetBucket: value);
-
-  static TargetGrant? _getTargetGrants(LoggingEnabled root) =>
-      root.targetGrants;
-
-  static LoggingEnabled _setTargetGrants(
-    LoggingEnabled root,
-    TargetGrant? value,
-  ) => root.copyWith(targetGrants: value);
-
-  static String? _getTargetPrefix(LoggingEnabled root) => root.targetPrefix;
-
-  static LoggingEnabled _setTargetPrefix(LoggingEnabled root, String? value) =>
-      root.copyWith(targetPrefix: value);
-}
-
-/// Typed field descriptors over [MetadataEntry] — one
-/// `ZorphyField` per payload field, inherited fields
-/// included (issue #247).
-///
-/// Query with the predicate methods, sort with `asc` /
-/// `desc`, resolve wire pointers through
-/// `MetadataEntryFields.all`.
-abstract final class MetadataEntryFields {
-  static const ZorphyField<MetadataEntry, String?> name =
-      ZorphyField<MetadataEntry, String?>(
-        name: 'name',
-        jsonKey: 'name',
-        pointer: MetadataEntry.namePointer,
-        get: _getName,
-        set: _setName,
-      );
-
-  static const ZorphyField<MetadataEntry, String?> value =
-      ZorphyField<MetadataEntry, String?>(
-        name: 'value',
-        jsonKey: 'value',
-        pointer: MetadataEntry.valuePointer,
-        get: _getValue,
-        set: _setValue,
-      );
-
-  static final List<ZorphyField<MetadataEntry, Object?>> all =
-      List.unmodifiable([name.asObject, value.asObject]);
-
-  static String? _getName(MetadataEntry root) => root.name;
-
-  static MetadataEntry _setName(MetadataEntry root, String? value) =>
-      root.copyWith(name: value);
-
-  static String? _getValue(MetadataEntry root) => root.value;
-
-  static MetadataEntry _setValue(MetadataEntry root, String? value) =>
-      root.copyWith(value: value);
+  static MultipartUpload _setUploadId(MultipartUpload root, String? value) =>
+      root.copyWith(uploadId: value);
 }
 
 /// Typed field descriptors over [Metrics] — one
@@ -41841,188 +42165,6 @@ abstract final class MetricsFilterFields {
 
   static MetricsFilter _setTag(MetricsFilter root, Tag? value) =>
       root.copyWith(tag: value);
-}
-
-/// Typed field descriptors over [MultipartUpload] — one
-/// `ZorphyField` per payload field, inherited fields
-/// included (issue #247).
-///
-/// Query with the predicate methods, sort with `asc` /
-/// `desc`, resolve wire pointers through
-/// `MultipartUploadFields.all`.
-abstract final class MultipartUploadFields {
-  static const ZorphyField<MultipartUpload, DateTime?> initiated =
-      ZorphyField<MultipartUpload, DateTime?>(
-        name: 'initiated',
-        jsonKey: 'initiated',
-        pointer: MultipartUpload.initiatedPointer,
-        get: _getInitiated,
-        set: _setInitiated,
-      );
-
-  static const ZorphyField<MultipartUpload, Initiator?> initiator =
-      ZorphyField<MultipartUpload, Initiator?>(
-        name: 'initiator',
-        jsonKey: 'initiator',
-        pointer: MultipartUpload.initiatorPointer,
-        get: _getInitiator,
-        set: _setInitiator,
-      );
-
-  static const ZorphyField<MultipartUpload, String?> key =
-      ZorphyField<MultipartUpload, String?>(
-        name: 'key',
-        jsonKey: 'key',
-        pointer: MultipartUpload.keyPointer,
-        get: _getKey,
-        set: _setKey,
-      );
-
-  static const ZorphyField<MultipartUpload, Owner?> owner =
-      ZorphyField<MultipartUpload, Owner?>(
-        name: 'owner',
-        jsonKey: 'owner',
-        pointer: MultipartUpload.ownerPointer,
-        get: _getOwner,
-        set: _setOwner,
-      );
-
-  static const ZorphyField<MultipartUpload, String?> storageClass =
-      ZorphyField<MultipartUpload, String?>(
-        name: 'storageClass',
-        jsonKey: 'storageClass',
-        pointer: MultipartUpload.storageClassPointer,
-        get: _getStorageClass,
-        set: _setStorageClass,
-      );
-
-  static const ZorphyField<MultipartUpload, String?> uploadId =
-      ZorphyField<MultipartUpload, String?>(
-        name: 'uploadId',
-        jsonKey: 'uploadId',
-        pointer: MultipartUpload.uploadIdPointer,
-        get: _getUploadId,
-        set: _setUploadId,
-      );
-
-  static final List<ZorphyField<MultipartUpload, Object?>> all =
-      List.unmodifiable([
-        initiated.asObject,
-        initiator.asObject,
-        key.asObject,
-        owner.asObject,
-        storageClass.asObject,
-        uploadId.asObject,
-      ]);
-
-  static DateTime? _getInitiated(MultipartUpload root) => root.initiated;
-
-  static MultipartUpload _setInitiated(MultipartUpload root, DateTime? value) =>
-      root.copyWith(initiated: value);
-
-  static Initiator? _getInitiator(MultipartUpload root) => root.initiator;
-
-  static MultipartUpload _setInitiator(
-    MultipartUpload root,
-    Initiator? value,
-  ) => root.copyWith(initiator: value);
-
-  static String? _getKey(MultipartUpload root) => root.key;
-
-  static MultipartUpload _setKey(MultipartUpload root, String? value) =>
-      root.copyWith(key: value);
-
-  static Owner? _getOwner(MultipartUpload root) => root.owner;
-
-  static MultipartUpload _setOwner(MultipartUpload root, Owner? value) =>
-      root.copyWith(owner: value);
-
-  static String? _getStorageClass(MultipartUpload root) => root.storageClass;
-
-  static MultipartUpload _setStorageClass(
-    MultipartUpload root,
-    String? value,
-  ) => root.copyWith(storageClass: value);
-
-  static String? _getUploadId(MultipartUpload root) => root.uploadId;
-
-  static MultipartUpload _setUploadId(MultipartUpload root, String? value) =>
-      root.copyWith(uploadId: value);
-}
-
-/// Typed field descriptors over [NoncurrentVersionExpiration] — one
-/// `ZorphyField` per payload field, inherited fields
-/// included (issue #247).
-///
-/// Query with the predicate methods, sort with `asc` /
-/// `desc`, resolve wire pointers through
-/// `NoncurrentVersionExpirationFields.all`.
-abstract final class NoncurrentVersionExpirationFields {
-  static const ZorphyField<NoncurrentVersionExpiration, int?> noncurrentDays =
-      ZorphyField<NoncurrentVersionExpiration, int?>(
-        name: 'noncurrentDays',
-        jsonKey: 'noncurrentDays',
-        pointer: NoncurrentVersionExpiration.noncurrentDaysPointer,
-        get: _getNoncurrentDays,
-        set: _setNoncurrentDays,
-      );
-
-  static final List<ZorphyField<NoncurrentVersionExpiration, Object?>> all =
-      List.unmodifiable([noncurrentDays.asObject]);
-
-  static int? _getNoncurrentDays(NoncurrentVersionExpiration root) =>
-      root.noncurrentDays;
-
-  static NoncurrentVersionExpiration _setNoncurrentDays(
-    NoncurrentVersionExpiration root,
-    int? value,
-  ) => root.copyWith(noncurrentDays: value);
-}
-
-/// Typed field descriptors over [NoncurrentVersionTransition] — one
-/// `ZorphyField` per payload field, inherited fields
-/// included (issue #247).
-///
-/// Query with the predicate methods, sort with `asc` /
-/// `desc`, resolve wire pointers through
-/// `NoncurrentVersionTransitionFields.all`.
-abstract final class NoncurrentVersionTransitionFields {
-  static const ZorphyField<NoncurrentVersionTransition, int?> noncurrentDays =
-      ZorphyField<NoncurrentVersionTransition, int?>(
-        name: 'noncurrentDays',
-        jsonKey: 'noncurrentDays',
-        pointer: NoncurrentVersionTransition.noncurrentDaysPointer,
-        get: _getNoncurrentDays,
-        set: _setNoncurrentDays,
-      );
-
-  static const ZorphyField<NoncurrentVersionTransition, String?> storageClass =
-      ZorphyField<NoncurrentVersionTransition, String?>(
-        name: 'storageClass',
-        jsonKey: 'storageClass',
-        pointer: NoncurrentVersionTransition.storageClassPointer,
-        get: _getStorageClass,
-        set: _setStorageClass,
-      );
-
-  static final List<ZorphyField<NoncurrentVersionTransition, Object?>> all =
-      List.unmodifiable([noncurrentDays.asObject, storageClass.asObject]);
-
-  static int? _getNoncurrentDays(NoncurrentVersionTransition root) =>
-      root.noncurrentDays;
-
-  static NoncurrentVersionTransition _setNoncurrentDays(
-    NoncurrentVersionTransition root,
-    int? value,
-  ) => root.copyWith(noncurrentDays: value);
-
-  static String? _getStorageClass(NoncurrentVersionTransition root) =>
-      root.storageClass;
-
-  static NoncurrentVersionTransition _setStorageClass(
-    NoncurrentVersionTransition root,
-    String? value,
-  ) => root.copyWith(storageClass: value);
 }
 
 /// Typed field descriptors over [NotificationConfiguration] — one
@@ -44759,91 +44901,6 @@ abstract final class StatsEventFields {
       root.copyWith(details: value);
 }
 
-/// Typed field descriptors over [StorageClassAnalysis] — one
-/// `ZorphyField` per payload field, inherited fields
-/// included (issue #247).
-///
-/// Query with the predicate methods, sort with `asc` /
-/// `desc`, resolve wire pointers through
-/// `StorageClassAnalysisFields.all`.
-abstract final class StorageClassAnalysisFields {
-  static const ZorphyField<
-    StorageClassAnalysis,
-    StorageClassAnalysisDataExport?
-  >
-  dataExport =
-      ZorphyField<StorageClassAnalysis, StorageClassAnalysisDataExport?>(
-        name: 'dataExport',
-        jsonKey: 'dataExport',
-        pointer: StorageClassAnalysis.dataExportPointer,
-        get: _getDataExport,
-        set: _setDataExport,
-      );
-
-  static final List<ZorphyField<StorageClassAnalysis, Object?>> all =
-      List.unmodifiable([dataExport.asObject]);
-
-  static StorageClassAnalysisDataExport? _getDataExport(
-    StorageClassAnalysis root,
-  ) => root.dataExport;
-
-  static StorageClassAnalysis _setDataExport(
-    StorageClassAnalysis root,
-    StorageClassAnalysisDataExport? value,
-  ) => root.copyWith(dataExport: value);
-}
-
-/// Typed field descriptors over [StorageClassAnalysisDataExport] — one
-/// `ZorphyField` per payload field, inherited fields
-/// included (issue #247).
-///
-/// Query with the predicate methods, sort with `asc` /
-/// `desc`, resolve wire pointers through
-/// `StorageClassAnalysisDataExportFields.all`.
-abstract final class StorageClassAnalysisDataExportFields {
-  static const ZorphyField<
-    StorageClassAnalysisDataExport,
-    AnalyticsExportDestination?
-  >
-  destination =
-      ZorphyField<StorageClassAnalysisDataExport, AnalyticsExportDestination?>(
-        name: 'destination',
-        jsonKey: 'destination',
-        pointer: StorageClassAnalysisDataExport.destinationPointer,
-        get: _getDestination,
-        set: _setDestination,
-      );
-
-  static const ZorphyField<StorageClassAnalysisDataExport, String?>
-  outputSchemaVersion = ZorphyField<StorageClassAnalysisDataExport, String?>(
-    name: 'outputSchemaVersion',
-    jsonKey: 'outputSchemaVersion',
-    pointer: StorageClassAnalysisDataExport.outputSchemaVersionPointer,
-    get: _getOutputSchemaVersion,
-    set: _setOutputSchemaVersion,
-  );
-
-  static final List<ZorphyField<StorageClassAnalysisDataExport, Object?>> all =
-      List.unmodifiable([destination.asObject, outputSchemaVersion.asObject]);
-
-  static AnalyticsExportDestination? _getDestination(
-    StorageClassAnalysisDataExport root,
-  ) => root.destination;
-
-  static StorageClassAnalysisDataExport _setDestination(
-    StorageClassAnalysisDataExport root,
-    AnalyticsExportDestination? value,
-  ) => root.copyWith(destination: value);
-
-  static String? _getOutputSchemaVersion(StorageClassAnalysisDataExport root) =>
-      root.outputSchemaVersion;
-
-  static StorageClassAnalysisDataExport _setOutputSchemaVersion(
-    StorageClassAnalysisDataExport root,
-    String? value,
-  ) => root.copyWith(outputSchemaVersion: value);
-}
-
 /// Typed field descriptors over [Tag] — one
 /// `ZorphyField` per payload field, inherited fields
 /// included (issue #247).
@@ -45111,63 +45168,6 @@ abstract final class TopicConfigurationDeprecatedFields {
   ) => root.copyWith(topic: value);
 }
 
-/// Typed field descriptors over [Transition] — one
-/// `ZorphyField` per payload field, inherited fields
-/// included (issue #247).
-///
-/// Query with the predicate methods, sort with `asc` /
-/// `desc`, resolve wire pointers through
-/// `TransitionFields.all`.
-abstract final class TransitionFields {
-  static const ZorphyField<Transition, DateTime?> date =
-      ZorphyField<Transition, DateTime?>(
-        name: 'date',
-        jsonKey: 'date',
-        pointer: Transition.datePointer,
-        get: _getDate,
-        set: _setDate,
-      );
-
-  static const ZorphyField<Transition, int?> days =
-      ZorphyField<Transition, int?>(
-        name: 'days',
-        jsonKey: 'days',
-        pointer: Transition.daysPointer,
-        get: _getDays,
-        set: _setDays,
-      );
-
-  static const ZorphyField<Transition, String?> storageClass =
-      ZorphyField<Transition, String?>(
-        name: 'storageClass',
-        jsonKey: 'storageClass',
-        pointer: Transition.storageClassPointer,
-        get: _getStorageClass,
-        set: _setStorageClass,
-      );
-
-  static final List<ZorphyField<Transition, Object?>> all = List.unmodifiable([
-    date.asObject,
-    days.asObject,
-    storageClass.asObject,
-  ]);
-
-  static DateTime? _getDate(Transition root) => root.date;
-
-  static Transition _setDate(Transition root, DateTime? value) =>
-      root.copyWith(date: value);
-
-  static int? _getDays(Transition root) => root.days;
-
-  static Transition _setDays(Transition root, int? value) =>
-      root.copyWith(days: value);
-
-  static String? _getStorageClass(Transition root) => root.storageClass;
-
-  static Transition _setStorageClass(Transition root, String? value) =>
-      root.copyWith(storageClass: value);
-}
-
 /// Typed field descriptors over [VersioningConfiguration] — one
 /// `ZorphyField` per payload field, inherited fields
 /// included (issue #247).
@@ -45297,177 +45297,6 @@ abstract final class WebsiteConfigurationFields {
     WebsiteConfiguration root,
     RoutingRule? value,
   ) => root.copyWith(routingRules: value);
-}
-
-/// The reflection-free value descriptor for [AbortIncompleteMultipartUpload] (arrrrny/zorphy#1167).
-final class _AbortIncompleteMultipartUploadDescriptor
-    implements ZorphyValueDescriptor<AbortIncompleteMultipartUpload> {
-  const _AbortIncompleteMultipartUploadDescriptor._();
-
-  String get typeName {
-    return 'AbortIncompleteMultipartUpload';
-  }
-
-  List<Field<AbortIncompleteMultipartUpload, Object?>> get fields {
-    return [
-      Field<AbortIncompleteMultipartUpload, Object?>(
-        'daysAfterInitiation',
-        (entity) => entity.daysAfterInitiation,
-        (entity, value) => entity.copyWith(daysAfterInitiation: value as int?),
-      ),
-    ];
-  }
-
-  Map<String, Object?> toWire(AbortIncompleteMultipartUpload entity) {
-    return entity.toWire();
-  }
-
-  ZorphyBoundaryResult<AbortIncompleteMultipartUpload> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-  }) {
-    return AbortIncompleteMultipartUpload.fromWire(raw, mode: mode);
-  }
-
-  Field<AbortIncompleteMultipartUpload, Object?>? fieldByPath(
-    String jsonPointer,
-  ) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
-    }
-    return null;
-  }
-}
-
-/// The reflection-free value descriptor for [AccelerateConfiguration] (arrrrny/zorphy#1167).
-final class _AccelerateConfigurationDescriptor
-    implements ZorphyValueDescriptor<AccelerateConfiguration> {
-  const _AccelerateConfigurationDescriptor._();
-
-  String get typeName {
-    return 'AccelerateConfiguration';
-  }
-
-  List<Field<AccelerateConfiguration, Object?>> get fields {
-    return [
-      Field<AccelerateConfiguration, Object?>(
-        'status',
-        (entity) => entity.status,
-        (entity, value) => entity.copyWith(status: value as String?),
-      ),
-    ];
-  }
-
-  Map<String, Object?> toWire(AccelerateConfiguration entity) {
-    return entity.toWire();
-  }
-
-  ZorphyBoundaryResult<AccelerateConfiguration> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-  }) {
-    return AccelerateConfiguration.fromWire(raw, mode: mode);
-  }
-
-  Field<AccelerateConfiguration, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
-    }
-    return null;
-  }
-}
-
-/// The reflection-free value descriptor for [AccessControlPolicy] (arrrrny/zorphy#1167).
-final class _AccessControlPolicyDescriptor
-    implements ZorphyValueDescriptor<AccessControlPolicy> {
-  const _AccessControlPolicyDescriptor._();
-
-  String get typeName {
-    return 'AccessControlPolicy';
-  }
-
-  List<Field<AccessControlPolicy, Object?>> get fields {
-    return [
-      Field<AccessControlPolicy, Object?>(
-        'grants',
-        (entity) => entity.grants,
-        (entity, value) => entity.copyWith(grants: value as Grant?),
-      ),
-      Field<AccessControlPolicy, Object?>(
-        'owner',
-        (entity) => entity.owner,
-        (entity, value) => entity.copyWith(owner: value as Owner?),
-      ),
-    ];
-  }
-
-  Map<String, Object?> toWire(AccessControlPolicy entity) {
-    return entity.toWire();
-  }
-
-  ZorphyBoundaryResult<AccessControlPolicy> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-  }) {
-    return AccessControlPolicy.fromWire(raw, mode: mode);
-  }
-
-  Field<AccessControlPolicy, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
-    }
-    return null;
-  }
-}
-
-/// The reflection-free value descriptor for [AccessControlTranslation] (arrrrny/zorphy#1167).
-final class _AccessControlTranslationDescriptor
-    implements ZorphyValueDescriptor<AccessControlTranslation> {
-  const _AccessControlTranslationDescriptor._();
-
-  String get typeName {
-    return 'AccessControlTranslation';
-  }
-
-  List<Field<AccessControlTranslation, Object?>> get fields {
-    return [
-      Field<AccessControlTranslation, Object?>(
-        'owner',
-        (entity) => entity.owner,
-        (entity, value) => entity.copyWith(owner: value as String?),
-      ),
-    ];
-  }
-
-  Map<String, Object?> toWire(AccessControlTranslation entity) {
-    return entity.toWire();
-  }
-
-  ZorphyBoundaryResult<AccessControlTranslation> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-  }) {
-    return AccessControlTranslation.fromWire(raw, mode: mode);
-  }
-
-  Field<AccessControlTranslation, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
-    }
-    return null;
-  }
 }
 
 /// The reflection-free value descriptor for [AnalyticsAndOperator] (arrrrny/zorphy#1167).
@@ -45721,6 +45550,177 @@ final class _AnalyticsS3BucketDestinationDescriptor
   }
 }
 
+/// The reflection-free value descriptor for [AbortIncompleteMultipartUpload] (arrrrny/zorphy#1167).
+final class _AbortIncompleteMultipartUploadDescriptor
+    implements ZorphyValueDescriptor<AbortIncompleteMultipartUpload> {
+  const _AbortIncompleteMultipartUploadDescriptor._();
+
+  String get typeName {
+    return 'AbortIncompleteMultipartUpload';
+  }
+
+  List<Field<AbortIncompleteMultipartUpload, Object?>> get fields {
+    return [
+      Field<AbortIncompleteMultipartUpload, Object?>(
+        'daysAfterInitiation',
+        (entity) => entity.daysAfterInitiation,
+        (entity, value) => entity.copyWith(daysAfterInitiation: value as int?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(AbortIncompleteMultipartUpload entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<AbortIncompleteMultipartUpload> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return AbortIncompleteMultipartUpload.fromWire(raw, mode: mode);
+  }
+
+  Field<AbortIncompleteMultipartUpload, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [AccelerateConfiguration] (arrrrny/zorphy#1167).
+final class _AccelerateConfigurationDescriptor
+    implements ZorphyValueDescriptor<AccelerateConfiguration> {
+  const _AccelerateConfigurationDescriptor._();
+
+  String get typeName {
+    return 'AccelerateConfiguration';
+  }
+
+  List<Field<AccelerateConfiguration, Object?>> get fields {
+    return [
+      Field<AccelerateConfiguration, Object?>(
+        'status',
+        (entity) => entity.status,
+        (entity, value) => entity.copyWith(status: value as String?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(AccelerateConfiguration entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<AccelerateConfiguration> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return AccelerateConfiguration.fromWire(raw, mode: mode);
+  }
+
+  Field<AccelerateConfiguration, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [AccessControlPolicy] (arrrrny/zorphy#1167).
+final class _AccessControlPolicyDescriptor
+    implements ZorphyValueDescriptor<AccessControlPolicy> {
+  const _AccessControlPolicyDescriptor._();
+
+  String get typeName {
+    return 'AccessControlPolicy';
+  }
+
+  List<Field<AccessControlPolicy, Object?>> get fields {
+    return [
+      Field<AccessControlPolicy, Object?>(
+        'grants',
+        (entity) => entity.grants,
+        (entity, value) => entity.copyWith(grants: value as Grant?),
+      ),
+      Field<AccessControlPolicy, Object?>(
+        'owner',
+        (entity) => entity.owner,
+        (entity, value) => entity.copyWith(owner: value as Owner?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(AccessControlPolicy entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<AccessControlPolicy> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return AccessControlPolicy.fromWire(raw, mode: mode);
+  }
+
+  Field<AccessControlPolicy, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [AccessControlTranslation] (arrrrny/zorphy#1167).
+final class _AccessControlTranslationDescriptor
+    implements ZorphyValueDescriptor<AccessControlTranslation> {
+  const _AccessControlTranslationDescriptor._();
+
+  String get typeName {
+    return 'AccessControlTranslation';
+  }
+
+  List<Field<AccessControlTranslation, Object?>> get fields {
+    return [
+      Field<AccessControlTranslation, Object?>(
+        'owner',
+        (entity) => entity.owner,
+        (entity, value) => entity.copyWith(owner: value as String?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(AccessControlTranslation entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<AccessControlTranslation> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return AccessControlTranslation.fromWire(raw, mode: mode);
+  }
+
+  Field<AccessControlTranslation, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
 /// The reflection-free value descriptor for [Bucket] (arrrrny/zorphy#1167).
 final class _BucketDescriptor implements ZorphyValueDescriptor<Bucket> {
   const _BucketDescriptor._();
@@ -45841,6 +45841,417 @@ final class _BucketLoggingStatusDescriptor
   }
 
   Field<BucketLoggingStatus, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [LifecycleConfiguration] (arrrrny/zorphy#1167).
+final class _LifecycleConfigurationDescriptor
+    implements ZorphyValueDescriptor<LifecycleConfiguration> {
+  const _LifecycleConfigurationDescriptor._();
+
+  String get typeName {
+    return 'LifecycleConfiguration';
+  }
+
+  List<Field<LifecycleConfiguration, Object?>> get fields {
+    return [
+      Field<LifecycleConfiguration, Object?>(
+        'rules',
+        (entity) => entity.rules,
+        (entity, value) => entity.copyWith(rules: value as Rule?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(LifecycleConfiguration entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<LifecycleConfiguration> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return LifecycleConfiguration.fromWire(raw, mode: mode);
+  }
+
+  Field<LifecycleConfiguration, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [LifecycleExpiration] (arrrrny/zorphy#1167).
+final class _LifecycleExpirationDescriptor
+    implements ZorphyValueDescriptor<LifecycleExpiration> {
+  const _LifecycleExpirationDescriptor._();
+
+  String get typeName {
+    return 'LifecycleExpiration';
+  }
+
+  List<Field<LifecycleExpiration, Object?>> get fields {
+    return [
+      Field<LifecycleExpiration, Object?>(
+        'date',
+        (entity) => entity.date,
+        (entity, value) => entity.copyWith(date: value as DateTime?),
+      ),
+      Field<LifecycleExpiration, Object?>(
+        'days',
+        (entity) => entity.days,
+        (entity, value) => entity.copyWith(days: value as int?),
+      ),
+      Field<LifecycleExpiration, Object?>(
+        'expiredObjectDeleteMarker',
+        (entity) => entity.expiredObjectDeleteMarker,
+        (entity, value) =>
+            entity.copyWith(expiredObjectDeleteMarker: value as bool?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(LifecycleExpiration entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<LifecycleExpiration> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return LifecycleExpiration.fromWire(raw, mode: mode);
+  }
+
+  Field<LifecycleExpiration, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [LifecycleRule] (arrrrny/zorphy#1167).
+final class _LifecycleRuleDescriptor
+    implements ZorphyValueDescriptor<LifecycleRule> {
+  const _LifecycleRuleDescriptor._();
+
+  String get typeName {
+    return 'LifecycleRule';
+  }
+
+  List<Field<LifecycleRule, Object?>> get fields {
+    return [
+      Field<LifecycleRule, Object?>(
+        'abortIncompleteMultipartUpload',
+        (entity) => entity.abortIncompleteMultipartUpload,
+        (entity, value) => entity.copyWith(
+          abortIncompleteMultipartUpload:
+              value as AbortIncompleteMultipartUpload?,
+        ),
+      ),
+      Field<LifecycleRule, Object?>(
+        'expiration',
+        (entity) => entity.expiration,
+        (entity, value) =>
+            entity.copyWith(expiration: value as LifecycleExpiration?),
+      ),
+      Field<LifecycleRule, Object?>(
+        'filter',
+        (entity) => entity.filter,
+        (entity, value) =>
+            entity.copyWith(filter: value as LifecycleRuleFilter?),
+      ),
+      Field<LifecycleRule, Object?>(
+        'iD',
+        (entity) => entity.iD,
+        (entity, value) => entity.copyWith(iD: value as String?),
+      ),
+      Field<LifecycleRule, Object?>(
+        'noncurrentVersionExpiration',
+        (entity) => entity.noncurrentVersionExpiration,
+        (entity, value) => entity.copyWith(
+          noncurrentVersionExpiration: value as NoncurrentVersionExpiration?,
+        ),
+      ),
+      Field<LifecycleRule, Object?>(
+        'noncurrentVersionTransitions',
+        (entity) => entity.noncurrentVersionTransitions,
+        (entity, value) => entity.copyWith(
+          noncurrentVersionTransitions: value as NoncurrentVersionTransition?,
+        ),
+      ),
+      Field<LifecycleRule, Object?>(
+        'prefix',
+        (entity) => entity.prefix,
+        (entity, value) => entity.copyWith(prefix: value as String?),
+      ),
+      Field<LifecycleRule, Object?>(
+        'status',
+        (entity) => entity.status,
+        (entity, value) => entity.copyWith(status: value as String?),
+      ),
+      Field<LifecycleRule, Object?>(
+        'transitions',
+        (entity) => entity.transitions,
+        (entity, value) => entity.copyWith(transitions: value as Transition?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(LifecycleRule entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<LifecycleRule> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return LifecycleRule.fromWire(raw, mode: mode);
+  }
+
+  Field<LifecycleRule, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [LifecycleRuleAndOperator] (arrrrny/zorphy#1167).
+final class _LifecycleRuleAndOperatorDescriptor
+    implements ZorphyValueDescriptor<LifecycleRuleAndOperator> {
+  const _LifecycleRuleAndOperatorDescriptor._();
+
+  String get typeName {
+    return 'LifecycleRuleAndOperator';
+  }
+
+  List<Field<LifecycleRuleAndOperator, Object?>> get fields {
+    return [
+      Field<LifecycleRuleAndOperator, Object?>(
+        'prefix',
+        (entity) => entity.prefix,
+        (entity, value) => entity.copyWith(prefix: value as String?),
+      ),
+      Field<LifecycleRuleAndOperator, Object?>(
+        'tags',
+        (entity) => entity.tags,
+        (entity, value) => entity.copyWith(tags: value as Tag?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(LifecycleRuleAndOperator entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<LifecycleRuleAndOperator> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return LifecycleRuleAndOperator.fromWire(raw, mode: mode);
+  }
+
+  Field<LifecycleRuleAndOperator, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [LifecycleRuleFilter] (arrrrny/zorphy#1167).
+final class _LifecycleRuleFilterDescriptor
+    implements ZorphyValueDescriptor<LifecycleRuleFilter> {
+  const _LifecycleRuleFilterDescriptor._();
+
+  String get typeName {
+    return 'LifecycleRuleFilter';
+  }
+
+  List<Field<LifecycleRuleFilter, Object?>> get fields {
+    return [
+      Field<LifecycleRuleFilter, Object?>(
+        'and',
+        (entity) => entity.and,
+        (entity, value) =>
+            entity.copyWith(and: value as LifecycleRuleAndOperator?),
+      ),
+      Field<LifecycleRuleFilter, Object?>(
+        'prefix',
+        (entity) => entity.prefix,
+        (entity, value) => entity.copyWith(prefix: value as String?),
+      ),
+      Field<LifecycleRuleFilter, Object?>(
+        'tag',
+        (entity) => entity.tag,
+        (entity, value) => entity.copyWith(tag: value as Tag?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(LifecycleRuleFilter entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<LifecycleRuleFilter> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return LifecycleRuleFilter.fromWire(raw, mode: mode);
+  }
+
+  Field<LifecycleRuleFilter, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [NoncurrentVersionExpiration] (arrrrny/zorphy#1167).
+final class _NoncurrentVersionExpirationDescriptor
+    implements ZorphyValueDescriptor<NoncurrentVersionExpiration> {
+  const _NoncurrentVersionExpirationDescriptor._();
+
+  String get typeName {
+    return 'NoncurrentVersionExpiration';
+  }
+
+  List<Field<NoncurrentVersionExpiration, Object?>> get fields {
+    return [
+      Field<NoncurrentVersionExpiration, Object?>(
+        'noncurrentDays',
+        (entity) => entity.noncurrentDays,
+        (entity, value) => entity.copyWith(noncurrentDays: value as int?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(NoncurrentVersionExpiration entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<NoncurrentVersionExpiration> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return NoncurrentVersionExpiration.fromWire(raw, mode: mode);
+  }
+
+  Field<NoncurrentVersionExpiration, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [NoncurrentVersionTransition] (arrrrny/zorphy#1167).
+final class _NoncurrentVersionTransitionDescriptor
+    implements ZorphyValueDescriptor<NoncurrentVersionTransition> {
+  const _NoncurrentVersionTransitionDescriptor._();
+
+  String get typeName {
+    return 'NoncurrentVersionTransition';
+  }
+
+  List<Field<NoncurrentVersionTransition, Object?>> get fields {
+    return [
+      Field<NoncurrentVersionTransition, Object?>(
+        'noncurrentDays',
+        (entity) => entity.noncurrentDays,
+        (entity, value) => entity.copyWith(noncurrentDays: value as int?),
+      ),
+      Field<NoncurrentVersionTransition, Object?>(
+        'storageClass',
+        (entity) => entity.storageClass,
+        (entity, value) => entity.copyWith(storageClass: value as String?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(NoncurrentVersionTransition entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<NoncurrentVersionTransition> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return NoncurrentVersionTransition.fromWire(raw, mode: mode);
+  }
+
+  Field<NoncurrentVersionTransition, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [StorageClassAnalysis] (arrrrny/zorphy#1167).
+final class _StorageClassAnalysisDescriptor
+    implements ZorphyValueDescriptor<StorageClassAnalysis> {
+  const _StorageClassAnalysisDescriptor._();
+
+  String get typeName {
+    return 'StorageClassAnalysis';
+  }
+
+  List<Field<StorageClassAnalysis, Object?>> get fields {
+    return [
+      Field<StorageClassAnalysis, Object?>(
+        'dataExport',
+        (entity) => entity.dataExport,
+        (entity, value) => entity.copyWith(
+          dataExport: value as StorageClassAnalysisDataExport?,
+        ),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(StorageClassAnalysis entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<StorageClassAnalysis> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return StorageClassAnalysis.fromWire(raw, mode: mode);
+  }
+
+  Field<StorageClassAnalysis, Object?>? fieldByPath(String jsonPointer) {
     final name = jsonPointer.startsWith('/')
         ? jsonPointer.substring(1)
         : jsonPointer;
@@ -46203,6 +46614,106 @@ final class _CopyPartResultDescriptor
   }
 
   Field<CopyPartResult, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [StorageClassAnalysisDataExport] (arrrrny/zorphy#1167).
+final class _StorageClassAnalysisDataExportDescriptor
+    implements ZorphyValueDescriptor<StorageClassAnalysisDataExport> {
+  const _StorageClassAnalysisDataExportDescriptor._();
+
+  String get typeName {
+    return 'StorageClassAnalysisDataExport';
+  }
+
+  List<Field<StorageClassAnalysisDataExport, Object?>> get fields {
+    return [
+      Field<StorageClassAnalysisDataExport, Object?>(
+        'destination',
+        (entity) => entity.destination,
+        (entity, value) =>
+            entity.copyWith(destination: value as AnalyticsExportDestination?),
+      ),
+      Field<StorageClassAnalysisDataExport, Object?>(
+        'outputSchemaVersion',
+        (entity) => entity.outputSchemaVersion,
+        (entity, value) =>
+            entity.copyWith(outputSchemaVersion: value as String?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(StorageClassAnalysisDataExport entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<StorageClassAnalysisDataExport> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return StorageClassAnalysisDataExport.fromWire(raw, mode: mode);
+  }
+
+  Field<StorageClassAnalysisDataExport, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [Transition] (arrrrny/zorphy#1167).
+final class _TransitionDescriptor implements ZorphyValueDescriptor<Transition> {
+  const _TransitionDescriptor._();
+
+  String get typeName {
+    return 'Transition';
+  }
+
+  List<Field<Transition, Object?>> get fields {
+    return [
+      Field<Transition, Object?>(
+        'date',
+        (entity) => entity.date,
+        (entity, value) => entity.copyWith(date: value as DateTime?),
+      ),
+      Field<Transition, Object?>(
+        'days',
+        (entity) => entity.days,
+        (entity, value) => entity.copyWith(days: value as int?),
+      ),
+      Field<Transition, Object?>(
+        'storageClass',
+        (entity) => entity.storageClass,
+        (entity, value) => entity.copyWith(storageClass: value as String?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(Transition entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<Transition> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return Transition.fromWire(raw, mode: mode);
+  }
+
+  Field<Transition, Object?>? fieldByPath(String jsonPointer) {
     final name = jsonPointer.startsWith('/')
         ? jsonPointer.substring(1)
         : jsonPointer;
@@ -47726,6 +48237,103 @@ final class _InventoryScheduleDescriptor
   }
 }
 
+/// The reflection-free value descriptor for [LoggingEnabled] (arrrrny/zorphy#1167).
+final class _LoggingEnabledDescriptor
+    implements ZorphyValueDescriptor<LoggingEnabled> {
+  const _LoggingEnabledDescriptor._();
+
+  String get typeName {
+    return 'LoggingEnabled';
+  }
+
+  List<Field<LoggingEnabled, Object?>> get fields {
+    return [
+      Field<LoggingEnabled, Object?>(
+        'targetBucket',
+        (entity) => entity.targetBucket,
+        (entity, value) => entity.copyWith(targetBucket: value as String?),
+      ),
+      Field<LoggingEnabled, Object?>(
+        'targetGrants',
+        (entity) => entity.targetGrants,
+        (entity, value) => entity.copyWith(targetGrants: value as TargetGrant?),
+      ),
+      Field<LoggingEnabled, Object?>(
+        'targetPrefix',
+        (entity) => entity.targetPrefix,
+        (entity, value) => entity.copyWith(targetPrefix: value as String?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(LoggingEnabled entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<LoggingEnabled> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return LoggingEnabled.fromWire(raw, mode: mode);
+  }
+
+  Field<LoggingEnabled, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
+/// The reflection-free value descriptor for [MetadataEntry] (arrrrny/zorphy#1167).
+final class _MetadataEntryDescriptor
+    implements ZorphyValueDescriptor<MetadataEntry> {
+  const _MetadataEntryDescriptor._();
+
+  String get typeName {
+    return 'MetadataEntry';
+  }
+
+  List<Field<MetadataEntry, Object?>> get fields {
+    return [
+      Field<MetadataEntry, Object?>(
+        'name',
+        (entity) => entity.name,
+        (entity, value) => entity.copyWith(name: value as String?),
+      ),
+      Field<MetadataEntry, Object?>(
+        'value',
+        (entity) => entity.value,
+        (entity, value) => entity.copyWith(value: value as String?),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(MetadataEntry entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<MetadataEntry> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return MetadataEntry.fromWire(raw, mode: mode);
+  }
+
+  Field<MetadataEntry, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
+}
+
 /// The reflection-free value descriptor for [JSONInput] (arrrrny/zorphy#1167).
 final class _JSONInputDescriptor implements ZorphyValueDescriptor<JSONInput> {
   const _JSONInputDescriptor._();
@@ -47863,374 +48471,62 @@ final class _LambdaFunctionConfigurationDescriptor
   }
 }
 
-/// The reflection-free value descriptor for [LifecycleConfiguration] (arrrrny/zorphy#1167).
-final class _LifecycleConfigurationDescriptor
-    implements ZorphyValueDescriptor<LifecycleConfiguration> {
-  const _LifecycleConfigurationDescriptor._();
+/// The reflection-free value descriptor for [MultipartUpload] (arrrrny/zorphy#1167).
+final class _MultipartUploadDescriptor
+    implements ZorphyValueDescriptor<MultipartUpload> {
+  const _MultipartUploadDescriptor._();
 
   String get typeName {
-    return 'LifecycleConfiguration';
+    return 'MultipartUpload';
   }
 
-  List<Field<LifecycleConfiguration, Object?>> get fields {
+  List<Field<MultipartUpload, Object?>> get fields {
     return [
-      Field<LifecycleConfiguration, Object?>(
-        'rules',
-        (entity) => entity.rules,
-        (entity, value) => entity.copyWith(rules: value as Rule?),
+      Field<MultipartUpload, Object?>(
+        'initiated',
+        (entity) => entity.initiated,
+        (entity, value) => entity.copyWith(initiated: value as DateTime?),
+      ),
+      Field<MultipartUpload, Object?>(
+        'initiator',
+        (entity) => entity.initiator,
+        (entity, value) => entity.copyWith(initiator: value as Initiator?),
+      ),
+      Field<MultipartUpload, Object?>(
+        'key',
+        (entity) => entity.key,
+        (entity, value) => entity.copyWith(key: value as String?),
+      ),
+      Field<MultipartUpload, Object?>(
+        'owner',
+        (entity) => entity.owner,
+        (entity, value) => entity.copyWith(owner: value as Owner?),
+      ),
+      Field<MultipartUpload, Object?>(
+        'storageClass',
+        (entity) => entity.storageClass,
+        (entity, value) => entity.copyWith(storageClass: value as String?),
+      ),
+      Field<MultipartUpload, Object?>(
+        'uploadId',
+        (entity) => entity.uploadId,
+        (entity, value) => entity.copyWith(uploadId: value as String?),
       ),
     ];
   }
 
-  Map<String, Object?> toWire(LifecycleConfiguration entity) {
+  Map<String, Object?> toWire(MultipartUpload entity) {
     return entity.toWire();
   }
 
-  ZorphyBoundaryResult<LifecycleConfiguration> fromWire(
+  ZorphyBoundaryResult<MultipartUpload> fromWire(
     Map<String, Object?> raw, {
     ZorphyWireMode mode = ZorphyWireMode.tolerant,
   }) {
-    return LifecycleConfiguration.fromWire(raw, mode: mode);
+    return MultipartUpload.fromWire(raw, mode: mode);
   }
 
-  Field<LifecycleConfiguration, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
-    }
-    return null;
-  }
-}
-
-/// The reflection-free value descriptor for [LifecycleExpiration] (arrrrny/zorphy#1167).
-final class _LifecycleExpirationDescriptor
-    implements ZorphyValueDescriptor<LifecycleExpiration> {
-  const _LifecycleExpirationDescriptor._();
-
-  String get typeName {
-    return 'LifecycleExpiration';
-  }
-
-  List<Field<LifecycleExpiration, Object?>> get fields {
-    return [
-      Field<LifecycleExpiration, Object?>(
-        'date',
-        (entity) => entity.date,
-        (entity, value) => entity.copyWith(date: value as DateTime?),
-      ),
-      Field<LifecycleExpiration, Object?>(
-        'days',
-        (entity) => entity.days,
-        (entity, value) => entity.copyWith(days: value as int?),
-      ),
-      Field<LifecycleExpiration, Object?>(
-        'expiredObjectDeleteMarker',
-        (entity) => entity.expiredObjectDeleteMarker,
-        (entity, value) =>
-            entity.copyWith(expiredObjectDeleteMarker: value as bool?),
-      ),
-    ];
-  }
-
-  Map<String, Object?> toWire(LifecycleExpiration entity) {
-    return entity.toWire();
-  }
-
-  ZorphyBoundaryResult<LifecycleExpiration> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-  }) {
-    return LifecycleExpiration.fromWire(raw, mode: mode);
-  }
-
-  Field<LifecycleExpiration, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
-    }
-    return null;
-  }
-}
-
-/// The reflection-free value descriptor for [LifecycleRule] (arrrrny/zorphy#1167).
-final class _LifecycleRuleDescriptor
-    implements ZorphyValueDescriptor<LifecycleRule> {
-  const _LifecycleRuleDescriptor._();
-
-  String get typeName {
-    return 'LifecycleRule';
-  }
-
-  List<Field<LifecycleRule, Object?>> get fields {
-    return [
-      Field<LifecycleRule, Object?>(
-        'abortIncompleteMultipartUpload',
-        (entity) => entity.abortIncompleteMultipartUpload,
-        (entity, value) => entity.copyWith(
-          abortIncompleteMultipartUpload:
-              value as AbortIncompleteMultipartUpload?,
-        ),
-      ),
-      Field<LifecycleRule, Object?>(
-        'expiration',
-        (entity) => entity.expiration,
-        (entity, value) =>
-            entity.copyWith(expiration: value as LifecycleExpiration?),
-      ),
-      Field<LifecycleRule, Object?>(
-        'filter',
-        (entity) => entity.filter,
-        (entity, value) =>
-            entity.copyWith(filter: value as LifecycleRuleFilter?),
-      ),
-      Field<LifecycleRule, Object?>(
-        'iD',
-        (entity) => entity.iD,
-        (entity, value) => entity.copyWith(iD: value as String?),
-      ),
-      Field<LifecycleRule, Object?>(
-        'noncurrentVersionExpiration',
-        (entity) => entity.noncurrentVersionExpiration,
-        (entity, value) => entity.copyWith(
-          noncurrentVersionExpiration: value as NoncurrentVersionExpiration?,
-        ),
-      ),
-      Field<LifecycleRule, Object?>(
-        'noncurrentVersionTransitions',
-        (entity) => entity.noncurrentVersionTransitions,
-        (entity, value) => entity.copyWith(
-          noncurrentVersionTransitions: value as NoncurrentVersionTransition?,
-        ),
-      ),
-      Field<LifecycleRule, Object?>(
-        'prefix',
-        (entity) => entity.prefix,
-        (entity, value) => entity.copyWith(prefix: value as String?),
-      ),
-      Field<LifecycleRule, Object?>(
-        'status',
-        (entity) => entity.status,
-        (entity, value) => entity.copyWith(status: value as String?),
-      ),
-      Field<LifecycleRule, Object?>(
-        'transitions',
-        (entity) => entity.transitions,
-        (entity, value) => entity.copyWith(transitions: value as Transition?),
-      ),
-    ];
-  }
-
-  Map<String, Object?> toWire(LifecycleRule entity) {
-    return entity.toWire();
-  }
-
-  ZorphyBoundaryResult<LifecycleRule> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-  }) {
-    return LifecycleRule.fromWire(raw, mode: mode);
-  }
-
-  Field<LifecycleRule, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
-    }
-    return null;
-  }
-}
-
-/// The reflection-free value descriptor for [LifecycleRuleAndOperator] (arrrrny/zorphy#1167).
-final class _LifecycleRuleAndOperatorDescriptor
-    implements ZorphyValueDescriptor<LifecycleRuleAndOperator> {
-  const _LifecycleRuleAndOperatorDescriptor._();
-
-  String get typeName {
-    return 'LifecycleRuleAndOperator';
-  }
-
-  List<Field<LifecycleRuleAndOperator, Object?>> get fields {
-    return [
-      Field<LifecycleRuleAndOperator, Object?>(
-        'prefix',
-        (entity) => entity.prefix,
-        (entity, value) => entity.copyWith(prefix: value as String?),
-      ),
-      Field<LifecycleRuleAndOperator, Object?>(
-        'tags',
-        (entity) => entity.tags,
-        (entity, value) => entity.copyWith(tags: value as Tag?),
-      ),
-    ];
-  }
-
-  Map<String, Object?> toWire(LifecycleRuleAndOperator entity) {
-    return entity.toWire();
-  }
-
-  ZorphyBoundaryResult<LifecycleRuleAndOperator> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-  }) {
-    return LifecycleRuleAndOperator.fromWire(raw, mode: mode);
-  }
-
-  Field<LifecycleRuleAndOperator, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
-    }
-    return null;
-  }
-}
-
-/// The reflection-free value descriptor for [LifecycleRuleFilter] (arrrrny/zorphy#1167).
-final class _LifecycleRuleFilterDescriptor
-    implements ZorphyValueDescriptor<LifecycleRuleFilter> {
-  const _LifecycleRuleFilterDescriptor._();
-
-  String get typeName {
-    return 'LifecycleRuleFilter';
-  }
-
-  List<Field<LifecycleRuleFilter, Object?>> get fields {
-    return [
-      Field<LifecycleRuleFilter, Object?>(
-        'and',
-        (entity) => entity.and,
-        (entity, value) =>
-            entity.copyWith(and: value as LifecycleRuleAndOperator?),
-      ),
-      Field<LifecycleRuleFilter, Object?>(
-        'prefix',
-        (entity) => entity.prefix,
-        (entity, value) => entity.copyWith(prefix: value as String?),
-      ),
-      Field<LifecycleRuleFilter, Object?>(
-        'tag',
-        (entity) => entity.tag,
-        (entity, value) => entity.copyWith(tag: value as Tag?),
-      ),
-    ];
-  }
-
-  Map<String, Object?> toWire(LifecycleRuleFilter entity) {
-    return entity.toWire();
-  }
-
-  ZorphyBoundaryResult<LifecycleRuleFilter> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-  }) {
-    return LifecycleRuleFilter.fromWire(raw, mode: mode);
-  }
-
-  Field<LifecycleRuleFilter, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
-    }
-    return null;
-  }
-}
-
-/// The reflection-free value descriptor for [LoggingEnabled] (arrrrny/zorphy#1167).
-final class _LoggingEnabledDescriptor
-    implements ZorphyValueDescriptor<LoggingEnabled> {
-  const _LoggingEnabledDescriptor._();
-
-  String get typeName {
-    return 'LoggingEnabled';
-  }
-
-  List<Field<LoggingEnabled, Object?>> get fields {
-    return [
-      Field<LoggingEnabled, Object?>(
-        'targetBucket',
-        (entity) => entity.targetBucket,
-        (entity, value) => entity.copyWith(targetBucket: value as String?),
-      ),
-      Field<LoggingEnabled, Object?>(
-        'targetGrants',
-        (entity) => entity.targetGrants,
-        (entity, value) => entity.copyWith(targetGrants: value as TargetGrant?),
-      ),
-      Field<LoggingEnabled, Object?>(
-        'targetPrefix',
-        (entity) => entity.targetPrefix,
-        (entity, value) => entity.copyWith(targetPrefix: value as String?),
-      ),
-    ];
-  }
-
-  Map<String, Object?> toWire(LoggingEnabled entity) {
-    return entity.toWire();
-  }
-
-  ZorphyBoundaryResult<LoggingEnabled> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-  }) {
-    return LoggingEnabled.fromWire(raw, mode: mode);
-  }
-
-  Field<LoggingEnabled, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
-    }
-    return null;
-  }
-}
-
-/// The reflection-free value descriptor for [MetadataEntry] (arrrrny/zorphy#1167).
-final class _MetadataEntryDescriptor
-    implements ZorphyValueDescriptor<MetadataEntry> {
-  const _MetadataEntryDescriptor._();
-
-  String get typeName {
-    return 'MetadataEntry';
-  }
-
-  List<Field<MetadataEntry, Object?>> get fields {
-    return [
-      Field<MetadataEntry, Object?>(
-        'name',
-        (entity) => entity.name,
-        (entity, value) => entity.copyWith(name: value as String?),
-      ),
-      Field<MetadataEntry, Object?>(
-        'value',
-        (entity) => entity.value,
-        (entity, value) => entity.copyWith(value: value as String?),
-      ),
-    ];
-  }
-
-  Map<String, Object?> toWire(MetadataEntry entity) {
-    return entity.toWire();
-  }
-
-  ZorphyBoundaryResult<MetadataEntry> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-  }) {
-    return MetadataEntry.fromWire(raw, mode: mode);
-  }
-
-  Field<MetadataEntry, Object?>? fieldByPath(String jsonPointer) {
+  Field<MultipartUpload, Object?>? fieldByPath(String jsonPointer) {
     final name = jsonPointer.startsWith('/')
         ? jsonPointer.substring(1)
         : jsonPointer;
@@ -48420,159 +48716,6 @@ final class _MetricsFilterDescriptor
   }
 
   Field<MetricsFilter, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
-    }
-    return null;
-  }
-}
-
-/// The reflection-free value descriptor for [MultipartUpload] (arrrrny/zorphy#1167).
-final class _MultipartUploadDescriptor
-    implements ZorphyValueDescriptor<MultipartUpload> {
-  const _MultipartUploadDescriptor._();
-
-  String get typeName {
-    return 'MultipartUpload';
-  }
-
-  List<Field<MultipartUpload, Object?>> get fields {
-    return [
-      Field<MultipartUpload, Object?>(
-        'initiated',
-        (entity) => entity.initiated,
-        (entity, value) => entity.copyWith(initiated: value as DateTime?),
-      ),
-      Field<MultipartUpload, Object?>(
-        'initiator',
-        (entity) => entity.initiator,
-        (entity, value) => entity.copyWith(initiator: value as Initiator?),
-      ),
-      Field<MultipartUpload, Object?>(
-        'key',
-        (entity) => entity.key,
-        (entity, value) => entity.copyWith(key: value as String?),
-      ),
-      Field<MultipartUpload, Object?>(
-        'owner',
-        (entity) => entity.owner,
-        (entity, value) => entity.copyWith(owner: value as Owner?),
-      ),
-      Field<MultipartUpload, Object?>(
-        'storageClass',
-        (entity) => entity.storageClass,
-        (entity, value) => entity.copyWith(storageClass: value as String?),
-      ),
-      Field<MultipartUpload, Object?>(
-        'uploadId',
-        (entity) => entity.uploadId,
-        (entity, value) => entity.copyWith(uploadId: value as String?),
-      ),
-    ];
-  }
-
-  Map<String, Object?> toWire(MultipartUpload entity) {
-    return entity.toWire();
-  }
-
-  ZorphyBoundaryResult<MultipartUpload> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-  }) {
-    return MultipartUpload.fromWire(raw, mode: mode);
-  }
-
-  Field<MultipartUpload, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
-    }
-    return null;
-  }
-}
-
-/// The reflection-free value descriptor for [NoncurrentVersionExpiration] (arrrrny/zorphy#1167).
-final class _NoncurrentVersionExpirationDescriptor
-    implements ZorphyValueDescriptor<NoncurrentVersionExpiration> {
-  const _NoncurrentVersionExpirationDescriptor._();
-
-  String get typeName {
-    return 'NoncurrentVersionExpiration';
-  }
-
-  List<Field<NoncurrentVersionExpiration, Object?>> get fields {
-    return [
-      Field<NoncurrentVersionExpiration, Object?>(
-        'noncurrentDays',
-        (entity) => entity.noncurrentDays,
-        (entity, value) => entity.copyWith(noncurrentDays: value as int?),
-      ),
-    ];
-  }
-
-  Map<String, Object?> toWire(NoncurrentVersionExpiration entity) {
-    return entity.toWire();
-  }
-
-  ZorphyBoundaryResult<NoncurrentVersionExpiration> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-  }) {
-    return NoncurrentVersionExpiration.fromWire(raw, mode: mode);
-  }
-
-  Field<NoncurrentVersionExpiration, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
-    }
-    return null;
-  }
-}
-
-/// The reflection-free value descriptor for [NoncurrentVersionTransition] (arrrrny/zorphy#1167).
-final class _NoncurrentVersionTransitionDescriptor
-    implements ZorphyValueDescriptor<NoncurrentVersionTransition> {
-  const _NoncurrentVersionTransitionDescriptor._();
-
-  String get typeName {
-    return 'NoncurrentVersionTransition';
-  }
-
-  List<Field<NoncurrentVersionTransition, Object?>> get fields {
-    return [
-      Field<NoncurrentVersionTransition, Object?>(
-        'noncurrentDays',
-        (entity) => entity.noncurrentDays,
-        (entity, value) => entity.copyWith(noncurrentDays: value as int?),
-      ),
-      Field<NoncurrentVersionTransition, Object?>(
-        'storageClass',
-        (entity) => entity.storageClass,
-        (entity, value) => entity.copyWith(storageClass: value as String?),
-      ),
-    ];
-  }
-
-  Map<String, Object?> toWire(NoncurrentVersionTransition entity) {
-    return entity.toWire();
-  }
-
-  ZorphyBoundaryResult<NoncurrentVersionTransition> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-  }) {
-    return NoncurrentVersionTransition.fromWire(raw, mode: mode);
-  }
-
-  Field<NoncurrentVersionTransition, Object?>? fieldByPath(String jsonPointer) {
     final name = jsonPointer.startsWith('/')
         ? jsonPointer.substring(1)
         : jsonPointer;
@@ -51055,99 +51198,6 @@ final class _StatsEventDescriptor implements ZorphyValueDescriptor<StatsEvent> {
   }
 }
 
-/// The reflection-free value descriptor for [StorageClassAnalysis] (arrrrny/zorphy#1167).
-final class _StorageClassAnalysisDescriptor
-    implements ZorphyValueDescriptor<StorageClassAnalysis> {
-  const _StorageClassAnalysisDescriptor._();
-
-  String get typeName {
-    return 'StorageClassAnalysis';
-  }
-
-  List<Field<StorageClassAnalysis, Object?>> get fields {
-    return [
-      Field<StorageClassAnalysis, Object?>(
-        'dataExport',
-        (entity) => entity.dataExport,
-        (entity, value) => entity.copyWith(
-          dataExport: value as StorageClassAnalysisDataExport?,
-        ),
-      ),
-    ];
-  }
-
-  Map<String, Object?> toWire(StorageClassAnalysis entity) {
-    return entity.toWire();
-  }
-
-  ZorphyBoundaryResult<StorageClassAnalysis> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-  }) {
-    return StorageClassAnalysis.fromWire(raw, mode: mode);
-  }
-
-  Field<StorageClassAnalysis, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
-    }
-    return null;
-  }
-}
-
-/// The reflection-free value descriptor for [StorageClassAnalysisDataExport] (arrrrny/zorphy#1167).
-final class _StorageClassAnalysisDataExportDescriptor
-    implements ZorphyValueDescriptor<StorageClassAnalysisDataExport> {
-  const _StorageClassAnalysisDataExportDescriptor._();
-
-  String get typeName {
-    return 'StorageClassAnalysisDataExport';
-  }
-
-  List<Field<StorageClassAnalysisDataExport, Object?>> get fields {
-    return [
-      Field<StorageClassAnalysisDataExport, Object?>(
-        'destination',
-        (entity) => entity.destination,
-        (entity, value) =>
-            entity.copyWith(destination: value as AnalyticsExportDestination?),
-      ),
-      Field<StorageClassAnalysisDataExport, Object?>(
-        'outputSchemaVersion',
-        (entity) => entity.outputSchemaVersion,
-        (entity, value) =>
-            entity.copyWith(outputSchemaVersion: value as String?),
-      ),
-    ];
-  }
-
-  Map<String, Object?> toWire(StorageClassAnalysisDataExport entity) {
-    return entity.toWire();
-  }
-
-  ZorphyBoundaryResult<StorageClassAnalysisDataExport> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-  }) {
-    return StorageClassAnalysisDataExport.fromWire(raw, mode: mode);
-  }
-
-  Field<StorageClassAnalysisDataExport, Object?>? fieldByPath(
-    String jsonPointer,
-  ) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
-    }
-    return null;
-  }
-}
-
 /// The reflection-free value descriptor for [Tag] (arrrrny/zorphy#1167).
 final class _TagDescriptor implements ZorphyValueDescriptor<Tag> {
   const _TagDescriptor._();
@@ -51384,56 +51434,6 @@ final class _TopicConfigurationDeprecatedDescriptor
   Field<TopicConfigurationDeprecated, Object?>? fieldByPath(
     String jsonPointer,
   ) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
-    }
-    return null;
-  }
-}
-
-/// The reflection-free value descriptor for [Transition] (arrrrny/zorphy#1167).
-final class _TransitionDescriptor implements ZorphyValueDescriptor<Transition> {
-  const _TransitionDescriptor._();
-
-  String get typeName {
-    return 'Transition';
-  }
-
-  List<Field<Transition, Object?>> get fields {
-    return [
-      Field<Transition, Object?>(
-        'date',
-        (entity) => entity.date,
-        (entity, value) => entity.copyWith(date: value as DateTime?),
-      ),
-      Field<Transition, Object?>(
-        'days',
-        (entity) => entity.days,
-        (entity, value) => entity.copyWith(days: value as int?),
-      ),
-      Field<Transition, Object?>(
-        'storageClass',
-        (entity) => entity.storageClass,
-        (entity, value) => entity.copyWith(storageClass: value as String?),
-      ),
-    ];
-  }
-
-  Map<String, Object?> toWire(Transition entity) {
-    return entity.toWire();
-  }
-
-  ZorphyBoundaryResult<Transition> fromWire(
-    Map<String, Object?> raw, {
-    ZorphyWireMode mode = ZorphyWireMode.tolerant,
-  }) {
-    return Transition.fromWire(raw, mode: mode);
-  }
-
-  Field<Transition, Object?>? fieldByPath(String jsonPointer) {
     final name = jsonPointer.startsWith('/')
         ? jsonPointer.substring(1)
         : jsonPointer;

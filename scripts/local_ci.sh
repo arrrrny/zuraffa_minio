@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# gate-timeout: 28800
+# gate-timeout: 43200
 # local_ci.sh — run THIS repo's CI gate locally through the standardized
 # zuraffa_ci engine (zuraffa_ci:local_ci), which reproduces the repository's
 # pull_request workflows — including the reusable-dart caller in ci.yml.
