@@ -69,7 +69,7 @@ mixin PresignedOps on MinioCoreBase {
       // 'expiration' is mandatory field for S3.
       // Set default expiration date of 7 days.
       var expires = DateTime.now().toUtc();
-      expires.add(const Duration(days: 7));
+      expires = expires.add(const Duration(days: 7));
       postPolicy.setExpires(expires);
     }
 
