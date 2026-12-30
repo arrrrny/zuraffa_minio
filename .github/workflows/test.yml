@@ -4,14 +4,20 @@ on:
   push:
     branches: [master]
   pull_request:
+    types: [opened, synchronize, reopened, closed]
     branches: [master]
 
 # Every job only reads the repository, so the workflow token needs no more.
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 
 jobs:
   test:
+    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     steps:
       # Actions are pinned by commit SHA (with the release in a comment): a tag
@@ -91,6 +97,7 @@ jobs:
   # rules (untyped dynamic, legacy JSON, suppressions, ...), and
   # `zfa tdd verify --branch` audits test-first evidence on the branch.
   proof:
+    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
