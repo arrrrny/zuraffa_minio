@@ -27,7 +27,9 @@ extension ObjectLockConfigurationXml on ObjectLockConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
+    // ignore: deprecated_member_use
+    final builder = XmlBuilder();
     builder.element(
       'ObjectLockConfiguration',
       nest: () {
@@ -64,7 +66,9 @@ extension ObjectLockLegalHoldXml on ObjectLockLegalHold {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
+    // ignore: deprecated_member_use
+    final builder = XmlBuilder();
     builder.element(
       'ObjectLockLegalHold',
       nest: () {
@@ -104,7 +108,9 @@ extension ObjectLockRetentionXml on ObjectLockRetention {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
+    // ignore: deprecated_member_use
+    final builder = XmlBuilder();
     builder.element(
       'ObjectLockRetention',
       nest: () {
@@ -143,7 +149,9 @@ extension ObjectLockRuleXml on ObjectLockRule {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
+    // ignore: deprecated_member_use
+    final builder = XmlBuilder();
     builder.element(
       'ObjectLockRule',
       nest: () {
@@ -223,7 +231,9 @@ extension ObjectVersionXml on ObjectVersion {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
+    // ignore: deprecated_member_use
+    final builder = XmlBuilder();
     builder.element(
       'ObjectVersion',
       nest: () {
@@ -287,7 +297,9 @@ extension OutputLocationXml on OutputLocation {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
+    // ignore: deprecated_member_use
+    final builder = XmlBuilder();
     builder.element(
       'OutputLocation',
       nest: () {
@@ -325,7 +337,9 @@ extension OutputSerializationXml on OutputSerialization {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
+    // ignore: deprecated_member_use
+    final builder = XmlBuilder();
     builder.element(
       'OutputSerialization',
       nest: () {
@@ -370,7 +384,9 @@ extension OwnerXml on Owner {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
+    // ignore: deprecated_member_use
+    final builder = XmlBuilder();
     builder.element(
       'Owner',
       nest: () {

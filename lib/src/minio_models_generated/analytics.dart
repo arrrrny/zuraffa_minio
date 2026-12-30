@@ -24,7 +24,9 @@ extension AnalyticsAndOperatorXml on AnalyticsAndOperator {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
+    // ignore: deprecated_member_use
+    final builder = XmlBuilder();
     builder.element(
       'AnalyticsAndOperator',
       nest: () {
@@ -77,7 +79,9 @@ extension AnalyticsConfigurationXml on AnalyticsConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
+    // ignore: deprecated_member_use
+    final builder = XmlBuilder();
     builder.element(
       'AnalyticsConfiguration',
       nest: () {
@@ -127,7 +131,9 @@ extension AnalyticsExportDestinationXml on AnalyticsExportDestination {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
+    // ignore: deprecated_member_use
+    final builder = XmlBuilder();
     builder.element(
       'AnalyticsExportDestination',
       nest: () {
@@ -172,7 +178,9 @@ extension AnalyticsFilterXml on AnalyticsFilter {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
+    // ignore: deprecated_member_use
+    final builder = XmlBuilder();
     builder.element(
       'AnalyticsFilter',
       nest: () {
@@ -236,7 +244,9 @@ extension AnalyticsS3BucketDestinationXml on AnalyticsS3BucketDestination {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
+    // ignore: deprecated_member_use
+    final builder = XmlBuilder();
     builder.element(
       'AnalyticsS3BucketDestination',
       nest: () {
@@ -282,7 +292,9 @@ extension AbortIncompleteMultipartUploadXml on AbortIncompleteMultipartUpload {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
+    // ignore: deprecated_member_use
+    final builder = XmlBuilder();
     builder.element(
       'AbortIncompleteMultipartUpload',
       nest: () {
@@ -315,7 +327,9 @@ extension AccelerateConfigurationXml on AccelerateConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
+    // ignore: deprecated_member_use
+    final builder = XmlBuilder();
     builder.element(
       'AccelerateConfiguration',
       nest: () {
@@ -350,7 +364,9 @@ extension AccessControlPolicyXml on AccessControlPolicy {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
+    // ignore: deprecated_member_use
+    final builder = XmlBuilder();
     builder.element(
       'AccessControlPolicy',
       nest: () {
@@ -390,7 +406,9 @@ extension AccessControlTranslationXml on AccessControlTranslation {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
+    // ignore: deprecated_member_use
+    final builder = XmlBuilder();
     builder.element(
       'AccessControlTranslation',
       nest: () {

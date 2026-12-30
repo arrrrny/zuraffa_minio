@@ -33,7 +33,9 @@ extension LoggingEnabledXml on LoggingEnabled {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
+    // ignore: deprecated_member_use
+    final builder = XmlBuilder();
     builder.element(
       'LoggingEnabled',
       nest: () {
@@ -79,7 +81,9 @@ extension MetadataEntryXml on MetadataEntry {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
+    // ignore: deprecated_member_use
+    final builder = XmlBuilder();
     builder.element(
       'MetadataEntry',
       nest: () {
@@ -113,7 +117,9 @@ extension JSONInputXml on JSONInput {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
+    // ignore: deprecated_member_use
+    final builder = XmlBuilder();
     builder.element(
       'JSONInput',
       nest: () {
@@ -143,7 +149,9 @@ extension JSONOutputXml on JSONOutput {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
+    // ignore: deprecated_member_use
+    final builder = XmlBuilder();
     builder.element(
       'JSONOutput',
       nest: () {
@@ -195,7 +203,9 @@ extension LambdaFunctionConfigurationXml on LambdaFunctionConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
+    // ignore: deprecated_member_use
+    final builder = XmlBuilder();
     builder.element(
       'LambdaFunctionConfiguration',
       nest: () {

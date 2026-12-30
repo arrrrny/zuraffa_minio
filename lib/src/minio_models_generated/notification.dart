@@ -50,7 +50,9 @@ extension NotificationConfigurationXml on NotificationConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
+    // ignore: deprecated_member_use
+    final builder = XmlBuilder();
     builder.element(
       'NotificationConfiguration',
       nest: () {
@@ -122,7 +124,9 @@ extension NotificationConfigurationDeprecatedXml
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
+    // ignore: deprecated_member_use
+    final builder = XmlBuilder();
     builder.element(
       'NotificationConfigurationDeprecated',
       nest: () {
@@ -176,7 +180,9 @@ extension NotificationConfigurationFilterXml
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
+    // ignore: deprecated_member_use
+    final builder = XmlBuilder();
     builder.element(
       'NotificationConfigurationFilter',
       nest: () {
@@ -243,7 +249,9 @@ extension S3ObjectXml on S3Object {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
+    // ignore: deprecated_member_use
+    final builder = XmlBuilder();
     builder.element(
       'Object',
       nest: () {
@@ -304,7 +312,9 @@ extension ObjectIdentifierXml on ObjectIdentifier {
   }
 
   XmlElement toXml() {
-    final builder = XmlNodeBuilder();
+    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
+    // ignore: deprecated_member_use
+    final builder = XmlBuilder();
     builder.element(
       'Object',
       nest: () {

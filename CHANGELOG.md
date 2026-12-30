@@ -1,3 +1,11 @@
+## 8.0.0-dev.73 - 2026-12-30
+
+Fix the xml floor compatibility regression: the generated model codecs use
+`XmlBuilder` again (available across the declared `>=6.6.1 <8.0.0` floor)
+instead of `XmlNodeBuilder` (xml >=7.4 only), which broke compilation for
+consumers capped at xml 7.2.0 (e.g. Flutter graphs via
+vector_graphics_compiler). Verified clean under both xml 7.2.0 and 7.4.0.
+
 ## 8.0.0-dev.72 - 2026-12-30
 
 Release 8.0.0-dev.72: core/codegen 8.0.0-dev.72, zorphy 3.11.8, zuraffa_ci 1.5.13, mutation_test 2.0.11, mutation_gate 0.20.2

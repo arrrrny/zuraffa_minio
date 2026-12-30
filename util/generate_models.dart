@@ -458,7 +458,11 @@ String generateModel(
   buffer.writeln('');
 
   buffer.writeln('  XmlNode toXml() {');
-  buffer.writeln('    final builder = XmlNodeBuilder();');
+  buffer.writeln(
+    '    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.',
+  );
+  buffer.writeln('    // ignore: deprecated_member_use');
+  buffer.writeln('    final builder = XmlBuilder();');
   buffer.writeln("    builder.element('$element', nest: () {");
   for (final field in fields) {
     _writeField(buffer, field);
