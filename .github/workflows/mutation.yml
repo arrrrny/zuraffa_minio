@@ -6,22 +6,29 @@ name: mutation
 # committed; the shared reusable workflow owns the sweep, so this file stays a
 # caller and cannot drift from the gate.
 #
-# Diff mode: only the scoped files a pull request touches are swept. A PR that
-# changes no scoped source (docs, CI, tests) skips the sweep with exit 0; a PR
-# that does change one is held to a 100% kill rate on the changed slice.
+# One daily full-scope sharded sweep with its reports, off the pull-request
+# path. Pull requests no longer pay for a mutation slice; the shards upload
+# their artifacts and the aggregate grades the whole scope together.
 on:
-  pull_request:
-    branches: [master]
+  schedule:
+    - cron: '11 4 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
 
 jobs:
   mutation:
     # zuraffa_mutation_gate v0.18.1
     uses: arrrrny/zuraffa_mutation_gate/.github/workflows/reusable-mutation.yml@90863b7d8fb962729faae57f4c1f19991393a35e
     with:
-      mode: diff
+      mode: sharded
       auto-scope: false
       scope: mutation-scope.xml
+      shards: 4
       min-kill-rate: 100
+      aggregate-shards: true
