@@ -180,7 +180,10 @@ final class ArtifactRetention
 }
 
 abstract interface class ArtifactRetentionCopyWith {
-  ArtifactRetention call({DateTime? retainUntil, String? policy});
+  ArtifactRetention call({
+    Object? retainUntil = _sentinel,
+    Object? policy = _sentinel,
+  });
 }
 
 final class _ArtifactRetentionCopyWith implements ArtifactRetentionCopyWith {

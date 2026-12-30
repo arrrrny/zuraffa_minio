@@ -601,7 +601,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   AbortIncompleteMultipartUploadCopyWith (class extends Object, abstract, interface):
-    call (method: AbortIncompleteMultipartUpload Function({int? daysAfterInitiation}))
+    call (method: AbortIncompleteMultipartUpload Function({Object? daysAfterInitiation}))
   AbortIncompleteMultipartUploadFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<AbortIncompleteMultipartUpload, Object?>>)
     daysAfterInitiation (static const getter: ZorphyField<AbortIncompleteMultipartUpload, int?>)
@@ -628,7 +628,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   AccelerateConfigurationCopyWith (class extends Object, abstract, interface):
-    call (method: AccelerateConfiguration Function({String? status}))
+    call (method: AccelerateConfiguration Function({Object? status}))
   AccelerateConfigurationFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<AccelerateConfiguration, Object?>>)
     status (static const getter: ZorphyField<AccelerateConfiguration, String?>)
@@ -657,7 +657,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   AccessControlPolicyCopyWith (class extends Object, abstract, interface):
-    call (method: AccessControlPolicy Function({Grant? grants, Owner? owner}))
+    call (method: AccessControlPolicy Function({Object? grants, Object? owner}))
   AccessControlPolicyFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<AccessControlPolicy, Object?>>)
     grants (static const getter: ZorphyField<AccessControlPolicy, Grant?>)
@@ -686,7 +686,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   AccessControlTranslationCopyWith (class extends Object, abstract, interface):
-    call (method: AccessControlTranslation Function({String? owner}))
+    call (method: AccessControlTranslation Function({Object? owner}))
   AccessControlTranslationFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<AccessControlTranslation, Object?>>)
     owner (static const getter: ZorphyField<AccessControlTranslation, String?>)
@@ -715,7 +715,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   AnalyticsAndOperatorCopyWith (class extends Object, abstract, interface):
-    call (method: AnalyticsAndOperator Function({String? prefix, Tag? tags}))
+    call (method: AnalyticsAndOperator Function({Object? prefix, Object? tags}))
   AnalyticsAndOperatorFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<AnalyticsAndOperator, Object?>>)
     prefix (static const getter: ZorphyField<AnalyticsAndOperator, String?>)
@@ -748,7 +748,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   AnalyticsConfigurationCopyWith (class extends Object, abstract, interface):
-    call (method: AnalyticsConfiguration Function({AnalyticsFilter? filter, String? id, StorageClassAnalysis? storageClassAnalysis}))
+    call (method: AnalyticsConfiguration Function({Object? filter, Object? id, Object? storageClassAnalysis}))
   AnalyticsConfigurationFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<AnalyticsConfiguration, Object?>>)
     filter (static const getter: ZorphyField<AnalyticsConfiguration, AnalyticsFilter?>)
@@ -779,7 +779,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   AnalyticsExportDestinationCopyWith (class extends Object, abstract, interface):
-    call (method: AnalyticsExportDestination Function({AnalyticsS3BucketDestination? s3BucketDestination}))
+    call (method: AnalyticsExportDestination Function({Object? s3BucketDestination}))
   AnalyticsExportDestinationFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<AnalyticsExportDestination, Object?>>)
     s3BucketDestination (static const getter: ZorphyField<AnalyticsExportDestination, AnalyticsS3BucketDestination?>)
@@ -810,7 +810,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   AnalyticsFilterCopyWith (class extends Object, abstract, interface):
-    call (method: AnalyticsFilter Function({AnalyticsAndOperator? and, String? prefix, Tag? tag}))
+    call (method: AnalyticsFilter Function({Object? and, Object? prefix, Object? tag}))
   AnalyticsFilterFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<AnalyticsFilter, Object?>>)
     and (static const getter: ZorphyField<AnalyticsFilter, AnalyticsAndOperator?>)
@@ -847,7 +847,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   AnalyticsS3BucketDestinationCopyWith (class extends Object, abstract, interface):
-    call (method: AnalyticsS3BucketDestination Function({String? bucket, String? bucketAccountId, String? format, String? prefix}))
+    call (method: AnalyticsS3BucketDestination Function({Object? bucket, Object? bucketAccountId, Object? format, Object? prefix}))
   AnalyticsS3BucketDestinationFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<AnalyticsS3BucketDestination, Object?>>)
     bucket (static const getter: ZorphyField<AnalyticsS3BucketDestination, String?>)
@@ -924,7 +924,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   BucketCopyWith (class extends Object, abstract, interface):
-    call (method: Bucket Function({DateTime? creationDate, String? name}))
+    call (method: Bucket Function({Object? creationDate, String? name}))
   BucketFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<Bucket, Object?>>)
     creationDate (static const getter: ZorphyField<Bucket, DateTime?>)
@@ -949,7 +949,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   BucketLifecycleConfigurationCopyWith (class extends Object, abstract, interface):
-    call (method: BucketLifecycleConfiguration Function({LifecycleRule? rules}))
+    call (method: BucketLifecycleConfiguration Function({Object? rules}))
   BucketLifecycleConfigurationFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<BucketLifecycleConfiguration, Object?>>)
     rules (static const getter: ZorphyField<BucketLifecycleConfiguration, LifecycleRule?>)
@@ -976,7 +976,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   BucketLoggingStatusCopyWith (class extends Object, abstract, interface):
-    call (method: BucketLoggingStatus Function({LoggingEnabled? loggingEnabled}))
+    call (method: BucketLoggingStatus Function({Object? loggingEnabled}))
   BucketLoggingStatusFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<BucketLoggingStatus, Object?>>)
     loggingEnabled (static const getter: ZorphyField<BucketLoggingStatus, LoggingEnabled?>)
@@ -1018,7 +1018,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   CORSConfigurationCopyWith (class extends Object, abstract, interface):
-    call (method: CORSConfiguration Function({CORSRule? cORSRules}))
+    call (method: CORSConfiguration Function({Object? cORSRules}))
   CORSConfigurationFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<CORSConfiguration, Object?>>)
     cORSRules (static const getter: ZorphyField<CORSConfiguration, CORSRule?>)
@@ -1053,7 +1053,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   CORSRuleCopyWith (class extends Object, abstract, interface):
-    call (method: CORSRule Function({String? allowedHeaders, String? allowedMethods, String? allowedOrigins, String? exposeHeaders, int? maxAgeSeconds}))
+    call (method: CORSRule Function({Object? allowedHeaders, Object? allowedMethods, Object? allowedOrigins, Object? exposeHeaders, Object? maxAgeSeconds}))
   CORSRuleFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<CORSRule, Object?>>)
     allowedHeaders (static const getter: ZorphyField<CORSRule, String?>)
@@ -1100,7 +1100,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   CSVInputCopyWith (class extends Object, abstract, interface):
-    call (method: CSVInput Function({bool? allowQuotedRecordDelimiter, String? comments, String? fieldDelimiter, String? fileHeaderInfo, String? quoteCharacter, String? quoteEscapeCharacter, String? recordDelimiter}))
+    call (method: CSVInput Function({Object? allowQuotedRecordDelimiter, Object? comments, Object? fieldDelimiter, Object? fileHeaderInfo, Object? quoteCharacter, Object? quoteEscapeCharacter, Object? recordDelimiter}))
   CSVInputFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<CSVInput, Object?>>)
     allowQuotedRecordDelimiter (static const getter: ZorphyField<CSVInput, bool?>)
@@ -1147,7 +1147,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   CSVOutputCopyWith (class extends Object, abstract, interface):
-    call (method: CSVOutput Function({String? fieldDelimiter, String? quoteCharacter, String? quoteEscapeCharacter, String? quoteFields, String? recordDelimiter}))
+    call (method: CSVOutput Function({Object? fieldDelimiter, Object? quoteCharacter, Object? quoteEscapeCharacter, Object? quoteFields, Object? recordDelimiter}))
   CSVOutputFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<CSVOutput, Object?>>)
     fieldDelimiter (static const getter: ZorphyField<CSVOutput, String?>)
@@ -1190,7 +1190,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   CloudFunctionConfigurationCopyWith (class extends Object, abstract, interface):
-    call (method: CloudFunctionConfiguration Function({String? cloudFunction, String? event, String? events, String? id, String? invocationRole}))
+    call (method: CloudFunctionConfiguration Function({Object? cloudFunction, Object? event, Object? events, Object? id, Object? invocationRole}))
   CloudFunctionConfigurationFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<CloudFunctionConfiguration, Object?>>)
     cloudFunction (static const getter: ZorphyField<CloudFunctionConfiguration, String?>)
@@ -1225,7 +1225,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   CommonPrefixCopyWith (class extends Object, abstract, interface):
-    call (method: CommonPrefix Function({String? prefix}))
+    call (method: CommonPrefix Function({Object? prefix}))
   CommonPrefixFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<CommonPrefix, Object?>>)
     prefix (static const getter: ZorphyField<CommonPrefix, String?>)
@@ -1257,7 +1257,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   CompletedMultipartUploadCopyWith (class extends Object, abstract, interface):
-    call (method: CompletedMultipartUpload Function({CompletedPart? parts}))
+    call (method: CompletedMultipartUpload Function({Object? parts}))
   CompletedMultipartUploadFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<CompletedMultipartUpload, Object?>>)
     parts (static const getter: ZorphyField<CompletedMultipartUpload, CompletedPart?>)
@@ -1286,7 +1286,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   CompletedPartCopyWith (class extends Object, abstract, interface):
-    call (method: CompletedPart Function({String? eTag, int? partNumber}))
+    call (method: CompletedPart Function({Object? eTag, Object? partNumber}))
   CompletedPartFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<CompletedPart, Object?>>)
     eTag (static const getter: ZorphyField<CompletedPart, String?>)
@@ -1317,7 +1317,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   ConditionCopyWith (class extends Object, abstract, interface):
-    call (method: Condition Function({String? httpErrorCodeReturnedEquals, String? keyPrefixEquals}))
+    call (method: Condition Function({Object? httpErrorCodeReturnedEquals, Object? keyPrefixEquals}))
   ConditionFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<Condition, Object?>>)
     httpErrorCodeReturnedEquals (static const getter: ZorphyField<Condition, String?>)
@@ -1381,7 +1381,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   CopyObjectResultCopyWith (class extends Object, abstract, interface):
-    call (method: CopyObjectResult Function({String? eTag, DateTime? lastModified}))
+    call (method: CopyObjectResult Function({Object? eTag, Object? lastModified}))
   CopyObjectResultFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<CopyObjectResult, Object?>>)
     eTag (static const getter: ZorphyField<CopyObjectResult, String?>)
@@ -1412,7 +1412,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   CopyPartResultCopyWith (class extends Object, abstract, interface):
-    call (method: CopyPartResult Function({String? eTag, DateTime? lastModified}))
+    call (method: CopyPartResult Function({Object? eTag, Object? lastModified}))
   CopyPartResultFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<CopyPartResult, Object?>>)
     eTag (static const getter: ZorphyField<CopyPartResult, String?>)
@@ -1441,7 +1441,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   CreateBucketConfigurationCopyWith (class extends Object, abstract, interface):
-    call (method: CreateBucketConfiguration Function({String? locationConstraint}))
+    call (method: CreateBucketConfiguration Function({Object? locationConstraint}))
   CreateBucketConfigurationFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<CreateBucketConfiguration, Object?>>)
     locationConstraint (static const getter: ZorphyField<CreateBucketConfiguration, String?>)
@@ -1472,7 +1472,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   DefaultRetentionCopyWith (class extends Object, abstract, interface):
-    call (method: DefaultRetention Function({int? days, String? mode, int? years}))
+    call (method: DefaultRetention Function({Object? days, Object? mode, Object? years}))
   DefaultRetentionFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<DefaultRetention, Object?>>)
     days (static const getter: ZorphyField<DefaultRetention, int?>)
@@ -1538,7 +1538,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   DeleteMarkerEntryCopyWith (class extends Object, abstract, interface):
-    call (method: DeleteMarkerEntry Function({bool? isLatest, String? key, DateTime? lastModified, Owner? owner, String? versionId}))
+    call (method: DeleteMarkerEntry Function({Object? isLatest, Object? key, Object? lastModified, Object? owner, Object? versionId}))
   DeleteMarkerEntryFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<DeleteMarkerEntry, Object?>>)
     isLatest (static const getter: ZorphyField<DeleteMarkerEntry, bool?>)
@@ -1573,7 +1573,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   DeleteMarkerReplicationCopyWith (class extends Object, abstract, interface):
-    call (method: DeleteMarkerReplication Function({String? status}))
+    call (method: DeleteMarkerReplication Function({Object? status}))
   DeleteMarkerReplicationFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<DeleteMarkerReplication, Object?>>)
     status (static const getter: ZorphyField<DeleteMarkerReplication, String?>)
@@ -1610,7 +1610,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   DeletedObjectCopyWith (class extends Object, abstract, interface):
-    call (method: DeletedObject Function({bool? deleteMarker, String? deleteMarkerVersionId, String? key, String? versionId}))
+    call (method: DeletedObject Function({Object? deleteMarker, Object? deleteMarkerVersionId, Object? key, Object? versionId}))
   DeletedObjectFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<DeletedObject, Object?>>)
     deleteMarker (static const getter: ZorphyField<DeletedObject, bool?>)
@@ -1655,7 +1655,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   DestinationCopyWith (class extends Object, abstract, interface):
-    call (method: Destination Function({AccessControlTranslation? accessControlTranslation, String? account, String? bucket, EncryptionConfiguration? encryptionConfiguration, Metrics? metrics, ReplicationTime? replicationTime, String? storageClass}))
+    call (method: Destination Function({Object? accessControlTranslation, Object? account, Object? bucket, Object? encryptionConfiguration, Object? metrics, Object? replicationTime, Object? storageClass}))
   DestinationFields (class extends Object, abstract, final):
     accessControlTranslation (static const getter: ZorphyField<Destination, AccessControlTranslation?>)
     account (static const getter: ZorphyField<Destination, String?>)
@@ -1713,7 +1713,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   EncryptionConfigurationCopyWith (class extends Object, abstract, interface):
-    call (method: EncryptionConfiguration Function({String? replicaKmsKeyID}))
+    call (method: EncryptionConfiguration Function({Object? replicaKmsKeyID}))
   EncryptionConfigurationFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<EncryptionConfiguration, Object?>>)
     replicaKmsKeyID (static const getter: ZorphyField<EncryptionConfiguration, String?>)
@@ -1725,7 +1725,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     maybeSingle (static method: EncryptionConfiguration? Function({int depth = 0, int seed = 0}))
     single (static method: EncryptionConfiguration Function({int depth = 0, int seed = 0}))
   EncryptionCopyWith (class extends Object, abstract, interface):
-    call (method: Encryption Function({String? encryptionType, String? kMSContext, String? kMSKeyId}))
+    call (method: Encryption Function({Object? encryptionType, Object? kMSContext, Object? kMSKeyId}))
   EncryptionFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<Encryption, Object?>>)
     encryptionType (static const getter: ZorphyField<Encryption, String?>)
@@ -1781,7 +1781,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   ErrorCopyWith (class extends Object, abstract, interface):
-    call (method: Error Function({String? code, String? key, String? message, String? versionId}))
+    call (method: Error Function({Object? code, Object? key, Object? message, Object? versionId}))
   ErrorDocument (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<ErrorDocument>)
     keyPointer (static const getter: String = '/key')
@@ -1798,7 +1798,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   ErrorDocumentCopyWith (class extends Object, abstract, interface):
-    call (method: ErrorDocument Function({String? key}))
+    call (method: ErrorDocument Function({Object? key}))
   ErrorDocumentFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<ErrorDocument, Object?>>)
     key (static const getter: ZorphyField<ErrorDocument, String?>)
@@ -1841,7 +1841,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   ExistingObjectReplicationCopyWith (class extends Object, abstract, interface):
-    call (method: ExistingObjectReplication Function({String? status}))
+    call (method: ExistingObjectReplication Function({Object? status}))
   ExistingObjectReplicationFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<ExistingObjectReplication, Object?>>)
     status (static const getter: ZorphyField<ExistingObjectReplication, String?>)
@@ -1870,7 +1870,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   FilterRuleCopyWith (class extends Object, abstract, interface):
-    call (method: FilterRule Function({String? name, String? value}))
+    call (method: FilterRule Function({Object? name, Object? value}))
   FilterRuleFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<FilterRule, Object?>>)
     name (static const getter: ZorphyField<FilterRule, String?>)
@@ -1899,7 +1899,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   GlacierJobParametersCopyWith (class extends Object, abstract, interface):
-    call (method: GlacierJobParameters Function({String? tier}))
+    call (method: GlacierJobParameters Function({Object? tier}))
   GlacierJobParametersFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<GlacierJobParameters, Object?>>)
     tier (static const getter: ZorphyField<GlacierJobParameters, String?>)
@@ -1928,7 +1928,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   GrantCopyWith (class extends Object, abstract, interface):
-    call (method: Grant Function({Grantee? grantee, String? permission}))
+    call (method: Grant Function({Object? grantee, Object? permission}))
   GrantFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<Grant, Object?>>)
     grantee (static const getter: ZorphyField<Grant, Grantee?>)
@@ -1965,7 +1965,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   GranteeCopyWith (class extends Object, abstract, interface):
-    call (method: Grantee Function({String? displayName, String? emailAddress, String? iD, String? type, String? uRI}))
+    call (method: Grantee Function({Object? displayName, Object? emailAddress, Object? iD, Object? type, Object? uRI}))
   GranteeFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<Grantee, Object?>>)
     displayName (static const getter: ZorphyField<Grantee, String?>)
@@ -2004,7 +2004,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   IndexDocumentCopyWith (class extends Object, abstract, interface):
-    call (method: IndexDocument Function({String? suffix}))
+    call (method: IndexDocument Function({Object? suffix}))
   IndexDocumentFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<IndexDocument, Object?>>)
     suffix (static const getter: ZorphyField<IndexDocument, String?>)
@@ -2033,7 +2033,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   InitiatorCopyWith (class extends Object, abstract, interface):
-    call (method: Initiator Function({String? displayName, String? iD}))
+    call (method: Initiator Function({Object? displayName, Object? iD}))
   InitiatorFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<Initiator, Object?>>)
     displayName (static const getter: ZorphyField<Initiator, String?>)
@@ -2068,7 +2068,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   InputSerializationCopyWith (class extends Object, abstract, interface):
-    call (method: InputSerialization Function({CSVInput? cSV, String? compressionType, JSONInput? jSON, ParquetInput? parquet}))
+    call (method: InputSerialization Function({Object? cSV, Object? compressionType, Object? jSON, Object? parquet}))
   InputSerializationFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<InputSerialization, Object?>>)
     cSV (static const getter: ZorphyField<InputSerialization, CSVInput?>)
@@ -2113,7 +2113,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   InventoryConfigurationCopyWith (class extends Object, abstract, interface):
-    call (method: InventoryConfiguration Function({InventoryDestination? destination, InventoryFilter? filter, String? id, String? includedObjectVersions, bool? isEnabled, String? optionalFields, InventorySchedule? schedule}))
+    call (method: InventoryConfiguration Function({Object? destination, Object? filter, Object? id, Object? includedObjectVersions, Object? isEnabled, Object? optionalFields, Object? schedule}))
   InventoryConfigurationFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<InventoryConfiguration, Object?>>)
     destination (static const getter: ZorphyField<InventoryConfiguration, InventoryDestination?>)
@@ -2152,7 +2152,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   InventoryDestinationCopyWith (class extends Object, abstract, interface):
-    call (method: InventoryDestination Function({InventoryS3BucketDestination? s3BucketDestination}))
+    call (method: InventoryDestination Function({Object? s3BucketDestination}))
   InventoryDestinationFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<InventoryDestination, Object?>>)
     s3BucketDestination (static const getter: ZorphyField<InventoryDestination, InventoryS3BucketDestination?>)
@@ -2181,7 +2181,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   InventoryEncryptionCopyWith (class extends Object, abstract, interface):
-    call (method: InventoryEncryption Function({SSEKMS? sSEKMS, S3ManagedEncryption? sSES3}))
+    call (method: InventoryEncryption Function({Object? sSEKMS, Object? sSES3}))
   InventoryEncryptionFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<InventoryEncryption, Object?>>)
     sSEKMS (static const getter: ZorphyField<InventoryEncryption, SSEKMS?>)
@@ -2210,7 +2210,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   InventoryFilterCopyWith (class extends Object, abstract, interface):
-    call (method: InventoryFilter Function({String? prefix}))
+    call (method: InventoryFilter Function({Object? prefix}))
   InventoryFilterFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<InventoryFilter, Object?>>)
     prefix (static const getter: ZorphyField<InventoryFilter, String?>)
@@ -2245,7 +2245,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   InventoryS3BucketDestinationCopyWith (class extends Object, abstract, interface):
-    call (method: InventoryS3BucketDestination Function({String? accountId, String? bucket, InventoryEncryption? encryption, String? format, String? prefix}))
+    call (method: InventoryS3BucketDestination Function({Object? accountId, Object? bucket, Object? encryption, Object? format, Object? prefix}))
   InventoryS3BucketDestinationFields (class extends Object, abstract, final):
     accountId (static const getter: ZorphyField<InventoryS3BucketDestination, String?>)
     all (static getter: List<ZorphyField<InventoryS3BucketDestination, Object?>>)
@@ -2280,7 +2280,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   InventoryScheduleCopyWith (class extends Object, abstract, interface):
-    call (method: InventorySchedule Function({String? frequency}))
+    call (method: InventorySchedule Function({Object? frequency}))
   InventoryScheduleFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<InventorySchedule, Object?>>)
     frequency (static const getter: ZorphyField<InventorySchedule, String?>)
@@ -2307,7 +2307,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   JSONInputCopyWith (class extends Object, abstract, interface):
-    call (method: JSONInput Function({String? type}))
+    call (method: JSONInput Function({Object? type}))
   JSONInputFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<JSONInput, Object?>>)
     type (static const getter: ZorphyField<JSONInput, String?>)
@@ -2334,7 +2334,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   JSONOutputCopyWith (class extends Object, abstract, interface):
-    call (method: JSONOutput Function({String? recordDelimiter}))
+    call (method: JSONOutput Function({Object? recordDelimiter}))
   JSONOutputFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<JSONOutput, Object?>>)
     recordDelimiter (static const getter: ZorphyField<JSONOutput, String?>)
@@ -2367,7 +2367,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   LambdaFunctionConfigurationCopyWith (class extends Object, abstract, interface):
-    call (method: LambdaFunctionConfiguration Function({List<String>? events, NotificationConfigurationFilter? filter, String? id, String? lambdaFunctionArn}))
+    call (method: LambdaFunctionConfiguration Function({Object? events, Object? filter, Object? id, Object? lambdaFunctionArn}))
   LambdaFunctionConfigurationFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<LambdaFunctionConfiguration, Object?>>)
     events (static const getter: ZorphyField<LambdaFunctionConfiguration, List<String>?>)
@@ -2400,7 +2400,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   LifecycleConfigurationCopyWith (class extends Object, abstract, interface):
-    call (method: LifecycleConfiguration Function({Rule? rules}))
+    call (method: LifecycleConfiguration Function({Object? rules}))
   LifecycleConfigurationFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<LifecycleConfiguration, Object?>>)
     rules (static const getter: ZorphyField<LifecycleConfiguration, Rule?>)
@@ -2431,7 +2431,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   LifecycleExpirationCopyWith (class extends Object, abstract, interface):
-    call (method: LifecycleExpiration Function({DateTime? date, int? days, bool? expiredObjectDeleteMarker}))
+    call (method: LifecycleExpiration Function({Object? date, Object? days, Object? expiredObjectDeleteMarker}))
   LifecycleExpirationFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<LifecycleExpiration, Object?>>)
     date (static const getter: ZorphyField<LifecycleExpiration, DateTime?>)
@@ -2495,7 +2495,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   LifecycleRuleAndOperatorCopyWith (class extends Object, abstract, interface):
-    call (method: LifecycleRuleAndOperator Function({String? prefix, Tag? tags}))
+    call (method: LifecycleRuleAndOperator Function({Object? prefix, Object? tags}))
   LifecycleRuleAndOperatorFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<LifecycleRuleAndOperator, Object?>>)
     prefix (static const getter: ZorphyField<LifecycleRuleAndOperator, String?>)
@@ -2509,7 +2509,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     maybeSingle (static method: LifecycleRuleAndOperator? Function({int depth = 0, int seed = 0}))
     single (static method: LifecycleRuleAndOperator Function({int depth = 0, int seed = 0}))
   LifecycleRuleCopyWith (class extends Object, abstract, interface):
-    call (method: LifecycleRule Function({AbortIncompleteMultipartUpload? abortIncompleteMultipartUpload, LifecycleExpiration? expiration, LifecycleRuleFilter? filter, String? iD, NoncurrentVersionExpiration? noncurrentVersionExpiration, NoncurrentVersionTransition? noncurrentVersionTransitions, String? prefix, String? status, Transition? transitions}))
+    call (method: LifecycleRule Function({Object? abortIncompleteMultipartUpload, Object? expiration, Object? filter, Object? iD, Object? noncurrentVersionExpiration, Object? noncurrentVersionTransitions, Object? prefix, Object? status, Object? transitions}))
   LifecycleRuleFields (class extends Object, abstract, final):
     abortIncompleteMultipartUpload (static const getter: ZorphyField<LifecycleRule, AbortIncompleteMultipartUpload?>)
     all (static getter: List<ZorphyField<LifecycleRule, Object?>>)
@@ -2541,7 +2541,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   LifecycleRuleFilterCopyWith (class extends Object, abstract, interface):
-    call (method: LifecycleRuleFilter Function({LifecycleRuleAndOperator? and, String? prefix, Tag? tag}))
+    call (method: LifecycleRuleFilter Function({Object? and, Object? prefix, Object? tag}))
   LifecycleRuleFilterFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<LifecycleRuleFilter, Object?>>)
     and (static const getter: ZorphyField<LifecycleRuleFilter, LifecycleRuleAndOperator?>)
@@ -2644,7 +2644,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   LoggingEnabledCopyWith (class extends Object, abstract, interface):
-    call (method: LoggingEnabled Function({String? targetBucket, TargetGrant? targetGrants, String? targetPrefix}))
+    call (method: LoggingEnabled Function({Object? targetBucket, Object? targetGrants, Object? targetPrefix}))
   LoggingEnabledFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<LoggingEnabled, Object?>>)
     targetBucket (static const getter: ZorphyField<LoggingEnabled, String?>)
@@ -2677,7 +2677,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   MetadataEntryCopyWith (class extends Object, abstract, interface):
-    call (method: MetadataEntry Function({String? name, String? value}))
+    call (method: MetadataEntry Function({Object? name, Object? value}))
   MetadataEntryFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<MetadataEntry, Object?>>)
     name (static const getter: ZorphyField<MetadataEntry, String?>)
@@ -2725,7 +2725,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   MetricsAndOperatorCopyWith (class extends Object, abstract, interface):
-    call (method: MetricsAndOperator Function({String? prefix, Tag? tags}))
+    call (method: MetricsAndOperator Function({Object? prefix, Object? tags}))
   MetricsAndOperatorFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<MetricsAndOperator, Object?>>)
     prefix (static const getter: ZorphyField<MetricsAndOperator, String?>)
@@ -2756,7 +2756,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   MetricsConfigurationCopyWith (class extends Object, abstract, interface):
-    call (method: MetricsConfiguration Function({MetricsFilter? filter, String? id}))
+    call (method: MetricsConfiguration Function({Object? filter, Object? id}))
   MetricsConfigurationFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<MetricsConfiguration, Object?>>)
     filter (static const getter: ZorphyField<MetricsConfiguration, MetricsFilter?>)
@@ -2770,7 +2770,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     maybeSingle (static method: MetricsConfiguration? Function({int depth = 0, int seed = 0}))
     single (static method: MetricsConfiguration Function({int depth = 0, int seed = 0}))
   MetricsCopyWith (class extends Object, abstract, interface):
-    call (method: Metrics Function({ReplicationTimeValue? eventThreshold, String? status}))
+    call (method: Metrics Function({Object? eventThreshold, Object? status}))
   MetricsFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<Metrics, Object?>>)
     eventThreshold (static const getter: ZorphyField<Metrics, ReplicationTimeValue?>)
@@ -2795,7 +2795,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   MetricsFilterCopyWith (class extends Object, abstract, interface):
-    call (method: MetricsFilter Function({MetricsAndOperator? and, String? prefix, Tag? tag}))
+    call (method: MetricsFilter Function({Object? and, Object? prefix, Object? tag}))
   MetricsFilterFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<MetricsFilter, Object?>>)
     and (static const getter: ZorphyField<MetricsFilter, MetricsAndOperator?>)
@@ -2868,12 +2868,8 @@ package:zuraffa_minio/zuraffa_minio.dart:
     uploadPart (method: Future<Result<String, AppFailure>> Function(String, String, String, int, List<int>, {ZfaContext? context}))
   MinioAccessKeyRequiredError (class extends MinioError):
     new (constructor: MinioAccessKeyRequiredError Function(String?))
-    message (getter: String?)
-    toString (method: String Function())
   MinioAnonymousRequestError (class extends MinioError):
     new (constructor: MinioAnonymousRequestError Function(String?))
-    message (getter: String?)
-    toString (method: String Function())
   MinioByteStream (class extends StreamView<List<int>>):
     fromStream (constructor: MinioByteStream Function({required int? contentLength, required Stream<List<int>> stream}))
     contentLength (getter: int?)
@@ -2934,167 +2930,54 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
   MinioExpiresParamError (class extends MinioError):
     new (constructor: MinioExpiresParamError Function(String?))
-    message (getter: String?)
-    toString (method: String Function())
   MinioIncorrectSizeError (class extends MinioError):
     new (constructor: MinioIncorrectSizeError Function(String?))
-    message (getter: String?)
-    toString (method: String Function())
   MinioInvalidArgumentError (class extends MinioError):
     new (constructor: MinioInvalidArgumentError Function(String?))
-    message (getter: String?)
-    toString (method: String Function())
   MinioInvalidBucketNameError (class extends MinioError):
     check (static method: void Function(String))
     new (constructor: MinioInvalidBucketNameError Function(String?))
-    message (getter: String?)
-    toString (method: String Function())
   MinioInvalidBucketPolicyError (class extends MinioError):
     new (constructor: MinioInvalidBucketPolicyError Function(String?))
-    message (getter: String?)
-    toString (method: String Function())
   MinioInvalidDateError (class extends MinioError):
     new (constructor: MinioInvalidDateError Function(String?))
-    message (getter: String?)
-    toString (method: String Function())
   MinioInvalidEndpointError (class extends MinioError):
     new (constructor: MinioInvalidEndpointError Function(String?))
-    message (getter: String?)
-    toString (method: String Function())
   MinioInvalidObjectNameError (class extends MinioError):
     check (static method: void Function(String))
     new (constructor: MinioInvalidObjectNameError Function(String?))
-    message (getter: String?)
-    toString (method: String Function())
   MinioInvalidPortError (class extends MinioError):
     new (constructor: MinioInvalidPortError Function(String?))
-    message (getter: String?)
-    toString (method: String Function())
   MinioInvalidPrefixError (class extends MinioError):
     check (static method: void Function(String))
     new (constructor: MinioInvalidPrefixError Function(String?))
-    message (getter: String?)
-    toString (method: String Function())
   MinioInvalidXMLError (class extends MinioError):
     new (constructor: MinioInvalidXMLError Function(String?))
-    message (getter: String?)
-    toString (method: String Function())
   MinioRequest (class extends StreamedRequest):
     new (constructor: MinioRequest Function(String, Uri, {void Function(int)? onProgress}))
     body (getter: Object?)
     body= (setter: Object?)
-    contentLength (getter: int?)
-    contentLength= (setter: int?)
-    finalized (getter: bool)
-    followRedirects (getter: bool)
-    followRedirects= (setter: bool)
-    headers (getter: Map<String, String>)
-    maxRedirects (getter: int)
-    maxRedirects= (setter: int)
-    method (getter: String)
     onProgress (getter: void Function(int)?)
-    persistentConnection (getter: bool)
-    persistentConnection= (setter: bool)
-    sink (getter: StreamSink<List<int>>)
-    url (getter: Uri)
     finalize (method: ByteStream Function())
     replace (method: MinioRequest Function({Object? body, Map<String, String>? headers, String? method, Uri? url}))
-    send (method: Future<StreamedResponse> Function())
-    toString (method: String Function())
   MinioRequestCancelledError (class extends MinioError):
     new (constructor: MinioRequestCancelledError Function(String?))
-    message (getter: String?)
-    toString (method: String Function())
   MinioResponse (class extends BaseResponse):
     fromStream (static method: Future<MinioResponse> Function(StreamedResponse))
     bytes (constructor: MinioResponse Function(Uint8List, int, {Map<String, String> headers = {}, bool isRedirect = false, bool persistentConnection = true, String? reasonPhrase, BaseRequest? request}))
     body (getter: String)
     bodyBytes (getter: Uint8List)
-    contentLength (getter: int?)
-    headers (getter: Map<String, String>)
-    isRedirect (getter: bool)
-    persistentConnection (getter: bool)
-    reasonPhrase (getter: String?)
-    request (getter: BaseRequest?)
-    statusCode (getter: int)
   MinioS3Error (class extends MinioError):
     new (constructor: MinioS3Error Function(String?, [Error?, MinioResponse?]))
     error (getter: Error?)
     error= (setter: Error?)
-    message (getter: String?)
     response (getter: MinioResponse?)
     response= (setter: MinioResponse?)
-    toString (method: String Function())
   MinioSecretKeyRequiredError (class extends MinioError):
     new (constructor: MinioSecretKeyRequiredError Function(String?))
-    message (getter: String?)
-    toString (method: String Function())
   MinioUpstream (class extends MinioCoreBase with BucketOps, ObjectOps, MultipartOps, PresignedOps, ListOps):
     new (constructor: MinioUpstream Function({required String accessKey, MinioCancellationToken? cancellationToken, Future<MinioCredentials> Function()? credentialsProvider, Duration credentialsTtl = Duration(minutes: 5), bool enableTrace = false, required String endPoint, Client? httpClient, void Function(String)? logger, bool? pathStyle, int? port, String? region, required String secretKey, String? sessionToken, bool useSSL = true}))
     withCredentialsProvider (constructor: MinioUpstream Function({MinioCancellationToken? cancellationToken, required Future<MinioCredentials> Function()? credentialsProvider, Duration credentialsTtl = Duration(minutes: 5), bool enableTrace = false, required String endPoint, Client? httpClient, void Function(String)? logger, bool? pathStyle, int? port, String? region, bool useSSL = true}))
-    accessKey (getter: String)
-    cancellationToken (getter: MinioCancellationToken?)
-    credentialsProvider (getter: Future<MinioCredentials> Function()?)
-    credentialsTtl (getter: Duration)
-    enableTrace (getter: bool)
-    endPoint (getter: String)
-    httpClient (getter: Client)
-    logger (getter: void Function(String)?)
-    maxObjectSize (getter: int)
-    maximumPartSize (getter: int)
-    partSize (getter: int)
-    pathStyle (getter: bool?)
-    port (getter: int)
-    region (getter: String?)
-    secretKey (getter: String)
-    sessionToken (getter: String?)
-    useSSL (getter: bool)
-    bucketExists (method: Future<bool> Function(String))
-    cacheRegion (method: void Function(String, String))
-    close (method: void Function())
-    completeMultipartUpload (method: Future<String> Function(String, String, String, List<CompletedPart>))
-    copyObject (method: Future<CopyObjectResult> Function(String, String, String, [CopyConditions?]))
-    findUploadId (method: Future<String?> Function(String, String))
-    getBucketNotification (method: Future<NotificationConfiguration> Function(String))
-    getBucketPolicy (method: Future<Map<String, Object?>?> Function(String))
-    getBucketRegion (method: Future<String> Function(String))
-    getObject (method: Future<MinioByteStream> Function(String, String, {int? chunkSize, void Function(int, int?)? onProgress, int parallelism = 1}))
-    getObjectACL (method: Future<AccessControlPolicy> Function(String, String))
-    getPartialObject (method: Future<MinioByteStream> Function(String, String, [int?, int?, void Function(int, int?)?]))
-    initiateNewMultipartUpload (method: Future<String> Function(String, String, Map<String, String>?))
-    listAllObjects (method: Future<ListObjectsResult> Function(String, {String prefix = '', bool recursive = false}))
-    listAllObjectsV2 (method: Future<ListObjectsResult> Function(String, {String prefix = '', bool recursive = false}))
-    listBuckets (method: Future<List<Bucket>> Function())
-    listIncompleteUploads (method: Stream<IncompleteUpload> Function(String, String, [bool = false]))
-    listIncompleteUploadsQuery (method: Future<ListMultipartUploadsOutput> Function(String, String, String?, String?, String))
-    listObjects (method: Stream<ListObjectsResult> Function(String, {String prefix = '', bool recursive = false}))
-    listObjectsQuery (method: Future<ListObjectsOutput> Function(String, String, String?, String, int?))
-    listObjectsV2 (method: Stream<ListObjectsResult> Function(String, {String prefix = '', bool recursive = false, String? startAfter}))
-    listObjectsV2Query (method: Future<ListObjectsV2Output> Function(String, String, String?, String, int?, String?))
-    listParts (method: Stream<Part> Function(String, String, String))
-    listPartsQuery (method: Future<ListPartsOutput> Function(String?, String?, String?, int?))
-    listenBucketNotification (method: NotificationPoller Function(String, {List<String>? events, String? prefix, String? suffix}))
-    makeBucket (method: Future<void> Function(String, [String?]))
-    objectUrl (method: Future<String> Function(String, String))
-    presignedGetObject (method: Future<String> Function(String, String, {int? expires, String? host, int? port, DateTime? requestDate, Map<String, String>? respHeaders, bool? useSSL}))
-    presignedPostPolicy (method: Future<PostPolicyResult> Function(PostPolicy, {String? host, int? port, bool? useSSL}))
-    presignedPutObject (method: Future<String> Function(String, String, {int? expires, String? host, int? port, bool? useSSL}))
-    presignedUrl (method: Future<String> Function(String, String, String, {int? expires, String? host, int? port, Map<String, String>? reqParams, DateTime? requestDate, String? resource, bool? useSSL}))
-    putObject (method: Future<String> Function(String, String, Stream<Uint8List>, {int? chunkSize, int maxParallelUploads = 1, Map<String, String>? metadata, void Function(int)? onProgress, int? size}))
-    refreshCredentials (method: Future<void> Function())
-    removeAllBucketNotification (method: Future<void> Function(String))
-    removeBucket (method: Future<void> Function(String))
-    removeIncompleteUpload (method: Future<void> Function(String, String))
-    removeObject (method: Future<void> Function(String, String))
-    removeObjects (method: Future<void> Function(String, List<String>))
-    removeObjectsByPrefix (method: Future<void> Function(String, String))
-    resolveCredentials (method: Future<MinioCredentials> Function())
-    setBucketNotification (method: Future<void> Function(String, NotificationConfiguration))
-    setBucketPolicy (method: Future<void> Function(String, [Map<String, Object?>?]))
-    setObjectACL (method: Future<void> Function(String, String, String))
-    statObject (method: Future<StatObjectResult> Function(String, String, {bool retrieveAcls = true}))
-    throwIfCancelled (method: void Function())
-    uploadPart (method: Future<String> Function(String, String, String, int, List<int>))
   MultipartOps (mixin on MinioCoreBase):
     completeMultipartUpload (method: Future<String> Function(String, String, String, List<CompletedPart>))
     findUploadId (method: Future<String?> Function(String, String))
@@ -3131,7 +3014,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   MultipartUploadCopyWith (class extends Object, abstract, interface):
-    call (method: MultipartUpload Function({DateTime? initiated, Initiator? initiator, String? key, Owner? owner, String? storageClass, String? uploadId}))
+    call (method: MultipartUpload Function({Object? initiated, Object? initiator, Object? key, Object? owner, Object? storageClass, Object? uploadId}))
   MultipartUploadFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<MultipartUpload, Object?>>)
     initiated (static const getter: ZorphyField<MultipartUpload, DateTime?>)
@@ -3168,7 +3051,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   NoncurrentVersionExpirationCopyWith (class extends Object, abstract, interface):
-    call (method: NoncurrentVersionExpiration Function({int? noncurrentDays}))
+    call (method: NoncurrentVersionExpiration Function({Object? noncurrentDays}))
   NoncurrentVersionExpirationFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<NoncurrentVersionExpiration, Object?>>)
     noncurrentDays (static const getter: ZorphyField<NoncurrentVersionExpiration, int?>)
@@ -3197,7 +3080,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   NoncurrentVersionTransitionCopyWith (class extends Object, abstract, interface):
-    call (method: NoncurrentVersionTransition Function({int? noncurrentDays, String? storageClass}))
+    call (method: NoncurrentVersionTransition Function({Object? noncurrentDays, Object? storageClass}))
   NoncurrentVersionTransitionFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<NoncurrentVersionTransition, Object?>>)
     noncurrentDays (static const getter: ZorphyField<NoncurrentVersionTransition, int?>)
@@ -3230,7 +3113,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   NotificationConfigurationCopyWith (class extends Object, abstract, interface):
-    call (method: NotificationConfiguration Function({List<LambdaFunctionConfiguration>? lambdaFunctionConfigurations, List<QueueConfiguration>? queueConfigurations, List<TopicConfiguration>? topicConfigurations}))
+    call (method: NotificationConfiguration Function({Object? lambdaFunctionConfigurations, Object? queueConfigurations, Object? topicConfigurations}))
   NotificationConfigurationDeprecated (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     cloudFunctionConfigurationPointer (static const getter: String = '/cloudFunctionConfiguration')
     descriptor (static const getter: ZorphyValueDescriptor<NotificationConfigurationDeprecated>)
@@ -3251,7 +3134,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   NotificationConfigurationDeprecatedCopyWith (class extends Object, abstract, interface):
-    call (method: NotificationConfigurationDeprecated Function({CloudFunctionConfiguration? cloudFunctionConfiguration, QueueConfigurationDeprecated? queueConfiguration, TopicConfigurationDeprecated? topicConfiguration}))
+    call (method: NotificationConfigurationDeprecated Function({Object? cloudFunctionConfiguration, Object? queueConfiguration, Object? topicConfiguration}))
   NotificationConfigurationDeprecatedFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<NotificationConfigurationDeprecated, Object?>>)
     cloudFunctionConfiguration (static const getter: ZorphyField<NotificationConfigurationDeprecated, CloudFunctionConfiguration?>)
@@ -3287,7 +3170,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   NotificationConfigurationFilterCopyWith (class extends Object, abstract, interface):
-    call (method: NotificationConfigurationFilter Function({S3KeyFilter? key}))
+    call (method: NotificationConfigurationFilter Function({Object? key}))
   NotificationConfigurationFilterFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<NotificationConfigurationFilter, Object?>>)
     key (static const getter: ZorphyField<NotificationConfigurationFilter, S3KeyFilter?>)
@@ -3337,7 +3220,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   ObjectIdentifierCopyWith (class extends Object, abstract, interface):
-    call (method: ObjectIdentifier Function({String? key, String? versionId}))
+    call (method: ObjectIdentifier Function({Object? key, Object? versionId}))
   ObjectIdentifierFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<ObjectIdentifier, Object?>>)
     key (static const getter: ZorphyField<ObjectIdentifier, String?>)
@@ -3368,7 +3251,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   ObjectLockConfigurationCopyWith (class extends Object, abstract, interface):
-    call (method: ObjectLockConfiguration Function({String? objectLockEnabled, ObjectLockRule? rule}))
+    call (method: ObjectLockConfiguration Function({Object? objectLockEnabled, Object? rule}))
   ObjectLockConfigurationFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<ObjectLockConfiguration, Object?>>)
     objectLockEnabled (static const getter: ZorphyField<ObjectLockConfiguration, String?>)
@@ -3397,7 +3280,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   ObjectLockLegalHoldCopyWith (class extends Object, abstract, interface):
-    call (method: ObjectLockLegalHold Function({String? status}))
+    call (method: ObjectLockLegalHold Function({Object? status}))
   ObjectLockLegalHoldFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<ObjectLockLegalHold, Object?>>)
     status (static const getter: ZorphyField<ObjectLockLegalHold, String?>)
@@ -3426,7 +3309,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   ObjectLockRetentionCopyWith (class extends Object, abstract, interface):
-    call (method: ObjectLockRetention Function({String? mode, DateTime? retainUntilDate}))
+    call (method: ObjectLockRetention Function({Object? mode, Object? retainUntilDate}))
   ObjectLockRetentionFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<ObjectLockRetention, Object?>>)
     mode (static const getter: ZorphyField<ObjectLockRetention, String?>)
@@ -3455,7 +3338,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   ObjectLockRuleCopyWith (class extends Object, abstract, interface):
-    call (method: ObjectLockRule Function({DefaultRetention? defaultRetention}))
+    call (method: ObjectLockRule Function({Object? defaultRetention}))
   ObjectLockRuleFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<ObjectLockRule, Object?>>)
     defaultRetention (static const getter: ZorphyField<ObjectLockRule, DefaultRetention?>)
@@ -3505,7 +3388,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   ObjectVersionCopyWith (class extends Object, abstract, interface):
-    call (method: ObjectVersion Function({String? eTag, bool? isLatest, String? key, DateTime? lastModified, Owner? owner, int? size, String? storageClass, String? versionId}))
+    call (method: ObjectVersion Function({Object? eTag, Object? isLatest, Object? key, Object? lastModified, Object? owner, Object? size, Object? storageClass, Object? versionId}))
   ObjectVersionFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<ObjectVersion, Object?>>)
     eTag (static const getter: ZorphyField<ObjectVersion, String?>)
@@ -3546,7 +3429,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   OutputLocationCopyWith (class extends Object, abstract, interface):
-    call (method: OutputLocation Function({S3Location? s3}))
+    call (method: OutputLocation Function({Object? s3}))
   OutputLocationFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<OutputLocation, Object?>>)
     s3 (static const getter: ZorphyField<OutputLocation, S3Location?>)
@@ -3575,7 +3458,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   OutputSerializationCopyWith (class extends Object, abstract, interface):
-    call (method: OutputSerialization Function({CSVOutput? cSV, JSONOutput? jSON}))
+    call (method: OutputSerialization Function({Object? cSV, Object? jSON}))
   OutputSerializationFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<OutputSerialization, Object?>>)
     cSV (static const getter: ZorphyField<OutputSerialization, CSVOutput?>)
@@ -3606,7 +3489,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   OwnerCopyWith (class extends Object, abstract, interface):
-    call (method: Owner Function({String? displayName, String? iD}))
+    call (method: Owner Function({Object? displayName, Object? iD}))
   OwnerFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<Owner, Object?>>)
     displayName (static const getter: ZorphyField<Owner, String?>)
@@ -3660,7 +3543,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   PartCopyWith (class extends Object, abstract, interface):
-    call (method: Part Function({String? eTag, DateTime? lastModified, int? partNumber, int? size}))
+    call (method: Part Function({Object? eTag, Object? lastModified, Object? partNumber, Object? size}))
   PartFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<Part, Object?>>)
     eTag (static const getter: ZorphyField<Part, String?>)
@@ -3693,7 +3576,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   PolicyStatusCopyWith (class extends Object, abstract, interface):
-    call (method: PolicyStatus Function({bool? isPublic}))
+    call (method: PolicyStatus Function({Object? isPublic}))
   PolicyStatusFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<PolicyStatus, Object?>>)
     isPublic (static const getter: ZorphyField<PolicyStatus, bool?>)
@@ -3744,7 +3627,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   ProgressCopyWith (class extends Object, abstract, interface):
-    call (method: Progress Function({int? bytesProcessed, int? bytesReturned, int? bytesScanned}))
+    call (method: Progress Function({Object? bytesProcessed, Object? bytesReturned, Object? bytesScanned}))
   ProgressEvent (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<ProgressEvent>)
     detailsPointer (static const getter: String = '/details')
@@ -3761,7 +3644,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   ProgressEventCopyWith (class extends Object, abstract, interface):
-    call (method: ProgressEvent Function({Progress? details}))
+    call (method: ProgressEvent Function({Object? details}))
   ProgressEventFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<ProgressEvent, Object?>>)
     details (static const getter: ZorphyField<ProgressEvent, Progress?>)
@@ -3808,7 +3691,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   PublicAccessBlockConfigurationCopyWith (class extends Object, abstract, interface):
-    call (method: PublicAccessBlockConfiguration Function({bool? blockPublicAcls, bool? blockPublicPolicy, bool? ignorePublicAcls, bool? restrictPublicBuckets}))
+    call (method: PublicAccessBlockConfiguration Function({Object? blockPublicAcls, Object? blockPublicPolicy, Object? ignorePublicAcls, Object? restrictPublicBuckets}))
   PublicAccessBlockConfigurationFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<PublicAccessBlockConfiguration, Object?>>)
     blockPublicAcls (static const getter: ZorphyField<PublicAccessBlockConfiguration, bool?>)
@@ -3847,7 +3730,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   QueueConfigurationCopyWith (class extends Object, abstract, interface):
-    call (method: QueueConfiguration Function({List<String>? events, NotificationConfigurationFilter? filter, String? id, String? queueArn}))
+    call (method: QueueConfiguration Function({Object? events, Object? filter, Object? id, Object? queueArn}))
   QueueConfigurationDeprecated (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<QueueConfigurationDeprecated>)
     eventPointer (static const getter: String = '/event')
@@ -3870,7 +3753,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   QueueConfigurationDeprecatedCopyWith (class extends Object, abstract, interface):
-    call (method: QueueConfigurationDeprecated Function({String? event, String? events, String? id, String? queue}))
+    call (method: QueueConfigurationDeprecated Function({Object? event, Object? events, Object? id, Object? queue}))
   QueueConfigurationDeprecatedFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<QueueConfigurationDeprecated, Object?>>)
     event (static const getter: ZorphyField<QueueConfigurationDeprecated, String?>)
@@ -3919,7 +3802,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   RecordsEventCopyWith (class extends Object, abstract, interface):
-    call (method: RecordsEvent Function({String? payload}))
+    call (method: RecordsEvent Function({Object? payload}))
   RecordsEventFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<RecordsEvent, Object?>>)
     payload (static const getter: ZorphyField<RecordsEvent, String?>)
@@ -3971,7 +3854,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   RedirectAllRequestsToCopyWith (class extends Object, abstract, interface):
-    call (method: RedirectAllRequestsTo Function({String? hostName, String? protocol}))
+    call (method: RedirectAllRequestsTo Function({Object? hostName, Object? protocol}))
   RedirectAllRequestsToFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<RedirectAllRequestsTo, Object?>>)
     hostName (static const getter: ZorphyField<RedirectAllRequestsTo, String?>)
@@ -3985,7 +3868,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     maybeSingle (static method: RedirectAllRequestsTo? Function({int depth = 0, int seed = 0}))
     single (static method: RedirectAllRequestsTo Function({int depth = 0, int seed = 0}))
   RedirectCopyWith (class extends Object, abstract, interface):
-    call (method: Redirect Function({String? hostName, String? httpRedirectCode, String? protocol, String? replaceKeyPrefixWith, String? replaceKeyWith}))
+    call (method: Redirect Function({Object? hostName, Object? httpRedirectCode, Object? protocol, Object? replaceKeyPrefixWith, Object? replaceKeyWith}))
   RedirectFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<Redirect, Object?>>)
     hostName (static const getter: ZorphyField<Redirect, String?>)
@@ -4022,7 +3905,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   ReplicationConfigurationCopyWith (class extends Object, abstract, interface):
-    call (method: ReplicationConfiguration Function({String? role, ReplicationRule? rules}))
+    call (method: ReplicationConfiguration Function({Object? role, Object? rules}))
   ReplicationConfigurationFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<ReplicationConfiguration, Object?>>)
     role (static const getter: ZorphyField<ReplicationConfiguration, String?>)
@@ -4084,7 +3967,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   ReplicationRuleAndOperatorCopyWith (class extends Object, abstract, interface):
-    call (method: ReplicationRuleAndOperator Function({String? prefix, Tag? tags}))
+    call (method: ReplicationRuleAndOperator Function({Object? prefix, Object? tags}))
   ReplicationRuleAndOperatorFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<ReplicationRuleAndOperator, Object?>>)
     prefix (static const getter: ZorphyField<ReplicationRuleAndOperator, String?>)
@@ -4098,7 +3981,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     maybeSingle (static method: ReplicationRuleAndOperator? Function({int depth = 0, int seed = 0}))
     single (static method: ReplicationRuleAndOperator Function({int depth = 0, int seed = 0}))
   ReplicationRuleCopyWith (class extends Object, abstract, interface):
-    call (method: ReplicationRule Function({DeleteMarkerReplication? deleteMarkerReplication, Destination? destination, ExistingObjectReplication? existingObjectReplication, ReplicationRuleFilter? filter, String? iD, String? prefix, int? priority, SourceSelectionCriteria? sourceSelectionCriteria, String? status}))
+    call (method: ReplicationRule Function({Object? deleteMarkerReplication, Object? destination, Object? existingObjectReplication, Object? filter, Object? iD, Object? prefix, Object? priority, Object? sourceSelectionCriteria, Object? status}))
   ReplicationRuleFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<ReplicationRule, Object?>>)
     deleteMarkerReplication (static const getter: ZorphyField<ReplicationRule, DeleteMarkerReplication?>)
@@ -4130,7 +4013,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   ReplicationRuleFilterCopyWith (class extends Object, abstract, interface):
-    call (method: ReplicationRuleFilter Function({ReplicationRuleAndOperator? and, String? prefix, Tag? tag}))
+    call (method: ReplicationRuleFilter Function({Object? and, Object? prefix, Object? tag}))
   ReplicationRuleFilterFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<ReplicationRuleFilter, Object?>>)
     and (static const getter: ZorphyField<ReplicationRuleFilter, ReplicationRuleAndOperator?>)
@@ -4178,7 +4061,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   ReplicationTimeCopyWith (class extends Object, abstract, interface):
-    call (method: ReplicationTime Function({String? status, ReplicationTimeValue? time}))
+    call (method: ReplicationTime Function({Object? status, Object? time}))
   ReplicationTimeFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<ReplicationTime, Object?>>)
     status (static const getter: ZorphyField<ReplicationTime, String?>)
@@ -4207,7 +4090,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   ReplicationTimeValueCopyWith (class extends Object, abstract, interface):
-    call (method: ReplicationTimeValue Function({int? minutes}))
+    call (method: ReplicationTimeValue Function({Object? minutes}))
   ReplicationTimeValueFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<ReplicationTimeValue, Object?>>)
     minutes (static const getter: ZorphyField<ReplicationTimeValue, int?>)
@@ -4234,7 +4117,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   RequestPaymentConfigurationCopyWith (class extends Object, abstract, interface):
-    call (method: RequestPaymentConfiguration Function({String? payer}))
+    call (method: RequestPaymentConfiguration Function({Object? payer}))
   RequestPaymentConfigurationFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<RequestPaymentConfiguration, Object?>>)
     payer (static const getter: ZorphyField<RequestPaymentConfiguration, String?>)
@@ -4261,7 +4144,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   RequestProgressCopyWith (class extends Object, abstract, interface):
-    call (method: RequestProgress Function({bool? enabled}))
+    call (method: RequestProgress Function({Object? enabled}))
   RequestProgressFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<RequestProgress, Object?>>)
     enabled (static const getter: ZorphyField<RequestProgress, bool?>)
@@ -4300,7 +4183,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   RestoreRequestCopyWith (class extends Object, abstract, interface):
-    call (method: RestoreRequest Function({int? days, String? description, GlacierJobParameters? glacierJobParameters, OutputLocation? outputLocation, SelectParameters? selectParameters, String? tier, String? type}))
+    call (method: RestoreRequest Function({Object? days, Object? description, Object? glacierJobParameters, Object? outputLocation, Object? selectParameters, Object? tier, Object? type}))
   RestoreRequestFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<RestoreRequest, Object?>>)
     days (static const getter: ZorphyField<RestoreRequest, int?>)
@@ -4353,7 +4236,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   RoutingRuleCopyWith (class extends Object, abstract, interface):
-    call (method: RoutingRule Function({Condition? condition, Redirect? redirect}))
+    call (method: RoutingRule Function({Object? condition, Object? redirect}))
   RoutingRuleFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<RoutingRule, Object?>>)
     condition (static const getter: ZorphyField<RoutingRule, Condition?>)
@@ -4396,7 +4279,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   RuleCopyWith (class extends Object, abstract, interface):
-    call (method: Rule Function({AbortIncompleteMultipartUpload? abortIncompleteMultipartUpload, LifecycleExpiration? expiration, String? iD, NoncurrentVersionExpiration? noncurrentVersionExpiration, NoncurrentVersionTransition? noncurrentVersionTransition, String? prefix, String? status, Transition? transition}))
+    call (method: Rule Function({Object? abortIncompleteMultipartUpload, Object? expiration, Object? iD, Object? noncurrentVersionExpiration, Object? noncurrentVersionTransition, Object? prefix, Object? status, Object? transition}))
   RuleFields (class extends Object, abstract, final):
     abortIncompleteMultipartUpload (static const getter: ZorphyField<Rule, AbortIncompleteMultipartUpload?>)
     all (static getter: List<ZorphyField<Rule, Object?>>)
@@ -4437,7 +4320,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   S3KeyFilterCopyWith (class extends Object, abstract, interface):
-    call (method: S3KeyFilter Function({FilterRule? filterRules}))
+    call (method: S3KeyFilter Function({Object? filterRules}))
   S3KeyFilterFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<S3KeyFilter, Object?>>)
     filterRules (static const getter: ZorphyField<S3KeyFilter, FilterRule?>)
@@ -4478,7 +4361,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   S3LocationCopyWith (class extends Object, abstract, interface):
-    call (method: S3Location Function({Grant? accessControlList, String? bucketName, String? cannedACL, Encryption? encryption, String? prefix, String? storageClass, Tagging? tagging, MetadataEntry? userMetadata}))
+    call (method: S3Location Function({Object? accessControlList, Object? bucketName, Object? cannedACL, Object? encryption, Object? prefix, Object? storageClass, Object? tagging, Object? userMetadata}))
   S3LocationFields (class extends Object, abstract, final):
     accessControlList (static const getter: ZorphyField<S3Location, Grant?>)
     all (static getter: List<ZorphyField<S3Location, Object?>>)
@@ -4548,7 +4431,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   S3ObjectCopyWith (class extends Object, abstract, interface):
-    call (method: S3Object Function({String? eTag, String? key, DateTime? lastModified, Owner? owner, int? size, String? storageClass}))
+    call (method: S3Object Function({Object? eTag, Object? key, Object? lastModified, Object? owner, Object? size, Object? storageClass}))
   S3ObjectFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<S3Object, Object?>>)
     eTag (static const getter: ZorphyField<S3Object, String?>)
@@ -4585,7 +4468,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   SSEKMSCopyWith (class extends Object, abstract, interface):
-    call (method: SSEKMS Function({String? keyId}))
+    call (method: SSEKMS Function({Object? keyId}))
   SSEKMSFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<SSEKMS, Object?>>)
     keyId (static const getter: ZorphyField<SSEKMS, String?>)
@@ -4614,7 +4497,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   ScanRangeCopyWith (class extends Object, abstract, interface):
-    call (method: ScanRange Function({int? end, int? start}))
+    call (method: ScanRange Function({Object? end, Object? start}))
   ScanRangeFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<ScanRange, Object?>>)
     end (static const getter: ZorphyField<ScanRange, int?>)
@@ -4651,7 +4534,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   SelectObjectContentEventStreamCopyWith (class extends Object, abstract, interface):
-    call (method: SelectObjectContentEventStream Function({ContinuationEvent? cont, EndEvent? end, ProgressEvent? progress, RecordsEvent? records, StatsEvent? stats}))
+    call (method: SelectObjectContentEventStream Function({Object? cont, Object? end, Object? progress, Object? records, Object? stats}))
   SelectObjectContentEventStreamFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<SelectObjectContentEventStream, Object?>>)
     cont (static const getter: ZorphyField<SelectObjectContentEventStream, ContinuationEvent?>)
@@ -4692,7 +4575,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   SelectParametersCopyWith (class extends Object, abstract, interface):
-    call (method: SelectParameters Function({String? expression, String? expressionType, InputSerialization? inputSerialization, OutputSerialization? outputSerialization}))
+    call (method: SelectParameters Function({Object? expression, Object? expressionType, Object? inputSerialization, Object? outputSerialization}))
   SelectParametersFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<SelectParameters, Object?>>)
     expression (static const getter: ZorphyField<SelectParameters, String?>)
@@ -4727,7 +4610,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   ServerSideEncryptionByDefaultCopyWith (class extends Object, abstract, interface):
-    call (method: ServerSideEncryptionByDefault Function({String? kMSMasterKeyID, String? sSEAlgorithm}))
+    call (method: ServerSideEncryptionByDefault Function({Object? kMSMasterKeyID, Object? sSEAlgorithm}))
   ServerSideEncryptionByDefaultFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<ServerSideEncryptionByDefault, Object?>>)
     kMSMasterKeyID (static const getter: ZorphyField<ServerSideEncryptionByDefault, String?>)
@@ -4756,7 +4639,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   ServerSideEncryptionConfigurationCopyWith (class extends Object, abstract, interface):
-    call (method: ServerSideEncryptionConfiguration Function({ServerSideEncryptionRule? rules}))
+    call (method: ServerSideEncryptionConfiguration Function({Object? rules}))
   ServerSideEncryptionConfigurationFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<ServerSideEncryptionConfiguration, Object?>>)
     rules (static const getter: ZorphyField<ServerSideEncryptionConfiguration, ServerSideEncryptionRule?>)
@@ -4783,7 +4666,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   ServerSideEncryptionRuleCopyWith (class extends Object, abstract, interface):
-    call (method: ServerSideEncryptionRule Function({ServerSideEncryptionByDefault? applyServerSideEncryptionByDefault}))
+    call (method: ServerSideEncryptionRule Function({Object? applyServerSideEncryptionByDefault}))
   ServerSideEncryptionRuleFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<ServerSideEncryptionRule, Object?>>)
     applyServerSideEncryptionByDefault (static const getter: ZorphyField<ServerSideEncryptionRule, ServerSideEncryptionByDefault?>)
@@ -4810,7 +4693,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   SourceSelectionCriteriaCopyWith (class extends Object, abstract, interface):
-    call (method: SourceSelectionCriteria Function({SseKmsEncryptedObjects? sseKmsEncryptedObjects}))
+    call (method: SourceSelectionCriteria Function({Object? sseKmsEncryptedObjects}))
   SourceSelectionCriteriaFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<SourceSelectionCriteria, Object?>>)
     sseKmsEncryptedObjects (static const getter: ZorphyField<SourceSelectionCriteria, SseKmsEncryptedObjects?>)
@@ -4837,7 +4720,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   SseKmsEncryptedObjectsCopyWith (class extends Object, abstract, interface):
-    call (method: SseKmsEncryptedObjects Function({String? status}))
+    call (method: SseKmsEncryptedObjects Function({Object? status}))
   SseKmsEncryptedObjectsFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<SseKmsEncryptedObjects, Object?>>)
     status (static const getter: ZorphyField<SseKmsEncryptedObjects, String?>)
@@ -4875,7 +4758,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   StatsCopyWith (class extends Object, abstract, interface):
-    call (method: Stats Function({int? bytesProcessed, int? bytesReturned, int? bytesScanned}))
+    call (method: Stats Function({Object? bytesProcessed, Object? bytesReturned, Object? bytesScanned}))
   StatsEvent (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<StatsEvent>)
     detailsPointer (static const getter: String = '/details')
@@ -4892,7 +4775,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   StatsEventCopyWith (class extends Object, abstract, interface):
-    call (method: StatsEvent Function({Stats? details}))
+    call (method: StatsEvent Function({Object? details}))
   StatsEventFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<StatsEvent, Object?>>)
     details (static const getter: ZorphyField<StatsEvent, Stats?>)
@@ -4933,7 +4816,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   StorageClassAnalysisCopyWith (class extends Object, abstract, interface):
-    call (method: StorageClassAnalysis Function({StorageClassAnalysisDataExport? dataExport}))
+    call (method: StorageClassAnalysis Function({Object? dataExport}))
   StorageClassAnalysisDataExport (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<StorageClassAnalysisDataExport>)
     destinationPointer (static const getter: String = '/destination')
@@ -4952,7 +4835,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   StorageClassAnalysisDataExportCopyWith (class extends Object, abstract, interface):
-    call (method: StorageClassAnalysisDataExport Function({AnalyticsExportDestination? destination, String? outputSchemaVersion}))
+    call (method: StorageClassAnalysisDataExport Function({Object? destination, Object? outputSchemaVersion}))
   StorageClassAnalysisDataExportFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<StorageClassAnalysisDataExport, Object?>>)
     destination (static const getter: ZorphyField<StorageClassAnalysisDataExport, AnalyticsExportDestination?>)
@@ -4993,7 +4876,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   TagCopyWith (class extends Object, abstract, interface):
-    call (method: Tag Function({String? key, String? value}))
+    call (method: Tag Function({Object? key, Object? value}))
   TagFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<Tag, Object?>>)
     key (static const getter: ZorphyField<Tag, String?>)
@@ -5022,7 +4905,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   TaggingCopyWith (class extends Object, abstract, interface):
-    call (method: Tagging Function({Tag? tagSet}))
+    call (method: Tagging Function({Object? tagSet}))
   TaggingFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<Tagging, Object?>>)
     tagSet (static const getter: ZorphyField<Tagging, Tag?>)
@@ -5051,7 +4934,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   TargetGrantCopyWith (class extends Object, abstract, interface):
-    call (method: TargetGrant Function({Grantee? grantee, String? permission}))
+    call (method: TargetGrant Function({Object? grantee, Object? permission}))
   TargetGrantFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<TargetGrant, Object?>>)
     grantee (static const getter: ZorphyField<TargetGrant, Grantee?>)
@@ -5086,7 +4969,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   TopicConfigurationCopyWith (class extends Object, abstract, interface):
-    call (method: TopicConfiguration Function({List<String>? events, NotificationConfigurationFilter? filter, String? id, String? topicArn}))
+    call (method: TopicConfiguration Function({Object? events, Object? filter, Object? id, Object? topicArn}))
   TopicConfigurationDeprecated (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<TopicConfigurationDeprecated>)
     eventPointer (static const getter: String = '/event')
@@ -5109,7 +4992,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   TopicConfigurationDeprecatedCopyWith (class extends Object, abstract, interface):
-    call (method: TopicConfigurationDeprecated Function({String? event, String? events, String? id, String? topic}))
+    call (method: TopicConfigurationDeprecated Function({Object? event, Object? events, Object? id, Object? topic}))
   TopicConfigurationDeprecatedFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<TopicConfigurationDeprecated, Object?>>)
     event (static const getter: ZorphyField<TopicConfigurationDeprecated, String?>)
@@ -5162,7 +5045,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   TransitionCopyWith (class extends Object, abstract, interface):
-    call (method: Transition Function({DateTime? date, int? days, String? storageClass}))
+    call (method: Transition Function({Object? date, Object? days, Object? storageClass}))
   TransitionFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<Transition, Object?>>)
     date (static const getter: ZorphyField<Transition, DateTime?>)
@@ -5195,7 +5078,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   VersioningConfigurationCopyWith (class extends Object, abstract, interface):
-    call (method: VersioningConfiguration Function({String? mFADelete, String? status}))
+    call (method: VersioningConfiguration Function({Object? mFADelete, Object? status}))
   VersioningConfigurationFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<VersioningConfiguration, Object?>>)
     mFADelete (static const getter: ZorphyField<VersioningConfiguration, String?>)
@@ -5230,7 +5113,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   WebsiteConfigurationCopyWith (class extends Object, abstract, interface):
-    call (method: WebsiteConfiguration Function({ErrorDocument? errorDocument, IndexDocument? indexDocument, RedirectAllRequestsTo? redirectAllRequestsTo, RoutingRule? routingRules}))
+    call (method: WebsiteConfiguration Function({Object? errorDocument, Object? indexDocument, Object? redirectAllRequestsTo, Object? routingRules}))
   WebsiteConfigurationFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<WebsiteConfiguration, Object?>>)
     errorDocument (static const getter: ZorphyField<WebsiteConfiguration, ErrorDocument?>)
@@ -5671,9 +5554,6 @@ package:zuraffa_minio/artifacts.dart:
     retainUntil (getter: DateTime?)
   ArtifactCancelledException (class extends ArtifactException):
     new (const constructor: ArtifactCancelledException Function(String, [String = 'cancelled']))
-    key (getter: String)
-    reason (getter: String)
-    toString (method: String Function())
   ArtifactException (class extends Object implements Exception):
     new (const constructor: ArtifactException Function(String, String))
     key (getter: String)
@@ -5685,14 +5565,8 @@ package:zuraffa_minio/artifacts.dart:
     toString (method: String Function())
   ArtifactFatalException (class extends ArtifactException):
     new (const constructor: ArtifactFatalException Function(String, [String = '']))
-    key (getter: String)
-    reason (getter: String)
-    toString (method: String Function())
   ArtifactNotFoundException (class extends ArtifactException):
     new (const constructor: ArtifactNotFoundException Function(String, [String = 'not found']))
-    key (getter: String)
-    reason (getter: String)
-    toString (method: String Function())
   ArtifactReference (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     contentTypePointer (static const getter: String = '/contentType')
     descriptor (static const getter: ZorphyValueDescriptor<ArtifactReference>)
@@ -5719,7 +5593,7 @@ package:zuraffa_minio/artifacts.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   ArtifactReferenceCopyWith (class extends Object, abstract, interface):
-    call (method: ArtifactReference Function({String? contentType, String? etag, String? key, ArtifactRetention? retention, String? sha256, int? size}))
+    call (method: ArtifactReference Function({Object? contentType, Object? etag, String? key, Object? retention, Object? sha256, int? size}))
   ArtifactReferenceFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<ArtifactReference, Object?>>)
     contentType (static const getter: ZorphyField<ArtifactReference, String?>)
@@ -5758,7 +5632,7 @@ package:zuraffa_minio/artifacts.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   ArtifactRetentionCopyWith (class extends Object, abstract, interface):
-    call (method: ArtifactRetention Function({String? policy, DateTime? retainUntil}))
+    call (method: ArtifactRetention Function({Object? policy, Object? retainUntil}))
   ArtifactRetentionFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<ArtifactRetention, Object?>>)
     policy (static const getter: ZorphyField<ArtifactRetention, String?>)
@@ -5778,9 +5652,6 @@ package:zuraffa_minio/artifacts.dart:
     values (static const getter: List<ArtifactRetryClass>)
   ArtifactRetryableException (class extends ArtifactException):
     new (const constructor: ArtifactRetryableException Function(String, [String = '']))
-    key (getter: String)
-    reason (getter: String)
-    toString (method: String Function())
   ArtifactStore (class extends Object, abstract):
     contentAddressedKey (static method: String Function(String, Uint8List))
     new (constructor: ArtifactStore Function())
@@ -5811,10 +5682,8 @@ package:zuraffa_minio/artifacts.dart:
     delete (method: Future<Result<void, AppFailure>> Function(String, {ZfaContext? context}))
     exists (method: Future<Result<bool, AppFailure>> Function(String, {ZfaContext? context}))
     get (method: Stream<Uint8List> Function(String, {ZfaContext? context}))
-    getBytes (method: Future<Result<Uint8List?, AppFailure>> Function(String, {ZfaContext? context}))
     list (method: Future<Result<List<String>, AppFailure>> Function({ZfaContext? context, String? prefix}))
     put (method: Future<Result<ArtifactReference, AppFailure>> Function(String, Stream<Uint8List>, {String? contentType, ZfaContext? context, Map<String, String>? metadata, ArtifactRetention? retention, int? size}))
-    putBytes (method: Future<Result<ArtifactReference, AppFailure>> Function(String, Uint8List, {String? contentType, ZfaContext? context, Map<String, String>? metadata, ArtifactRetention? retention}))
     stat (method: Future<Result<ArtifactReference?, AppFailure>> Function(String, {ZfaContext? context}))
   MinioBackend (class extends Object implements MinioArtifactBackend):
     new (constructor: MinioBackend Function(Minio))
@@ -6760,7 +6629,6 @@ package:zuraffa_minio/models.dart:
 dart:async:
   Future (referenced)
   Stream (referenced)
-  StreamSink (referenced)
   StreamView (referenced)
 dart:core:
   DateTime (referenced)
@@ -6794,44 +6662,44 @@ package:xml/src/xml/nodes/element.dart (>=6.6.1 <8.0.0):
   XmlElement (referenced)
 package:xml/src/xml/nodes/node.dart (>=6.6.1 <8.0.0):
   XmlNode (referenced)
-package:zorphy_annotation/src/archetype_bases.dart (^3.11.4):
+package:zorphy_annotation/src/archetype_bases.dart (^3.11.8):
   ZorphyBoundedWireEncodable (referenced)
   ZorphyUnionBase (referenced)
   ZorphyValueBase (referenced)
-package:zorphy_annotation/src/boundary.dart (^3.11.4):
+package:zorphy_annotation/src/boundary.dart (^3.11.8):
   FieldViolation (referenced)
   ZorphyBoundaryResult (referenced)
-package:zorphy_annotation/src/lens.dart (^3.11.4):
+package:zorphy_annotation/src/lens.dart (^3.11.8):
   ZorphyLens (referenced)
-package:zorphy_annotation/src/zorphy_entity_descriptor.dart (^3.11.4):
+package:zorphy_annotation/src/zorphy_entity_descriptor.dart (^3.11.8):
   ZorphyValueDescriptor (referenced)
-package:zorphy_annotation/src/zorphy_field.dart (^3.11.4):
+package:zorphy_annotation/src/zorphy_field.dart (^3.11.8):
   ZorphyField (referenced)
-package:zorphy_annotation/src/zorphy_wire_mode.dart (^3.11.4):
+package:zorphy_annotation/src/zorphy_wire_mode.dart (^3.11.8):
   ZorphyWireMode (referenced)
-package:zuraffa_core/src/runtime/context/cancellation_token.dart (^8.0.0-dev.52):
+package:zuraffa_core/src/runtime/context/cancellation_token.dart (^8.0.0-dev.72):
   CancellationToken (referenced)
-package:zuraffa_core/src/runtime/context/cost_budget.dart (^8.0.0-dev.52):
+package:zuraffa_core/src/runtime/context/cost_budget.dart (^8.0.0-dev.72):
   CostBudget (referenced)
-package:zuraffa_core/src/runtime/context/cost_ledger.dart (^8.0.0-dev.52):
+package:zuraffa_core/src/runtime/context/cost_ledger.dart (^8.0.0-dev.72):
   ZfaCostLedger (referenced)
-package:zuraffa_core/src/runtime/context/zfa_clock.dart (^8.0.0-dev.52):
+package:zuraffa_core/src/runtime/context/zfa_clock.dart (^8.0.0-dev.72):
   ZfaClock (referenced)
-package:zuraffa_core/src/runtime/context/zfa_context.dart (^8.0.0-dev.52):
+package:zuraffa_core/src/runtime/context/zfa_context.dart (^8.0.0-dev.72):
   ZfaContext (see above)
-package:zuraffa_core/src/runtime/context/zfa_market_context.dart (^8.0.0-dev.52):
+package:zuraffa_core/src/runtime/context/zfa_market_context.dart (^8.0.0-dev.72):
   ZfaMarketContext (referenced)
-package:zuraffa_core/src/runtime/context/zfa_principal.dart (^8.0.0-dev.52):
+package:zuraffa_core/src/runtime/context/zfa_principal.dart (^8.0.0-dev.72):
   ZfaPrincipal (referenced)
-package:zuraffa_core/src/runtime/failure/app_failure.dart (^8.0.0-dev.52):
+package:zuraffa_core/src/runtime/failure/app_failure.dart (^8.0.0-dev.72):
   AppFailure (see above)
-package:zuraffa_core/src/runtime/failure/failure_classifier.dart (^8.0.0-dev.52):
+package:zuraffa_core/src/runtime/failure/failure_classifier.dart (^8.0.0-dev.72):
   ZfaFailureClassifier (referenced)
-package:zuraffa_core/src/runtime/failure/network_failure_reason.dart (^8.0.0-dev.52):
+package:zuraffa_core/src/runtime/failure/network_failure_reason.dart (^8.0.0-dev.72):
   NetworkFailureReason (referenced)
-package:zuraffa_core/src/runtime/failure/result.dart (^8.0.0-dev.52):
+package:zuraffa_core/src/runtime/failure/result.dart (^8.0.0-dev.72):
   Result (see above)
-package:zuraffa_core/src/runtime/service/zfa_services.dart (^8.0.0-dev.52):
+package:zuraffa_core/src/runtime/service/zfa_services.dart (^8.0.0-dev.72):
   RandomIdService (referenced)
-package:zuraffa_core/src/runtime/state/async_slice.dart (^8.0.0-dev.52):
+package:zuraffa_core/src/runtime/state/async_slice.dart (^8.0.0-dev.72):
   AsyncSlice (referenced)

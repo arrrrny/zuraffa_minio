@@ -192,7 +192,10 @@ final class AnalyticsAndOperator
 }
 
 abstract interface class AnalyticsAndOperatorCopyWith {
-  AnalyticsAndOperator call({String? prefix, Tag? tags});
+  AnalyticsAndOperator call({
+    Object? prefix = _sentinel,
+    Object? tags = _sentinel,
+  });
 }
 
 final class _AnalyticsAndOperatorCopyWith
@@ -486,9 +489,9 @@ final class AnalyticsConfiguration
 
 abstract interface class AnalyticsConfigurationCopyWith {
   AnalyticsConfiguration call({
-    AnalyticsFilter? filter,
-    String? id,
-    StorageClassAnalysis? storageClassAnalysis,
+    Object? filter = _sentinel,
+    Object? id = _sentinel,
+    Object? storageClassAnalysis = _sentinel,
   });
 }
 
@@ -730,9 +733,7 @@ final class AnalyticsExportDestination
 }
 
 abstract interface class AnalyticsExportDestinationCopyWith {
-  AnalyticsExportDestination call({
-    AnalyticsS3BucketDestination? s3BucketDestination,
-  });
+  AnalyticsExportDestination call({Object? s3BucketDestination = _sentinel});
 }
 
 final class _AnalyticsExportDestinationCopyWith
@@ -1002,7 +1003,11 @@ final class AnalyticsFilter
 }
 
 abstract interface class AnalyticsFilterCopyWith {
-  AnalyticsFilter call({AnalyticsAndOperator? and, String? prefix, Tag? tag});
+  AnalyticsFilter call({
+    Object? and = _sentinel,
+    Object? prefix = _sentinel,
+    Object? tag = _sentinel,
+  });
 }
 
 final class _AnalyticsFilterCopyWith implements AnalyticsFilterCopyWith {
@@ -1293,10 +1298,10 @@ final class AnalyticsS3BucketDestination
 
 abstract interface class AnalyticsS3BucketDestinationCopyWith {
   AnalyticsS3BucketDestination call({
-    String? bucket,
-    String? bucketAccountId,
-    String? format,
-    String? prefix,
+    Object? bucket = _sentinel,
+    Object? bucketAccountId = _sentinel,
+    Object? format = _sentinel,
+    Object? prefix = _sentinel,
   });
 }
 
@@ -1520,7 +1525,9 @@ final class AbortIncompleteMultipartUpload
 }
 
 abstract interface class AbortIncompleteMultipartUploadCopyWith {
-  AbortIncompleteMultipartUpload call({int? daysAfterInitiation});
+  AbortIncompleteMultipartUpload call({
+    Object? daysAfterInitiation = _sentinel,
+  });
 }
 
 final class _AbortIncompleteMultipartUploadCopyWith
@@ -1719,7 +1726,7 @@ final class AccelerateConfiguration
 }
 
 abstract interface class AccelerateConfigurationCopyWith {
-  AccelerateConfiguration call({String? status});
+  AccelerateConfiguration call({Object? status = _sentinel});
 }
 
 final class _AccelerateConfigurationCopyWith
@@ -1958,7 +1965,10 @@ final class AccessControlPolicy
 }
 
 abstract interface class AccessControlPolicyCopyWith {
-  AccessControlPolicy call({Grant? grants, Owner? owner});
+  AccessControlPolicy call({
+    Object? grants = _sentinel,
+    Object? owner = _sentinel,
+  });
 }
 
 final class _AccessControlPolicyCopyWith
@@ -2163,7 +2173,7 @@ final class AccessControlTranslation
 }
 
 abstract interface class AccessControlTranslationCopyWith {
-  AccessControlTranslation call({String? owner});
+  AccessControlTranslation call({Object? owner = _sentinel});
 }
 
 final class _AccessControlTranslationCopyWith
@@ -2365,7 +2375,7 @@ final class Bucket implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 }
 
 abstract interface class BucketCopyWith {
-  Bucket call({DateTime? creationDate, String? name});
+  Bucket call({Object? creationDate = _sentinel, String? name});
 }
 
 final class _BucketCopyWith implements BucketCopyWith {
@@ -2571,7 +2581,7 @@ final class BucketLifecycleConfiguration
 }
 
 abstract interface class BucketLifecycleConfigurationCopyWith {
-  BucketLifecycleConfiguration call({LifecycleRule? rules});
+  BucketLifecycleConfiguration call({Object? rules = _sentinel});
 }
 
 final class _BucketLifecycleConfigurationCopyWith
@@ -2793,7 +2803,7 @@ final class BucketLoggingStatus
 }
 
 abstract interface class BucketLoggingStatusCopyWith {
-  BucketLoggingStatus call({LoggingEnabled? loggingEnabled});
+  BucketLoggingStatus call({Object? loggingEnabled = _sentinel});
 }
 
 final class _BucketLoggingStatusCopyWith
@@ -3009,7 +3019,7 @@ final class LifecycleConfiguration
 }
 
 abstract interface class LifecycleConfigurationCopyWith {
-  LifecycleConfiguration call({Rule? rules});
+  LifecycleConfiguration call({Object? rules = _sentinel});
 }
 
 final class _LifecycleConfigurationCopyWith
@@ -3265,9 +3275,9 @@ final class LifecycleExpiration
 
 abstract interface class LifecycleExpirationCopyWith {
   LifecycleExpiration call({
-    DateTime? date,
-    int? days,
-    bool? expiredObjectDeleteMarker,
+    Object? date = _sentinel,
+    Object? days = _sentinel,
+    Object? expiredObjectDeleteMarker = _sentinel,
   });
 }
 
@@ -3813,15 +3823,15 @@ final class LifecycleRule
 
 abstract interface class LifecycleRuleCopyWith {
   LifecycleRule call({
-    AbortIncompleteMultipartUpload? abortIncompleteMultipartUpload,
-    LifecycleExpiration? expiration,
-    LifecycleRuleFilter? filter,
-    String? iD,
-    NoncurrentVersionExpiration? noncurrentVersionExpiration,
-    NoncurrentVersionTransition? noncurrentVersionTransitions,
-    String? prefix,
-    String? status,
-    Transition? transitions,
+    Object? abortIncompleteMultipartUpload = _sentinel,
+    Object? expiration = _sentinel,
+    Object? filter = _sentinel,
+    Object? iD = _sentinel,
+    Object? noncurrentVersionExpiration = _sentinel,
+    Object? noncurrentVersionTransitions = _sentinel,
+    Object? prefix = _sentinel,
+    Object? status = _sentinel,
+    Object? transitions = _sentinel,
   });
 }
 
@@ -4112,7 +4122,10 @@ final class LifecycleRuleAndOperator
 }
 
 abstract interface class LifecycleRuleAndOperatorCopyWith {
-  LifecycleRuleAndOperator call({String? prefix, Tag? tags});
+  LifecycleRuleAndOperator call({
+    Object? prefix = _sentinel,
+    Object? tags = _sentinel,
+  });
 }
 
 final class _LifecycleRuleAndOperatorCopyWith
@@ -4384,9 +4397,9 @@ final class LifecycleRuleFilter
 
 abstract interface class LifecycleRuleFilterCopyWith {
   LifecycleRuleFilter call({
-    LifecycleRuleAndOperator? and,
-    String? prefix,
-    Tag? tag,
+    Object? and = _sentinel,
+    Object? prefix = _sentinel,
+    Object? tag = _sentinel,
   });
 }
 
@@ -4604,7 +4617,7 @@ final class NoncurrentVersionExpiration
 }
 
 abstract interface class NoncurrentVersionExpirationCopyWith {
-  NoncurrentVersionExpiration call({int? noncurrentDays});
+  NoncurrentVersionExpiration call({Object? noncurrentDays = _sentinel});
 }
 
 final class _NoncurrentVersionExpirationCopyWith
@@ -4835,7 +4848,10 @@ final class NoncurrentVersionTransition
 }
 
 abstract interface class NoncurrentVersionTransitionCopyWith {
-  NoncurrentVersionTransition call({int? noncurrentDays, String? storageClass});
+  NoncurrentVersionTransition call({
+    Object? noncurrentDays = _sentinel,
+    Object? storageClass = _sentinel,
+  });
 }
 
 final class _NoncurrentVersionTransitionCopyWith
@@ -5060,7 +5076,7 @@ final class StorageClassAnalysis
 }
 
 abstract interface class StorageClassAnalysisCopyWith {
-  StorageClassAnalysis call({StorageClassAnalysisDataExport? dataExport});
+  StorageClassAnalysis call({Object? dataExport = _sentinel});
 }
 
 final class _StorageClassAnalysisCopyWith
@@ -5367,11 +5383,11 @@ final class CloudFunctionConfiguration
 
 abstract interface class CloudFunctionConfigurationCopyWith {
   CloudFunctionConfiguration call({
-    String? cloudFunction,
-    String? event,
-    String? events,
-    String? id,
-    String? invocationRole,
+    Object? cloudFunction = _sentinel,
+    Object? event = _sentinel,
+    Object? events = _sentinel,
+    Object? id = _sentinel,
+    Object? invocationRole = _sentinel,
   });
 }
 
@@ -5582,7 +5598,7 @@ final class CommonPrefix
 }
 
 abstract interface class CommonPrefixCopyWith {
-  CommonPrefix call({String? prefix});
+  CommonPrefix call({Object? prefix = _sentinel});
 }
 
 final class _CommonPrefixCopyWith implements CommonPrefixCopyWith {
@@ -5784,7 +5800,7 @@ final class CompletedMultipartUpload
 }
 
 abstract interface class CompletedMultipartUploadCopyWith {
-  CompletedMultipartUpload call({CompletedPart? parts});
+  CompletedMultipartUpload call({Object? parts = _sentinel});
 }
 
 final class _CompletedMultipartUploadCopyWith
@@ -6003,7 +6019,10 @@ final class CompletedPart
 }
 
 abstract interface class CompletedPartCopyWith {
-  CompletedPart call({String? eTag, int? partNumber});
+  CompletedPart call({
+    Object? eTag = _sentinel,
+    Object? partNumber = _sentinel,
+  });
 }
 
 final class _CompletedPartCopyWith implements CompletedPartCopyWith {
@@ -6235,8 +6254,8 @@ final class Condition implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 
 abstract interface class ConditionCopyWith {
   Condition call({
-    String? httpErrorCodeReturnedEquals,
-    String? keyPrefixEquals,
+    Object? httpErrorCodeReturnedEquals = _sentinel,
+    Object? keyPrefixEquals = _sentinel,
   });
 }
 
@@ -6617,7 +6636,10 @@ final class CopyObjectResult
 }
 
 abstract interface class CopyObjectResultCopyWith {
-  CopyObjectResult call({String? eTag, DateTime? lastModified});
+  CopyObjectResult call({
+    Object? eTag = _sentinel,
+    Object? lastModified = _sentinel,
+  });
 }
 
 final class _CopyObjectResultCopyWith implements CopyObjectResultCopyWith {
@@ -6837,7 +6859,10 @@ final class CopyPartResult
 }
 
 abstract interface class CopyPartResultCopyWith {
-  CopyPartResult call({String? eTag, DateTime? lastModified});
+  CopyPartResult call({
+    Object? eTag = _sentinel,
+    Object? lastModified = _sentinel,
+  });
 }
 
 final class _CopyPartResultCopyWith implements CopyPartResultCopyWith {
@@ -7090,8 +7115,8 @@ final class StorageClassAnalysisDataExport
 
 abstract interface class StorageClassAnalysisDataExportCopyWith {
   StorageClassAnalysisDataExport call({
-    AnalyticsExportDestination? destination,
-    String? outputSchemaVersion,
+    Object? destination = _sentinel,
+    Object? outputSchemaVersion = _sentinel,
   });
 }
 
@@ -7345,7 +7370,11 @@ final class Transition implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 }
 
 abstract interface class TransitionCopyWith {
-  Transition call({DateTime? date, int? days, String? storageClass});
+  Transition call({
+    Object? date = _sentinel,
+    Object? days = _sentinel,
+    Object? storageClass = _sentinel,
+  });
 }
 
 final class _TransitionCopyWith implements TransitionCopyWith {
@@ -7564,7 +7593,7 @@ final class CORSConfiguration
 }
 
 abstract interface class CORSConfigurationCopyWith {
-  CORSConfiguration call({CORSRule? cORSRules});
+  CORSConfiguration call({Object? cORSRules = _sentinel});
 }
 
 final class _CORSConfigurationCopyWith implements CORSConfigurationCopyWith {
@@ -7877,11 +7906,11 @@ final class CORSRule implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 
 abstract interface class CORSRuleCopyWith {
   CORSRule call({
-    String? allowedHeaders,
-    String? allowedMethods,
-    String? allowedOrigins,
-    String? exposeHeaders,
-    int? maxAgeSeconds,
+    Object? allowedHeaders = _sentinel,
+    Object? allowedMethods = _sentinel,
+    Object? allowedOrigins = _sentinel,
+    Object? exposeHeaders = _sentinel,
+    Object? maxAgeSeconds = _sentinel,
   });
 }
 
@@ -8103,7 +8132,7 @@ final class CreateBucketConfiguration
 }
 
 abstract interface class CreateBucketConfigurationCopyWith {
-  CreateBucketConfiguration call({String? locationConstraint});
+  CreateBucketConfiguration call({Object? locationConstraint = _sentinel});
 }
 
 final class _CreateBucketConfigurationCopyWith
@@ -8471,13 +8500,13 @@ final class CSVInput implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 
 abstract interface class CSVInputCopyWith {
   CSVInput call({
-    bool? allowQuotedRecordDelimiter,
-    String? comments,
-    String? fieldDelimiter,
-    String? fileHeaderInfo,
-    String? quoteCharacter,
-    String? quoteEscapeCharacter,
-    String? recordDelimiter,
+    Object? allowQuotedRecordDelimiter = _sentinel,
+    Object? comments = _sentinel,
+    Object? fieldDelimiter = _sentinel,
+    Object? fileHeaderInfo = _sentinel,
+    Object? quoteCharacter = _sentinel,
+    Object? quoteEscapeCharacter = _sentinel,
+    Object? recordDelimiter = _sentinel,
   });
 }
 
@@ -8818,11 +8847,11 @@ final class CSVOutput implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 
 abstract interface class CSVOutputCopyWith {
   CSVOutput call({
-    String? fieldDelimiter,
-    String? quoteCharacter,
-    String? quoteEscapeCharacter,
-    String? quoteFields,
-    String? recordDelimiter,
+    Object? fieldDelimiter = _sentinel,
+    Object? quoteCharacter = _sentinel,
+    Object? quoteEscapeCharacter = _sentinel,
+    Object? quoteFields = _sentinel,
+    Object? recordDelimiter = _sentinel,
   });
 }
 
@@ -9071,7 +9100,11 @@ final class DefaultRetention
 }
 
 abstract interface class DefaultRetentionCopyWith {
-  DefaultRetention call({int? days, String? mode, int? years});
+  DefaultRetention call({
+    Object? days = _sentinel,
+    Object? mode = _sentinel,
+    Object? years = _sentinel,
+  });
 }
 
 final class _DefaultRetentionCopyWith implements DefaultRetentionCopyWith {
@@ -9587,10 +9620,10 @@ final class DeletedObject
 
 abstract interface class DeletedObjectCopyWith {
   DeletedObject call({
-    bool? deleteMarker,
-    String? deleteMarkerVersionId,
-    String? key,
-    String? versionId,
+    Object? deleteMarker = _sentinel,
+    Object? deleteMarkerVersionId = _sentinel,
+    Object? key = _sentinel,
+    Object? versionId = _sentinel,
   });
 }
 
@@ -9915,11 +9948,11 @@ final class DeleteMarkerEntry
 
 abstract interface class DeleteMarkerEntryCopyWith {
   DeleteMarkerEntry call({
-    bool? isLatest,
-    String? key,
-    DateTime? lastModified,
-    Owner? owner,
-    String? versionId,
+    Object? isLatest = _sentinel,
+    Object? key = _sentinel,
+    Object? lastModified = _sentinel,
+    Object? owner = _sentinel,
+    Object? versionId = _sentinel,
   });
 }
 
@@ -10139,7 +10172,7 @@ final class DeleteMarkerReplication
 }
 
 abstract interface class DeleteMarkerReplicationCopyWith {
-  DeleteMarkerReplication call({String? status});
+  DeleteMarkerReplication call({Object? status = _sentinel});
 }
 
 final class _DeleteMarkerReplicationCopyWith
@@ -10570,13 +10603,13 @@ final class Destination implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 
 abstract interface class DestinationCopyWith {
   Destination call({
-    AccessControlTranslation? accessControlTranslation,
-    String? account,
-    String? bucket,
-    EncryptionConfiguration? encryptionConfiguration,
-    Metrics? metrics,
-    ReplicationTime? replicationTime,
-    String? storageClass,
+    Object? accessControlTranslation = _sentinel,
+    Object? account = _sentinel,
+    Object? bucket = _sentinel,
+    Object? encryptionConfiguration = _sentinel,
+    Object? metrics = _sentinel,
+    Object? replicationTime = _sentinel,
+    Object? storageClass = _sentinel,
   });
 }
 
@@ -10872,9 +10905,9 @@ final class Encryption implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 
 abstract interface class EncryptionCopyWith {
   Encryption call({
-    String? encryptionType,
-    String? kMSContext,
-    String? kMSKeyId,
+    Object? encryptionType = _sentinel,
+    Object? kMSContext = _sentinel,
+    Object? kMSKeyId = _sentinel,
   });
 }
 
@@ -11082,7 +11115,7 @@ final class EncryptionConfiguration
 }
 
 abstract interface class EncryptionConfigurationCopyWith {
-  EncryptionConfiguration call({String? replicaKmsKeyID});
+  EncryptionConfiguration call({Object? replicaKmsKeyID = _sentinel});
 }
 
 final class _EncryptionConfigurationCopyWith
@@ -11488,7 +11521,12 @@ final class Error implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 }
 
 abstract interface class ErrorCopyWith {
-  Error call({String? code, String? key, String? message, String? versionId});
+  Error call({
+    Object? code = _sentinel,
+    Object? key = _sentinel,
+    Object? message = _sentinel,
+    Object? versionId = _sentinel,
+  });
 }
 
 final class _ErrorCopyWith implements ErrorCopyWith {
@@ -11688,7 +11726,7 @@ final class ErrorDocument
 }
 
 abstract interface class ErrorDocumentCopyWith {
-  ErrorDocument call({String? key});
+  ErrorDocument call({Object? key = _sentinel});
 }
 
 final class _ErrorDocumentCopyWith implements ErrorDocumentCopyWith {
@@ -11875,7 +11913,7 @@ final class ExistingObjectReplication
 }
 
 abstract interface class ExistingObjectReplicationCopyWith {
-  ExistingObjectReplication call({String? status});
+  ExistingObjectReplication call({Object? status = _sentinel});
 }
 
 final class _ExistingObjectReplicationCopyWith
@@ -12079,7 +12117,7 @@ final class FilterRule implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 }
 
 abstract interface class FilterRuleCopyWith {
-  FilterRule call({String? name, String? value});
+  FilterRule call({Object? name = _sentinel, Object? value = _sentinel});
 }
 
 final class _FilterRuleCopyWith implements FilterRuleCopyWith {
@@ -12268,7 +12306,7 @@ final class GlacierJobParameters
 }
 
 abstract interface class GlacierJobParametersCopyWith {
-  GlacierJobParameters call({String? tier});
+  GlacierJobParameters call({Object? tier = _sentinel});
 }
 
 final class _GlacierJobParametersCopyWith
@@ -12491,7 +12529,7 @@ final class Grant implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 }
 
 abstract interface class GrantCopyWith {
-  Grant call({Grantee? grantee, String? permission});
+  Grant call({Object? grantee = _sentinel, Object? permission = _sentinel});
 }
 
 final class _GrantCopyWith implements GrantCopyWith {
@@ -12788,11 +12826,11 @@ final class Grantee implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 
 abstract interface class GranteeCopyWith {
   Grantee call({
-    String? displayName,
-    String? emailAddress,
-    String? iD,
-    String? type,
-    String? uRI,
+    Object? displayName = _sentinel,
+    Object? emailAddress = _sentinel,
+    Object? iD = _sentinel,
+    Object? type = _sentinel,
+    Object? uRI = _sentinel,
   });
 }
 
@@ -12998,7 +13036,7 @@ final class IndexDocument
 }
 
 abstract interface class IndexDocumentCopyWith {
-  IndexDocument call({String? suffix});
+  IndexDocument call({Object? suffix = _sentinel});
 }
 
 final class _IndexDocumentCopyWith implements IndexDocumentCopyWith {
@@ -13202,7 +13240,7 @@ final class Initiator implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 }
 
 abstract interface class InitiatorCopyWith {
-  Initiator call({String? displayName, String? iD});
+  Initiator call({Object? displayName = _sentinel, Object? iD = _sentinel});
 }
 
 final class _InitiatorCopyWith implements InitiatorCopyWith {
@@ -13515,10 +13553,10 @@ final class InputSerialization
 
 abstract interface class InputSerializationCopyWith {
   InputSerialization call({
-    String? compressionType,
-    CSVInput? cSV,
-    JSONInput? jSON,
-    ParquetInput? parquet,
+    Object? compressionType = _sentinel,
+    Object? cSV = _sentinel,
+    Object? jSON = _sentinel,
+    Object? parquet = _sentinel,
   });
 }
 
@@ -13954,13 +13992,13 @@ final class InventoryConfiguration
 
 abstract interface class InventoryConfigurationCopyWith {
   InventoryConfiguration call({
-    InventoryDestination? destination,
-    InventoryFilter? filter,
-    String? id,
-    String? includedObjectVersions,
-    bool? isEnabled,
-    String? optionalFields,
-    InventorySchedule? schedule,
+    Object? destination = _sentinel,
+    Object? filter = _sentinel,
+    Object? id = _sentinel,
+    Object? includedObjectVersions = _sentinel,
+    Object? isEnabled = _sentinel,
+    Object? optionalFields = _sentinel,
+    Object? schedule = _sentinel,
   });
 }
 
@@ -14223,9 +14261,7 @@ final class InventoryDestination
 }
 
 abstract interface class InventoryDestinationCopyWith {
-  InventoryDestination call({
-    InventoryS3BucketDestination? s3BucketDestination,
-  });
+  InventoryDestination call({Object? s3BucketDestination = _sentinel});
 }
 
 final class _InventoryDestinationCopyWith
@@ -14478,7 +14514,10 @@ final class InventoryEncryption
 }
 
 abstract interface class InventoryEncryptionCopyWith {
-  InventoryEncryption call({SSEKMS? sSEKMS, S3ManagedEncryption? sSES3});
+  InventoryEncryption call({
+    Object? sSEKMS = _sentinel,
+    Object? sSES3 = _sentinel,
+  });
 }
 
 final class _InventoryEncryptionCopyWith
@@ -14682,7 +14721,7 @@ final class InventoryFilter
 }
 
 abstract interface class InventoryFilterCopyWith {
-  InventoryFilter call({String? prefix});
+  InventoryFilter call({Object? prefix = _sentinel});
 }
 
 final class _InventoryFilterCopyWith implements InventoryFilterCopyWith {
@@ -14997,11 +15036,11 @@ final class InventoryS3BucketDestination
 
 abstract interface class InventoryS3BucketDestinationCopyWith {
   InventoryS3BucketDestination call({
-    String? accountId,
-    String? bucket,
-    InventoryEncryption? encryption,
-    String? format,
-    String? prefix,
+    Object? accountId = _sentinel,
+    Object? bucket = _sentinel,
+    Object? encryption = _sentinel,
+    Object? format = _sentinel,
+    Object? prefix = _sentinel,
   });
 }
 
@@ -15228,7 +15267,7 @@ final class InventorySchedule
 }
 
 abstract interface class InventoryScheduleCopyWith {
-  InventorySchedule call({String? frequency});
+  InventorySchedule call({Object? frequency = _sentinel});
 }
 
 final class _InventoryScheduleCopyWith implements InventoryScheduleCopyWith {
@@ -15499,9 +15538,9 @@ final class LoggingEnabled
 
 abstract interface class LoggingEnabledCopyWith {
   LoggingEnabled call({
-    String? targetBucket,
-    TargetGrant? targetGrants,
-    String? targetPrefix,
+    Object? targetBucket = _sentinel,
+    Object? targetGrants = _sentinel,
+    Object? targetPrefix = _sentinel,
   });
 }
 
@@ -15727,7 +15766,7 @@ final class MetadataEntry
 }
 
 abstract interface class MetadataEntryCopyWith {
-  MetadataEntry call({String? name, String? value});
+  MetadataEntry call({Object? name = _sentinel, Object? value = _sentinel});
 }
 
 final class _MetadataEntryCopyWith implements MetadataEntryCopyWith {
@@ -15911,7 +15950,7 @@ final class JSONInput implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 }
 
 abstract interface class JSONInputCopyWith {
-  JSONInput call({String? type});
+  JSONInput call({Object? type = _sentinel});
 }
 
 final class _JSONInputCopyWith implements JSONInputCopyWith {
@@ -16095,7 +16134,7 @@ final class JSONOutput implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 }
 
 abstract interface class JSONOutputCopyWith {
-  JSONOutput call({String? recordDelimiter});
+  JSONOutput call({Object? recordDelimiter = _sentinel});
 }
 
 final class _JSONOutputCopyWith implements JSONOutputCopyWith {
@@ -16399,10 +16438,10 @@ final class LambdaFunctionConfiguration
 
 abstract interface class LambdaFunctionConfigurationCopyWith {
   LambdaFunctionConfiguration call({
-    List<String>? events,
-    NotificationConfigurationFilter? filter,
-    String? id,
-    String? lambdaFunctionArn,
+    Object? events = _sentinel,
+    Object? filter = _sentinel,
+    Object? id = _sentinel,
+    Object? lambdaFunctionArn = _sentinel,
   });
 }
 
@@ -16793,12 +16832,12 @@ final class MultipartUpload
 
 abstract interface class MultipartUploadCopyWith {
   MultipartUpload call({
-    DateTime? initiated,
-    Initiator? initiator,
-    String? key,
-    Owner? owner,
-    String? storageClass,
-    String? uploadId,
+    Object? initiated = _sentinel,
+    Object? initiator = _sentinel,
+    Object? key = _sentinel,
+    Object? owner = _sentinel,
+    Object? storageClass = _sentinel,
+    Object? uploadId = _sentinel,
   });
 }
 
@@ -17060,7 +17099,10 @@ final class Metrics implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 }
 
 abstract interface class MetricsCopyWith {
-  Metrics call({ReplicationTimeValue? eventThreshold, String? status});
+  Metrics call({
+    Object? eventThreshold = _sentinel,
+    Object? status = _sentinel,
+  });
 }
 
 final class _MetricsCopyWith implements MetricsCopyWith {
@@ -17294,7 +17336,10 @@ final class MetricsAndOperator
 }
 
 abstract interface class MetricsAndOperatorCopyWith {
-  MetricsAndOperator call({String? prefix, Tag? tags});
+  MetricsAndOperator call({
+    Object? prefix = _sentinel,
+    Object? tags = _sentinel,
+  });
 }
 
 final class _MetricsAndOperatorCopyWith implements MetricsAndOperatorCopyWith {
@@ -17532,7 +17577,10 @@ final class MetricsConfiguration
 }
 
 abstract interface class MetricsConfigurationCopyWith {
-  MetricsConfiguration call({MetricsFilter? filter, String? id});
+  MetricsConfiguration call({
+    Object? filter = _sentinel,
+    Object? id = _sentinel,
+  });
 }
 
 final class _MetricsConfigurationCopyWith
@@ -17799,7 +17847,11 @@ final class MetricsFilter
 }
 
 abstract interface class MetricsFilterCopyWith {
-  MetricsFilter call({MetricsAndOperator? and, String? prefix, Tag? tag});
+  MetricsFilter call({
+    Object? and = _sentinel,
+    Object? prefix = _sentinel,
+    Object? tag = _sentinel,
+  });
 }
 
 final class _MetricsFilterCopyWith implements MetricsFilterCopyWith {
@@ -18189,9 +18241,9 @@ final class NotificationConfiguration
 
 abstract interface class NotificationConfigurationCopyWith {
   NotificationConfiguration call({
-    List<LambdaFunctionConfiguration>? lambdaFunctionConfigurations,
-    List<QueueConfiguration>? queueConfigurations,
-    List<TopicConfiguration>? topicConfigurations,
+    Object? lambdaFunctionConfigurations = _sentinel,
+    Object? queueConfigurations = _sentinel,
+    Object? topicConfigurations = _sentinel,
   });
 }
 
@@ -18551,9 +18603,9 @@ final class NotificationConfigurationDeprecated
 
 abstract interface class NotificationConfigurationDeprecatedCopyWith {
   NotificationConfigurationDeprecated call({
-    CloudFunctionConfiguration? cloudFunctionConfiguration,
-    QueueConfigurationDeprecated? queueConfiguration,
-    TopicConfigurationDeprecated? topicConfiguration,
+    Object? cloudFunctionConfiguration = _sentinel,
+    Object? queueConfiguration = _sentinel,
+    Object? topicConfiguration = _sentinel,
   });
 }
 
@@ -18797,7 +18849,7 @@ final class NotificationConfigurationFilter
 }
 
 abstract interface class NotificationConfigurationFilterCopyWith {
-  NotificationConfigurationFilter call({S3KeyFilter? key});
+  NotificationConfigurationFilter call({Object? key = _sentinel});
 }
 
 final class _NotificationConfigurationFilterCopyWith
@@ -19134,12 +19186,12 @@ final class S3Object implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 
 abstract interface class S3ObjectCopyWith {
   S3Object call({
-    String? eTag,
-    String? key,
-    DateTime? lastModified,
-    Owner? owner,
-    int? size,
-    String? storageClass,
+    Object? eTag = _sentinel,
+    Object? key = _sentinel,
+    Object? lastModified = _sentinel,
+    Object? owner = _sentinel,
+    Object? size = _sentinel,
+    Object? storageClass = _sentinel,
   });
 }
 
@@ -19381,7 +19433,10 @@ final class ObjectIdentifier
 }
 
 abstract interface class ObjectIdentifierCopyWith {
-  ObjectIdentifier call({String? key, String? versionId});
+  ObjectIdentifier call({
+    Object? key = _sentinel,
+    Object? versionId = _sentinel,
+  });
 }
 
 final class _ObjectIdentifierCopyWith implements ObjectIdentifierCopyWith {
@@ -19627,8 +19682,8 @@ final class ObjectLockConfiguration
 
 abstract interface class ObjectLockConfigurationCopyWith {
   ObjectLockConfiguration call({
-    String? objectLockEnabled,
-    ObjectLockRule? rule,
+    Object? objectLockEnabled = _sentinel,
+    Object? rule = _sentinel,
   });
 }
 
@@ -19831,7 +19886,7 @@ final class ObjectLockLegalHold
 }
 
 abstract interface class ObjectLockLegalHoldCopyWith {
-  ObjectLockLegalHold call({String? status});
+  ObjectLockLegalHold call({Object? status = _sentinel});
 }
 
 final class _ObjectLockLegalHoldCopyWith
@@ -20048,7 +20103,10 @@ final class ObjectLockRetention
 }
 
 abstract interface class ObjectLockRetentionCopyWith {
-  ObjectLockRetention call({String? mode, DateTime? retainUntilDate});
+  ObjectLockRetention call({
+    Object? mode = _sentinel,
+    Object? retainUntilDate = _sentinel,
+  });
 }
 
 final class _ObjectLockRetentionCopyWith
@@ -20272,7 +20330,7 @@ final class ObjectLockRule
 }
 
 abstract interface class ObjectLockRuleCopyWith {
-  ObjectLockRule call({DefaultRetention? defaultRetention});
+  ObjectLockRule call({Object? defaultRetention = _sentinel});
 }
 
 final class _ObjectLockRuleCopyWith implements ObjectLockRuleCopyWith {
@@ -20664,14 +20722,14 @@ final class ObjectVersion
 
 abstract interface class ObjectVersionCopyWith {
   ObjectVersion call({
-    String? eTag,
-    bool? isLatest,
-    String? key,
-    DateTime? lastModified,
-    Owner? owner,
-    int? size,
-    String? storageClass,
-    String? versionId,
+    Object? eTag = _sentinel,
+    Object? isLatest = _sentinel,
+    Object? key = _sentinel,
+    Object? lastModified = _sentinel,
+    Object? owner = _sentinel,
+    Object? size = _sentinel,
+    Object? storageClass = _sentinel,
+    Object? versionId = _sentinel,
   });
 }
 
@@ -20911,7 +20969,7 @@ final class OutputLocation
 }
 
 abstract interface class OutputLocationCopyWith {
-  OutputLocation call({S3Location? s3});
+  OutputLocation call({Object? s3 = _sentinel});
 }
 
 final class _OutputLocationCopyWith implements OutputLocationCopyWith {
@@ -21150,7 +21208,7 @@ final class OutputSerialization
 }
 
 abstract interface class OutputSerializationCopyWith {
-  OutputSerialization call({CSVOutput? cSV, JSONOutput? jSON});
+  OutputSerialization call({Object? cSV = _sentinel, Object? jSON = _sentinel});
 }
 
 final class _OutputSerializationCopyWith
@@ -21368,7 +21426,7 @@ final class Owner implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 }
 
 abstract interface class OwnerCopyWith {
-  Owner call({String? displayName, String? iD});
+  Owner call({Object? displayName = _sentinel, Object? iD = _sentinel});
 }
 
 final class _OwnerCopyWith implements OwnerCopyWith {
@@ -21789,7 +21847,12 @@ final class Part implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 }
 
 abstract interface class PartCopyWith {
-  Part call({String? eTag, DateTime? lastModified, int? partNumber, int? size});
+  Part call({
+    Object? eTag = _sentinel,
+    Object? lastModified = _sentinel,
+    Object? partNumber = _sentinel,
+    Object? size = _sentinel,
+  });
 }
 
 final class _PartCopyWith implements PartCopyWith {
@@ -21991,7 +22054,7 @@ final class PolicyStatus
 }
 
 abstract interface class PolicyStatusCopyWith {
-  PolicyStatus call({bool? isPublic});
+  PolicyStatus call({Object? isPublic = _sentinel});
 }
 
 final class _PolicyStatusCopyWith implements PolicyStatusCopyWith {
@@ -22236,7 +22299,11 @@ final class Progress implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 }
 
 abstract interface class ProgressCopyWith {
-  Progress call({int? bytesProcessed, int? bytesReturned, int? bytesScanned});
+  Progress call({
+    Object? bytesProcessed = _sentinel,
+    Object? bytesReturned = _sentinel,
+    Object? bytesScanned = _sentinel,
+  });
 }
 
 final class _ProgressCopyWith implements ProgressCopyWith {
@@ -22452,7 +22519,7 @@ final class ProgressEvent
 }
 
 abstract interface class ProgressEventCopyWith {
-  ProgressEvent call({Progress? details});
+  ProgressEvent call({Object? details = _sentinel});
 }
 
 final class _ProgressEventCopyWith implements ProgressEventCopyWith {
@@ -22748,10 +22815,10 @@ final class PublicAccessBlockConfiguration
 
 abstract interface class PublicAccessBlockConfigurationCopyWith {
   PublicAccessBlockConfiguration call({
-    bool? blockPublicAcls,
-    bool? blockPublicPolicy,
-    bool? ignorePublicAcls,
-    bool? restrictPublicBuckets,
+    Object? blockPublicAcls = _sentinel,
+    Object? blockPublicPolicy = _sentinel,
+    Object? ignorePublicAcls = _sentinel,
+    Object? restrictPublicBuckets = _sentinel,
   });
 }
 
@@ -23068,10 +23135,10 @@ final class QueueConfiguration
 
 abstract interface class QueueConfigurationCopyWith {
   QueueConfiguration call({
-    List<String>? events,
-    NotificationConfigurationFilter? filter,
-    String? id,
-    String? queueArn,
+    Object? events = _sentinel,
+    Object? filter = _sentinel,
+    Object? id = _sentinel,
+    Object? queueArn = _sentinel,
   });
 }
 
@@ -23357,10 +23424,10 @@ final class QueueConfigurationDeprecated
 
 abstract interface class QueueConfigurationDeprecatedCopyWith {
   QueueConfigurationDeprecated call({
-    String? event,
-    String? events,
-    String? id,
-    String? queue,
+    Object? event = _sentinel,
+    Object? events = _sentinel,
+    Object? id = _sentinel,
+    Object? queue = _sentinel,
   });
 }
 
@@ -23568,7 +23635,7 @@ final class RecordsEvent
 }
 
 abstract interface class RecordsEventCopyWith {
-  RecordsEvent call({String? payload});
+  RecordsEvent call({Object? payload = _sentinel});
 }
 
 final class _RecordsEventCopyWith implements RecordsEventCopyWith {
@@ -23872,11 +23939,11 @@ final class Redirect implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 
 abstract interface class RedirectCopyWith {
   Redirect call({
-    String? hostName,
-    String? httpRedirectCode,
-    String? protocol,
-    String? replaceKeyPrefixWith,
-    String? replaceKeyWith,
+    Object? hostName = _sentinel,
+    Object? httpRedirectCode = _sentinel,
+    Object? protocol = _sentinel,
+    Object? replaceKeyPrefixWith = _sentinel,
+    Object? replaceKeyWith = _sentinel,
   });
 }
 
@@ -24121,7 +24188,10 @@ final class RedirectAllRequestsTo
 }
 
 abstract interface class RedirectAllRequestsToCopyWith {
-  RedirectAllRequestsTo call({String? hostName, String? protocol});
+  RedirectAllRequestsTo call({
+    Object? hostName = _sentinel,
+    Object? protocol = _sentinel,
+  });
 }
 
 final class _RedirectAllRequestsToCopyWith
@@ -24357,7 +24427,10 @@ final class ReplicationConfiguration
 }
 
 abstract interface class ReplicationConfigurationCopyWith {
-  ReplicationConfiguration call({String? role, ReplicationRule? rules});
+  ReplicationConfiguration call({
+    Object? role = _sentinel,
+    Object? rules = _sentinel,
+  });
 }
 
 final class _ReplicationConfigurationCopyWith
@@ -24869,15 +24942,15 @@ final class ReplicationRule
 
 abstract interface class ReplicationRuleCopyWith {
   ReplicationRule call({
-    DeleteMarkerReplication? deleteMarkerReplication,
-    Destination? destination,
-    ExistingObjectReplication? existingObjectReplication,
-    ReplicationRuleFilter? filter,
-    String? iD,
-    String? prefix,
-    int? priority,
-    SourceSelectionCriteria? sourceSelectionCriteria,
-    String? status,
+    Object? deleteMarkerReplication = _sentinel,
+    Object? destination = _sentinel,
+    Object? existingObjectReplication = _sentinel,
+    Object? filter = _sentinel,
+    Object? iD = _sentinel,
+    Object? prefix = _sentinel,
+    Object? priority = _sentinel,
+    Object? sourceSelectionCriteria = _sentinel,
+    Object? status = _sentinel,
   });
 }
 
@@ -25168,7 +25241,10 @@ final class ReplicationRuleAndOperator
 }
 
 abstract interface class ReplicationRuleAndOperatorCopyWith {
-  ReplicationRuleAndOperator call({String? prefix, Tag? tags});
+  ReplicationRuleAndOperator call({
+    Object? prefix = _sentinel,
+    Object? tags = _sentinel,
+  });
 }
 
 final class _ReplicationRuleAndOperatorCopyWith
@@ -25446,9 +25522,9 @@ final class ReplicationRuleFilter
 
 abstract interface class ReplicationRuleFilterCopyWith {
   ReplicationRuleFilter call({
-    ReplicationRuleAndOperator? and,
-    String? prefix,
-    Tag? tag,
+    Object? and = _sentinel,
+    Object? prefix = _sentinel,
+    Object? tag = _sentinel,
   });
 }
 
@@ -25691,7 +25767,7 @@ final class ReplicationTime
 }
 
 abstract interface class ReplicationTimeCopyWith {
-  ReplicationTime call({String? status, ReplicationTimeValue? time});
+  ReplicationTime call({Object? status = _sentinel, Object? time = _sentinel});
 }
 
 final class _ReplicationTimeCopyWith implements ReplicationTimeCopyWith {
@@ -25894,7 +25970,7 @@ final class ReplicationTimeValue
 }
 
 abstract interface class ReplicationTimeValueCopyWith {
-  ReplicationTimeValue call({int? minutes});
+  ReplicationTimeValue call({Object? minutes = _sentinel});
 }
 
 final class _ReplicationTimeValueCopyWith
@@ -26085,7 +26161,7 @@ final class RequestPaymentConfiguration
 }
 
 abstract interface class RequestPaymentConfigurationCopyWith {
-  RequestPaymentConfiguration call({String? payer});
+  RequestPaymentConfiguration call({Object? payer = _sentinel});
 }
 
 final class _RequestPaymentConfigurationCopyWith
@@ -26275,7 +26351,7 @@ final class RequestProgress
 }
 
 abstract interface class RequestProgressCopyWith {
-  RequestProgress call({bool? enabled});
+  RequestProgress call({Object? enabled = _sentinel});
 }
 
 final class _RequestProgressCopyWith implements RequestProgressCopyWith {
@@ -26683,13 +26759,13 @@ final class RestoreRequest
 
 abstract interface class RestoreRequestCopyWith {
   RestoreRequest call({
-    int? days,
-    String? description,
-    GlacierJobParameters? glacierJobParameters,
-    OutputLocation? outputLocation,
-    SelectParameters? selectParameters,
-    String? tier,
-    String? type,
+    Object? days = _sentinel,
+    Object? description = _sentinel,
+    Object? glacierJobParameters = _sentinel,
+    Object? outputLocation = _sentinel,
+    Object? selectParameters = _sentinel,
+    Object? tier = _sentinel,
+    Object? type = _sentinel,
   });
 }
 
@@ -26981,7 +27057,10 @@ final class RoutingRule implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 }
 
 abstract interface class RoutingRuleCopyWith {
-  RoutingRule call({Condition? condition, Redirect? redirect});
+  RoutingRule call({
+    Object? condition = _sentinel,
+    Object? redirect = _sentinel,
+  });
 }
 
 final class _RoutingRuleCopyWith implements RoutingRuleCopyWith {
@@ -27475,14 +27554,14 @@ final class Rule implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 
 abstract interface class RuleCopyWith {
   Rule call({
-    AbortIncompleteMultipartUpload? abortIncompleteMultipartUpload,
-    LifecycleExpiration? expiration,
-    String? iD,
-    NoncurrentVersionExpiration? noncurrentVersionExpiration,
-    NoncurrentVersionTransition? noncurrentVersionTransition,
-    String? prefix,
-    String? status,
-    Transition? transition,
+    Object? abortIncompleteMultipartUpload = _sentinel,
+    Object? expiration = _sentinel,
+    Object? iD = _sentinel,
+    Object? noncurrentVersionExpiration = _sentinel,
+    Object? noncurrentVersionTransition = _sentinel,
+    Object? prefix = _sentinel,
+    Object? status = _sentinel,
+    Object? transition = _sentinel,
   });
 }
 
@@ -27745,7 +27824,7 @@ final class S3KeyFilter implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 }
 
 abstract interface class S3KeyFilterCopyWith {
-  S3KeyFilter call({FilterRule? filterRules});
+  S3KeyFilter call({Object? filterRules = _sentinel});
 }
 
 final class _S3KeyFilterCopyWith implements S3KeyFilterCopyWith {
@@ -28202,14 +28281,14 @@ final class S3Location implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 
 abstract interface class S3LocationCopyWith {
   S3Location call({
-    Grant? accessControlList,
-    String? bucketName,
-    String? cannedACL,
-    Encryption? encryption,
-    String? prefix,
-    String? storageClass,
-    Tagging? tagging,
-    MetadataEntry? userMetadata,
+    Object? accessControlList = _sentinel,
+    Object? bucketName = _sentinel,
+    Object? cannedACL = _sentinel,
+    Object? encryption = _sentinel,
+    Object? prefix = _sentinel,
+    Object? storageClass = _sentinel,
+    Object? tagging = _sentinel,
+    Object? userMetadata = _sentinel,
   });
 }
 
@@ -28460,7 +28539,7 @@ final class ScanRange implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 }
 
 abstract interface class ScanRangeCopyWith {
-  ScanRange call({int? end, int? start});
+  ScanRange call({Object? end = _sentinel, Object? start = _sentinel});
 }
 
 final class _ScanRangeCopyWith implements ScanRangeCopyWith {
@@ -28826,11 +28905,11 @@ final class SelectObjectContentEventStream
 
 abstract interface class SelectObjectContentEventStreamCopyWith {
   SelectObjectContentEventStream call({
-    ContinuationEvent? cont,
-    EndEvent? end,
-    ProgressEvent? progress,
-    RecordsEvent? records,
-    StatsEvent? stats,
+    Object? cont = _sentinel,
+    Object? end = _sentinel,
+    Object? progress = _sentinel,
+    Object? records = _sentinel,
+    Object? stats = _sentinel,
   });
 }
 
@@ -29184,10 +29263,10 @@ final class SelectParameters
 
 abstract interface class SelectParametersCopyWith {
   SelectParameters call({
-    String? expression,
-    String? expressionType,
-    InputSerialization? inputSerialization,
-    OutputSerialization? outputSerialization,
+    Object? expression = _sentinel,
+    Object? expressionType = _sentinel,
+    Object? inputSerialization = _sentinel,
+    Object? outputSerialization = _sentinel,
   });
 }
 
@@ -29447,8 +29526,8 @@ final class ServerSideEncryptionByDefault
 
 abstract interface class ServerSideEncryptionByDefaultCopyWith {
   ServerSideEncryptionByDefault call({
-    String? kMSMasterKeyID,
-    String? sSEAlgorithm,
+    Object? kMSMasterKeyID = _sentinel,
+    Object? sSEAlgorithm = _sentinel,
   });
 }
 
@@ -29669,7 +29748,7 @@ final class ServerSideEncryptionConfiguration
 }
 
 abstract interface class ServerSideEncryptionConfigurationCopyWith {
-  ServerSideEncryptionConfiguration call({ServerSideEncryptionRule? rules});
+  ServerSideEncryptionConfiguration call({Object? rules = _sentinel});
 }
 
 final class _ServerSideEncryptionConfigurationCopyWith
@@ -29917,7 +29996,7 @@ final class ServerSideEncryptionRule
 
 abstract interface class ServerSideEncryptionRuleCopyWith {
   ServerSideEncryptionRule call({
-    ServerSideEncryptionByDefault? applyServerSideEncryptionByDefault,
+    Object? applyServerSideEncryptionByDefault = _sentinel,
   });
 }
 
@@ -30156,9 +30235,7 @@ final class SourceSelectionCriteria
 }
 
 abstract interface class SourceSelectionCriteriaCopyWith {
-  SourceSelectionCriteria call({
-    SseKmsEncryptedObjects? sseKmsEncryptedObjects,
-  });
+  SourceSelectionCriteria call({Object? sseKmsEncryptedObjects = _sentinel});
 }
 
 final class _SourceSelectionCriteriaCopyWith
@@ -30347,7 +30424,7 @@ final class SSEKMS implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 }
 
 abstract interface class SSEKMSCopyWith {
-  SSEKMS call({String? keyId});
+  SSEKMS call({Object? keyId = _sentinel});
 }
 
 final class _SSEKMSCopyWith implements SSEKMSCopyWith {
@@ -30534,7 +30611,7 @@ final class SseKmsEncryptedObjects
 }
 
 abstract interface class SseKmsEncryptedObjectsCopyWith {
-  SseKmsEncryptedObjects call({String? status});
+  SseKmsEncryptedObjects call({Object? status = _sentinel});
 }
 
 final class _SseKmsEncryptedObjectsCopyWith
@@ -30943,7 +31020,11 @@ final class Stats implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 }
 
 abstract interface class StatsCopyWith {
-  Stats call({int? bytesProcessed, int? bytesReturned, int? bytesScanned});
+  Stats call({
+    Object? bytesProcessed = _sentinel,
+    Object? bytesReturned = _sentinel,
+    Object? bytesScanned = _sentinel,
+  });
 }
 
 final class _StatsCopyWith implements StatsCopyWith {
@@ -31154,7 +31235,7 @@ final class StatsEvent implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 }
 
 abstract interface class StatsEventCopyWith {
-  StatsEvent call({Stats? details});
+  StatsEvent call({Object? details = _sentinel});
 }
 
 final class _StatsEventCopyWith implements StatsEventCopyWith {
@@ -31353,7 +31434,7 @@ final class Tag implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 }
 
 abstract interface class TagCopyWith {
-  Tag call({String? key, String? value});
+  Tag call({Object? key = _sentinel, Object? value = _sentinel});
 }
 
 final class _TagCopyWith implements TagCopyWith {
@@ -31549,7 +31630,7 @@ final class Tagging implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 }
 
 abstract interface class TaggingCopyWith {
-  Tagging call({Tag? tagSet});
+  Tagging call({Object? tagSet = _sentinel});
 }
 
 final class _TaggingCopyWith implements TaggingCopyWith {
@@ -31780,7 +31861,10 @@ final class TargetGrant implements ZorphyValueBase, ZorphyBoundedWireEncodable {
 }
 
 abstract interface class TargetGrantCopyWith {
-  TargetGrant call({Grantee? grantee, String? permission});
+  TargetGrant call({
+    Object? grantee = _sentinel,
+    Object? permission = _sentinel,
+  });
 }
 
 final class _TargetGrantCopyWith implements TargetGrantCopyWith {
@@ -32083,10 +32167,10 @@ final class TopicConfiguration
 
 abstract interface class TopicConfigurationCopyWith {
   TopicConfiguration call({
-    List<String>? events,
-    NotificationConfigurationFilter? filter,
-    String? id,
-    String? topicArn,
+    Object? events = _sentinel,
+    Object? filter = _sentinel,
+    Object? id = _sentinel,
+    Object? topicArn = _sentinel,
   });
 }
 
@@ -32372,10 +32456,10 @@ final class TopicConfigurationDeprecated
 
 abstract interface class TopicConfigurationDeprecatedCopyWith {
   TopicConfigurationDeprecated call({
-    String? event,
-    String? events,
-    String? id,
-    String? topic,
+    Object? event = _sentinel,
+    Object? events = _sentinel,
+    Object? id = _sentinel,
+    Object? topic = _sentinel,
   });
 }
 
@@ -32615,7 +32699,10 @@ final class VersioningConfiguration
 }
 
 abstract interface class VersioningConfigurationCopyWith {
-  VersioningConfiguration call({String? mFADelete, String? status});
+  VersioningConfiguration call({
+    Object? mFADelete = _sentinel,
+    Object? status = _sentinel,
+  });
 }
 
 final class _VersioningConfigurationCopyWith
@@ -32987,10 +33074,10 @@ final class WebsiteConfiguration
 
 abstract interface class WebsiteConfigurationCopyWith {
   WebsiteConfiguration call({
-    ErrorDocument? errorDocument,
-    IndexDocument? indexDocument,
-    RedirectAllRequestsTo? redirectAllRequestsTo,
-    RoutingRule? routingRules,
+    Object? errorDocument = _sentinel,
+    Object? indexDocument = _sentinel,
+    Object? redirectAllRequestsTo = _sentinel,
+    Object? routingRules = _sentinel,
   });
 }
 

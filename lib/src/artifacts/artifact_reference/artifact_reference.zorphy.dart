@@ -292,10 +292,10 @@ abstract interface class ArtifactReferenceCopyWith {
   ArtifactReference call({
     String? key,
     int? size,
-    String? sha256,
-    String? contentType,
-    String? etag,
-    ArtifactRetention? retention,
+    Object? sha256 = _sentinel,
+    Object? contentType = _sentinel,
+    Object? etag = _sentinel,
+    Object? retention = _sentinel,
   });
 }
 
