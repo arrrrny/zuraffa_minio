@@ -24,9 +24,7 @@ extension RoutingRuleXml on RoutingRule {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'RoutingRule',
       nest: () {
@@ -116,9 +114,7 @@ extension RuleXml on Rule {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'Rule',
       nest: () {
@@ -197,9 +193,7 @@ extension S3KeyFilterXml on S3KeyFilter {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'S3KeyFilter',
       nest: () {
@@ -276,9 +270,7 @@ extension S3LocationXml on S3Location {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'S3Location',
       nest: () {
@@ -355,9 +347,7 @@ extension ScanRangeXml on ScanRange {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'ScanRange',
       nest: () {
@@ -417,9 +407,7 @@ extension SelectObjectContentEventStreamXml on SelectObjectContentEventStream {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'SelectObjectContentEventStream',
       nest: () {
@@ -504,9 +492,7 @@ extension SelectParametersXml on SelectParameters {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'SelectParameters',
       nest: () {

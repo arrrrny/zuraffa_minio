@@ -57,9 +57,7 @@ extension InventoryConfigurationXml on InventoryConfiguration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'InventoryConfiguration',
       nest: () {
@@ -129,9 +127,7 @@ extension InventoryDestinationXml on InventoryDestination {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'InventoryDestination',
       nest: () {
@@ -171,9 +167,7 @@ extension InventoryEncryptionXml on InventoryEncryption {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'InventoryEncryption',
       nest: () {
@@ -213,9 +207,7 @@ extension InventoryFilterXml on InventoryFilter {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'InventoryFilter',
       nest: () {
@@ -271,9 +263,7 @@ extension InventoryS3BucketDestinationXml on InventoryS3BucketDestination {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'InventoryS3BucketDestination',
       nest: () {
@@ -322,9 +312,7 @@ extension InventoryScheduleXml on InventorySchedule {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'InventorySchedule',
       nest: () {

@@ -16,9 +16,7 @@ abstract class $Delete {
 
 extension DeleteXml on Delete {
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'Delete',
       nest: () {
@@ -70,9 +68,7 @@ extension DeletedObjectXml on DeletedObject {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'DeletedObject',
       nest: () {
@@ -145,9 +141,7 @@ extension DeleteMarkerEntryXml on DeleteMarkerEntry {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'DeleteMarkerEntry',
       nest: () {
@@ -199,9 +193,7 @@ extension DeleteMarkerReplicationXml on DeleteMarkerReplication {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'DeleteMarkerReplication',
       nest: () {
@@ -275,9 +267,7 @@ extension DestinationXml on Destination {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'Destination',
       nest: () {
@@ -362,9 +352,7 @@ extension EncryptionXml on Encryption {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'Encryption',
       nest: () {
@@ -404,9 +392,7 @@ extension EncryptionConfigurationXml on EncryptionConfiguration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'EncryptionConfiguration',
       nest: () {
@@ -431,9 +417,7 @@ extension EndEventXml on EndEvent {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element('EndEvent', nest: () {});
     return builder.buildDocument();
   }
@@ -476,9 +460,7 @@ extension ErrorXml on Error {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'Error',
       nest: () {
@@ -520,9 +502,7 @@ extension ErrorDocumentXml on ErrorDocument {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'ErrorDocument',
       nest: () {
@@ -552,9 +532,7 @@ extension ExistingObjectReplicationXml on ExistingObjectReplication {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'ExistingObjectReplication',
       nest: () {
