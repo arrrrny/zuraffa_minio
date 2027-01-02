@@ -30,9 +30,10 @@ dependencies:
   # that also pull `vector_graphics_compiler` (which caps xml at <=7.0.1 via
   # the flutter_svg -> universal_image -> zuraffa_ui path) resolve cleanly at
   # fleet 7.6.0 — a `^7.1.0` floor sat above vgc's 7.0.1 ceiling and made
-  # zuraffa_minio + zuraffa_ui mutually unresolvable (issue #8). The xml API
-  # this package uses (XmlDocument/XmlElement/XmlBuilder/findElements) is
-  # stable across 6.6.x and 7.x.
+  # zuraffa_minio + zuraffa_ui mutually unresolvable (issue #8). The model
+  # emitters build with XmlNodeBuilder, an xml >=7.4.0 API, so compiling this
+  # package needs 7.4.0; the declared 6.6.1 floor is the fleet-resolution
+  # floor for graphs that also pull vector_graphics_compiler.
   xml: ">=6.6.1 <8.0.0"
 
 dev_dependencies:
@@ -45,13 +46,3 @@ dev_dependencies:
   test: ^1.33.0
   zorphy: ^3.11.8
   zuraffa_mutation_gate: ^0.20.2
-
-dependency_overrides:
-  # The models build XML with XmlBuilder, which exists on the package's whole
-  # >=6.6.1 floor but is deprecated from xml 7.4.0 (where XmlNodeBuilder
-  # replaces it; XmlNodeBuilder does not exist on 6.6.1). This repo resolves
-  # against 7.2.0 so its own analyze/proof gates stay clean without a
-  # suppression, while the published floor and zuraffa_ui's <=7.2.0
-  # vector_graphics_compiler cap are untouched. dependency_overrides is
-  # root-only, so consumers resolve per their own graph.
-  xml: 7.2.0

@@ -28,7 +28,7 @@ extension ReplicationConfigurationXml on ReplicationConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'ReplicationConfiguration',
       nest: () {
@@ -135,7 +135,7 @@ extension ReplicationRuleXml on ReplicationRule {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'ReplicationRule',
       nest: () {
@@ -223,7 +223,7 @@ extension ReplicationRuleAndOperatorXml on ReplicationRuleAndOperator {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'ReplicationRuleAndOperator',
       nest: () {
@@ -278,7 +278,7 @@ extension ReplicationRuleFilterXml on ReplicationRuleFilter {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'ReplicationRuleFilter',
       nest: () {
@@ -331,7 +331,7 @@ extension ReplicationTimeXml on ReplicationTime {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'ReplicationTime',
       nest: () {
@@ -368,7 +368,7 @@ extension ReplicationTimeValueXml on ReplicationTimeValue {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'ReplicationTimeValue',
       nest: () {
@@ -398,7 +398,7 @@ extension RequestPaymentConfigurationXml on RequestPaymentConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'RequestPaymentConfiguration',
       nest: () {
@@ -428,7 +428,7 @@ extension RequestProgressXml on RequestProgress {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'RequestProgress',
       nest: () {
@@ -508,7 +508,7 @@ extension RestoreRequestXml on RestoreRequest {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'RestoreRequest',
       nest: () {

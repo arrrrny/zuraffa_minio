@@ -24,7 +24,7 @@ extension AnalyticsAndOperatorXml on AnalyticsAndOperator {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'AnalyticsAndOperator',
       nest: () {
@@ -83,7 +83,7 @@ extension AnalyticsConfigurationXml on AnalyticsConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'AnalyticsConfiguration',
       nest: () {
@@ -135,7 +135,7 @@ extension AnalyticsExportDestinationXml on AnalyticsExportDestination {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'AnalyticsExportDestination',
       nest: () {
@@ -184,7 +184,7 @@ extension AnalyticsFilterXml on AnalyticsFilter {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'AnalyticsFilter',
       nest: () {
@@ -248,7 +248,7 @@ extension AnalyticsS3BucketDestinationXml on AnalyticsS3BucketDestination {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'AnalyticsS3BucketDestination',
       nest: () {
@@ -294,7 +294,7 @@ extension AbortIncompleteMultipartUploadXml on AbortIncompleteMultipartUpload {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'AbortIncompleteMultipartUpload',
       nest: () {
@@ -327,7 +327,7 @@ extension AccelerateConfigurationXml on AccelerateConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'AccelerateConfiguration',
       nest: () {
@@ -372,7 +372,7 @@ extension AccessControlPolicyXml on AccessControlPolicy {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'AccessControlPolicy',
       nest: () {
@@ -417,7 +417,7 @@ extension AccessControlTranslationXml on AccessControlTranslation {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'AccessControlTranslation',
       nest: () {
