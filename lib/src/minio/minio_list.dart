@@ -164,7 +164,7 @@ mixin ListOps on MinioCoreBase {
     String prefix = '',
     bool recursive = false,
   }) async {
-    final chunks = listObjects(bucket, prefix: prefix, recursive: recursive);
+    final chunks = listObjectsV2(bucket, prefix: prefix, recursive: recursive);
     final objects = <S3Object>[];
     final prefixes = <String>[];
     await for (final chunk in chunks) {
