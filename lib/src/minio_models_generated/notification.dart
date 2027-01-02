@@ -50,39 +50,46 @@ extension NotificationConfigurationXml on NotificationConfiguration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'NotificationConfiguration',
-      nest: () {
-        if (lambdaFunctionConfigurations != null) {
-          for (final configuration in lambdaFunctionConfigurations!) {
-            builder.element(
-              'CloudFunctionConfiguration',
-              nest: (configuration.toXml() as XmlDocument).rootElement.children,
-            );
-          }
-        }
-        if (queueConfigurations != null) {
-          for (final configuration in queueConfigurations!) {
-            builder.element(
-              'QueueConfiguration',
-              nest: (configuration.toXml() as XmlDocument).rootElement.children,
-            );
-          }
-        }
-        if (topicConfigurations != null) {
-          for (final configuration in topicConfigurations!) {
-            builder.element(
-              'TopicConfiguration',
-              nest: (configuration.toXml() as XmlDocument).rootElement.children,
-            );
-          }
-        }
-      },
+    final children = <XmlNode>[];
+    if (lambdaFunctionConfigurations != null) {
+      for (final configuration in lambdaFunctionConfigurations!) {
+        children.add(
+          XmlElement.tag(
+            'CloudFunctionConfiguration',
+            children:
+                (configuration.toXml() as XmlDocument).rootElement.children,
+          ),
+        );
+      }
+    }
+    if (queueConfigurations != null) {
+      for (final configuration in queueConfigurations!) {
+        children.add(
+          XmlElement.tag(
+            'QueueConfiguration',
+            children:
+                (configuration.toXml() as XmlDocument).rootElement.children,
+          ),
+        );
+      }
+    }
+    if (topicConfigurations != null) {
+      for (final configuration in topicConfigurations!) {
+        children.add(
+          XmlElement.tag(
+            'TopicConfiguration',
+            children:
+                (configuration.toXml() as XmlDocument).rootElement.children,
+          ),
+        );
+      }
+    }
+    return XmlDocument.parse(
+      XmlElement.tag(
+        'NotificationConfiguration',
+        children: children,
+      ).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -124,41 +131,43 @@ extension NotificationConfigurationDeprecatedXml
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'NotificationConfigurationDeprecated',
-      nest: () {
-        if (cloudFunctionConfiguration != null) {
-          builder.element(
-            'CloudFunctionConfiguration',
-            nest: (cloudFunctionConfiguration!.toXml() as XmlDocument)
-                .rootElement
-                .children,
-          );
-        }
+    final children = <XmlNode>[];
+    if (cloudFunctionConfiguration != null) {
+      children.add(
+        XmlElement.tag(
+          'CloudFunctionConfiguration',
+          children: (cloudFunctionConfiguration!.toXml() as XmlDocument)
+              .rootElement
+              .children,
+        ),
+      );
+    }
 
-        if (queueConfiguration != null) {
-          builder.element(
-            'QueueConfiguration',
-            nest: (queueConfiguration!.toXml() as XmlDocument)
-                .rootElement
-                .children,
-          );
-        }
+    if (queueConfiguration != null) {
+      children.add(
+        XmlElement.tag(
+          'QueueConfiguration',
+          children:
+              (queueConfiguration!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
 
-        if (topicConfiguration != null) {
-          builder.element(
-            'TopicConfiguration',
-            nest: (topicConfiguration!.toXml() as XmlDocument)
-                .rootElement
-                .children,
-          );
-        }
-      },
+    if (topicConfiguration != null) {
+      children.add(
+        XmlElement.tag(
+          'TopicConfiguration',
+          children:
+              (topicConfiguration!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag(
+        'NotificationConfigurationDeprecated',
+        children: children,
+      ).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -180,21 +189,21 @@ extension NotificationConfigurationFilterXml
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'NotificationConfigurationFilter',
-      nest: () {
-        if (key != null) {
-          builder.element(
-            'Key',
-            nest: (key!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
-      },
+    final children = <XmlNode>[];
+    if (key != null) {
+      children.add(
+        XmlElement.tag(
+          'Key',
+          children: (key!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag(
+        'NotificationConfigurationFilter',
+        children: children,
+      ).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -249,44 +258,47 @@ extension S3ObjectXml on S3Object {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'Object',
-      nest: () {
-        if (eTag != null) {
-          builder.element('ETag', nest: eTag);
-        }
+    final children = <XmlNode>[];
+    if (eTag != null) {
+      children.add(XmlElement.tag('ETag', children: [XmlText(eTag!)]));
+    }
 
-        if (key != null) {
-          builder.element('Key', nest: key);
-        }
+    if (key != null) {
+      children.add(XmlElement.tag('Key', children: [XmlText(key!)]));
+    }
 
-        if (lastModified != null) {
-          builder.element(
-            'LastModified',
-            nest: lastModified!.toIso8601String(),
-          );
-        }
+    if (lastModified != null) {
+      children.add(
+        XmlElement.tag(
+          'LastModified',
+          children: [XmlText(lastModified!.toIso8601String())],
+        ),
+      );
+    }
 
-        if (owner != null) {
-          builder.element(
-            'Owner',
-            nest: (owner!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
+    if (owner != null) {
+      children.add(
+        XmlElement.tag(
+          'Owner',
+          children: (owner!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
 
-        if (size != null) {
-          builder.element('Size', nest: size.toString());
-        }
+    if (size != null) {
+      children.add(
+        XmlElement.tag('Size', children: [XmlText(size.toString())]),
+      );
+    }
 
-        if (storageClass != null) {
-          builder.element('StorageClass', nest: storageClass);
-        }
-      },
+    if (storageClass != null) {
+      children.add(
+        XmlElement.tag('StorageClass', children: [XmlText(storageClass!)]),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('Object', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -312,18 +324,15 @@ extension ObjectIdentifierXml on ObjectIdentifier {
   }
 
   XmlElement toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'Object',
-      nest: () {
-        builder.element('Key', nest: key);
-        if (versionId != null) {
-          builder.element('VersionId', nest: versionId);
-        }
-      },
-    );
-    return (builder.buildDocument()).rootElement;
+    final children = <XmlNode>[];
+    if (key != null) {
+      children.add(XmlElement.tag('Key', children: [XmlText(key!)]));
+    }
+    if (versionId != null) {
+      children.add(
+        XmlElement.tag('VersionId', children: [XmlText(versionId!)]),
+      );
+    }
+    return XmlElement.tag('Object', children: children);
   }
 }

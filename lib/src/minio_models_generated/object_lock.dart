@@ -27,25 +27,30 @@ extension ObjectLockConfigurationXml on ObjectLockConfiguration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'ObjectLockConfiguration',
-      nest: () {
-        if (objectLockEnabled != null) {
-          builder.element('ObjectLockEnabled', nest: objectLockEnabled);
-        }
+    final children = <XmlNode>[];
+    if (objectLockEnabled != null) {
+      children.add(
+        XmlElement.tag(
+          'ObjectLockEnabled',
+          children: [XmlText(objectLockEnabled!)],
+        ),
+      );
+    }
 
-        if (rule != null) {
-          builder.element(
-            'Rule',
-            nest: (rule!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
-      },
+    if (rule != null) {
+      children.add(
+        XmlElement.tag(
+          'Rule',
+          children: (rule!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag(
+        'ObjectLockConfiguration',
+        children: children,
+      ).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -66,18 +71,13 @@ extension ObjectLockLegalHoldXml on ObjectLockLegalHold {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'ObjectLockLegalHold',
-      nest: () {
-        if (status != null) {
-          builder.element('Status', nest: status);
-        }
-      },
+    final children = <XmlNode>[];
+    if (status != null) {
+      children.add(XmlElement.tag('Status', children: [XmlText(status!)]));
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('ObjectLockLegalHold', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -108,25 +108,22 @@ extension ObjectLockRetentionXml on ObjectLockRetention {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'ObjectLockRetention',
-      nest: () {
-        if (mode != null) {
-          builder.element('Mode', nest: mode);
-        }
+    final children = <XmlNode>[];
+    if (mode != null) {
+      children.add(XmlElement.tag('Mode', children: [XmlText(mode!)]));
+    }
 
-        if (retainUntilDate != null) {
-          builder.element(
-            'RetainUntilDate',
-            nest: retainUntilDate!.toIso8601String(),
-          );
-        }
-      },
+    if (retainUntilDate != null) {
+      children.add(
+        XmlElement.tag(
+          'RetainUntilDate',
+          children: [XmlText(retainUntilDate!.toIso8601String())],
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('ObjectLockRetention', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -149,22 +146,19 @@ extension ObjectLockRuleXml on ObjectLockRule {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'ObjectLockRule',
-      nest: () {
-        if (defaultRetention != null) {
-          builder.element(
-            'DefaultRetention',
-            nest:
-                (defaultRetention!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
-      },
+    final children = <XmlNode>[];
+    if (defaultRetention != null) {
+      children.add(
+        XmlElement.tag(
+          'DefaultRetention',
+          children:
+              (defaultRetention!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('ObjectLockRule', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -231,52 +225,62 @@ extension ObjectVersionXml on ObjectVersion {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'ObjectVersion',
-      nest: () {
-        if (eTag != null) {
-          builder.element('ETag', nest: eTag);
-        }
+    final children = <XmlNode>[];
+    if (eTag != null) {
+      children.add(XmlElement.tag('ETag', children: [XmlText(eTag!)]));
+    }
 
-        if (isLatest != null) {
-          builder.element('IsLatest', nest: isLatest! ? 'TRUE' : 'FALSE');
-        }
+    if (isLatest != null) {
+      children.add(
+        XmlElement.tag(
+          'IsLatest',
+          children: [XmlText(isLatest! ? 'TRUE' : 'FALSE')],
+        ),
+      );
+    }
 
-        if (key != null) {
-          builder.element('Key', nest: key);
-        }
+    if (key != null) {
+      children.add(XmlElement.tag('Key', children: [XmlText(key!)]));
+    }
 
-        if (lastModified != null) {
-          builder.element(
-            'LastModified',
-            nest: lastModified!.toIso8601String(),
-          );
-        }
+    if (lastModified != null) {
+      children.add(
+        XmlElement.tag(
+          'LastModified',
+          children: [XmlText(lastModified!.toIso8601String())],
+        ),
+      );
+    }
 
-        if (owner != null) {
-          builder.element(
-            'Owner',
-            nest: (owner!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
+    if (owner != null) {
+      children.add(
+        XmlElement.tag(
+          'Owner',
+          children: (owner!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
 
-        if (size != null) {
-          builder.element('Size', nest: size.toString());
-        }
+    if (size != null) {
+      children.add(
+        XmlElement.tag('Size', children: [XmlText(size.toString())]),
+      );
+    }
 
-        if (storageClass != null) {
-          builder.element('StorageClass', nest: storageClass);
-        }
+    if (storageClass != null) {
+      children.add(
+        XmlElement.tag('StorageClass', children: [XmlText(storageClass!)]),
+      );
+    }
 
-        if (versionId != null) {
-          builder.element('VersionId', nest: versionId);
-        }
-      },
+    if (versionId != null) {
+      children.add(
+        XmlElement.tag('VersionId', children: [XmlText(versionId!)]),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('ObjectVersion', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -297,21 +301,18 @@ extension OutputLocationXml on OutputLocation {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'OutputLocation',
-      nest: () {
-        if (s3 != null) {
-          builder.element(
-            'S3',
-            nest: (s3!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
-      },
+    final children = <XmlNode>[];
+    if (s3 != null) {
+      children.add(
+        XmlElement.tag(
+          'S3',
+          children: (s3!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('OutputLocation', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -337,28 +338,27 @@ extension OutputSerializationXml on OutputSerialization {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'OutputSerialization',
-      nest: () {
-        if (cSV != null) {
-          builder.element(
-            'CSV',
-            nest: (cSV!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
+    final children = <XmlNode>[];
+    if (cSV != null) {
+      children.add(
+        XmlElement.tag(
+          'CSV',
+          children: (cSV!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
 
-        if (jSON != null) {
-          builder.element(
-            'JSON',
-            nest: (jSON!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
-      },
+    if (jSON != null) {
+      children.add(
+        XmlElement.tag(
+          'JSON',
+          children: (jSON!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('OutputSerialization', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -384,21 +384,18 @@ extension OwnerXml on Owner {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'Owner',
-      nest: () {
-        if (displayName != null) {
-          builder.element('DisplayName', nest: displayName);
-        }
+    final children = <XmlNode>[];
+    if (displayName != null) {
+      children.add(
+        XmlElement.tag('DisplayName', children: [XmlText(displayName!)]),
+      );
+    }
 
-        if (iD != null) {
-          builder.element('ID', nest: iD);
-        }
-      },
+    if (iD != null) {
+      children.add(XmlElement.tag('ID', children: [XmlText(iD!)]));
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('Owner', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }

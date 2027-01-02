@@ -19,21 +19,18 @@ extension CORSConfigurationXml on CORSConfiguration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'CORSConfiguration',
-      nest: () {
-        if (cORSRules != null) {
-          builder.element(
-            'CORSRules',
-            nest: (cORSRules!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
-      },
+    final children = <XmlNode>[];
+    if (cORSRules != null) {
+      children.add(
+        XmlElement.tag(
+          'CORSRules',
+          children: (cORSRules!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('CORSConfiguration', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -82,34 +79,42 @@ extension CORSRuleXml on CORSRule {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'CORSRule',
-      nest: () {
-        if (allowedHeaders != null) {
-          builder.element('AllowedHeaders', nest: allowedHeaders);
-        }
+    final children = <XmlNode>[];
+    if (allowedHeaders != null) {
+      children.add(
+        XmlElement.tag('AllowedHeaders', children: [XmlText(allowedHeaders!)]),
+      );
+    }
 
-        if (allowedMethods != null) {
-          builder.element('AllowedMethods', nest: allowedMethods);
-        }
+    if (allowedMethods != null) {
+      children.add(
+        XmlElement.tag('AllowedMethods', children: [XmlText(allowedMethods!)]),
+      );
+    }
 
-        if (allowedOrigins != null) {
-          builder.element('AllowedOrigins', nest: allowedOrigins);
-        }
+    if (allowedOrigins != null) {
+      children.add(
+        XmlElement.tag('AllowedOrigins', children: [XmlText(allowedOrigins!)]),
+      );
+    }
 
-        if (exposeHeaders != null) {
-          builder.element('ExposeHeaders', nest: exposeHeaders);
-        }
+    if (exposeHeaders != null) {
+      children.add(
+        XmlElement.tag('ExposeHeaders', children: [XmlText(exposeHeaders!)]),
+      );
+    }
 
-        if (maxAgeSeconds != null) {
-          builder.element('MaxAgeSeconds', nest: maxAgeSeconds.toString());
-        }
-      },
+    if (maxAgeSeconds != null) {
+      children.add(
+        XmlElement.tag(
+          'MaxAgeSeconds',
+          children: [XmlText(maxAgeSeconds.toString())],
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('CORSRule', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -132,18 +137,21 @@ extension CreateBucketConfigurationXml on CreateBucketConfiguration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'CreateBucketConfiguration',
-      nest: () {
-        if (locationConstraint != null) {
-          builder.element('LocationConstraint', nest: locationConstraint);
-        }
-      },
+    final children = <XmlNode>[];
+    if (locationConstraint != null) {
+      children.add(
+        XmlElement.tag(
+          'LocationConstraint',
+          children: [XmlText(locationConstraint!)],
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag(
+        'CreateBucketConfiguration',
+        children: children,
+      ).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -204,45 +212,58 @@ extension CSVInputXml on CSVInput {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'CSVInput',
-      nest: () {
-        if (allowQuotedRecordDelimiter != null) {
-          builder.element(
-            'AllowQuotedRecordDelimiter',
-            nest: allowQuotedRecordDelimiter! ? 'TRUE' : 'FALSE',
-          );
-        }
+    final children = <XmlNode>[];
+    if (allowQuotedRecordDelimiter != null) {
+      children.add(
+        XmlElement.tag(
+          'AllowQuotedRecordDelimiter',
+          children: [XmlText(allowQuotedRecordDelimiter! ? 'TRUE' : 'FALSE')],
+        ),
+      );
+    }
 
-        if (comments != null) {
-          builder.element('Comments', nest: comments);
-        }
+    if (comments != null) {
+      children.add(XmlElement.tag('Comments', children: [XmlText(comments!)]));
+    }
 
-        if (fieldDelimiter != null) {
-          builder.element('FieldDelimiter', nest: fieldDelimiter);
-        }
+    if (fieldDelimiter != null) {
+      children.add(
+        XmlElement.tag('FieldDelimiter', children: [XmlText(fieldDelimiter!)]),
+      );
+    }
 
-        if (fileHeaderInfo != null) {
-          builder.element('FileHeaderInfo', nest: fileHeaderInfo);
-        }
+    if (fileHeaderInfo != null) {
+      children.add(
+        XmlElement.tag('FileHeaderInfo', children: [XmlText(fileHeaderInfo!)]),
+      );
+    }
 
-        if (quoteCharacter != null) {
-          builder.element('QuoteCharacter', nest: quoteCharacter);
-        }
+    if (quoteCharacter != null) {
+      children.add(
+        XmlElement.tag('QuoteCharacter', children: [XmlText(quoteCharacter!)]),
+      );
+    }
 
-        if (quoteEscapeCharacter != null) {
-          builder.element('QuoteEscapeCharacter', nest: quoteEscapeCharacter);
-        }
+    if (quoteEscapeCharacter != null) {
+      children.add(
+        XmlElement.tag(
+          'QuoteEscapeCharacter',
+          children: [XmlText(quoteEscapeCharacter!)],
+        ),
+      );
+    }
 
-        if (recordDelimiter != null) {
-          builder.element('RecordDelimiter', nest: recordDelimiter);
-        }
-      },
+    if (recordDelimiter != null) {
+      children.add(
+        XmlElement.tag(
+          'RecordDelimiter',
+          children: [XmlText(recordDelimiter!)],
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('CSVInput', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -289,34 +310,45 @@ extension CSVOutputXml on CSVOutput {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'CSVOutput',
-      nest: () {
-        if (fieldDelimiter != null) {
-          builder.element('FieldDelimiter', nest: fieldDelimiter);
-        }
+    final children = <XmlNode>[];
+    if (fieldDelimiter != null) {
+      children.add(
+        XmlElement.tag('FieldDelimiter', children: [XmlText(fieldDelimiter!)]),
+      );
+    }
 
-        if (quoteCharacter != null) {
-          builder.element('QuoteCharacter', nest: quoteCharacter);
-        }
+    if (quoteCharacter != null) {
+      children.add(
+        XmlElement.tag('QuoteCharacter', children: [XmlText(quoteCharacter!)]),
+      );
+    }
 
-        if (quoteEscapeCharacter != null) {
-          builder.element('QuoteEscapeCharacter', nest: quoteEscapeCharacter);
-        }
+    if (quoteEscapeCharacter != null) {
+      children.add(
+        XmlElement.tag(
+          'QuoteEscapeCharacter',
+          children: [XmlText(quoteEscapeCharacter!)],
+        ),
+      );
+    }
 
-        if (quoteFields != null) {
-          builder.element('QuoteFields', nest: quoteFields);
-        }
+    if (quoteFields != null) {
+      children.add(
+        XmlElement.tag('QuoteFields', children: [XmlText(quoteFields!)]),
+      );
+    }
 
-        if (recordDelimiter != null) {
-          builder.element('RecordDelimiter', nest: recordDelimiter);
-        }
-      },
+    if (recordDelimiter != null) {
+      children.add(
+        XmlElement.tag(
+          'RecordDelimiter',
+          children: [XmlText(recordDelimiter!)],
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('CSVOutput', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -347,25 +379,24 @@ extension DefaultRetentionXml on DefaultRetention {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'DefaultRetention',
-      nest: () {
-        if (days != null) {
-          builder.element('Days', nest: days.toString());
-        }
+    final children = <XmlNode>[];
+    if (days != null) {
+      children.add(
+        XmlElement.tag('Days', children: [XmlText(days.toString())]),
+      );
+    }
 
-        if (mode != null) {
-          builder.element('Mode', nest: mode);
-        }
+    if (mode != null) {
+      children.add(XmlElement.tag('Mode', children: [XmlText(mode!)]));
+    }
 
-        if (years != null) {
-          builder.element('Years', nest: years.toString());
-        }
-      },
+    if (years != null) {
+      children.add(
+        XmlElement.tag('Years', children: [XmlText(years.toString())]),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('DefaultRetention', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }

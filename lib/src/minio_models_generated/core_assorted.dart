@@ -45,34 +45,36 @@ extension CloudFunctionConfigurationXml on CloudFunctionConfiguration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'CloudFunctionConfiguration',
-      nest: () {
-        if (cloudFunction != null) {
-          builder.element('CloudFunction', nest: cloudFunction);
-        }
+    final children = <XmlNode>[];
+    if (cloudFunction != null) {
+      children.add(
+        XmlElement.tag('CloudFunction', children: [XmlText(cloudFunction!)]),
+      );
+    }
 
-        if (event != null) {
-          builder.element('Event', nest: event);
-        }
+    if (event != null) {
+      children.add(XmlElement.tag('Event', children: [XmlText(event!)]));
+    }
 
-        if (events != null) {
-          builder.element('Events', nest: events);
-        }
+    if (events != null) {
+      children.add(XmlElement.tag('Events', children: [XmlText(events!)]));
+    }
 
-        if (id != null) {
-          builder.element('Id', nest: id);
-        }
+    if (id != null) {
+      children.add(XmlElement.tag('Id', children: [XmlText(id!)]));
+    }
 
-        if (invocationRole != null) {
-          builder.element('InvocationRole', nest: invocationRole);
-        }
-      },
+    if (invocationRole != null) {
+      children.add(
+        XmlElement.tag('InvocationRole', children: [XmlText(invocationRole!)]),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag(
+        'CloudFunctionConfiguration',
+        children: children,
+      ).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -93,18 +95,13 @@ extension CommonPrefixXml on CommonPrefix {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'CommonPrefix',
-      nest: () {
-        if (prefix != null) {
-          builder.element('Prefix', nest: prefix);
-        }
-      },
+    final children = <XmlNode>[];
+    if (prefix != null) {
+      children.add(XmlElement.tag('Prefix', children: [XmlText(prefix!)]));
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('CommonPrefix', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -125,24 +122,22 @@ extension CompletedMultipartUploadXml on CompletedMultipartUpload {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'CompletedMultipartUpload',
-      nest: () {
-        if (parts != null) {
-          // CompletedPartXml.toXml() returns its root element (an XmlElement),
-          // not the document, so accept either instead of casting to XmlDocument.
-          final partXml = parts!.toXml();
-          final children = partXml is XmlDocument
-              ? partXml.rootElement.children
-              : (partXml as XmlElement).children;
-          builder.element('Parts', nest: children);
-        }
-      },
+    final children = <XmlNode>[];
+    if (parts != null) {
+      // CompletedPartXml.toXml() returns its root element (an XmlElement),
+      // not the document, so accept either instead of casting to XmlDocument.
+      final partXml = parts!.toXml();
+      final partChildren = partXml is XmlDocument
+          ? partXml.rootElement.children
+          : (partXml as XmlElement).children;
+      children.add(XmlElement.tag('Parts', children: partChildren));
+    }
+    return XmlDocument.parse(
+      XmlElement.tag(
+        'CompletedMultipartUpload',
+        children: children,
+      ).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -168,22 +163,22 @@ extension CompletedPartXml on CompletedPart {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'Part',
-      nest: () {
-        if (eTag != null) {
-          builder.element('ETag', nest: eTag);
-        }
+    final children = <XmlNode>[];
+    if (eTag != null) {
+      children.add(XmlElement.tag('ETag', children: [XmlText(eTag!)]));
+    }
 
-        if (partNumber != null) {
-          builder.element('PartNumber', nest: partNumber.toString());
-        }
-      },
+    if (partNumber != null) {
+      children.add(
+        XmlElement.tag(
+          'PartNumber',
+          children: [XmlText(partNumber!.toString())],
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('Part', children: children).toXmlString(),
     );
-    return builder.buildDocument().rootElement;
   }
 }
 
@@ -215,25 +210,27 @@ extension ConditionXml on Condition {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'Condition',
-      nest: () {
-        if (httpErrorCodeReturnedEquals != null) {
-          builder.element(
-            'HttpErrorCodeReturnedEquals',
-            nest: httpErrorCodeReturnedEquals,
-          );
-        }
+    final children = <XmlNode>[];
+    if (httpErrorCodeReturnedEquals != null) {
+      children.add(
+        XmlElement.tag(
+          'HttpErrorCodeReturnedEquals',
+          children: [XmlText(httpErrorCodeReturnedEquals!)],
+        ),
+      );
+    }
 
-        if (keyPrefixEquals != null) {
-          builder.element('KeyPrefixEquals', nest: keyPrefixEquals);
-        }
-      },
+    if (keyPrefixEquals != null) {
+      children.add(
+        XmlElement.tag(
+          'KeyPrefixEquals',
+          children: [XmlText(keyPrefixEquals!)],
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('Condition', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -249,11 +246,7 @@ extension ContinuationEventXml on ContinuationEvent {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element('ContinuationEvent', nest: () {});
-    return builder.buildDocument();
+    return XmlDocument.parse(XmlElement.tag('ContinuationEvent').toXmlString());
   }
 }
 
@@ -281,25 +274,22 @@ extension CopyObjectResultXml on CopyObjectResult {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'CopyObjectResult',
-      nest: () {
-        if (eTag != null) {
-          builder.element('ETag', nest: eTag);
-        }
+    final children = <XmlNode>[];
+    if (eTag != null) {
+      children.add(XmlElement.tag('ETag', children: [XmlText(eTag!)]));
+    }
 
-        if (lastModified != null) {
-          builder.element(
-            'LastModified',
-            nest: lastModified!.toIso8601String(),
-          );
-        }
-      },
+    if (lastModified != null) {
+      children.add(
+        XmlElement.tag(
+          'LastModified',
+          children: [XmlText(lastModified!.toIso8601String())],
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('CopyObjectResult', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -327,25 +317,22 @@ extension CopyPartResultXml on CopyPartResult {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'CopyPartResult',
-      nest: () {
-        if (eTag != null) {
-          builder.element('ETag', nest: eTag);
-        }
+    final children = <XmlNode>[];
+    if (eTag != null) {
+      children.add(XmlElement.tag('ETag', children: [XmlText(eTag!)]));
+    }
 
-        if (lastModified != null) {
-          builder.element(
-            'LastModified',
-            nest: lastModified!.toIso8601String(),
-          );
-        }
-      },
+    if (lastModified != null) {
+      children.add(
+        XmlElement.tag(
+          'LastModified',
+          children: [XmlText(lastModified!.toIso8601String())],
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('CopyPartResult', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -376,25 +363,30 @@ extension StorageClassAnalysisDataExportXml on StorageClassAnalysisDataExport {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'StorageClassAnalysisDataExport',
-      nest: () {
-        if (destination != null) {
-          builder.element(
-            'Destination',
-            nest: (destination!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
+    final children = <XmlNode>[];
+    if (destination != null) {
+      children.add(
+        XmlElement.tag(
+          'Destination',
+          children: (destination!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
 
-        if (outputSchemaVersion != null) {
-          builder.element('OutputSchemaVersion', nest: outputSchemaVersion);
-        }
-      },
+    if (outputSchemaVersion != null) {
+      children.add(
+        XmlElement.tag(
+          'OutputSchemaVersion',
+          children: [XmlText(outputSchemaVersion!)],
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag(
+        'StorageClassAnalysisDataExport',
+        children: children,
+      ).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -429,25 +421,26 @@ extension TransitionXml on Transition {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'Transition',
-      nest: () {
-        if (date != null) {
-          builder.element('Date', nest: date!.toIso8601String());
-        }
+    final children = <XmlNode>[];
+    if (date != null) {
+      children.add(
+        XmlElement.tag('Date', children: [XmlText(date!.toIso8601String())]),
+      );
+    }
 
-        if (days != null) {
-          builder.element('Days', nest: days.toString());
-        }
+    if (days != null) {
+      children.add(
+        XmlElement.tag('Days', children: [XmlText(days.toString())]),
+      );
+    }
 
-        if (storageClass != null) {
-          builder.element('StorageClass', nest: storageClass);
-        }
-      },
+    if (storageClass != null) {
+      children.add(
+        XmlElement.tag('StorageClass', children: [XmlText(storageClass!)]),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('Transition', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }

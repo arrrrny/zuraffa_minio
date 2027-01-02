@@ -33,29 +33,30 @@ extension LoggingEnabledXml on LoggingEnabled {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'LoggingEnabled',
-      nest: () {
-        if (targetBucket != null) {
-          builder.element('TargetBucket', nest: targetBucket);
-        }
+    final children = <XmlNode>[];
+    if (targetBucket != null) {
+      children.add(
+        XmlElement.tag('TargetBucket', children: [XmlText(targetBucket!)]),
+      );
+    }
 
-        if (targetGrants != null) {
-          builder.element(
-            'TargetGrants',
-            nest: (targetGrants!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
+    if (targetGrants != null) {
+      children.add(
+        XmlElement.tag(
+          'TargetGrants',
+          children: (targetGrants!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
 
-        if (targetPrefix != null) {
-          builder.element('TargetPrefix', nest: targetPrefix);
-        }
-      },
+    if (targetPrefix != null) {
+      children.add(
+        XmlElement.tag('TargetPrefix', children: [XmlText(targetPrefix!)]),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('LoggingEnabled', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -81,22 +82,17 @@ extension MetadataEntryXml on MetadataEntry {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'MetadataEntry',
-      nest: () {
-        if (name != null) {
-          builder.element('Name', nest: name);
-        }
+    final children = <XmlNode>[];
+    if (name != null) {
+      children.add(XmlElement.tag('Name', children: [XmlText(name!)]));
+    }
 
-        if (value != null) {
-          builder.element('Value', nest: value);
-        }
-      },
+    if (value != null) {
+      children.add(XmlElement.tag('Value', children: [XmlText(value!)]));
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('MetadataEntry', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -117,18 +113,13 @@ extension JSONInputXml on JSONInput {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'JSONInput',
-      nest: () {
-        if (type != null) {
-          builder.element('Type', nest: type);
-        }
-      },
+    final children = <XmlNode>[];
+    if (type != null) {
+      children.add(XmlElement.tag('Type', children: [XmlText(type!)]));
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('JSONInput', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -149,18 +140,18 @@ extension JSONOutputXml on JSONOutput {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'JSONOutput',
-      nest: () {
-        if (recordDelimiter != null) {
-          builder.element('RecordDelimiter', nest: recordDelimiter);
-        }
-      },
+    final children = <XmlNode>[];
+    if (recordDelimiter != null) {
+      children.add(
+        XmlElement.tag(
+          'RecordDelimiter',
+          children: [XmlText(recordDelimiter!)],
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('JSONOutput', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -203,33 +194,38 @@ extension LambdaFunctionConfigurationXml on LambdaFunctionConfiguration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'LambdaFunctionConfiguration',
-      nest: () {
-        if (events != null) {
-          for (final event in events!) {
-            builder.element('Event', nest: event);
-          }
-        }
-        if (filter != null) {
-          builder.element(
-            'Filter',
-            nest: (filter!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
+    final children = <XmlNode>[];
+    if (events != null) {
+      for (final event in events!) {
+        children.add(XmlElement.tag('Event', children: [XmlText(event)]));
+      }
+    }
+    if (filter != null) {
+      children.add(
+        XmlElement.tag(
+          'Filter',
+          children: (filter!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
 
-        if (id != null) {
-          builder.element('Id', nest: id);
-        }
+    if (id != null) {
+      children.add(XmlElement.tag('Id', children: [XmlText(id!)]));
+    }
 
-        if (lambdaFunctionArn != null) {
-          builder.element('CloudFunction', nest: lambdaFunctionArn);
-        }
-      },
+    if (lambdaFunctionArn != null) {
+      children.add(
+        XmlElement.tag(
+          'CloudFunction',
+          children: [XmlText(lambdaFunctionArn!)],
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag(
+        'LambdaFunctionConfiguration',
+        children: children,
+      ).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }

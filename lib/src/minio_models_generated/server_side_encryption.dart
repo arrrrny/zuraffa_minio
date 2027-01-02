@@ -27,22 +27,24 @@ extension ServerSideEncryptionByDefaultXml on ServerSideEncryptionByDefault {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'ServerSideEncryptionByDefault',
-      nest: () {
-        if (kMSMasterKeyID != null) {
-          builder.element('KMSMasterKeyID', nest: kMSMasterKeyID);
-        }
+    final children = <XmlNode>[];
+    if (kMSMasterKeyID != null) {
+      children.add(
+        XmlElement.tag('KMSMasterKeyID', children: [XmlText(kMSMasterKeyID!)]),
+      );
+    }
 
-        if (sSEAlgorithm != null) {
-          builder.element('SSEAlgorithm', nest: sSEAlgorithm);
-        }
-      },
+    if (sSEAlgorithm != null) {
+      children.add(
+        XmlElement.tag('SSEAlgorithm', children: [XmlText(sSEAlgorithm!)]),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag(
+        'ServerSideEncryptionByDefault',
+        children: children,
+      ).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -64,21 +66,21 @@ extension ServerSideEncryptionConfigurationXml
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'ServerSideEncryptionConfiguration',
-      nest: () {
-        if (rules != null) {
-          builder.element(
-            'Rules',
-            nest: (rules!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
-      },
+    final children = <XmlNode>[];
+    if (rules != null) {
+      children.add(
+        XmlElement.tag(
+          'Rules',
+          children: (rules!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag(
+        'ServerSideEncryptionConfiguration',
+        children: children,
+      ).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -104,23 +106,23 @@ extension ServerSideEncryptionRuleXml on ServerSideEncryptionRule {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'ServerSideEncryptionRule',
-      nest: () {
-        if (applyServerSideEncryptionByDefault != null) {
-          builder.element(
-            'ApplyServerSideEncryptionByDefault',
-            nest: (applyServerSideEncryptionByDefault!.toXml() as XmlDocument)
-                .rootElement
-                .children,
-          );
-        }
-      },
+    final children = <XmlNode>[];
+    if (applyServerSideEncryptionByDefault != null) {
+      children.add(
+        XmlElement.tag(
+          'ApplyServerSideEncryptionByDefault',
+          children: (applyServerSideEncryptionByDefault!.toXml() as XmlDocument)
+              .rootElement
+              .children,
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag(
+        'ServerSideEncryptionRule',
+        children: children,
+      ).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -145,23 +147,23 @@ extension SourceSelectionCriteriaXml on SourceSelectionCriteria {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'SourceSelectionCriteria',
-      nest: () {
-        if (sseKmsEncryptedObjects != null) {
-          builder.element(
-            'SseKmsEncryptedObjects',
-            nest: (sseKmsEncryptedObjects!.toXml() as XmlDocument)
-                .rootElement
-                .children,
-          );
-        }
-      },
+    final children = <XmlNode>[];
+    if (sseKmsEncryptedObjects != null) {
+      children.add(
+        XmlElement.tag(
+          'SseKmsEncryptedObjects',
+          children: (sseKmsEncryptedObjects!.toXml() as XmlDocument)
+              .rootElement
+              .children,
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag(
+        'SourceSelectionCriteria',
+        children: children,
+      ).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -182,18 +184,13 @@ extension SSEKMSXml on SSEKMS {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'SSEKMS',
-      nest: () {
-        if (keyId != null) {
-          builder.element('KeyId', nest: keyId);
-        }
-      },
+    final children = <XmlNode>[];
+    if (keyId != null) {
+      children.add(XmlElement.tag('KeyId', children: [XmlText(keyId!)]));
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('SSEKMS', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -214,18 +211,16 @@ extension SseKmsEncryptedObjectsXml on SseKmsEncryptedObjects {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'SseKmsEncryptedObjects',
-      nest: () {
-        if (status != null) {
-          builder.element('Status', nest: status);
-        }
-      },
+    final children = <XmlNode>[];
+    if (status != null) {
+      children.add(XmlElement.tag('Status', children: [XmlText(status!)]));
+    }
+    return XmlDocument.parse(
+      XmlElement.tag(
+        'SseKmsEncryptedObjects',
+        children: children,
+      ).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -241,11 +236,7 @@ extension S3ManagedEncryptionXml on S3ManagedEncryption {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element('SSES3', nest: () {});
-    return builder.buildDocument();
+    return XmlDocument.parse(XmlElement.tag('SSES3').toXmlString());
   }
 }
 
@@ -284,26 +275,36 @@ extension StatsXml on Stats {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'Stats',
-      nest: () {
-        if (bytesProcessed != null) {
-          builder.element('BytesProcessed', nest: bytesProcessed.toString());
-        }
+    final children = <XmlNode>[];
+    if (bytesProcessed != null) {
+      children.add(
+        XmlElement.tag(
+          'BytesProcessed',
+          children: [XmlText(bytesProcessed.toString())],
+        ),
+      );
+    }
 
-        if (bytesReturned != null) {
-          builder.element('BytesReturned', nest: bytesReturned.toString());
-        }
+    if (bytesReturned != null) {
+      children.add(
+        XmlElement.tag(
+          'BytesReturned',
+          children: [XmlText(bytesReturned.toString())],
+        ),
+      );
+    }
 
-        if (bytesScanned != null) {
-          builder.element('BytesScanned', nest: bytesScanned.toString());
-        }
-      },
+    if (bytesScanned != null) {
+      children.add(
+        XmlElement.tag(
+          'BytesScanned',
+          children: [XmlText(bytesScanned.toString())],
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('Stats', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -324,20 +325,17 @@ extension StatsEventXml on StatsEvent {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'StatsEvent',
-      nest: () {
-        if (details != null) {
-          builder.element(
-            'Details',
-            nest: (details!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
-      },
+    final children = <XmlNode>[];
+    if (details != null) {
+      children.add(
+        XmlElement.tag(
+          'Details',
+          children: (details!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('StatsEvent', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }

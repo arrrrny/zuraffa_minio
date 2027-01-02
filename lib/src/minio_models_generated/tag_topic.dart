@@ -24,22 +24,17 @@ extension TagXml on Tag {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'Tag',
-      nest: () {
-        if (key != null) {
-          builder.element('Key', nest: key);
-        }
+    final children = <XmlNode>[];
+    if (key != null) {
+      children.add(XmlElement.tag('Key', children: [XmlText(key!)]));
+    }
 
-        if (value != null) {
-          builder.element('Value', nest: value);
-        }
-      },
+    if (value != null) {
+      children.add(XmlElement.tag('Value', children: [XmlText(value!)]));
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('Tag', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -60,21 +55,18 @@ extension TaggingXml on Tagging {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'Tagging',
-      nest: () {
-        if (tagSet != null) {
-          builder.element(
-            'TagSet',
-            nest: (tagSet!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
-      },
+    final children = <XmlNode>[];
+    if (tagSet != null) {
+      children.add(
+        XmlElement.tag(
+          'TagSet',
+          children: (tagSet!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('Tagging', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -100,25 +92,24 @@ extension TargetGrantXml on TargetGrant {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'TargetGrant',
-      nest: () {
-        if (grantee != null) {
-          builder.element(
-            'Grantee',
-            nest: (grantee!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
+    final children = <XmlNode>[];
+    if (grantee != null) {
+      children.add(
+        XmlElement.tag(
+          'Grantee',
+          children: (grantee!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
 
-        if (permission != null) {
-          builder.element('Permission', nest: permission);
-        }
-      },
+    if (permission != null) {
+      children.add(
+        XmlElement.tag('Permission', children: [XmlText(permission!)]),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('TargetGrant', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -160,34 +151,31 @@ extension TopicConfigurationXml on TopicConfiguration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'TopicConfiguration',
-      nest: () {
-        if (events != null) {
-          for (final event in events!) {
-            builder.element('Event', nest: event);
-          }
-        }
-        if (filter != null) {
-          builder.element(
-            'Filter',
-            nest: (filter!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
+    final children = <XmlNode>[];
+    if (events != null) {
+      for (final event in events!) {
+        children.add(XmlElement.tag('Event', children: [XmlText(event)]));
+      }
+    }
+    if (filter != null) {
+      children.add(
+        XmlElement.tag(
+          'Filter',
+          children: (filter!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
 
-        if (id != null) {
-          builder.element('Id', nest: id);
-        }
+    if (id != null) {
+      children.add(XmlElement.tag('Id', children: [XmlText(id!)]));
+    }
 
-        if (topicArn != null) {
-          builder.element('Topic', nest: topicArn);
-        }
-      },
+    if (topicArn != null) {
+      children.add(XmlElement.tag('Topic', children: [XmlText(topicArn!)]));
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('TopicConfiguration', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -228,30 +216,28 @@ extension TopicConfigurationDeprecatedXml on TopicConfigurationDeprecated {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'TopicConfigurationDeprecated',
-      nest: () {
-        if (event != null) {
-          builder.element('Event', nest: event);
-        }
+    final children = <XmlNode>[];
+    if (event != null) {
+      children.add(XmlElement.tag('Event', children: [XmlText(event!)]));
+    }
 
-        if (events != null) {
-          builder.element('Events', nest: events);
-        }
+    if (events != null) {
+      children.add(XmlElement.tag('Events', children: [XmlText(events!)]));
+    }
 
-        if (id != null) {
-          builder.element('Id', nest: id);
-        }
+    if (id != null) {
+      children.add(XmlElement.tag('Id', children: [XmlText(id!)]));
+    }
 
-        if (topic != null) {
-          builder.element('Topic', nest: topic);
-        }
-      },
+    if (topic != null) {
+      children.add(XmlElement.tag('Topic', children: [XmlText(topic!)]));
+    }
+    return XmlDocument.parse(
+      XmlElement.tag(
+        'TopicConfigurationDeprecated',
+        children: children,
+      ).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -280,22 +266,22 @@ extension VersioningConfigurationXml on VersioningConfiguration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'VersioningConfiguration',
-      nest: () {
-        if (mFADelete != null) {
-          builder.element('MFADelete', nest: mFADelete);
-        }
+    final children = <XmlNode>[];
+    if (mFADelete != null) {
+      children.add(
+        XmlElement.tag('MFADelete', children: [XmlText(mFADelete!)]),
+      );
+    }
 
-        if (status != null) {
-          builder.element('Status', nest: status);
-        }
-      },
+    if (status != null) {
+      children.add(XmlElement.tag('Status', children: [XmlText(status!)]));
+    }
+    return XmlDocument.parse(
+      XmlElement.tag(
+        'VersioningConfiguration',
+        children: children,
+      ).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -336,43 +322,48 @@ extension WebsiteConfigurationXml on WebsiteConfiguration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'WebsiteConfiguration',
-      nest: () {
-        if (errorDocument != null) {
-          builder.element(
-            'ErrorDocument',
-            nest: (errorDocument!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
+    final children = <XmlNode>[];
+    if (errorDocument != null) {
+      children.add(
+        XmlElement.tag(
+          'ErrorDocument',
+          children:
+              (errorDocument!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
 
-        if (indexDocument != null) {
-          builder.element(
-            'IndexDocument',
-            nest: (indexDocument!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
+    if (indexDocument != null) {
+      children.add(
+        XmlElement.tag(
+          'IndexDocument',
+          children:
+              (indexDocument!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
 
-        if (redirectAllRequestsTo != null) {
-          builder.element(
-            'RedirectAllRequestsTo',
-            nest: (redirectAllRequestsTo!.toXml() as XmlDocument)
-                .rootElement
-                .children,
-          );
-        }
+    if (redirectAllRequestsTo != null) {
+      children.add(
+        XmlElement.tag(
+          'RedirectAllRequestsTo',
+          children: (redirectAllRequestsTo!.toXml() as XmlDocument)
+              .rootElement
+              .children,
+        ),
+      );
+    }
 
-        if (routingRules != null) {
-          builder.element(
-            'RoutingRules',
-            nest: (routingRules!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
-      },
+    if (routingRules != null) {
+      children.add(
+        XmlElement.tag(
+          'RoutingRules',
+          children: (routingRules!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('WebsiteConfiguration', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }

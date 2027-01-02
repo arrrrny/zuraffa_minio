@@ -35,11 +35,8 @@ extension S3KeyFilterXml on S3KeyFilter {
   static S3KeyFilter fromXml(XmlElement? xml) => S3KeyFilter.fromTrusted();
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element('S3KeyFilter');
-    return builder.buildDocument();
+    final children = <XmlNode>[];
+    return XmlDocument.parse(XmlElement.tag('S3KeyFilter', children: children).toXmlString());
   }
 }
 
@@ -54,11 +51,8 @@ extension ObjectIdentifierXml on ObjectIdentifier {
       ObjectIdentifier.fromTrusted();
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element('ObjectIdentifier');
-    return builder.buildDocument();
+    final children = <XmlNode>[];
+    return XmlDocument.parse(XmlElement.tag('ObjectIdentifier', children: children).toXmlString());
   }
 }
 ''';
@@ -252,12 +246,18 @@ void main() {
       // of this package wrote is read as well.
       expect(code, contains("getProp(xml, 'Queue')?.innerText"));
       expect(code, contains("getProp(xml, 'QueueArn')?.innerText"));
-      expect(code, contains("builder.element('Queue', nest: queueArn)"));
+      expect(
+        code,
+        contains("XmlElement.tag('Queue', children: [XmlText(queueArn!)])"),
+      );
 
       // The events are one `<Event>` element per event, directly under the
       // configuration.
       expect(code, contains('eventsFromXml(xml)'));
-      expect(code, contains("builder.element('Event', nest: event)"));
+      expect(
+        code,
+        contains("XmlElement.tag('Event', children: [XmlText(event)])"),
+      );
       expect(code, contains('List<String>? events;'));
     });
 
@@ -274,8 +274,8 @@ void main() {
       // A wrapper element is ignored by the server, and the configuration is
       // then silently lost.
       expect(code, contains('configurationsFromXml<QueueConfiguration>'));
-      expect(code, isNot(contains("builder.element('QueueConfigurations'")));
-      expect(code, contains('builder.element('));
+      expect(code, isNot(contains("XmlElement.tag('QueueConfigurations'")));
+      expect(code, contains("children.add(XmlElement.tag("));
       expect(code, contains("'QueueConfiguration',"));
     });
   });

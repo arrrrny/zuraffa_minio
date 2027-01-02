@@ -24,28 +24,27 @@ extension RoutingRuleXml on RoutingRule {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'RoutingRule',
-      nest: () {
-        if (condition != null) {
-          builder.element(
-            'Condition',
-            nest: (condition!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
+    final children = <XmlNode>[];
+    if (condition != null) {
+      children.add(
+        XmlElement.tag(
+          'Condition',
+          children: (condition!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
 
-        if (redirect != null) {
-          builder.element(
-            'Redirect',
-            nest: (redirect!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
-      },
+    if (redirect != null) {
+      children.add(
+        XmlElement.tag(
+          'Redirect',
+          children: (redirect!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('RoutingRule', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -116,67 +115,72 @@ extension RuleXml on Rule {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'Rule',
-      nest: () {
-        if (abortIncompleteMultipartUpload != null) {
-          builder.element(
-            'AbortIncompleteMultipartUpload',
-            nest: (abortIncompleteMultipartUpload!.toXml() as XmlDocument)
-                .rootElement
-                .children,
-          );
-        }
+    final children = <XmlNode>[];
+    if (abortIncompleteMultipartUpload != null) {
+      children.add(
+        XmlElement.tag(
+          'AbortIncompleteMultipartUpload',
+          children: (abortIncompleteMultipartUpload!.toXml() as XmlDocument)
+              .rootElement
+              .children,
+        ),
+      );
+    }
 
-        if (expiration != null) {
-          builder.element(
-            'Expiration',
-            nest: (expiration!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
+    if (expiration != null) {
+      children.add(
+        XmlElement.tag(
+          'Expiration',
+          children: (expiration!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
 
-        if (iD != null) {
-          builder.element('ID', nest: iD);
-        }
+    if (iD != null) {
+      children.add(XmlElement.tag('ID', children: [XmlText(iD!)]));
+    }
 
-        if (noncurrentVersionExpiration != null) {
-          builder.element(
-            'NoncurrentVersionExpiration',
-            nest: (noncurrentVersionExpiration!.toXml() as XmlDocument)
-                .rootElement
-                .children,
-          );
-        }
+    if (noncurrentVersionExpiration != null) {
+      children.add(
+        XmlElement.tag(
+          'NoncurrentVersionExpiration',
+          children: (noncurrentVersionExpiration!.toXml() as XmlDocument)
+              .rootElement
+              .children,
+        ),
+      );
+    }
 
-        if (noncurrentVersionTransition != null) {
-          builder.element(
-            'NoncurrentVersionTransition',
-            nest: (noncurrentVersionTransition!.toXml() as XmlDocument)
-                .rootElement
-                .children,
-          );
-        }
+    if (noncurrentVersionTransition != null) {
+      children.add(
+        XmlElement.tag(
+          'NoncurrentVersionTransition',
+          children: (noncurrentVersionTransition!.toXml() as XmlDocument)
+              .rootElement
+              .children,
+        ),
+      );
+    }
 
-        if (prefix != null) {
-          builder.element('Prefix', nest: prefix);
-        }
+    if (prefix != null) {
+      children.add(XmlElement.tag('Prefix', children: [XmlText(prefix!)]));
+    }
 
-        if (status != null) {
-          builder.element('Status', nest: status);
-        }
+    if (status != null) {
+      children.add(XmlElement.tag('Status', children: [XmlText(status!)]));
+    }
 
-        if (transition != null) {
-          builder.element(
-            'Transition',
-            nest: (transition!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
-      },
+    if (transition != null) {
+      children.add(
+        XmlElement.tag(
+          'Transition',
+          children: (transition!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('Rule', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -197,21 +201,18 @@ extension S3KeyFilterXml on S3KeyFilter {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'S3KeyFilter',
-      nest: () {
-        if (filterRules != null) {
-          builder.element(
-            'FilterRules',
-            nest: (filterRules!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
-      },
+    final children = <XmlNode>[];
+    if (filterRules != null) {
+      children.add(
+        XmlElement.tag(
+          'FilterRules',
+          children: (filterRules!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('S3KeyFilter', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -276,60 +277,68 @@ extension S3LocationXml on S3Location {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'S3Location',
-      nest: () {
-        if (accessControlList != null) {
-          builder.element(
-            'AccessControlList',
-            nest: (accessControlList!.toXml() as XmlDocument)
-                .rootElement
-                .children,
-          );
-        }
+    final children = <XmlNode>[];
+    if (accessControlList != null) {
+      children.add(
+        XmlElement.tag(
+          'AccessControlList',
+          children:
+              (accessControlList!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
 
-        if (bucketName != null) {
-          builder.element('BucketName', nest: bucketName);
-        }
+    if (bucketName != null) {
+      children.add(
+        XmlElement.tag('BucketName', children: [XmlText(bucketName!)]),
+      );
+    }
 
-        if (cannedACL != null) {
-          builder.element('CannedACL', nest: cannedACL);
-        }
+    if (cannedACL != null) {
+      children.add(
+        XmlElement.tag('CannedACL', children: [XmlText(cannedACL!)]),
+      );
+    }
 
-        if (encryption != null) {
-          builder.element(
-            'Encryption',
-            nest: (encryption!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
+    if (encryption != null) {
+      children.add(
+        XmlElement.tag(
+          'Encryption',
+          children: (encryption!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
 
-        if (prefix != null) {
-          builder.element('Prefix', nest: prefix);
-        }
+    if (prefix != null) {
+      children.add(XmlElement.tag('Prefix', children: [XmlText(prefix!)]));
+    }
 
-        if (storageClass != null) {
-          builder.element('StorageClass', nest: storageClass);
-        }
+    if (storageClass != null) {
+      children.add(
+        XmlElement.tag('StorageClass', children: [XmlText(storageClass!)]),
+      );
+    }
 
-        if (tagging != null) {
-          builder.element(
-            'Tagging',
-            nest: (tagging!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
+    if (tagging != null) {
+      children.add(
+        XmlElement.tag(
+          'Tagging',
+          children: (tagging!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
 
-        if (userMetadata != null) {
-          builder.element(
-            'UserMetadata',
-            nest: (userMetadata!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
-      },
+    if (userMetadata != null) {
+      children.add(
+        XmlElement.tag(
+          'UserMetadata',
+          children: (userMetadata!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('S3Location', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -355,22 +364,19 @@ extension ScanRangeXml on ScanRange {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'ScanRange',
-      nest: () {
-        if (end != null) {
-          builder.element('End', nest: end.toString());
-        }
+    final children = <XmlNode>[];
+    if (end != null) {
+      children.add(XmlElement.tag('End', children: [XmlText(end.toString())]));
+    }
 
-        if (start != null) {
-          builder.element('Start', nest: start.toString());
-        }
-      },
+    if (start != null) {
+      children.add(
+        XmlElement.tag('Start', children: [XmlText(start.toString())]),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('ScanRange', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -417,49 +423,57 @@ extension SelectObjectContentEventStreamXml on SelectObjectContentEventStream {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'SelectObjectContentEventStream',
-      nest: () {
-        if (cont != null) {
-          builder.element(
-            'Cont',
-            nest: (cont!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
+    final children = <XmlNode>[];
+    if (cont != null) {
+      children.add(
+        XmlElement.tag(
+          'Cont',
+          children: (cont!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
 
-        if (end != null) {
-          builder.element(
-            'End',
-            nest: (end!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
+    if (end != null) {
+      children.add(
+        XmlElement.tag(
+          'End',
+          children: (end!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
 
-        if (progress != null) {
-          builder.element(
-            'Progress',
-            nest: (progress!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
+    if (progress != null) {
+      children.add(
+        XmlElement.tag(
+          'Progress',
+          children: (progress!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
 
-        if (records != null) {
-          builder.element(
-            'Records',
-            nest: (records!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
+    if (records != null) {
+      children.add(
+        XmlElement.tag(
+          'Records',
+          children: (records!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
 
-        if (stats != null) {
-          builder.element(
-            'Stats',
-            nest: (stats!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
-      },
+    if (stats != null) {
+      children.add(
+        XmlElement.tag(
+          'Stats',
+          children: (stats!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag(
+        'SelectObjectContentEventStream',
+        children: children,
+      ).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -504,39 +518,41 @@ extension SelectParametersXml on SelectParameters {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'SelectParameters',
-      nest: () {
-        if (expression != null) {
-          builder.element('Expression', nest: expression);
-        }
+    final children = <XmlNode>[];
+    if (expression != null) {
+      children.add(
+        XmlElement.tag('Expression', children: [XmlText(expression!)]),
+      );
+    }
 
-        if (expressionType != null) {
-          builder.element('ExpressionType', nest: expressionType);
-        }
+    if (expressionType != null) {
+      children.add(
+        XmlElement.tag('ExpressionType', children: [XmlText(expressionType!)]),
+      );
+    }
 
-        if (inputSerialization != null) {
-          builder.element(
-            'InputSerialization',
-            nest: (inputSerialization!.toXml() as XmlDocument)
-                .rootElement
-                .children,
-          );
-        }
+    if (inputSerialization != null) {
+      children.add(
+        XmlElement.tag(
+          'InputSerialization',
+          children:
+              (inputSerialization!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
 
-        if (outputSerialization != null) {
-          builder.element(
-            'OutputSerialization',
-            nest: (outputSerialization!.toXml() as XmlDocument)
-                .rootElement
-                .children,
-          );
-        }
-      },
+    if (outputSerialization != null) {
+      children.add(
+        XmlElement.tag(
+          'OutputSerialization',
+          children: (outputSerialization!.toXml() as XmlDocument)
+              .rootElement
+              .children,
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('SelectParameters', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }

@@ -36,14 +36,11 @@ class CompleteMultipartUpload {
   CompleteMultipartUpload(this.parts);
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
+    final root = XmlElement.tag(
       'CompleteMultipartUpload',
-      nest: parts.map((p) => p.toXml()),
+      children: parts.map((p) => (p.toXml() as XmlDocument).rootElement),
     );
-    return builder.buildDocument();
+    return XmlDocument.parse(root.toXmlString());
   }
 
   /// Array of CompletedPart data types.

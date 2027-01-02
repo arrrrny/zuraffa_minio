@@ -25,23 +25,20 @@ extension BucketXml on Bucket {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'Bucket',
-      nest: () {
-        if (creationDate != null) {
-          builder.element(
-            'CreationDate',
-            nest: creationDate!.toIso8601String(),
-          );
-        }
+    final children = <XmlNode>[];
+    if (creationDate != null) {
+      children.add(
+        XmlElement.tag(
+          'CreationDate',
+          children: [XmlText(creationDate!.toIso8601String())],
+        ),
+      );
+    }
 
-        builder.element('Name', nest: name);
-      },
+    children.add(XmlElement.tag('Name', children: [XmlText(name)]));
+    return XmlDocument.parse(
+      XmlElement.tag('Bucket', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -62,21 +59,21 @@ extension BucketLifecycleConfigurationXml on BucketLifecycleConfiguration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'BucketLifecycleConfiguration',
-      nest: () {
-        if (rules != null) {
-          builder.element(
-            'Rules',
-            nest: (rules!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
-      },
+    final children = <XmlNode>[];
+    if (rules != null) {
+      children.add(
+        XmlElement.tag(
+          'Rules',
+          children: (rules!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag(
+        'BucketLifecycleConfiguration',
+        children: children,
+      ).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -97,21 +94,19 @@ extension BucketLoggingStatusXml on BucketLoggingStatus {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'BucketLoggingStatus',
-      nest: () {
-        if (loggingEnabled != null) {
-          builder.element(
-            'LoggingEnabled',
-            nest: (loggingEnabled!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
-      },
+    final children = <XmlNode>[];
+    if (loggingEnabled != null) {
+      children.add(
+        XmlElement.tag(
+          'LoggingEnabled',
+          children:
+              (loggingEnabled!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('BucketLoggingStatus', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -132,21 +127,21 @@ extension LifecycleConfigurationXml on LifecycleConfiguration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'LifecycleConfiguration',
-      nest: () {
-        if (rules != null) {
-          builder.element(
-            'Rules',
-            nest: (rules!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
-      },
+    final children = <XmlNode>[];
+    if (rules != null) {
+      children.add(
+        XmlElement.tag(
+          'Rules',
+          children: (rules!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag(
+        'LifecycleConfiguration',
+        children: children,
+      ).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -183,29 +178,30 @@ extension LifecycleExpirationXml on LifecycleExpiration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'LifecycleExpiration',
-      nest: () {
-        if (date != null) {
-          builder.element('Date', nest: date!.toIso8601String());
-        }
+    final children = <XmlNode>[];
+    if (date != null) {
+      children.add(
+        XmlElement.tag('Date', children: [XmlText(date!.toIso8601String())]),
+      );
+    }
 
-        if (days != null) {
-          builder.element('Days', nest: days.toString());
-        }
+    if (days != null) {
+      children.add(
+        XmlElement.tag('Days', children: [XmlText(days.toString())]),
+      );
+    }
 
-        if (expiredObjectDeleteMarker != null) {
-          builder.element(
-            'ExpiredObjectDeleteMarker',
-            nest: expiredObjectDeleteMarker! ? 'TRUE' : 'FALSE',
-          );
-        }
-      },
+    if (expiredObjectDeleteMarker != null) {
+      children.add(
+        XmlElement.tag(
+          'ExpiredObjectDeleteMarker',
+          children: [XmlText(expiredObjectDeleteMarker! ? 'TRUE' : 'FALSE')],
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('LifecycleExpiration', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -282,74 +278,81 @@ extension LifecycleRuleXml on LifecycleRule {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'LifecycleRule',
-      nest: () {
-        if (abortIncompleteMultipartUpload != null) {
-          builder.element(
-            'AbortIncompleteMultipartUpload',
-            nest: (abortIncompleteMultipartUpload!.toXml() as XmlDocument)
-                .rootElement
-                .children,
-          );
-        }
+    final children = <XmlNode>[];
+    if (abortIncompleteMultipartUpload != null) {
+      children.add(
+        XmlElement.tag(
+          'AbortIncompleteMultipartUpload',
+          children: (abortIncompleteMultipartUpload!.toXml() as XmlDocument)
+              .rootElement
+              .children,
+        ),
+      );
+    }
 
-        if (expiration != null) {
-          builder.element(
-            'Expiration',
-            nest: (expiration!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
+    if (expiration != null) {
+      children.add(
+        XmlElement.tag(
+          'Expiration',
+          children: (expiration!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
 
-        if (filter != null) {
-          builder.element(
-            'Filter',
-            nest: (filter!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
+    if (filter != null) {
+      children.add(
+        XmlElement.tag(
+          'Filter',
+          children: (filter!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
 
-        if (iD != null) {
-          builder.element('ID', nest: iD);
-        }
+    if (iD != null) {
+      children.add(XmlElement.tag('ID', children: [XmlText(iD!)]));
+    }
 
-        if (noncurrentVersionExpiration != null) {
-          builder.element(
-            'NoncurrentVersionExpiration',
-            nest: (noncurrentVersionExpiration!.toXml() as XmlDocument)
-                .rootElement
-                .children,
-          );
-        }
+    if (noncurrentVersionExpiration != null) {
+      children.add(
+        XmlElement.tag(
+          'NoncurrentVersionExpiration',
+          children: (noncurrentVersionExpiration!.toXml() as XmlDocument)
+              .rootElement
+              .children,
+        ),
+      );
+    }
 
-        if (noncurrentVersionTransitions != null) {
-          builder.element(
-            'NoncurrentVersionTransitions',
-            nest: (noncurrentVersionTransitions!.toXml() as XmlDocument)
-                .rootElement
-                .children,
-          );
-        }
+    if (noncurrentVersionTransitions != null) {
+      children.add(
+        XmlElement.tag(
+          'NoncurrentVersionTransitions',
+          children: (noncurrentVersionTransitions!.toXml() as XmlDocument)
+              .rootElement
+              .children,
+        ),
+      );
+    }
 
-        if (prefix != null) {
-          builder.element('Prefix', nest: prefix);
-        }
+    if (prefix != null) {
+      children.add(XmlElement.tag('Prefix', children: [XmlText(prefix!)]));
+    }
 
-        if (status != null) {
-          builder.element('Status', nest: status);
-        }
+    if (status != null) {
+      children.add(XmlElement.tag('Status', children: [XmlText(status!)]));
+    }
 
-        if (transitions != null) {
-          builder.element(
-            'Transitions',
-            nest: (transitions!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
-      },
+    if (transitions != null) {
+      children.add(
+        XmlElement.tag(
+          'Transitions',
+          children: (transitions!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('LifecycleRule', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -375,25 +378,25 @@ extension LifecycleRuleAndOperatorXml on LifecycleRuleAndOperator {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'LifecycleRuleAndOperator',
-      nest: () {
-        if (prefix != null) {
-          builder.element('Prefix', nest: prefix);
-        }
+    final children = <XmlNode>[];
+    if (prefix != null) {
+      children.add(XmlElement.tag('Prefix', children: [XmlText(prefix!)]));
+    }
 
-        if (tags != null) {
-          builder.element(
-            'Tags',
-            nest: (tags!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
-      },
+    if (tags != null) {
+      children.add(
+        XmlElement.tag(
+          'Tags',
+          children: (tags!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag(
+        'LifecycleRuleAndOperator',
+        children: children,
+      ).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -424,32 +427,31 @@ extension LifecycleRuleFilterXml on LifecycleRuleFilter {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'LifecycleRuleFilter',
-      nest: () {
-        if (and != null) {
-          builder.element(
-            'And',
-            nest: (and!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
+    final children = <XmlNode>[];
+    if (and != null) {
+      children.add(
+        XmlElement.tag(
+          'And',
+          children: (and!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
 
-        if (prefix != null) {
-          builder.element('Prefix', nest: prefix);
-        }
+    if (prefix != null) {
+      children.add(XmlElement.tag('Prefix', children: [XmlText(prefix!)]));
+    }
 
-        if (tag != null) {
-          builder.element(
-            'Tag',
-            nest: (tag!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
-      },
+    if (tag != null) {
+      children.add(
+        XmlElement.tag(
+          'Tag',
+          children: (tag!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('LifecycleRuleFilter', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -474,18 +476,21 @@ extension NoncurrentVersionExpirationXml on NoncurrentVersionExpiration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'NoncurrentVersionExpiration',
-      nest: () {
-        if (noncurrentDays != null) {
-          builder.element('NoncurrentDays', nest: noncurrentDays.toString());
-        }
-      },
+    final children = <XmlNode>[];
+    if (noncurrentDays != null) {
+      children.add(
+        XmlElement.tag(
+          'NoncurrentDays',
+          children: [XmlText(noncurrentDays.toString())],
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag(
+        'NoncurrentVersionExpiration',
+        children: children,
+      ).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -516,22 +521,27 @@ extension NoncurrentVersionTransitionXml on NoncurrentVersionTransition {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'NoncurrentVersionTransition',
-      nest: () {
-        if (noncurrentDays != null) {
-          builder.element('NoncurrentDays', nest: noncurrentDays.toString());
-        }
+    final children = <XmlNode>[];
+    if (noncurrentDays != null) {
+      children.add(
+        XmlElement.tag(
+          'NoncurrentDays',
+          children: [XmlText(noncurrentDays.toString())],
+        ),
+      );
+    }
 
-        if (storageClass != null) {
-          builder.element('StorageClass', nest: storageClass);
-        }
-      },
+    if (storageClass != null) {
+      children.add(
+        XmlElement.tag('StorageClass', children: [XmlText(storageClass!)]),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag(
+        'NoncurrentVersionTransition',
+        children: children,
+      ).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
 
@@ -554,20 +564,17 @@ extension StorageClassAnalysisXml on StorageClassAnalysis {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
-    builder.element(
-      'StorageClassAnalysis',
-      nest: () {
-        if (dataExport != null) {
-          builder.element(
-            'DataExport',
-            nest: (dataExport!.toXml() as XmlDocument).rootElement.children,
-          );
-        }
-      },
+    final children = <XmlNode>[];
+    if (dataExport != null) {
+      children.add(
+        XmlElement.tag(
+          'DataExport',
+          children: (dataExport!.toXml() as XmlDocument).rootElement.children,
+        ),
+      );
+    }
+    return XmlDocument.parse(
+      XmlElement.tag('StorageClassAnalysis', children: children).toXmlString(),
     );
-    return builder.buildDocument();
   }
 }
