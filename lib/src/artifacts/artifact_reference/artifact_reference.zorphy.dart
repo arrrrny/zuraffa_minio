@@ -251,6 +251,27 @@ final class ArtifactReference
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<ArtifactReference, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/retention/')) {
+        final nested = ArtifactRetention.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<ArtifactReference, Object?>(
+          path: retentionPointer + nested.path,
+          get: (root) {
+            final retention = root.retention;
+            return retention == null ? null : nested.get(retention);
+          },
+          set: (root, value) {
+            final retention = root.retention;
+            if (retention == null) return root;
+            if (value == null) return root;
+            return root.copyWith(retention: nested.set(retention, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       keyPointer => ZorphyLens<ArtifactReference, Object?>(
         path: keyPointer,
@@ -368,6 +389,27 @@ class ArtifactReferenceMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class ArtifactReferenceWireFixtures {
+  ArtifactReferenceWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return ArtifactReferenceMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..remove('key'));
+    maps.add(Map<String, Object?>.of(base)..['key'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('size'));
+    maps.add(Map<String, Object?>.of(base)..['size'] = 'not-an-int');
+    maps.add(Map<String, Object?>.of(base)..['sha256'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['contentType'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['etag'] = 12345);
+    return maps;
   }
 }
 
@@ -626,38 +668,91 @@ final class _ArtifactReferenceDescriptor
     implements ZorphyValueDescriptor<ArtifactReference> {
   const _ArtifactReferenceDescriptor._();
 
+  static final List<ZorphyDescriptorField<ArtifactReference, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<ArtifactReference, Object?>(
+      'key',
+      (entity) => entity.key,
+      (entity, value) => entity.copyWith(key: value as String),
+    )),
+    (ZorphyDescriptorField<ArtifactReference, Object?>(
+      'size',
+      (entity) => entity.size,
+      (entity, value) => entity.copyWith(size: value as int),
+    )),
+    (ZorphyDescriptorField<ArtifactReference, Object?>(
+      'sha256',
+      (entity) => entity.sha256,
+      (entity, value) => entity.copyWith(sha256: value as String?),
+    )),
+    (ZorphyDescriptorField<ArtifactReference, Object?>(
+      'contentType',
+      (entity) => entity.contentType,
+      (entity, value) => entity.copyWith(contentType: value as String?),
+    )),
+    (ZorphyDescriptorField<ArtifactReference, Object?>(
+      'etag',
+      (entity) => entity.etag,
+      (entity, value) => entity.copyWith(etag: value as String?),
+    )),
+    (ZorphyDescriptorField<ArtifactReference, Object?>(
+      'retention',
+      (entity) => entity.retention,
+      (entity, value) =>
+          entity.copyWith(retention: value as ArtifactRetention?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    ArtifactReference.keyPointer,
+    ArtifactReference.sizePointer,
+    ArtifactReference.sha256Pointer,
+    ArtifactReference.contentTypePointer,
+    ArtifactReference.etagPointer,
+    ArtifactReference.retentionPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    ArtifactReference.keyPointer,
+    ArtifactReference.sizePointer,
+    ArtifactReference.sha256Pointer,
+    ArtifactReference.contentTypePointer,
+    ArtifactReference.etagPointer,
+    ArtifactReference.retentionPointer,
+  ];
+
   String get typeName {
     return 'ArtifactReference';
   }
 
-  List<Field<ArtifactReference, Object?>> get fields {
+  List<ZorphyDescriptorField<ArtifactReference, Object?>> get fields {
     return [
-      Field<ArtifactReference, Object?>(
+      ZorphyDescriptorField<ArtifactReference, Object?>(
         'key',
         (entity) => entity.key,
         (entity, value) => entity.copyWith(key: value as String),
       ),
-      Field<ArtifactReference, Object?>(
+      ZorphyDescriptorField<ArtifactReference, Object?>(
         'size',
         (entity) => entity.size,
         (entity, value) => entity.copyWith(size: value as int),
       ),
-      Field<ArtifactReference, Object?>(
+      ZorphyDescriptorField<ArtifactReference, Object?>(
         'sha256',
         (entity) => entity.sha256,
         (entity, value) => entity.copyWith(sha256: value as String?),
       ),
-      Field<ArtifactReference, Object?>(
+      ZorphyDescriptorField<ArtifactReference, Object?>(
         'contentType',
         (entity) => entity.contentType,
         (entity, value) => entity.copyWith(contentType: value as String?),
       ),
-      Field<ArtifactReference, Object?>(
+      ZorphyDescriptorField<ArtifactReference, Object?>(
         'etag',
         (entity) => entity.etag,
         (entity, value) => entity.copyWith(etag: value as String?),
       ),
-      Field<ArtifactReference, Object?>(
+      ZorphyDescriptorField<ArtifactReference, Object?>(
         'retention',
         (entity) => entity.retention,
         (entity, value) =>
@@ -677,12 +772,25 @@ final class _ArtifactReferenceDescriptor
     return ArtifactReference.fromWire(raw, mode: mode);
   }
 
-  Field<ArtifactReference, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<ArtifactReference, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<ArtifactReference, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }

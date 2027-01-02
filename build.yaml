@@ -11,3 +11,5 @@ targets:
       zorphy:zorphy:
         generate_for:
           - lib/**
+        options:
+          grouped_part_threshold: 0

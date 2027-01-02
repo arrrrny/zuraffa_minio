@@ -613,6 +613,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<AbortIncompleteMultipartUpload> Function({int count = 10}))
     maybeSingle (static method: AbortIncompleteMultipartUpload? Function({int depth = 0, int seed = 0}))
     single (static method: AbortIncompleteMultipartUpload Function({int depth = 0, int seed = 0}))
+  AbortIncompleteMultipartUploadWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   AccelerateConfiguration (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<AccelerateConfiguration>)
     lenses (static const getter: AccelerateConfigurationLenses = AccelerateConfigurationLenses())
@@ -640,6 +643,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<AccelerateConfiguration> Function({int count = 10}))
     maybeSingle (static method: AccelerateConfiguration? Function({int depth = 0, int seed = 0}))
     single (static method: AccelerateConfiguration Function({int depth = 0, int seed = 0}))
+  AccelerateConfigurationWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   AccessControlPolicy (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<AccessControlPolicy>)
     grantsPointer (static const getter: String = '/grants')
@@ -671,6 +677,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<AccessControlPolicy> Function({int count = 10}))
     maybeSingle (static method: AccessControlPolicy? Function({int depth = 0, int seed = 0}))
     single (static method: AccessControlPolicy Function({int depth = 0, int seed = 0}))
+  AccessControlPolicyWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   AccessControlTranslation (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<AccessControlTranslation>)
     lenses (static const getter: AccessControlTranslationLenses = AccessControlTranslationLenses())
@@ -698,6 +707,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<AccessControlTranslation> Function({int count = 10}))
     maybeSingle (static method: AccessControlTranslation? Function({int depth = 0, int seed = 0}))
     single (static method: AccessControlTranslation Function({int depth = 0, int seed = 0}))
+  AccessControlTranslationWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   AnalyticsAndOperator (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<AnalyticsAndOperator>)
     lenses (static const getter: AnalyticsAndOperatorLenses = AnalyticsAndOperatorLenses())
@@ -729,6 +741,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<AnalyticsAndOperator> Function({int count = 10}))
     maybeSingle (static method: AnalyticsAndOperator? Function({int depth = 0, int seed = 0}))
     single (static method: AnalyticsAndOperator Function({int depth = 0, int seed = 0}))
+  AnalyticsAndOperatorWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   AnalyticsConfiguration (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<AnalyticsConfiguration>)
     filterPointer (static const getter: String = '/filter')
@@ -764,6 +779,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<AnalyticsConfiguration> Function({int count = 10}))
     maybeSingle (static method: AnalyticsConfiguration? Function({int depth = 0, int seed = 0}))
     single (static method: AnalyticsConfiguration Function({int depth = 0, int seed = 0}))
+  AnalyticsConfigurationWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   AnalyticsExportDestination (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<AnalyticsExportDestination>)
     lenses (static const getter: AnalyticsExportDestinationLenses = AnalyticsExportDestinationLenses())
@@ -791,6 +809,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<AnalyticsExportDestination> Function({int count = 10}))
     maybeSingle (static method: AnalyticsExportDestination? Function({int depth = 0, int seed = 0}))
     single (static method: AnalyticsExportDestination Function({int depth = 0, int seed = 0}))
+  AnalyticsExportDestinationWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   AnalyticsFilter (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     andPointer (static const getter: String = '/and')
     descriptor (static const getter: ZorphyValueDescriptor<AnalyticsFilter>)
@@ -826,6 +847,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<AnalyticsFilter> Function({int count = 10}))
     maybeSingle (static method: AnalyticsFilter? Function({int depth = 0, int seed = 0}))
     single (static method: AnalyticsFilter Function({int depth = 0, int seed = 0}))
+  AnalyticsFilterWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   AnalyticsS3BucketDestination (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     bucketAccountIdPointer (static const getter: String = '/bucketAccountId')
     bucketPointer (static const getter: String = '/bucket')
@@ -865,9 +889,13 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<AnalyticsS3BucketDestination> Function({int count = 10}))
     maybeSingle (static method: AnalyticsS3BucketDestination? Function({int depth = 0, int seed = 0}))
     single (static method: AnalyticsS3BucketDestination Function({int depth = 0, int seed = 0}))
+  AnalyticsS3BucketDestinationWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   AppFailure (class extends Object implements ZorphyUnionBase, ZorphyBoundedWireEncodable, sealed (immediate subtypes: <non-public>)):
     attemptedCompensationsPointer (static const getter: String = '/attemptedCompensations')
     codePointer (static const getter: String = '/code')
+    descriptor (static const getter: ZorphyValueDescriptor<AppFailure>)
     failuresPointer (static const getter: String = '/failures')
     isRetryablePointer (static const getter: String = '/isRetryable')
     messagePointer (static const getter: String = '/message')
@@ -961,6 +989,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<BucketLifecycleConfiguration> Function({int count = 10}))
     maybeSingle (static method: BucketLifecycleConfiguration? Function({int depth = 0, int seed = 0}))
     single (static method: BucketLifecycleConfiguration Function({int depth = 0, int seed = 0}))
+  BucketLifecycleConfigurationWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   BucketLoggingStatus (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<BucketLoggingStatus>)
     lenses (static const getter: BucketLoggingStatusLenses = BucketLoggingStatusLenses())
@@ -988,6 +1019,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<BucketLoggingStatus> Function({int count = 10}))
     maybeSingle (static method: BucketLoggingStatus? Function({int depth = 0, int seed = 0}))
     single (static method: BucketLoggingStatus Function({int depth = 0, int seed = 0}))
+  BucketLoggingStatusWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   BucketMockData (class extends Object):
     list (static method: List<Bucket> Function({int count = 10}))
     maybeSingle (static method: Bucket? Function({int depth = 0, int seed = 0}))
@@ -1003,6 +1037,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     setBucketNotification (method: Future<void> Function(String, NotificationConfiguration))
     setBucketPolicy (method: Future<void> Function(String, [Map<String, Object?>?]))
     setObjectACL (method: Future<void> Function(String, String, String))
+  BucketWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   CORSConfiguration (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     cORSRulesPointer (static const getter: String = '/cORSRules')
     descriptor (static const getter: ZorphyValueDescriptor<CORSConfiguration>)
@@ -1030,6 +1067,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<CORSConfiguration> Function({int count = 10}))
     maybeSingle (static method: CORSConfiguration? Function({int depth = 0, int seed = 0}))
     single (static method: CORSConfiguration Function({int depth = 0, int seed = 0}))
+  CORSConfigurationWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   CORSRule (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     allowedHeadersPointer (static const getter: String = '/allowedHeaders')
     allowedMethodsPointer (static const getter: String = '/allowedMethods')
@@ -1073,6 +1113,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<CORSRule> Function({int count = 10}))
     maybeSingle (static method: CORSRule? Function({int depth = 0, int seed = 0}))
     single (static method: CORSRule Function({int depth = 0, int seed = 0}))
+  CORSRuleWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   CSVInput (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     allowQuotedRecordDelimiterPointer (static const getter: String = '/allowQuotedRecordDelimiter')
     commentsPointer (static const getter: String = '/comments')
@@ -1124,6 +1167,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<CSVInput> Function({int count = 10}))
     maybeSingle (static method: CSVInput? Function({int depth = 0, int seed = 0}))
     single (static method: CSVInput Function({int depth = 0, int seed = 0}))
+  CSVInputWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   CSVOutput (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<CSVOutput>)
     fieldDelimiterPointer (static const getter: String = '/fieldDelimiter')
@@ -1167,6 +1213,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<CSVOutput> Function({int count = 10}))
     maybeSingle (static method: CSVOutput? Function({int depth = 0, int seed = 0}))
     single (static method: CSVOutput Function({int depth = 0, int seed = 0}))
+  CSVOutputWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   CloudFunctionConfiguration (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     cloudFunctionPointer (static const getter: String = '/cloudFunction')
     descriptor (static const getter: ZorphyValueDescriptor<CloudFunctionConfiguration>)
@@ -1210,6 +1259,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<CloudFunctionConfiguration> Function({int count = 10}))
     maybeSingle (static method: CloudFunctionConfiguration? Function({int depth = 0, int seed = 0}))
     single (static method: CloudFunctionConfiguration Function({int depth = 0, int seed = 0}))
+  CloudFunctionConfigurationWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   CommonPrefix (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<CommonPrefix>)
     lenses (static const getter: CommonPrefixLenses = CommonPrefixLenses())
@@ -1237,6 +1289,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<CommonPrefix> Function({int count = 10}))
     maybeSingle (static method: CommonPrefix? Function({int depth = 0, int seed = 0}))
     single (static method: CommonPrefix Function({int depth = 0, int seed = 0}))
+  CommonPrefixWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   CompleteMultipartUpload (class extends Object):
     new (constructor: CompleteMultipartUpload Function(List<CompletedPart>))
     parts (getter: List<CompletedPart>)
@@ -1269,6 +1324,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<CompletedMultipartUpload> Function({int count = 10}))
     maybeSingle (static method: CompletedMultipartUpload? Function({int depth = 0, int seed = 0}))
     single (static method: CompletedMultipartUpload Function({int depth = 0, int seed = 0}))
+  CompletedMultipartUploadWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   CompletedPart (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<CompletedPart>)
     eTagPointer (static const getter: String = '/eTag')
@@ -1300,6 +1358,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<CompletedPart> Function({int count = 10}))
     maybeSingle (static method: CompletedPart? Function({int depth = 0, int seed = 0}))
     single (static method: CompletedPart Function({int depth = 0, int seed = 0}))
+  CompletedPartWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   Condition (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<Condition>)
     httpErrorCodeReturnedEqualsPointer (static const getter: String = '/httpErrorCodeReturnedEquals')
@@ -1331,6 +1392,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<Condition> Function({int count = 10}))
     maybeSingle (static method: Condition? Function({int depth = 0, int seed = 0}))
     single (static method: Condition Function({int depth = 0, int seed = 0}))
+  ConditionWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   ContinuationEvent (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<ContinuationEvent>)
     fromJson (static method: ZorphyBoundaryResult<ContinuationEvent> Function(Map<String, dynamic>))
@@ -1350,6 +1414,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<ContinuationEvent> Function({int count = 10}))
     maybeSingle (static method: ContinuationEvent? Function({int depth = 0, int seed = 0}))
     single (static method: ContinuationEvent Function({int depth = 0, int seed = 0}))
+  ContinuationEventWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   CopyConditions (class extends Object):
     new (constructor: CopyConditions Function())
     matchETag (getter: String?)
@@ -1395,6 +1462,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<CopyObjectResult> Function({int count = 10}))
     maybeSingle (static method: CopyObjectResult? Function({int depth = 0, int seed = 0}))
     single (static method: CopyObjectResult Function({int depth = 0, int seed = 0}))
+  CopyObjectResultWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   CopyPartResult (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<CopyPartResult>)
     eTagPointer (static const getter: String = '/eTag')
@@ -1426,6 +1496,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<CopyPartResult> Function({int count = 10}))
     maybeSingle (static method: CopyPartResult? Function({int depth = 0, int seed = 0}))
     single (static method: CopyPartResult Function({int depth = 0, int seed = 0}))
+  CopyPartResultWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   CreateBucketConfiguration (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<CreateBucketConfiguration>)
     lenses (static const getter: CreateBucketConfigurationLenses = CreateBucketConfigurationLenses())
@@ -1453,6 +1526,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<CreateBucketConfiguration> Function({int count = 10}))
     maybeSingle (static method: CreateBucketConfiguration? Function({int depth = 0, int seed = 0}))
     single (static method: CreateBucketConfiguration Function({int depth = 0, int seed = 0}))
+  CreateBucketConfigurationWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   DefaultRetention (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     daysPointer (static const getter: String = '/days')
     descriptor (static const getter: ZorphyValueDescriptor<DefaultRetention>)
@@ -1488,6 +1564,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<DefaultRetention> Function({int count = 10}))
     maybeSingle (static method: DefaultRetention? Function({int depth = 0, int seed = 0}))
     single (static method: DefaultRetention Function({int depth = 0, int seed = 0}))
+  DefaultRetentionWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   Delete (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<Delete>)
     lenses (static const getter: DeleteLenses = DeleteLenses())
@@ -1558,6 +1637,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<DeleteMarkerEntry> Function({int count = 10}))
     maybeSingle (static method: DeleteMarkerEntry? Function({int depth = 0, int seed = 0}))
     single (static method: DeleteMarkerEntry Function({int depth = 0, int seed = 0}))
+  DeleteMarkerEntryWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   DeleteMarkerReplication (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<DeleteMarkerReplication>)
     lenses (static const getter: DeleteMarkerReplicationLenses = DeleteMarkerReplicationLenses())
@@ -1585,10 +1667,16 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<DeleteMarkerReplication> Function({int count = 10}))
     maybeSingle (static method: DeleteMarkerReplication? Function({int depth = 0, int seed = 0}))
     single (static method: DeleteMarkerReplication Function({int depth = 0, int seed = 0}))
+  DeleteMarkerReplicationWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   DeleteMockData (class extends Object):
     list (static method: List<Delete> Function({int count = 10}))
     maybeSingle (static method: Delete? Function({int depth = 0, int seed = 0}))
     single (static method: Delete Function({int depth = 0, int seed = 0}))
+  DeleteWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   DeletedObject (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     deleteMarkerPointer (static const getter: String = '/deleteMarker')
     deleteMarkerVersionIdPointer (static const getter: String = '/deleteMarkerVersionId')
@@ -1628,6 +1716,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<DeletedObject> Function({int count = 10}))
     maybeSingle (static method: DeletedObject? Function({int depth = 0, int seed = 0}))
     single (static method: DeletedObject Function({int depth = 0, int seed = 0}))
+  DeletedObjectWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   Destination (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     accessControlTranslationPointer (static const getter: String = '/accessControlTranslation')
     accountPointer (static const getter: String = '/account')
@@ -1679,6 +1770,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<Destination> Function({int count = 10}))
     maybeSingle (static method: Destination? Function({int depth = 0, int seed = 0}))
     single (static method: Destination Function({int depth = 0, int seed = 0}))
+  DestinationWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   Encryption (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<Encryption>)
     encryptionTypePointer (static const getter: String = '/encryptionType')
@@ -1725,6 +1819,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<EncryptionConfiguration> Function({int count = 10}))
     maybeSingle (static method: EncryptionConfiguration? Function({int depth = 0, int seed = 0}))
     single (static method: EncryptionConfiguration Function({int depth = 0, int seed = 0}))
+  EncryptionConfigurationWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   EncryptionCopyWith (class extends Object, abstract, interface):
     call (method: Encryption Function({Object? encryptionType, Object? kMSContext, Object? kMSKeyId}))
   EncryptionFields (class extends Object, abstract, final):
@@ -1741,6 +1838,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<Encryption> Function({int count = 10}))
     maybeSingle (static method: Encryption? Function({int depth = 0, int seed = 0}))
     single (static method: Encryption Function({int depth = 0, int seed = 0}))
+  EncryptionWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   EndEvent (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<EndEvent>)
     fromJson (static method: ZorphyBoundaryResult<EndEvent> Function(Map<String, dynamic>))
@@ -1760,6 +1860,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<EndEvent> Function({int count = 10}))
     maybeSingle (static method: EndEvent? Function({int depth = 0, int seed = 0}))
     single (static method: EndEvent Function({int depth = 0, int seed = 0}))
+  EndEventWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   Error (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     codePointer (static const getter: String = '/code')
     descriptor (static const getter: ZorphyValueDescriptor<Error>)
@@ -1810,6 +1913,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<ErrorDocument> Function({int count = 10}))
     maybeSingle (static method: ErrorDocument? Function({int depth = 0, int seed = 0}))
     single (static method: ErrorDocument Function({int depth = 0, int seed = 0}))
+  ErrorDocumentWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   ErrorFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<Error, Object?>>)
     code (static const getter: ZorphyField<Error, String?>)
@@ -1826,6 +1932,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<Error> Function({int count = 10}))
     maybeSingle (static method: Error? Function({int depth = 0, int seed = 0}))
     single (static method: Error Function({int depth = 0, int seed = 0}))
+  ErrorWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   ExistingObjectReplication (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<ExistingObjectReplication>)
     lenses (static const getter: ExistingObjectReplicationLenses = ExistingObjectReplicationLenses())
@@ -1853,6 +1962,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<ExistingObjectReplication> Function({int count = 10}))
     maybeSingle (static method: ExistingObjectReplication? Function({int depth = 0, int seed = 0}))
     single (static method: ExistingObjectReplication Function({int depth = 0, int seed = 0}))
+  ExistingObjectReplicationWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   FilterRule (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<FilterRule>)
     lenses (static const getter: FilterRuleLenses = FilterRuleLenses())
@@ -1884,6 +1996,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<FilterRule> Function({int count = 10}))
     maybeSingle (static method: FilterRule? Function({int depth = 0, int seed = 0}))
     single (static method: FilterRule Function({int depth = 0, int seed = 0}))
+  FilterRuleWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   GlacierJobParameters (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<GlacierJobParameters>)
     lenses (static const getter: GlacierJobParametersLenses = GlacierJobParametersLenses())
@@ -1911,6 +2026,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<GlacierJobParameters> Function({int count = 10}))
     maybeSingle (static method: GlacierJobParameters? Function({int depth = 0, int seed = 0}))
     single (static method: GlacierJobParameters Function({int depth = 0, int seed = 0}))
+  GlacierJobParametersWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   Grant (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<Grant>)
     granteePointer (static const getter: String = '/grantee')
@@ -1942,6 +2060,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<Grant> Function({int count = 10}))
     maybeSingle (static method: Grant? Function({int depth = 0, int seed = 0}))
     single (static method: Grant Function({int depth = 0, int seed = 0}))
+  GrantWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   Grantee (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<Grantee>)
     displayNamePointer (static const getter: String = '/displayName')
@@ -1985,6 +2106,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<Grantee> Function({int count = 10}))
     maybeSingle (static method: Grantee? Function({int depth = 0, int seed = 0}))
     single (static method: Grantee Function({int depth = 0, int seed = 0}))
+  GranteeWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   IncompleteUpload (class extends Object):
     new (constructor: IncompleteUpload Function({int? size, MultipartUpload? upload}))
     size (getter: int?)
@@ -2016,6 +2140,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<IndexDocument> Function({int count = 10}))
     maybeSingle (static method: IndexDocument? Function({int depth = 0, int seed = 0}))
     single (static method: IndexDocument Function({int depth = 0, int seed = 0}))
+  IndexDocumentWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   Initiator (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<Initiator>)
     displayNamePointer (static const getter: String = '/displayName')
@@ -2047,6 +2174,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<Initiator> Function({int count = 10}))
     maybeSingle (static method: Initiator? Function({int depth = 0, int seed = 0}))
     single (static method: Initiator Function({int depth = 0, int seed = 0}))
+  InitiatorWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   InputSerialization (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     cSVPointer (static const getter: String = '/cSV')
     compressionTypePointer (static const getter: String = '/compressionType')
@@ -2086,6 +2216,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<InputSerialization> Function({int count = 10}))
     maybeSingle (static method: InputSerialization? Function({int depth = 0, int seed = 0}))
     single (static method: InputSerialization Function({int depth = 0, int seed = 0}))
+  InputSerializationWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   InventoryConfiguration (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<InventoryConfiguration>)
     destinationPointer (static const getter: String = '/destination')
@@ -2137,6 +2270,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<InventoryConfiguration> Function({int count = 10}))
     maybeSingle (static method: InventoryConfiguration? Function({int depth = 0, int seed = 0}))
     single (static method: InventoryConfiguration Function({int depth = 0, int seed = 0}))
+  InventoryConfigurationWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   InventoryDestination (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<InventoryDestination>)
     lenses (static const getter: InventoryDestinationLenses = InventoryDestinationLenses())
@@ -2164,6 +2300,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<InventoryDestination> Function({int count = 10}))
     maybeSingle (static method: InventoryDestination? Function({int depth = 0, int seed = 0}))
     single (static method: InventoryDestination Function({int depth = 0, int seed = 0}))
+  InventoryDestinationWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   InventoryEncryption (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<InventoryEncryption>)
     lenses (static const getter: InventoryEncryptionLenses = InventoryEncryptionLenses())
@@ -2195,6 +2334,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<InventoryEncryption> Function({int count = 10}))
     maybeSingle (static method: InventoryEncryption? Function({int depth = 0, int seed = 0}))
     single (static method: InventoryEncryption Function({int depth = 0, int seed = 0}))
+  InventoryEncryptionWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   InventoryFilter (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<InventoryFilter>)
     lenses (static const getter: InventoryFilterLenses = InventoryFilterLenses())
@@ -2222,6 +2364,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<InventoryFilter> Function({int count = 10}))
     maybeSingle (static method: InventoryFilter? Function({int depth = 0, int seed = 0}))
     single (static method: InventoryFilter Function({int depth = 0, int seed = 0}))
+  InventoryFilterWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   InventoryS3BucketDestination (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     accountIdPointer (static const getter: String = '/accountId')
     bucketPointer (static const getter: String = '/bucket')
@@ -2265,6 +2410,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<InventoryS3BucketDestination> Function({int count = 10}))
     maybeSingle (static method: InventoryS3BucketDestination? Function({int depth = 0, int seed = 0}))
     single (static method: InventoryS3BucketDestination Function({int depth = 0, int seed = 0}))
+  InventoryS3BucketDestinationWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   InventorySchedule (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<InventorySchedule>)
     frequencyPointer (static const getter: String = '/frequency')
@@ -2292,6 +2440,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<InventorySchedule> Function({int count = 10}))
     maybeSingle (static method: InventorySchedule? Function({int depth = 0, int seed = 0}))
     single (static method: InventorySchedule Function({int depth = 0, int seed = 0}))
+  InventoryScheduleWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   JSONInput (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<JSONInput>)
     lenses (static const getter: JSONInputLenses = JSONInputLenses())
@@ -2319,6 +2470,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<JSONInput> Function({int count = 10}))
     maybeSingle (static method: JSONInput? Function({int depth = 0, int seed = 0}))
     single (static method: JSONInput Function({int depth = 0, int seed = 0}))
+  JSONInputWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   JSONOutput (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<JSONOutput>)
     lenses (static const getter: JSONOutputLenses = JSONOutputLenses())
@@ -2346,6 +2500,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<JSONOutput> Function({int count = 10}))
     maybeSingle (static method: JSONOutput? Function({int depth = 0, int seed = 0}))
     single (static method: JSONOutput Function({int depth = 0, int seed = 0}))
+  JSONOutputWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   LambdaFunctionConfiguration (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<LambdaFunctionConfiguration>)
     eventsPointer (static const getter: String = '/events')
@@ -2385,6 +2542,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<LambdaFunctionConfiguration> Function({int count = 10}))
     maybeSingle (static method: LambdaFunctionConfiguration? Function({int depth = 0, int seed = 0}))
     single (static method: LambdaFunctionConfiguration Function({int depth = 0, int seed = 0}))
+  LambdaFunctionConfigurationWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   LifecycleConfiguration (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<LifecycleConfiguration>)
     lenses (static const getter: LifecycleConfigurationLenses = LifecycleConfigurationLenses())
@@ -2412,6 +2572,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<LifecycleConfiguration> Function({int count = 10}))
     maybeSingle (static method: LifecycleConfiguration? Function({int depth = 0, int seed = 0}))
     single (static method: LifecycleConfiguration Function({int depth = 0, int seed = 0}))
+  LifecycleConfigurationWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   LifecycleExpiration (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     datePointer (static const getter: String = '/date')
     daysPointer (static const getter: String = '/days')
@@ -2447,6 +2610,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<LifecycleExpiration> Function({int count = 10}))
     maybeSingle (static method: LifecycleExpiration? Function({int depth = 0, int seed = 0}))
     single (static method: LifecycleExpiration Function({int depth = 0, int seed = 0}))
+  LifecycleExpirationWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   LifecycleRule (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     abortIncompleteMultipartUploadPointer (static const getter: String = '/abortIncompleteMultipartUpload')
     descriptor (static const getter: ZorphyValueDescriptor<LifecycleRule>)
@@ -2509,6 +2675,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<LifecycleRuleAndOperator> Function({int count = 10}))
     maybeSingle (static method: LifecycleRuleAndOperator? Function({int depth = 0, int seed = 0}))
     single (static method: LifecycleRuleAndOperator Function({int depth = 0, int seed = 0}))
+  LifecycleRuleAndOperatorWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   LifecycleRuleCopyWith (class extends Object, abstract, interface):
     call (method: LifecycleRule Function({Object? abortIncompleteMultipartUpload, Object? expiration, Object? filter, Object? iD, Object? noncurrentVersionExpiration, Object? noncurrentVersionTransitions, Object? prefix, Object? status, Object? transitions}))
   LifecycleRuleFields (class extends Object, abstract, final):
@@ -2557,6 +2726,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<LifecycleRuleFilter> Function({int count = 10}))
     maybeSingle (static method: LifecycleRuleFilter? Function({int depth = 0, int seed = 0}))
     single (static method: LifecycleRuleFilter Function({int depth = 0, int seed = 0}))
+  LifecycleRuleFilterWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   LifecycleRuleLenses (class extends Object, final):
     new (const constructor: LifecycleRuleLenses Function())
     abortIncompleteMultipartUpload (getter: ZorphyLens<LifecycleRule, AbortIncompleteMultipartUpload?>)
@@ -2572,6 +2744,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<LifecycleRule> Function({int count = 10}))
     maybeSingle (static method: LifecycleRule? Function({int depth = 0, int seed = 0}))
     single (static method: LifecycleRule Function({int depth = 0, int seed = 0}))
+  LifecycleRuleWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   ListMultipartUploadsOutput (class extends Object):
     fromXml (constructor: ListMultipartUploadsOutput Function(XmlElement))
     isTruncated (getter: bool?)
@@ -2660,6 +2835,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<LoggingEnabled> Function({int count = 10}))
     maybeSingle (static method: LoggingEnabled? Function({int depth = 0, int seed = 0}))
     single (static method: LoggingEnabled Function({int depth = 0, int seed = 0}))
+  LoggingEnabledWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   MetadataEntry (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<MetadataEntry>)
     lenses (static const getter: MetadataEntryLenses = MetadataEntryLenses())
@@ -2691,6 +2869,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<MetadataEntry> Function({int count = 10}))
     maybeSingle (static method: MetadataEntry? Function({int depth = 0, int seed = 0}))
     single (static method: MetadataEntry Function({int depth = 0, int seed = 0}))
+  MetadataEntryWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   Metrics (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<Metrics>)
     eventThresholdPointer (static const getter: String = '/eventThreshold')
@@ -2739,6 +2920,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<MetricsAndOperator> Function({int count = 10}))
     maybeSingle (static method: MetricsAndOperator? Function({int depth = 0, int seed = 0}))
     single (static method: MetricsAndOperator Function({int depth = 0, int seed = 0}))
+  MetricsAndOperatorWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   MetricsConfiguration (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<MetricsConfiguration>)
     filterPointer (static const getter: String = '/filter')
@@ -2770,6 +2954,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<MetricsConfiguration> Function({int count = 10}))
     maybeSingle (static method: MetricsConfiguration? Function({int depth = 0, int seed = 0}))
     single (static method: MetricsConfiguration Function({int depth = 0, int seed = 0}))
+  MetricsConfigurationWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   MetricsCopyWith (class extends Object, abstract, interface):
     call (method: Metrics Function({Object? eventThreshold, Object? status}))
   MetricsFields (class extends Object, abstract, final):
@@ -2811,6 +2998,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<MetricsFilter> Function({int count = 10}))
     maybeSingle (static method: MetricsFilter? Function({int depth = 0, int seed = 0}))
     single (static method: MetricsFilter Function({int depth = 0, int seed = 0}))
+  MetricsFilterWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   MetricsLenses (class extends Object, final):
     new (const constructor: MetricsLenses Function())
     eventThreshold (getter: ZorphyLens<Metrics, ReplicationTimeValue?>)
@@ -2819,6 +3009,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<Metrics> Function({int count = 10}))
     maybeSingle (static method: Metrics? Function({int depth = 0, int seed = 0}))
     single (static method: Metrics Function({int depth = 0, int seed = 0}))
+  MetricsWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   Minio (class extends Object):
     create (static method: Result<Minio, AppFailure> Function({required String accessKey, MinioCancellationToken? cancellationToken, Future<MinioCredentials> Function()? credentialsProvider, Duration credentialsTtl = Duration(minutes: 5), bool enableTrace = false, required String endPoint, Client? httpClient, void Function(String)? logger, bool? pathStyle, int? port, String? region, required String secretKey, String? sessionToken, bool useSSL = true}))
     withCredentialsProvider (static method: Result<Minio, AppFailure> Function({MinioCancellationToken? cancellationToken, required Future<MinioCredentials> Function() credentialsProvider, Duration credentialsTtl = Duration(minutes: 5), bool enableTrace = false, required String endPoint, Client? httpClient, void Function(String)? logger, bool? pathStyle, int? port, String? region, bool useSSL = true}))
@@ -3036,6 +3229,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<MultipartUpload> Function({int count = 10}))
     maybeSingle (static method: MultipartUpload? Function({int depth = 0, int seed = 0}))
     single (static method: MultipartUpload Function({int depth = 0, int seed = 0}))
+  MultipartUploadWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   NoncurrentVersionExpiration (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<NoncurrentVersionExpiration>)
     lenses (static const getter: NoncurrentVersionExpirationLenses = NoncurrentVersionExpirationLenses())
@@ -3063,6 +3259,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<NoncurrentVersionExpiration> Function({int count = 10}))
     maybeSingle (static method: NoncurrentVersionExpiration? Function({int depth = 0, int seed = 0}))
     single (static method: NoncurrentVersionExpiration Function({int depth = 0, int seed = 0}))
+  NoncurrentVersionExpirationWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   NoncurrentVersionTransition (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<NoncurrentVersionTransition>)
     lenses (static const getter: NoncurrentVersionTransitionLenses = NoncurrentVersionTransitionLenses())
@@ -3094,6 +3293,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<NoncurrentVersionTransition> Function({int count = 10}))
     maybeSingle (static method: NoncurrentVersionTransition? Function({int depth = 0, int seed = 0}))
     single (static method: NoncurrentVersionTransition Function({int depth = 0, int seed = 0}))
+  NoncurrentVersionTransitionWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   NotificationConfiguration (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<NotificationConfiguration>)
     lambdaFunctionConfigurationsPointer (static const getter: String = '/lambdaFunctionConfigurations')
@@ -3150,6 +3352,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<NotificationConfigurationDeprecated> Function({int count = 10}))
     maybeSingle (static method: NotificationConfigurationDeprecated? Function({int depth = 0, int seed = 0}))
     single (static method: NotificationConfigurationDeprecated Function({int depth = 0, int seed = 0}))
+  NotificationConfigurationDeprecatedWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   NotificationConfigurationFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<NotificationConfiguration, Object?>>)
     lambdaFunctionConfigurations (static const getter: ZorphyField<NotificationConfiguration, List<LambdaFunctionConfiguration>?>)
@@ -3182,6 +3387,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<NotificationConfigurationFilter> Function({int count = 10}))
     maybeSingle (static method: NotificationConfigurationFilter? Function({int depth = 0, int seed = 0}))
     single (static method: NotificationConfigurationFilter Function({int depth = 0, int seed = 0}))
+  NotificationConfigurationFilterWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   NotificationConfigurationLenses (class extends Object, final):
     new (const constructor: NotificationConfigurationLenses Function())
     lambdaFunctionConfigurations (getter: ZorphyLens<NotificationConfiguration, List<LambdaFunctionConfiguration>?>)
@@ -3191,6 +3399,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<NotificationConfiguration> Function({int count = 10}))
     maybeSingle (static method: NotificationConfiguration? Function({int depth = 0, int seed = 0}))
     single (static method: NotificationConfiguration Function({int depth = 0, int seed = 0}))
+  NotificationConfigurationWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   NotificationPoller (class extends Object):
     deliveredEventMemory (static const getter: int = 1000)
     new (constructor: NotificationPoller Function(MinioClient, String, String?, String?, List<String>?))
@@ -3234,6 +3445,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<ObjectIdentifier> Function({int count = 10}))
     maybeSingle (static method: ObjectIdentifier? Function({int depth = 0, int seed = 0}))
     single (static method: ObjectIdentifier Function({int depth = 0, int seed = 0}))
+  ObjectIdentifierWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   ObjectLockConfiguration (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<ObjectLockConfiguration>)
     lenses (static const getter: ObjectLockConfigurationLenses = ObjectLockConfigurationLenses())
@@ -3265,6 +3479,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<ObjectLockConfiguration> Function({int count = 10}))
     maybeSingle (static method: ObjectLockConfiguration? Function({int depth = 0, int seed = 0}))
     single (static method: ObjectLockConfiguration Function({int depth = 0, int seed = 0}))
+  ObjectLockConfigurationWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   ObjectLockLegalHold (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<ObjectLockLegalHold>)
     lenses (static const getter: ObjectLockLegalHoldLenses = ObjectLockLegalHoldLenses())
@@ -3292,6 +3509,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<ObjectLockLegalHold> Function({int count = 10}))
     maybeSingle (static method: ObjectLockLegalHold? Function({int depth = 0, int seed = 0}))
     single (static method: ObjectLockLegalHold Function({int depth = 0, int seed = 0}))
+  ObjectLockLegalHoldWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   ObjectLockRetention (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<ObjectLockRetention>)
     lenses (static const getter: ObjectLockRetentionLenses = ObjectLockRetentionLenses())
@@ -3323,6 +3543,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<ObjectLockRetention> Function({int count = 10}))
     maybeSingle (static method: ObjectLockRetention? Function({int depth = 0, int seed = 0}))
     single (static method: ObjectLockRetention Function({int depth = 0, int seed = 0}))
+  ObjectLockRetentionWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   ObjectLockRule (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     defaultRetentionPointer (static const getter: String = '/defaultRetention')
     descriptor (static const getter: ZorphyValueDescriptor<ObjectLockRule>)
@@ -3350,6 +3573,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<ObjectLockRule> Function({int count = 10}))
     maybeSingle (static method: ObjectLockRule? Function({int depth = 0, int seed = 0}))
     single (static method: ObjectLockRule Function({int depth = 0, int seed = 0}))
+  ObjectLockRuleWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   ObjectOps (mixin on MinioCoreBase):
     copyObject (method: Future<CopyObjectResult> Function(String, String, String, [CopyConditions?]))
     getObject (method: Future<MinioByteStream> Function(String, String, {int? chunkSize, void Function(int, int?)? onProgress, int parallelism = 1}))
@@ -3414,6 +3640,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<ObjectVersion> Function({int count = 10}))
     maybeSingle (static method: ObjectVersion? Function({int depth = 0, int seed = 0}))
     single (static method: ObjectVersion Function({int depth = 0, int seed = 0}))
+  ObjectVersionWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   OutputLocation (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<OutputLocation>)
     lenses (static const getter: OutputLocationLenses = OutputLocationLenses())
@@ -3441,6 +3670,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<OutputLocation> Function({int count = 10}))
     maybeSingle (static method: OutputLocation? Function({int depth = 0, int seed = 0}))
     single (static method: OutputLocation Function({int depth = 0, int seed = 0}))
+  OutputLocationWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   OutputSerialization (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     cSVPointer (static const getter: String = '/cSV')
     descriptor (static const getter: ZorphyValueDescriptor<OutputSerialization>)
@@ -3472,6 +3704,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<OutputSerialization> Function({int count = 10}))
     maybeSingle (static method: OutputSerialization? Function({int depth = 0, int seed = 0}))
     single (static method: OutputSerialization Function({int depth = 0, int seed = 0}))
+  OutputSerializationWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   Owner (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<Owner>)
     displayNamePointer (static const getter: String = '/displayName')
@@ -3503,6 +3738,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<Owner> Function({int count = 10}))
     maybeSingle (static method: Owner? Function({int depth = 0, int seed = 0}))
     single (static method: Owner Function({int depth = 0, int seed = 0}))
+  OwnerWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   ParquetInput (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<ParquetInput>)
     fromJson (static method: ZorphyBoundaryResult<ParquetInput> Function(Map<String, dynamic>))
@@ -3522,6 +3760,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<ParquetInput> Function({int count = 10}))
     maybeSingle (static method: ParquetInput? Function({int depth = 0, int seed = 0}))
     single (static method: ParquetInput Function({int depth = 0, int seed = 0}))
+  ParquetInputWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   Part (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<Part>)
     eTagPointer (static const getter: String = '/eTag')
@@ -3561,6 +3802,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<Part> Function({int count = 10}))
     maybeSingle (static method: Part? Function({int depth = 0, int seed = 0}))
     single (static method: Part Function({int depth = 0, int seed = 0}))
+  PartWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   PolicyStatus (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<PolicyStatus>)
     isPublicPointer (static const getter: String = '/isPublic')
@@ -3588,6 +3832,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<PolicyStatus> Function({int count = 10}))
     maybeSingle (static method: PolicyStatus? Function({int depth = 0, int seed = 0}))
     single (static method: PolicyStatus Function({int depth = 0, int seed = 0}))
+  PolicyStatusWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   PostPolicy (class extends Object):
     new (constructor: PostPolicy Function())
     conditions (getter: List<Object?>)
@@ -3656,6 +3903,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<ProgressEvent> Function({int count = 10}))
     maybeSingle (static method: ProgressEvent? Function({int depth = 0, int seed = 0}))
     single (static method: ProgressEvent Function({int depth = 0, int seed = 0}))
+  ProgressEventWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   ProgressFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<Progress, Object?>>)
     bytesProcessed (static const getter: ZorphyField<Progress, int?>)
@@ -3670,6 +3920,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<Progress> Function({int count = 10}))
     maybeSingle (static method: Progress? Function({int depth = 0, int seed = 0}))
     single (static method: Progress Function({int depth = 0, int seed = 0}))
+  ProgressWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   PublicAccessBlockConfiguration (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     blockPublicAclsPointer (static const getter: String = '/blockPublicAcls')
     blockPublicPolicyPointer (static const getter: String = '/blockPublicPolicy')
@@ -3709,6 +3962,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<PublicAccessBlockConfiguration> Function({int count = 10}))
     maybeSingle (static method: PublicAccessBlockConfiguration? Function({int depth = 0, int seed = 0}))
     single (static method: PublicAccessBlockConfiguration Function({int depth = 0, int seed = 0}))
+  PublicAccessBlockConfigurationWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   QueueConfiguration (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<QueueConfiguration>)
     eventsPointer (static const getter: String = '/events')
@@ -3771,6 +4027,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<QueueConfigurationDeprecated> Function({int count = 10}))
     maybeSingle (static method: QueueConfigurationDeprecated? Function({int depth = 0, int seed = 0}))
     single (static method: QueueConfigurationDeprecated Function({int depth = 0, int seed = 0}))
+  QueueConfigurationDeprecatedWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   QueueConfigurationFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<QueueConfiguration, Object?>>)
     events (static const getter: ZorphyField<QueueConfiguration, List<String>?>)
@@ -3787,6 +4046,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<QueueConfiguration> Function({int count = 10}))
     maybeSingle (static method: QueueConfiguration? Function({int depth = 0, int seed = 0}))
     single (static method: QueueConfiguration Function({int depth = 0, int seed = 0}))
+  QueueConfigurationWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   RecordsEvent (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<RecordsEvent>)
     lenses (static const getter: RecordsEventLenses = RecordsEventLenses())
@@ -3814,6 +4076,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<RecordsEvent> Function({int count = 10}))
     maybeSingle (static method: RecordsEvent? Function({int depth = 0, int seed = 0}))
     single (static method: RecordsEvent Function({int depth = 0, int seed = 0}))
+  RecordsEventWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   Redirect (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<Redirect>)
     hostNamePointer (static const getter: String = '/hostName')
@@ -3868,6 +4133,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<RedirectAllRequestsTo> Function({int count = 10}))
     maybeSingle (static method: RedirectAllRequestsTo? Function({int depth = 0, int seed = 0}))
     single (static method: RedirectAllRequestsTo Function({int depth = 0, int seed = 0}))
+  RedirectAllRequestsToWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   RedirectCopyWith (class extends Object, abstract, interface):
     call (method: Redirect Function({Object? hostName, Object? httpRedirectCode, Object? protocol, Object? replaceKeyPrefixWith, Object? replaceKeyWith}))
   RedirectFields (class extends Object, abstract, final):
@@ -3888,6 +4156,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<Redirect> Function({int count = 10}))
     maybeSingle (static method: Redirect? Function({int depth = 0, int seed = 0}))
     single (static method: Redirect Function({int depth = 0, int seed = 0}))
+  RedirectWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   ReplicationConfiguration (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<ReplicationConfiguration>)
     lenses (static const getter: ReplicationConfigurationLenses = ReplicationConfigurationLenses())
@@ -3919,6 +4190,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<ReplicationConfiguration> Function({int count = 10}))
     maybeSingle (static method: ReplicationConfiguration? Function({int depth = 0, int seed = 0}))
     single (static method: ReplicationConfiguration Function({int depth = 0, int seed = 0}))
+  ReplicationConfigurationWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   ReplicationRule (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     deleteMarkerReplicationPointer (static const getter: String = '/deleteMarkerReplication')
     descriptor (static const getter: ZorphyValueDescriptor<ReplicationRule>)
@@ -3981,6 +4255,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<ReplicationRuleAndOperator> Function({int count = 10}))
     maybeSingle (static method: ReplicationRuleAndOperator? Function({int depth = 0, int seed = 0}))
     single (static method: ReplicationRuleAndOperator Function({int depth = 0, int seed = 0}))
+  ReplicationRuleAndOperatorWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   ReplicationRuleCopyWith (class extends Object, abstract, interface):
     call (method: ReplicationRule Function({Object? deleteMarkerReplication, Object? destination, Object? existingObjectReplication, Object? filter, Object? iD, Object? prefix, Object? priority, Object? sourceSelectionCriteria, Object? status}))
   ReplicationRuleFields (class extends Object, abstract, final):
@@ -4029,6 +4306,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<ReplicationRuleFilter> Function({int count = 10}))
     maybeSingle (static method: ReplicationRuleFilter? Function({int depth = 0, int seed = 0}))
     single (static method: ReplicationRuleFilter Function({int depth = 0, int seed = 0}))
+  ReplicationRuleFilterWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   ReplicationRuleLenses (class extends Object, final):
     new (const constructor: ReplicationRuleLenses Function())
     deleteMarkerReplication (getter: ZorphyLens<ReplicationRule, DeleteMarkerReplication?>)
@@ -4044,6 +4324,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<ReplicationRule> Function({int count = 10}))
     maybeSingle (static method: ReplicationRule? Function({int depth = 0, int seed = 0}))
     single (static method: ReplicationRule Function({int depth = 0, int seed = 0}))
+  ReplicationRuleWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   ReplicationTime (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<ReplicationTime>)
     lenses (static const getter: ReplicationTimeLenses = ReplicationTimeLenses())
@@ -4102,6 +4385,12 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<ReplicationTimeValue> Function({int count = 10}))
     maybeSingle (static method: ReplicationTimeValue? Function({int depth = 0, int seed = 0}))
     single (static method: ReplicationTimeValue Function({int depth = 0, int seed = 0}))
+  ReplicationTimeValueWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
+  ReplicationTimeWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   RequestPaymentConfiguration (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<RequestPaymentConfiguration>)
     lenses (static const getter: RequestPaymentConfigurationLenses = RequestPaymentConfigurationLenses())
@@ -4129,6 +4418,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<RequestPaymentConfiguration> Function({int count = 10}))
     maybeSingle (static method: RequestPaymentConfiguration? Function({int depth = 0, int seed = 0}))
     single (static method: RequestPaymentConfiguration Function({int depth = 0, int seed = 0}))
+  RequestPaymentConfigurationWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   RequestProgress (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<RequestProgress>)
     enabledPointer (static const getter: String = '/enabled')
@@ -4156,6 +4448,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<RequestProgress> Function({int count = 10}))
     maybeSingle (static method: RequestProgress? Function({int depth = 0, int seed = 0}))
     single (static method: RequestProgress Function({int depth = 0, int seed = 0}))
+  RequestProgressWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   RestoreRequest (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     daysPointer (static const getter: String = '/days')
     descriptionPointer (static const getter: String = '/description')
@@ -4207,6 +4502,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<RestoreRequest> Function({int count = 10}))
     maybeSingle (static method: RestoreRequest? Function({int depth = 0, int seed = 0}))
     single (static method: RestoreRequest Function({int depth = 0, int seed = 0}))
+  RestoreRequestWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   Result (class<T, F extends AppFailure> extends Object, sealed (immediate subtypes: <non-public>), immutable):
     err (const constructor: Result<T, F> Function(F))
     ok (const constructor: Result<T, F> Function(T))
@@ -4250,6 +4548,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<RoutingRule> Function({int count = 10}))
     maybeSingle (static method: RoutingRule? Function({int depth = 0, int seed = 0}))
     single (static method: RoutingRule Function({int depth = 0, int seed = 0}))
+  RoutingRuleWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   Rule (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     abortIncompleteMultipartUploadPointer (static const getter: String = '/abortIncompleteMultipartUpload')
     descriptor (static const getter: ZorphyValueDescriptor<Rule>)
@@ -4305,6 +4606,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<Rule> Function({int count = 10}))
     maybeSingle (static method: Rule? Function({int depth = 0, int seed = 0}))
     single (static method: Rule Function({int depth = 0, int seed = 0}))
+  RuleWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   S3KeyFilter (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<S3KeyFilter>)
     filterRulesPointer (static const getter: String = '/filterRules')
@@ -4332,6 +4636,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<S3KeyFilter> Function({int count = 10}))
     maybeSingle (static method: S3KeyFilter? Function({int depth = 0, int seed = 0}))
     single (static method: S3KeyFilter Function({int depth = 0, int seed = 0}))
+  S3KeyFilterWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   S3Location (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     accessControlListPointer (static const getter: String = '/accessControlList')
     bucketNamePointer (static const getter: String = '/bucketName')
@@ -4387,6 +4694,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<S3Location> Function({int count = 10}))
     maybeSingle (static method: S3Location? Function({int depth = 0, int seed = 0}))
     single (static method: S3Location Function({int depth = 0, int seed = 0}))
+  S3LocationWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   S3ManagedEncryption (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<S3ManagedEncryption>)
     fromJson (static method: ZorphyBoundaryResult<S3ManagedEncryption> Function(Map<String, dynamic>))
@@ -4406,6 +4716,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<S3ManagedEncryption> Function({int count = 10}))
     maybeSingle (static method: S3ManagedEncryption? Function({int depth = 0, int seed = 0}))
     single (static method: S3ManagedEncryption Function({int depth = 0, int seed = 0}))
+  S3ManagedEncryptionWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   S3Object (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<S3Object>)
     eTagPointer (static const getter: String = '/eTag')
@@ -4453,6 +4766,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<S3Object> Function({int count = 10}))
     maybeSingle (static method: S3Object? Function({int depth = 0, int seed = 0}))
     single (static method: S3Object Function({int depth = 0, int seed = 0}))
+  S3ObjectWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   SSEKMS (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<SSEKMS>)
     keyIdPointer (static const getter: String = '/keyId')
@@ -4480,6 +4796,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<SSEKMS> Function({int count = 10}))
     maybeSingle (static method: SSEKMS? Function({int depth = 0, int seed = 0}))
     single (static method: SSEKMS Function({int depth = 0, int seed = 0}))
+  SSEKMSWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   ScanRange (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<ScanRange>)
     endPointer (static const getter: String = '/end')
@@ -4511,6 +4830,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<ScanRange> Function({int count = 10}))
     maybeSingle (static method: ScanRange? Function({int depth = 0, int seed = 0}))
     single (static method: ScanRange Function({int depth = 0, int seed = 0}))
+  ScanRangeWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   SelectObjectContentEventStream (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     contPointer (static const getter: String = '/cont')
     descriptor (static const getter: ZorphyValueDescriptor<SelectObjectContentEventStream>)
@@ -4554,6 +4876,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<SelectObjectContentEventStream> Function({int count = 10}))
     maybeSingle (static method: SelectObjectContentEventStream? Function({int depth = 0, int seed = 0}))
     single (static method: SelectObjectContentEventStream Function({int depth = 0, int seed = 0}))
+  SelectObjectContentEventStreamWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   SelectParameters (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<SelectParameters>)
     expressionPointer (static const getter: String = '/expression')
@@ -4593,6 +4918,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<SelectParameters> Function({int count = 10}))
     maybeSingle (static method: SelectParameters? Function({int depth = 0, int seed = 0}))
     single (static method: SelectParameters Function({int depth = 0, int seed = 0}))
+  SelectParametersWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   ServerSideEncryptionByDefault (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<ServerSideEncryptionByDefault>)
     kMSMasterKeyIDPointer (static const getter: String = '/kMSMasterKeyID')
@@ -4624,6 +4952,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<ServerSideEncryptionByDefault> Function({int count = 10}))
     maybeSingle (static method: ServerSideEncryptionByDefault? Function({int depth = 0, int seed = 0}))
     single (static method: ServerSideEncryptionByDefault Function({int depth = 0, int seed = 0}))
+  ServerSideEncryptionByDefaultWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   ServerSideEncryptionConfiguration (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<ServerSideEncryptionConfiguration>)
     lenses (static const getter: ServerSideEncryptionConfigurationLenses = ServerSideEncryptionConfigurationLenses())
@@ -4651,6 +4982,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<ServerSideEncryptionConfiguration> Function({int count = 10}))
     maybeSingle (static method: ServerSideEncryptionConfiguration? Function({int depth = 0, int seed = 0}))
     single (static method: ServerSideEncryptionConfiguration Function({int depth = 0, int seed = 0}))
+  ServerSideEncryptionConfigurationWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   ServerSideEncryptionRule (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     applyServerSideEncryptionByDefaultPointer (static const getter: String = '/applyServerSideEncryptionByDefault')
     descriptor (static const getter: ZorphyValueDescriptor<ServerSideEncryptionRule>)
@@ -4678,6 +5012,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<ServerSideEncryptionRule> Function({int count = 10}))
     maybeSingle (static method: ServerSideEncryptionRule? Function({int depth = 0, int seed = 0}))
     single (static method: ServerSideEncryptionRule Function({int depth = 0, int seed = 0}))
+  ServerSideEncryptionRuleWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   SourceSelectionCriteria (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<SourceSelectionCriteria>)
     lenses (static const getter: SourceSelectionCriteriaLenses = SourceSelectionCriteriaLenses())
@@ -4705,6 +5042,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<SourceSelectionCriteria> Function({int count = 10}))
     maybeSingle (static method: SourceSelectionCriteria? Function({int depth = 0, int seed = 0}))
     single (static method: SourceSelectionCriteria Function({int depth = 0, int seed = 0}))
+  SourceSelectionCriteriaWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   SseKmsEncryptedObjects (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<SseKmsEncryptedObjects>)
     lenses (static const getter: SseKmsEncryptedObjectsLenses = SseKmsEncryptedObjectsLenses())
@@ -4732,6 +5072,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<SseKmsEncryptedObjects> Function({int count = 10}))
     maybeSingle (static method: SseKmsEncryptedObjects? Function({int depth = 0, int seed = 0}))
     single (static method: SseKmsEncryptedObjects Function({int depth = 0, int seed = 0}))
+  SseKmsEncryptedObjectsWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   StatObjectResult (class extends Object):
     new (constructor: StatObjectResult Function({AccessControlPolicy? acl, String? etag, DateTime? lastModified, Map<String, String?>? metaData, int? size}))
     acl (getter: AccessControlPolicy?)
@@ -4787,6 +5130,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<StatsEvent> Function({int count = 10}))
     maybeSingle (static method: StatsEvent? Function({int depth = 0, int seed = 0}))
     single (static method: StatsEvent Function({int depth = 0, int seed = 0}))
+  StatsEventWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   StatsFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<Stats, Object?>>)
     bytesProcessed (static const getter: ZorphyField<Stats, int?>)
@@ -4801,6 +5147,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<Stats> Function({int count = 10}))
     maybeSingle (static method: Stats? Function({int depth = 0, int seed = 0}))
     single (static method: Stats Function({int depth = 0, int seed = 0}))
+  StatsWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   StorageClassAnalysis (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     dataExportPointer (static const getter: String = '/dataExport')
     descriptor (static const getter: ZorphyValueDescriptor<StorageClassAnalysis>)
@@ -4849,6 +5198,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<StorageClassAnalysisDataExport> Function({int count = 10}))
     maybeSingle (static method: StorageClassAnalysisDataExport? Function({int depth = 0, int seed = 0}))
     single (static method: StorageClassAnalysisDataExport Function({int depth = 0, int seed = 0}))
+  StorageClassAnalysisDataExportWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   StorageClassAnalysisFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<StorageClassAnalysis, Object?>>)
     dataExport (static const getter: ZorphyField<StorageClassAnalysis, StorageClassAnalysisDataExport?>)
@@ -4859,6 +5211,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<StorageClassAnalysis> Function({int count = 10}))
     maybeSingle (static method: StorageClassAnalysis? Function({int depth = 0, int seed = 0}))
     single (static method: StorageClassAnalysis Function({int depth = 0, int seed = 0}))
+  StorageClassAnalysisWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   Tag (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<Tag>)
     keyPointer (static const getter: String = '/key')
@@ -4890,6 +5245,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<Tag> Function({int count = 10}))
     maybeSingle (static method: Tag? Function({int depth = 0, int seed = 0}))
     single (static method: Tag Function({int depth = 0, int seed = 0}))
+  TagWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   Tagging (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<Tagging>)
     lenses (static const getter: TaggingLenses = TaggingLenses())
@@ -4917,6 +5275,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<Tagging> Function({int count = 10}))
     maybeSingle (static method: Tagging? Function({int depth = 0, int seed = 0}))
     single (static method: Tagging Function({int depth = 0, int seed = 0}))
+  TaggingWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   TargetGrant (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<TargetGrant>)
     granteePointer (static const getter: String = '/grantee')
@@ -4948,6 +5309,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<TargetGrant> Function({int count = 10}))
     maybeSingle (static method: TargetGrant? Function({int depth = 0, int seed = 0}))
     single (static method: TargetGrant Function({int depth = 0, int seed = 0}))
+  TargetGrantWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   TopicConfiguration (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<TopicConfiguration>)
     eventsPointer (static const getter: String = '/events')
@@ -5010,6 +5374,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<TopicConfigurationDeprecated> Function({int count = 10}))
     maybeSingle (static method: TopicConfigurationDeprecated? Function({int depth = 0, int seed = 0}))
     single (static method: TopicConfigurationDeprecated Function({int depth = 0, int seed = 0}))
+  TopicConfigurationDeprecatedWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   TopicConfigurationFields (class extends Object, abstract, final):
     all (static getter: List<ZorphyField<TopicConfiguration, Object?>>)
     events (static const getter: ZorphyField<TopicConfiguration, List<String>?>)
@@ -5026,6 +5393,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<TopicConfiguration> Function({int count = 10}))
     maybeSingle (static method: TopicConfiguration? Function({int depth = 0, int seed = 0}))
     single (static method: TopicConfiguration Function({int depth = 0, int seed = 0}))
+  TopicConfigurationWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   Transition (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     datePointer (static const getter: String = '/date')
     daysPointer (static const getter: String = '/days')
@@ -5061,6 +5431,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<Transition> Function({int count = 10}))
     maybeSingle (static method: Transition? Function({int depth = 0, int seed = 0}))
     single (static method: Transition Function({int depth = 0, int seed = 0}))
+  TransitionWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   VersioningConfiguration (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<VersioningConfiguration>)
     lenses (static const getter: VersioningConfigurationLenses = VersioningConfigurationLenses())
@@ -5092,6 +5465,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<VersioningConfiguration> Function({int count = 10}))
     maybeSingle (static method: VersioningConfiguration? Function({int depth = 0, int seed = 0}))
     single (static method: VersioningConfiguration Function({int depth = 0, int seed = 0}))
+  VersioningConfigurationWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   WebsiteConfiguration (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<WebsiteConfiguration>)
     errorDocumentPointer (static const getter: String = '/errorDocument')
@@ -5131,6 +5507,9 @@ package:zuraffa_minio/zuraffa_minio.dart:
     list (static method: List<WebsiteConfiguration> Function({int count = 10}))
     maybeSingle (static method: WebsiteConfiguration? Function({int depth = 0, int seed = 0}))
     single (static method: WebsiteConfiguration Function({int depth = 0, int seed = 0}))
+  WebsiteConfigurationWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   ZfaContext (class extends Object, immutable):
     new (const constructor: ZfaContext Function({required CostBudget budget, required CancellationToken cancellation, ZfaClock clock = ZfaSystemClock(), ZfaCostLedger? costLedger, required DateTime? deadline, RandomIdService? ids, ZfaMarketContext? market, Map<String, Object> metadata = {}, ZfaPrincipal principal = ZfaPrincipal(), required String spanId, required String traceId}))
     root (constructor: ZfaContext Function({CostBudget? budget, CancellationToken? cancellation, ZfaClock? clock, ZfaCostLedger? costLedger, DateTime? deadline, RandomIdService? ids, ZfaMarketContext? market, Map<String, Object>? metadata, ZfaPrincipal? principal, String? traceId}))
@@ -5615,6 +5994,9 @@ package:zuraffa_minio/artifacts.dart:
     list (static method: List<ArtifactReference> Function({int count = 10}))
     maybeSingle (static method: ArtifactReference? Function({int depth = 0, int seed = 0}))
     single (static method: ArtifactReference Function({int depth = 0, int seed = 0}))
+  ArtifactReferenceWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   ArtifactRetention (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     descriptor (static const getter: ZorphyValueDescriptor<ArtifactRetention>)
     lenses (static const getter: ArtifactRetentionLenses = ArtifactRetentionLenses())
@@ -5646,6 +6028,9 @@ package:zuraffa_minio/artifacts.dart:
     list (static method: List<ArtifactRetention> Function({int count = 10}))
     maybeSingle (static method: ArtifactRetention? Function({int depth = 0, int seed = 0}))
     single (static method: ArtifactRetention Function({int depth = 0, int seed = 0}))
+  ArtifactRetentionWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
   ArtifactRetryClass (enum):
     fatal (enum constant: ArtifactRetryClass)
     none (enum constant: ArtifactRetryClass)
@@ -5874,46 +6259,55 @@ package:zuraffa_minio/models.dart:
   AbortIncompleteMultipartUploadFields (see above)
   AbortIncompleteMultipartUploadLenses (see above)
   AbortIncompleteMultipartUploadMockData (see above)
+  AbortIncompleteMultipartUploadWireFixtures (see above)
   AccelerateConfiguration (see above)
   AccelerateConfigurationCopyWith (see above)
   AccelerateConfigurationFields (see above)
   AccelerateConfigurationLenses (see above)
   AccelerateConfigurationMockData (see above)
+  AccelerateConfigurationWireFixtures (see above)
   AccessControlPolicy (see above)
   AccessControlPolicyCopyWith (see above)
   AccessControlPolicyFields (see above)
   AccessControlPolicyLenses (see above)
   AccessControlPolicyMockData (see above)
+  AccessControlPolicyWireFixtures (see above)
   AccessControlTranslation (see above)
   AccessControlTranslationCopyWith (see above)
   AccessControlTranslationFields (see above)
   AccessControlTranslationLenses (see above)
   AccessControlTranslationMockData (see above)
+  AccessControlTranslationWireFixtures (see above)
   AnalyticsAndOperator (see above)
   AnalyticsAndOperatorCopyWith (see above)
   AnalyticsAndOperatorFields (see above)
   AnalyticsAndOperatorLenses (see above)
   AnalyticsAndOperatorMockData (see above)
+  AnalyticsAndOperatorWireFixtures (see above)
   AnalyticsConfiguration (see above)
   AnalyticsConfigurationCopyWith (see above)
   AnalyticsConfigurationFields (see above)
   AnalyticsConfigurationLenses (see above)
   AnalyticsConfigurationMockData (see above)
+  AnalyticsConfigurationWireFixtures (see above)
   AnalyticsExportDestination (see above)
   AnalyticsExportDestinationCopyWith (see above)
   AnalyticsExportDestinationFields (see above)
   AnalyticsExportDestinationLenses (see above)
   AnalyticsExportDestinationMockData (see above)
+  AnalyticsExportDestinationWireFixtures (see above)
   AnalyticsFilter (see above)
   AnalyticsFilterCopyWith (see above)
   AnalyticsFilterFields (see above)
   AnalyticsFilterLenses (see above)
   AnalyticsFilterMockData (see above)
+  AnalyticsFilterWireFixtures (see above)
   AnalyticsS3BucketDestination (see above)
   AnalyticsS3BucketDestinationCopyWith (see above)
   AnalyticsS3BucketDestinationFields (see above)
   AnalyticsS3BucketDestinationLenses (see above)
   AnalyticsS3BucketDestinationMockData (see above)
+  AnalyticsS3BucketDestinationWireFixtures (see above)
   Bucket (see above)
   BucketCopyWith (see above)
   BucketFields (see above)
@@ -5923,82 +6317,99 @@ package:zuraffa_minio/models.dart:
   BucketLifecycleConfigurationFields (see above)
   BucketLifecycleConfigurationLenses (see above)
   BucketLifecycleConfigurationMockData (see above)
+  BucketLifecycleConfigurationWireFixtures (see above)
   BucketLoggingStatus (see above)
   BucketLoggingStatusCopyWith (see above)
   BucketLoggingStatusFields (see above)
   BucketLoggingStatusLenses (see above)
   BucketLoggingStatusMockData (see above)
+  BucketLoggingStatusWireFixtures (see above)
   BucketMockData (see above)
+  BucketWireFixtures (see above)
   CORSConfiguration (see above)
   CORSConfigurationCopyWith (see above)
   CORSConfigurationFields (see above)
   CORSConfigurationLenses (see above)
   CORSConfigurationMockData (see above)
+  CORSConfigurationWireFixtures (see above)
   CORSRule (see above)
   CORSRuleCopyWith (see above)
   CORSRuleFields (see above)
   CORSRuleLenses (see above)
   CORSRuleMockData (see above)
+  CORSRuleWireFixtures (see above)
   CSVInput (see above)
   CSVInputCopyWith (see above)
   CSVInputFields (see above)
   CSVInputLenses (see above)
   CSVInputMockData (see above)
+  CSVInputWireFixtures (see above)
   CSVOutput (see above)
   CSVOutputCopyWith (see above)
   CSVOutputFields (see above)
   CSVOutputLenses (see above)
   CSVOutputMockData (see above)
+  CSVOutputWireFixtures (see above)
   CloudFunctionConfiguration (see above)
   CloudFunctionConfigurationCopyWith (see above)
   CloudFunctionConfigurationFields (see above)
   CloudFunctionConfigurationLenses (see above)
   CloudFunctionConfigurationMockData (see above)
+  CloudFunctionConfigurationWireFixtures (see above)
   CommonPrefix (see above)
   CommonPrefixCopyWith (see above)
   CommonPrefixFields (see above)
   CommonPrefixLenses (see above)
   CommonPrefixMockData (see above)
+  CommonPrefixWireFixtures (see above)
   CompleteMultipartUpload (see above)
   CompletedMultipartUpload (see above)
   CompletedMultipartUploadCopyWith (see above)
   CompletedMultipartUploadFields (see above)
   CompletedMultipartUploadLenses (see above)
   CompletedMultipartUploadMockData (see above)
+  CompletedMultipartUploadWireFixtures (see above)
   CompletedPart (see above)
   CompletedPartCopyWith (see above)
   CompletedPartFields (see above)
   CompletedPartLenses (see above)
   CompletedPartMockData (see above)
+  CompletedPartWireFixtures (see above)
   Condition (see above)
   ConditionCopyWith (see above)
   ConditionFields (see above)
   ConditionLenses (see above)
   ConditionMockData (see above)
+  ConditionWireFixtures (see above)
   ContinuationEvent (see above)
   ContinuationEventCopyWith (see above)
   ContinuationEventMockData (see above)
+  ContinuationEventWireFixtures (see above)
   CopyConditions (see above)
   CopyObjectResult (see above)
   CopyObjectResultCopyWith (see above)
   CopyObjectResultFields (see above)
   CopyObjectResultLenses (see above)
   CopyObjectResultMockData (see above)
+  CopyObjectResultWireFixtures (see above)
   CopyPartResult (see above)
   CopyPartResultCopyWith (see above)
   CopyPartResultFields (see above)
   CopyPartResultLenses (see above)
   CopyPartResultMockData (see above)
+  CopyPartResultWireFixtures (see above)
   CreateBucketConfiguration (see above)
   CreateBucketConfigurationCopyWith (see above)
   CreateBucketConfigurationFields (see above)
   CreateBucketConfigurationLenses (see above)
   CreateBucketConfigurationMockData (see above)
+  CreateBucketConfigurationWireFixtures (see above)
   DefaultRetention (see above)
   DefaultRetentionCopyWith (see above)
   DefaultRetentionFields (see above)
   DefaultRetentionLenses (see above)
   DefaultRetentionMockData (see above)
+  DefaultRetentionWireFixtures (see above)
   Delete (see above)
   DeleteCopyWith (see above)
   DeleteFields (see above)
@@ -6008,35 +6419,43 @@ package:zuraffa_minio/models.dart:
   DeleteMarkerEntryFields (see above)
   DeleteMarkerEntryLenses (see above)
   DeleteMarkerEntryMockData (see above)
+  DeleteMarkerEntryWireFixtures (see above)
   DeleteMarkerReplication (see above)
   DeleteMarkerReplicationCopyWith (see above)
   DeleteMarkerReplicationFields (see above)
   DeleteMarkerReplicationLenses (see above)
   DeleteMarkerReplicationMockData (see above)
+  DeleteMarkerReplicationWireFixtures (see above)
   DeleteMockData (see above)
+  DeleteWireFixtures (see above)
   DeletedObject (see above)
   DeletedObjectCopyWith (see above)
   DeletedObjectFields (see above)
   DeletedObjectLenses (see above)
   DeletedObjectMockData (see above)
+  DeletedObjectWireFixtures (see above)
   Destination (see above)
   DestinationCopyWith (see above)
   DestinationFields (see above)
   DestinationLenses (see above)
   DestinationMockData (see above)
+  DestinationWireFixtures (see above)
   Encryption (see above)
   EncryptionConfiguration (see above)
   EncryptionConfigurationCopyWith (see above)
   EncryptionConfigurationFields (see above)
   EncryptionConfigurationLenses (see above)
   EncryptionConfigurationMockData (see above)
+  EncryptionConfigurationWireFixtures (see above)
   EncryptionCopyWith (see above)
   EncryptionFields (see above)
   EncryptionLenses (see above)
   EncryptionMockData (see above)
+  EncryptionWireFixtures (see above)
   EndEvent (see above)
   EndEventCopyWith (see above)
   EndEventMockData (see above)
+  EndEventWireFixtures (see above)
   Error (see above)
   ErrorCopyWith (see above)
   ErrorDocument (see above)
@@ -6044,111 +6463,133 @@ package:zuraffa_minio/models.dart:
   ErrorDocumentFields (see above)
   ErrorDocumentLenses (see above)
   ErrorDocumentMockData (see above)
+  ErrorDocumentWireFixtures (see above)
   ErrorFields (see above)
   ErrorLenses (see above)
   ErrorMockData (see above)
+  ErrorWireFixtures (see above)
   ExistingObjectReplication (see above)
   ExistingObjectReplicationCopyWith (see above)
   ExistingObjectReplicationFields (see above)
   ExistingObjectReplicationLenses (see above)
   ExistingObjectReplicationMockData (see above)
+  ExistingObjectReplicationWireFixtures (see above)
   FilterRule (see above)
   FilterRuleCopyWith (see above)
   FilterRuleFields (see above)
   FilterRuleLenses (see above)
   FilterRuleMockData (see above)
+  FilterRuleWireFixtures (see above)
   GlacierJobParameters (see above)
   GlacierJobParametersCopyWith (see above)
   GlacierJobParametersFields (see above)
   GlacierJobParametersLenses (see above)
   GlacierJobParametersMockData (see above)
+  GlacierJobParametersWireFixtures (see above)
   Grant (see above)
   GrantCopyWith (see above)
   GrantFields (see above)
   GrantLenses (see above)
   GrantMockData (see above)
+  GrantWireFixtures (see above)
   Grantee (see above)
   GranteeCopyWith (see above)
   GranteeFields (see above)
   GranteeLenses (see above)
   GranteeMockData (see above)
+  GranteeWireFixtures (see above)
   IncompleteUpload (see above)
   IndexDocument (see above)
   IndexDocumentCopyWith (see above)
   IndexDocumentFields (see above)
   IndexDocumentLenses (see above)
   IndexDocumentMockData (see above)
+  IndexDocumentWireFixtures (see above)
   Initiator (see above)
   InitiatorCopyWith (see above)
   InitiatorFields (see above)
   InitiatorLenses (see above)
   InitiatorMockData (see above)
+  InitiatorWireFixtures (see above)
   InputSerialization (see above)
   InputSerializationCopyWith (see above)
   InputSerializationFields (see above)
   InputSerializationLenses (see above)
   InputSerializationMockData (see above)
+  InputSerializationWireFixtures (see above)
   InventoryConfiguration (see above)
   InventoryConfigurationCopyWith (see above)
   InventoryConfigurationFields (see above)
   InventoryConfigurationLenses (see above)
   InventoryConfigurationMockData (see above)
+  InventoryConfigurationWireFixtures (see above)
   InventoryDestination (see above)
   InventoryDestinationCopyWith (see above)
   InventoryDestinationFields (see above)
   InventoryDestinationLenses (see above)
   InventoryDestinationMockData (see above)
+  InventoryDestinationWireFixtures (see above)
   InventoryEncryption (see above)
   InventoryEncryptionCopyWith (see above)
   InventoryEncryptionFields (see above)
   InventoryEncryptionLenses (see above)
   InventoryEncryptionMockData (see above)
+  InventoryEncryptionWireFixtures (see above)
   InventoryFilter (see above)
   InventoryFilterCopyWith (see above)
   InventoryFilterFields (see above)
   InventoryFilterLenses (see above)
   InventoryFilterMockData (see above)
+  InventoryFilterWireFixtures (see above)
   InventoryS3BucketDestination (see above)
   InventoryS3BucketDestinationCopyWith (see above)
   InventoryS3BucketDestinationFields (see above)
   InventoryS3BucketDestinationLenses (see above)
   InventoryS3BucketDestinationMockData (see above)
+  InventoryS3BucketDestinationWireFixtures (see above)
   InventorySchedule (see above)
   InventoryScheduleCopyWith (see above)
   InventoryScheduleFields (see above)
   InventoryScheduleLenses (see above)
   InventoryScheduleMockData (see above)
+  InventoryScheduleWireFixtures (see above)
   JSONInput (see above)
   JSONInputCopyWith (see above)
   JSONInputFields (see above)
   JSONInputLenses (see above)
   JSONInputMockData (see above)
+  JSONInputWireFixtures (see above)
   JSONOutput (see above)
   JSONOutputCopyWith (see above)
   JSONOutputFields (see above)
   JSONOutputLenses (see above)
   JSONOutputMockData (see above)
+  JSONOutputWireFixtures (see above)
   LambdaFunctionConfiguration (see above)
   LambdaFunctionConfigurationCopyWith (see above)
   LambdaFunctionConfigurationFields (see above)
   LambdaFunctionConfigurationLenses (see above)
   LambdaFunctionConfigurationMockData (see above)
+  LambdaFunctionConfigurationWireFixtures (see above)
   LifecycleConfiguration (see above)
   LifecycleConfigurationCopyWith (see above)
   LifecycleConfigurationFields (see above)
   LifecycleConfigurationLenses (see above)
   LifecycleConfigurationMockData (see above)
+  LifecycleConfigurationWireFixtures (see above)
   LifecycleExpiration (see above)
   LifecycleExpirationCopyWith (see above)
   LifecycleExpirationFields (see above)
   LifecycleExpirationLenses (see above)
   LifecycleExpirationMockData (see above)
+  LifecycleExpirationWireFixtures (see above)
   LifecycleRule (see above)
   LifecycleRuleAndOperator (see above)
   LifecycleRuleAndOperatorCopyWith (see above)
   LifecycleRuleAndOperatorFields (see above)
   LifecycleRuleAndOperatorLenses (see above)
   LifecycleRuleAndOperatorMockData (see above)
+  LifecycleRuleAndOperatorWireFixtures (see above)
   LifecycleRuleCopyWith (see above)
   LifecycleRuleFields (see above)
   LifecycleRuleFilter (see above)
@@ -6156,8 +6597,10 @@ package:zuraffa_minio/models.dart:
   LifecycleRuleFilterFields (see above)
   LifecycleRuleFilterLenses (see above)
   LifecycleRuleFilterMockData (see above)
+  LifecycleRuleFilterWireFixtures (see above)
   LifecycleRuleLenses (see above)
   LifecycleRuleMockData (see above)
+  LifecycleRuleWireFixtures (see above)
   ListMultipartUploadsOutput (see above)
   ListObjectsOutput (see above)
   ListObjectsResult (see above)
@@ -6168,22 +6611,26 @@ package:zuraffa_minio/models.dart:
   LoggingEnabledFields (see above)
   LoggingEnabledLenses (see above)
   LoggingEnabledMockData (see above)
+  LoggingEnabledWireFixtures (see above)
   MetadataEntry (see above)
   MetadataEntryCopyWith (see above)
   MetadataEntryFields (see above)
   MetadataEntryLenses (see above)
   MetadataEntryMockData (see above)
+  MetadataEntryWireFixtures (see above)
   Metrics (see above)
   MetricsAndOperator (see above)
   MetricsAndOperatorCopyWith (see above)
   MetricsAndOperatorFields (see above)
   MetricsAndOperatorLenses (see above)
   MetricsAndOperatorMockData (see above)
+  MetricsAndOperatorWireFixtures (see above)
   MetricsConfiguration (see above)
   MetricsConfigurationCopyWith (see above)
   MetricsConfigurationFields (see above)
   MetricsConfigurationLenses (see above)
   MetricsConfigurationMockData (see above)
+  MetricsConfigurationWireFixtures (see above)
   MetricsCopyWith (see above)
   MetricsFields (see above)
   MetricsFilter (see above)
@@ -6191,23 +6638,28 @@ package:zuraffa_minio/models.dart:
   MetricsFilterFields (see above)
   MetricsFilterLenses (see above)
   MetricsFilterMockData (see above)
+  MetricsFilterWireFixtures (see above)
   MetricsLenses (see above)
   MetricsMockData (see above)
+  MetricsWireFixtures (see above)
   MultipartUpload (see above)
   MultipartUploadCopyWith (see above)
   MultipartUploadFields (see above)
   MultipartUploadLenses (see above)
   MultipartUploadMockData (see above)
+  MultipartUploadWireFixtures (see above)
   NoncurrentVersionExpiration (see above)
   NoncurrentVersionExpirationCopyWith (see above)
   NoncurrentVersionExpirationFields (see above)
   NoncurrentVersionExpirationLenses (see above)
   NoncurrentVersionExpirationMockData (see above)
+  NoncurrentVersionExpirationWireFixtures (see above)
   NoncurrentVersionTransition (see above)
   NoncurrentVersionTransitionCopyWith (see above)
   NoncurrentVersionTransitionFields (see above)
   NoncurrentVersionTransitionLenses (see above)
   NoncurrentVersionTransitionMockData (see above)
+  NoncurrentVersionTransitionWireFixtures (see above)
   NotificationConfiguration (see above)
   NotificationConfigurationCopyWith (see above)
   NotificationConfigurationDeprecated (see above)
@@ -6215,72 +6667,87 @@ package:zuraffa_minio/models.dart:
   NotificationConfigurationDeprecatedFields (see above)
   NotificationConfigurationDeprecatedLenses (see above)
   NotificationConfigurationDeprecatedMockData (see above)
+  NotificationConfigurationDeprecatedWireFixtures (see above)
   NotificationConfigurationFields (see above)
   NotificationConfigurationFilter (see above)
   NotificationConfigurationFilterCopyWith (see above)
   NotificationConfigurationFilterFields (see above)
   NotificationConfigurationFilterLenses (see above)
   NotificationConfigurationFilterMockData (see above)
+  NotificationConfigurationFilterWireFixtures (see above)
   NotificationConfigurationLenses (see above)
   NotificationConfigurationMockData (see above)
+  NotificationConfigurationWireFixtures (see above)
   ObjectIdentifier (see above)
   ObjectIdentifierCopyWith (see above)
   ObjectIdentifierFields (see above)
   ObjectIdentifierLenses (see above)
   ObjectIdentifierMockData (see above)
+  ObjectIdentifierWireFixtures (see above)
   ObjectLockConfiguration (see above)
   ObjectLockConfigurationCopyWith (see above)
   ObjectLockConfigurationFields (see above)
   ObjectLockConfigurationLenses (see above)
   ObjectLockConfigurationMockData (see above)
+  ObjectLockConfigurationWireFixtures (see above)
   ObjectLockLegalHold (see above)
   ObjectLockLegalHoldCopyWith (see above)
   ObjectLockLegalHoldFields (see above)
   ObjectLockLegalHoldLenses (see above)
   ObjectLockLegalHoldMockData (see above)
+  ObjectLockLegalHoldWireFixtures (see above)
   ObjectLockRetention (see above)
   ObjectLockRetentionCopyWith (see above)
   ObjectLockRetentionFields (see above)
   ObjectLockRetentionLenses (see above)
   ObjectLockRetentionMockData (see above)
+  ObjectLockRetentionWireFixtures (see above)
   ObjectLockRule (see above)
   ObjectLockRuleCopyWith (see above)
   ObjectLockRuleFields (see above)
   ObjectLockRuleLenses (see above)
   ObjectLockRuleMockData (see above)
+  ObjectLockRuleWireFixtures (see above)
   ObjectVersion (see above)
   ObjectVersionCopyWith (see above)
   ObjectVersionFields (see above)
   ObjectVersionLenses (see above)
   ObjectVersionMockData (see above)
+  ObjectVersionWireFixtures (see above)
   OutputLocation (see above)
   OutputLocationCopyWith (see above)
   OutputLocationFields (see above)
   OutputLocationLenses (see above)
   OutputLocationMockData (see above)
+  OutputLocationWireFixtures (see above)
   OutputSerialization (see above)
   OutputSerializationCopyWith (see above)
   OutputSerializationFields (see above)
   OutputSerializationLenses (see above)
   OutputSerializationMockData (see above)
+  OutputSerializationWireFixtures (see above)
   Owner (see above)
   OwnerCopyWith (see above)
   OwnerFields (see above)
   OwnerLenses (see above)
   OwnerMockData (see above)
+  OwnerWireFixtures (see above)
   ParquetInput (see above)
   ParquetInputCopyWith (see above)
   ParquetInputMockData (see above)
+  ParquetInputWireFixtures (see above)
   Part (see above)
   PartCopyWith (see above)
   PartFields (see above)
   PartLenses (see above)
   PartMockData (see above)
+  PartWireFixtures (see above)
   PolicyStatus (see above)
   PolicyStatusCopyWith (see above)
   PolicyStatusFields (see above)
   PolicyStatusLenses (see above)
   PolicyStatusMockData (see above)
+  PolicyStatusWireFixtures (see above)
   PostPolicy (see above)
   PostPolicyResult (see above)
   Progress (see above)
@@ -6290,14 +6757,17 @@ package:zuraffa_minio/models.dart:
   ProgressEventFields (see above)
   ProgressEventLenses (see above)
   ProgressEventMockData (see above)
+  ProgressEventWireFixtures (see above)
   ProgressFields (see above)
   ProgressLenses (see above)
   ProgressMockData (see above)
+  ProgressWireFixtures (see above)
   PublicAccessBlockConfiguration (see above)
   PublicAccessBlockConfigurationCopyWith (see above)
   PublicAccessBlockConfigurationFields (see above)
   PublicAccessBlockConfigurationLenses (see above)
   PublicAccessBlockConfigurationMockData (see above)
+  PublicAccessBlockConfigurationWireFixtures (see above)
   QueueConfiguration (see above)
   QueueConfigurationCopyWith (see above)
   QueueConfigurationDeprecated (see above)
@@ -6305,35 +6775,42 @@ package:zuraffa_minio/models.dart:
   QueueConfigurationDeprecatedFields (see above)
   QueueConfigurationDeprecatedLenses (see above)
   QueueConfigurationDeprecatedMockData (see above)
+  QueueConfigurationDeprecatedWireFixtures (see above)
   QueueConfigurationFields (see above)
   QueueConfigurationLenses (see above)
   QueueConfigurationMockData (see above)
+  QueueConfigurationWireFixtures (see above)
   RecordsEvent (see above)
   RecordsEventCopyWith (see above)
   RecordsEventFields (see above)
   RecordsEventLenses (see above)
   RecordsEventMockData (see above)
+  RecordsEventWireFixtures (see above)
   Redirect (see above)
   RedirectAllRequestsTo (see above)
   RedirectAllRequestsToCopyWith (see above)
   RedirectAllRequestsToFields (see above)
   RedirectAllRequestsToLenses (see above)
   RedirectAllRequestsToMockData (see above)
+  RedirectAllRequestsToWireFixtures (see above)
   RedirectCopyWith (see above)
   RedirectFields (see above)
   RedirectLenses (see above)
   RedirectMockData (see above)
+  RedirectWireFixtures (see above)
   ReplicationConfiguration (see above)
   ReplicationConfigurationCopyWith (see above)
   ReplicationConfigurationFields (see above)
   ReplicationConfigurationLenses (see above)
   ReplicationConfigurationMockData (see above)
+  ReplicationConfigurationWireFixtures (see above)
   ReplicationRule (see above)
   ReplicationRuleAndOperator (see above)
   ReplicationRuleAndOperatorCopyWith (see above)
   ReplicationRuleAndOperatorFields (see above)
   ReplicationRuleAndOperatorLenses (see above)
   ReplicationRuleAndOperatorMockData (see above)
+  ReplicationRuleAndOperatorWireFixtures (see above)
   ReplicationRuleCopyWith (see above)
   ReplicationRuleFields (see above)
   ReplicationRuleFilter (see above)
@@ -6341,8 +6818,10 @@ package:zuraffa_minio/models.dart:
   ReplicationRuleFilterFields (see above)
   ReplicationRuleFilterLenses (see above)
   ReplicationRuleFilterMockData (see above)
+  ReplicationRuleFilterWireFixtures (see above)
   ReplicationRuleLenses (see above)
   ReplicationRuleMockData (see above)
+  ReplicationRuleWireFixtures (see above)
   ReplicationTime (see above)
   ReplicationTimeCopyWith (see above)
   ReplicationTimeFields (see above)
@@ -6353,94 +6832,114 @@ package:zuraffa_minio/models.dart:
   ReplicationTimeValueFields (see above)
   ReplicationTimeValueLenses (see above)
   ReplicationTimeValueMockData (see above)
+  ReplicationTimeValueWireFixtures (see above)
+  ReplicationTimeWireFixtures (see above)
   RequestPaymentConfiguration (see above)
   RequestPaymentConfigurationCopyWith (see above)
   RequestPaymentConfigurationFields (see above)
   RequestPaymentConfigurationLenses (see above)
   RequestPaymentConfigurationMockData (see above)
+  RequestPaymentConfigurationWireFixtures (see above)
   RequestProgress (see above)
   RequestProgressCopyWith (see above)
   RequestProgressFields (see above)
   RequestProgressLenses (see above)
   RequestProgressMockData (see above)
+  RequestProgressWireFixtures (see above)
   RestoreRequest (see above)
   RestoreRequestCopyWith (see above)
   RestoreRequestFields (see above)
   RestoreRequestLenses (see above)
   RestoreRequestMockData (see above)
+  RestoreRequestWireFixtures (see above)
   RoutingRule (see above)
   RoutingRuleCopyWith (see above)
   RoutingRuleFields (see above)
   RoutingRuleLenses (see above)
   RoutingRuleMockData (see above)
+  RoutingRuleWireFixtures (see above)
   Rule (see above)
   RuleCopyWith (see above)
   RuleFields (see above)
   RuleLenses (see above)
   RuleMockData (see above)
+  RuleWireFixtures (see above)
   S3KeyFilter (see above)
   S3KeyFilterCopyWith (see above)
   S3KeyFilterFields (see above)
   S3KeyFilterLenses (see above)
   S3KeyFilterMockData (see above)
+  S3KeyFilterWireFixtures (see above)
   S3Location (see above)
   S3LocationCopyWith (see above)
   S3LocationFields (see above)
   S3LocationLenses (see above)
   S3LocationMockData (see above)
+  S3LocationWireFixtures (see above)
   S3ManagedEncryption (see above)
   S3ManagedEncryptionCopyWith (see above)
   S3ManagedEncryptionMockData (see above)
+  S3ManagedEncryptionWireFixtures (see above)
   S3Object (see above)
   S3ObjectCopyWith (see above)
   S3ObjectFields (see above)
   S3ObjectLenses (see above)
   S3ObjectMockData (see above)
+  S3ObjectWireFixtures (see above)
   SSEKMS (see above)
   SSEKMSCopyWith (see above)
   SSEKMSFields (see above)
   SSEKMSLenses (see above)
   SSEKMSMockData (see above)
+  SSEKMSWireFixtures (see above)
   ScanRange (see above)
   ScanRangeCopyWith (see above)
   ScanRangeFields (see above)
   ScanRangeLenses (see above)
   ScanRangeMockData (see above)
+  ScanRangeWireFixtures (see above)
   SelectObjectContentEventStream (see above)
   SelectObjectContentEventStreamCopyWith (see above)
   SelectObjectContentEventStreamFields (see above)
   SelectObjectContentEventStreamLenses (see above)
   SelectObjectContentEventStreamMockData (see above)
+  SelectObjectContentEventStreamWireFixtures (see above)
   SelectParameters (see above)
   SelectParametersCopyWith (see above)
   SelectParametersFields (see above)
   SelectParametersLenses (see above)
   SelectParametersMockData (see above)
+  SelectParametersWireFixtures (see above)
   ServerSideEncryptionByDefault (see above)
   ServerSideEncryptionByDefaultCopyWith (see above)
   ServerSideEncryptionByDefaultFields (see above)
   ServerSideEncryptionByDefaultLenses (see above)
   ServerSideEncryptionByDefaultMockData (see above)
+  ServerSideEncryptionByDefaultWireFixtures (see above)
   ServerSideEncryptionConfiguration (see above)
   ServerSideEncryptionConfigurationCopyWith (see above)
   ServerSideEncryptionConfigurationFields (see above)
   ServerSideEncryptionConfigurationLenses (see above)
   ServerSideEncryptionConfigurationMockData (see above)
+  ServerSideEncryptionConfigurationWireFixtures (see above)
   ServerSideEncryptionRule (see above)
   ServerSideEncryptionRuleCopyWith (see above)
   ServerSideEncryptionRuleFields (see above)
   ServerSideEncryptionRuleLenses (see above)
   ServerSideEncryptionRuleMockData (see above)
+  ServerSideEncryptionRuleWireFixtures (see above)
   SourceSelectionCriteria (see above)
   SourceSelectionCriteriaCopyWith (see above)
   SourceSelectionCriteriaFields (see above)
   SourceSelectionCriteriaLenses (see above)
   SourceSelectionCriteriaMockData (see above)
+  SourceSelectionCriteriaWireFixtures (see above)
   SseKmsEncryptedObjects (see above)
   SseKmsEncryptedObjectsCopyWith (see above)
   SseKmsEncryptedObjectsFields (see above)
   SseKmsEncryptedObjectsLenses (see above)
   SseKmsEncryptedObjectsMockData (see above)
+  SseKmsEncryptedObjectsWireFixtures (see above)
   StatObjectResult (see above)
   Stats (see above)
   StatsCopyWith (see above)
@@ -6449,9 +6948,11 @@ package:zuraffa_minio/models.dart:
   StatsEventFields (see above)
   StatsEventLenses (see above)
   StatsEventMockData (see above)
+  StatsEventWireFixtures (see above)
   StatsFields (see above)
   StatsLenses (see above)
   StatsMockData (see above)
+  StatsWireFixtures (see above)
   StorageClassAnalysis (see above)
   StorageClassAnalysisCopyWith (see above)
   StorageClassAnalysisDataExport (see above)
@@ -6459,24 +6960,29 @@ package:zuraffa_minio/models.dart:
   StorageClassAnalysisDataExportFields (see above)
   StorageClassAnalysisDataExportLenses (see above)
   StorageClassAnalysisDataExportMockData (see above)
+  StorageClassAnalysisDataExportWireFixtures (see above)
   StorageClassAnalysisFields (see above)
   StorageClassAnalysisLenses (see above)
   StorageClassAnalysisMockData (see above)
+  StorageClassAnalysisWireFixtures (see above)
   Tag (see above)
   TagCopyWith (see above)
   TagFields (see above)
   TagLenses (see above)
   TagMockData (see above)
+  TagWireFixtures (see above)
   Tagging (see above)
   TaggingCopyWith (see above)
   TaggingFields (see above)
   TaggingLenses (see above)
   TaggingMockData (see above)
+  TaggingWireFixtures (see above)
   TargetGrant (see above)
   TargetGrantCopyWith (see above)
   TargetGrantFields (see above)
   TargetGrantLenses (see above)
   TargetGrantMockData (see above)
+  TargetGrantWireFixtures (see above)
   TopicConfiguration (see above)
   TopicConfigurationCopyWith (see above)
   TopicConfigurationDeprecated (see above)
@@ -6484,24 +6990,29 @@ package:zuraffa_minio/models.dart:
   TopicConfigurationDeprecatedFields (see above)
   TopicConfigurationDeprecatedLenses (see above)
   TopicConfigurationDeprecatedMockData (see above)
+  TopicConfigurationDeprecatedWireFixtures (see above)
   TopicConfigurationFields (see above)
   TopicConfigurationLenses (see above)
   TopicConfigurationMockData (see above)
+  TopicConfigurationWireFixtures (see above)
   Transition (see above)
   TransitionCopyWith (see above)
   TransitionFields (see above)
   TransitionLenses (see above)
   TransitionMockData (see above)
+  TransitionWireFixtures (see above)
   VersioningConfiguration (see above)
   VersioningConfigurationCopyWith (see above)
   VersioningConfigurationFields (see above)
   VersioningConfigurationLenses (see above)
   VersioningConfigurationMockData (see above)
+  VersioningConfigurationWireFixtures (see above)
   WebsiteConfiguration (see above)
   WebsiteConfigurationCopyWith (see above)
   WebsiteConfigurationFields (see above)
   WebsiteConfigurationLenses (see above)
   WebsiteConfigurationMockData (see above)
+  WebsiteConfigurationWireFixtures (see above)
   AbortIncompleteMultipartUploadXml (see above)
   AccelerateConfigurationXml (see above)
   AccessControlPolicyXml (see above)
@@ -6664,43 +7175,43 @@ package:xml/src/xml/nodes/element.dart (^7.4.0):
   XmlElement (referenced)
 package:xml/src/xml/nodes/node.dart (^7.4.0):
   XmlNode (referenced)
-package:zorphy_annotation/src/archetype_bases.dart (^3.11.8):
+package:zorphy_annotation/src/archetype_bases.dart (^5.0.1):
   ZorphyBoundedWireEncodable (referenced)
   ZorphyUnionBase (referenced)
   ZorphyValueBase (referenced)
-package:zorphy_annotation/src/boundary.dart (^3.11.8):
+package:zorphy_annotation/src/boundary.dart (^5.0.1):
   FieldViolation (referenced)
   ZorphyBoundaryResult (referenced)
-package:zorphy_annotation/src/lens.dart (^3.11.8):
+package:zorphy_annotation/src/lens.dart (^5.0.1):
   ZorphyLens (referenced)
-package:zorphy_annotation/src/zorphy_entity_descriptor.dart (^3.11.8):
+package:zorphy_annotation/src/zorphy_entity_descriptor.dart (^5.0.1):
   ZorphyValueDescriptor (referenced)
-package:zorphy_annotation/src/zorphy_field.dart (^3.11.8):
+package:zorphy_annotation/src/zorphy_field.dart (^5.0.1):
   ZorphyField (referenced)
-package:zorphy_annotation/src/zorphy_wire_mode.dart (^3.11.8):
+package:zorphy_annotation/src/zorphy_wire_mode.dart (^5.0.1):
   ZorphyWireMode (referenced)
-package:zuraffa_core/src/runtime/context/cancellation_token.dart (^8.0.0-dev.72):
+package:zuraffa_core/src/runtime/context/cancellation_token.dart (^8.0.0-dev.82):
   CancellationToken (referenced)
-package:zuraffa_core/src/runtime/context/cost_budget.dart (^8.0.0-dev.72):
+package:zuraffa_core/src/runtime/context/cost_budget.dart (^8.0.0-dev.82):
   CostBudget (referenced)
-package:zuraffa_core/src/runtime/context/cost_ledger.dart (^8.0.0-dev.72):
+package:zuraffa_core/src/runtime/context/cost_ledger.dart (^8.0.0-dev.82):
   ZfaCostLedger (referenced)
-package:zuraffa_core/src/runtime/context/zfa_clock.dart (^8.0.0-dev.72):
+package:zuraffa_core/src/runtime/context/zfa_clock.dart (^8.0.0-dev.82):
   ZfaClock (referenced)
-package:zuraffa_core/src/runtime/context/zfa_context.dart (^8.0.0-dev.72):
+package:zuraffa_core/src/runtime/context/zfa_context.dart (^8.0.0-dev.82):
   ZfaContext (see above)
-package:zuraffa_core/src/runtime/context/zfa_market_context.dart (^8.0.0-dev.72):
+package:zuraffa_core/src/runtime/context/zfa_market_context.dart (^8.0.0-dev.82):
   ZfaMarketContext (referenced)
-package:zuraffa_core/src/runtime/context/zfa_principal.dart (^8.0.0-dev.72):
+package:zuraffa_core/src/runtime/context/zfa_principal.dart (^8.0.0-dev.82):
   ZfaPrincipal (referenced)
-package:zuraffa_core/src/runtime/failure/app_failure.dart (^8.0.0-dev.72):
+package:zuraffa_core/src/runtime/failure/app_failure.dart (^8.0.0-dev.82):
   AppFailure (see above)
   ZfaFailureClassifier (referenced)
-package:zuraffa_core/src/runtime/failure/network_failure_reason.dart (^8.0.0-dev.72):
+package:zuraffa_core/src/runtime/failure/network_failure_reason.dart (^8.0.0-dev.82):
   NetworkFailureReason (referenced)
-package:zuraffa_core/src/runtime/failure/result.dart (^8.0.0-dev.72):
+package:zuraffa_core/src/runtime/failure/result.dart (^8.0.0-dev.82):
   Result (see above)
-package:zuraffa_core/src/runtime/service/zfa_services.dart (^8.0.0-dev.72):
+package:zuraffa_core/src/runtime/service/zfa_services.dart (^8.0.0-dev.82):
   RandomIdService (referenced)
-package:zuraffa_core/src/runtime/state/async_slice.dart (^8.0.0-dev.72):
+package:zuraffa_core/src/runtime/state/async_slice.dart (^8.0.0-dev.82):
   AsyncSlice (referenced)

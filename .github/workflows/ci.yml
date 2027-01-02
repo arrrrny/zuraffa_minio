@@ -24,7 +24,7 @@ concurrency:
 jobs:
   ci:
     if: github.event.action != 'closed'
-    uses: arrrrny/zuraffa_ci/.github/workflows/reusable-dart.yml@563407085b99b595319cabdbbe1ed074d28eab33 # v1.5.13
+    uses: arrrrny/zuraffa_ci/.github/workflows/reusable-dart.yml@7e191fb5a670167d04b67c1cce9cdfa77fe5b005 # v1.5.13
     with:
       test-concurrency: 2
       manifest-profile: app

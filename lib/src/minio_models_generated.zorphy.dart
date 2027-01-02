@@ -175,6 +175,27 @@ final class AnalyticsAndOperator
   static ZorphyLens<AnalyticsAndOperator, Object?>? resolvePath(
     String pointer,
   ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/tags/')) {
+        final nested = Tag.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<AnalyticsAndOperator, Object?>(
+          path: tagsPointer + nested.path,
+          get: (root) {
+            final tags = root.tags;
+            return tags == null ? null : nested.get(tags);
+          },
+          set: (root, value) {
+            final tags = root.tags;
+            if (tags == null) return root;
+            if (value == null) return root;
+            return root.copyWith(tags: nested.set(tags, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       prefixPointer => ZorphyLens<AnalyticsAndOperator, Object?>(
         path: prefixPointer,
@@ -249,6 +270,21 @@ class AnalyticsAndOperatorMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class AnalyticsAndOperatorWireFixtures {
+  AnalyticsAndOperatorWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return AnalyticsAndOperatorMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['prefix'] = 12345);
+    return maps;
   }
 }
 
@@ -463,6 +499,48 @@ final class AnalyticsConfiguration
   static ZorphyLens<AnalyticsConfiguration, Object?>? resolvePath(
     String pointer,
   ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/filter/')) {
+        final nested = AnalyticsFilter.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<AnalyticsConfiguration, Object?>(
+          path: filterPointer + nested.path,
+          get: (root) {
+            final filter = root.filter;
+            return filter == null ? null : nested.get(filter);
+          },
+          set: (root, value) {
+            final filter = root.filter;
+            if (filter == null) return root;
+            if (value == null) return root;
+            return root.copyWith(filter: nested.set(filter, value));
+          },
+        );
+      }
+      if (pointer.startsWith('/storageClassAnalysis/')) {
+        final nested = StorageClassAnalysis.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<AnalyticsConfiguration, Object?>(
+          path: storageClassAnalysisPointer + nested.path,
+          get: (root) {
+            final storageClassAnalysis = root.storageClassAnalysis;
+            return storageClassAnalysis == null
+                ? null
+                : nested.get(storageClassAnalysis);
+          },
+          set: (root, value) {
+            final storageClassAnalysis = root.storageClassAnalysis;
+            if (storageClassAnalysis == null) return root;
+            if (value == null) return root;
+            return root.copyWith(
+              storageClassAnalysis: nested.set(storageClassAnalysis, value),
+            );
+          },
+        );
+      }
+    }
     return switch (pointer) {
       filterPointer => ZorphyLens<AnalyticsConfiguration, Object?>(
         path: filterPointer,
@@ -553,6 +631,21 @@ class AnalyticsConfigurationMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class AnalyticsConfigurationWireFixtures {
+  AnalyticsConfigurationWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return AnalyticsConfigurationMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['id'] = 12345);
+    return maps;
   }
 }
 
@@ -718,6 +811,31 @@ final class AnalyticsExportDestination
   static ZorphyLens<AnalyticsExportDestination, Object?>? resolvePath(
     String pointer,
   ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/s3BucketDestination/')) {
+        final nested = AnalyticsS3BucketDestination.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<AnalyticsExportDestination, Object?>(
+          path: s3BucketDestinationPointer + nested.path,
+          get: (root) {
+            final s3BucketDestination = root.s3BucketDestination;
+            return s3BucketDestination == null
+                ? null
+                : nested.get(s3BucketDestination);
+          },
+          set: (root, value) {
+            final s3BucketDestination = root.s3BucketDestination;
+            if (s3BucketDestination == null) return root;
+            if (value == null) return root;
+            return root.copyWith(
+              s3BucketDestination: nested.set(s3BucketDestination, value),
+            );
+          },
+        );
+      }
+    }
     return switch (pointer) {
       s3BucketDestinationPointer =>
         ZorphyLens<AnalyticsExportDestination, Object?>(
@@ -787,6 +905,19 @@ class AnalyticsExportDestinationMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class AnalyticsExportDestinationWireFixtures {
+  AnalyticsExportDestinationWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return AnalyticsExportDestinationMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final maps = <Map<String, Object?>>[];
+    return maps;
   }
 }
 
@@ -980,6 +1111,44 @@ final class AnalyticsFilter
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<AnalyticsFilter, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/and/')) {
+        final nested = AnalyticsAndOperator.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<AnalyticsFilter, Object?>(
+          path: andPointer + nested.path,
+          get: (root) {
+            final and = root.and;
+            return and == null ? null : nested.get(and);
+          },
+          set: (root, value) {
+            final and = root.and;
+            if (and == null) return root;
+            if (value == null) return root;
+            return root.copyWith(and: nested.set(and, value));
+          },
+        );
+      }
+      if (pointer.startsWith('/tag/')) {
+        final nested = Tag.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<AnalyticsFilter, Object?>(
+          path: tagPointer + nested.path,
+          get: (root) {
+            final tag = root.tag;
+            return tag == null ? null : nested.get(tag);
+          },
+          set: (root, value) {
+            final tag = root.tag;
+            if (tag == null) return root;
+            if (value == null) return root;
+            return root.copyWith(tag: nested.set(tag, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       andPointer => ZorphyLens<AnalyticsFilter, Object?>(
         path: andPointer,
@@ -1066,6 +1235,21 @@ class AnalyticsFilterMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class AnalyticsFilterWireFixtures {
+  AnalyticsFilterWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return AnalyticsFilterMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['prefix'] = 12345);
+    return maps;
   }
 }
 
@@ -1367,6 +1551,24 @@ class AnalyticsS3BucketDestinationMockData {
   }
 }
 
+class AnalyticsS3BucketDestinationWireFixtures {
+  AnalyticsS3BucketDestinationWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return AnalyticsS3BucketDestinationMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['bucket'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['bucketAccountId'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['format'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['prefix'] = 12345);
+    return maps;
+  }
+}
+
 final class AbortIncompleteMultipartUpload
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const AbortIncompleteMultipartUpload.fromTrusted({this.daysAfterInitiation});
@@ -1578,6 +1780,23 @@ class AbortIncompleteMultipartUploadMockData {
   }
 }
 
+class AbortIncompleteMultipartUploadWireFixtures {
+  AbortIncompleteMultipartUploadWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return AbortIncompleteMultipartUploadMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(
+      Map<String, Object?>.of(base)..['daysAfterInitiation'] = 'not-an-int',
+    );
+    return maps;
+  }
+}
+
 final class AccelerateConfiguration
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const AccelerateConfiguration.fromTrusted({this.status});
@@ -1769,6 +1988,21 @@ class AccelerateConfigurationMockData {
   }
 }
 
+class AccelerateConfigurationWireFixtures {
+  AccelerateConfigurationWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return AccelerateConfigurationMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['status'] = 12345);
+    return maps;
+  }
+}
+
 final class AccessControlPolicy
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const AccessControlPolicy.fromTrusted({this.grants, this.owner});
@@ -1948,6 +2182,44 @@ final class AccessControlPolicy
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<AccessControlPolicy, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/grants/')) {
+        final nested = Grant.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<AccessControlPolicy, Object?>(
+          path: grantsPointer + nested.path,
+          get: (root) {
+            final grants = root.grants;
+            return grants == null ? null : nested.get(grants);
+          },
+          set: (root, value) {
+            final grants = root.grants;
+            if (grants == null) return root;
+            if (value == null) return root;
+            return root.copyWith(grants: nested.set(grants, value));
+          },
+        );
+      }
+      if (pointer.startsWith('/owner/')) {
+        final nested = Owner.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<AccessControlPolicy, Object?>(
+          path: ownerPointer + nested.path,
+          get: (root) {
+            final owner = root.owner;
+            return owner == null ? null : nested.get(owner);
+          },
+          set: (root, value) {
+            final owner = root.owner;
+            if (owner == null) return root;
+            if (value == null) return root;
+            return root.copyWith(owner: nested.set(owner, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       grantsPointer => ZorphyLens<AccessControlPolicy, Object?>(
         path: grantsPointer,
@@ -2022,6 +2294,19 @@ class AccessControlPolicyMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class AccessControlPolicyWireFixtures {
+  AccessControlPolicyWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return AccessControlPolicyMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final maps = <Map<String, Object?>>[];
+    return maps;
   }
 }
 
@@ -2213,6 +2498,21 @@ class AccessControlTranslationMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class AccessControlTranslationWireFixtures {
+  AccessControlTranslationWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return AccessControlTranslationMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['owner'] = 12345);
+    return maps;
   }
 }
 
@@ -2418,6 +2718,25 @@ class BucketMockData {
   }
 }
 
+class BucketWireFixtures {
+  BucketWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return BucketMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(
+      Map<String, Object?>.of(base)..['creationDate'] = 'not-a-datetime',
+    );
+    maps.add(Map<String, Object?>.of(base)..remove('name'));
+    maps.add(Map<String, Object?>.of(base)..['name'] = 12345);
+    return maps;
+  }
+}
+
 final class BucketLifecycleConfiguration
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const BucketLifecycleConfiguration.fromTrusted({this.rules});
@@ -2569,6 +2888,27 @@ final class BucketLifecycleConfiguration
   static ZorphyLens<BucketLifecycleConfiguration, Object?>? resolvePath(
     String pointer,
   ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/rules/')) {
+        final nested = LifecycleRule.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<BucketLifecycleConfiguration, Object?>(
+          path: rulesPointer + nested.path,
+          get: (root) {
+            final rules = root.rules;
+            return rules == null ? null : nested.get(rules);
+          },
+          set: (root, value) {
+            final rules = root.rules;
+            if (rules == null) return root;
+            if (value == null) return root;
+            return root.copyWith(rules: nested.set(rules, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       rulesPointer => ZorphyLens<BucketLifecycleConfiguration, Object?>(
         path: rulesPointer,
@@ -2631,6 +2971,19 @@ class BucketLifecycleConfigurationMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class BucketLifecycleConfigurationWireFixtures {
+  BucketLifecycleConfigurationWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return BucketLifecycleConfigurationMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final maps = <Map<String, Object?>>[];
+    return maps;
   }
 }
 
@@ -2790,6 +3143,29 @@ final class BucketLoggingStatus
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<BucketLoggingStatus, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/loggingEnabled/')) {
+        final nested = LoggingEnabled.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<BucketLoggingStatus, Object?>(
+          path: loggingEnabledPointer + nested.path,
+          get: (root) {
+            final loggingEnabled = root.loggingEnabled;
+            return loggingEnabled == null ? null : nested.get(loggingEnabled);
+          },
+          set: (root, value) {
+            final loggingEnabled = root.loggingEnabled;
+            if (loggingEnabled == null) return root;
+            if (value == null) return root;
+            return root.copyWith(
+              loggingEnabled: nested.set(loggingEnabled, value),
+            );
+          },
+        );
+      }
+    }
     return switch (pointer) {
       loggingEnabledPointer => ZorphyLens<BucketLoggingStatus, Object?>(
         path: loggingEnabledPointer,
@@ -2853,6 +3229,19 @@ class BucketLoggingStatusMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class BucketLoggingStatusWireFixtures {
+  BucketLoggingStatusWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return BucketLoggingStatusMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final maps = <Map<String, Object?>>[];
+    return maps;
   }
 }
 
@@ -3007,6 +3396,27 @@ final class LifecycleConfiguration
   static ZorphyLens<LifecycleConfiguration, Object?>? resolvePath(
     String pointer,
   ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/rules/')) {
+        final nested = Rule.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<LifecycleConfiguration, Object?>(
+          path: rulesPointer + nested.path,
+          get: (root) {
+            final rules = root.rules;
+            return rules == null ? null : nested.get(rules);
+          },
+          set: (root, value) {
+            final rules = root.rules;
+            if (rules == null) return root;
+            if (value == null) return root;
+            return root.copyWith(rules: nested.set(rules, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       rulesPointer => ZorphyLens<LifecycleConfiguration, Object?>(
         path: rulesPointer,
@@ -3066,6 +3476,19 @@ class LifecycleConfigurationMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class LifecycleConfigurationWireFixtures {
+  LifecycleConfigurationWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return LifecycleConfigurationMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final maps = <Map<String, Object?>>[];
+    return maps;
   }
 }
 
@@ -3333,6 +3756,26 @@ class LifecycleExpirationMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class LifecycleExpirationWireFixtures {
+  LifecycleExpirationWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return LifecycleExpirationMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['date'] = 'not-a-datetime');
+    maps.add(Map<String, Object?>.of(base)..['days'] = 'not-an-int');
+    maps.add(
+      Map<String, Object?>.of(base)
+        ..['expiredObjectDeleteMarker'] = 'not-a-bool',
+    );
+    return maps;
   }
 }
 
@@ -3760,6 +4203,139 @@ final class LifecycleRule
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<LifecycleRule, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/abortIncompleteMultipartUpload/')) {
+        final nested = AbortIncompleteMultipartUpload.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<LifecycleRule, Object?>(
+          path: abortIncompleteMultipartUploadPointer + nested.path,
+          get: (root) {
+            final abortIncompleteMultipartUpload =
+                root.abortIncompleteMultipartUpload;
+            return abortIncompleteMultipartUpload == null
+                ? null
+                : nested.get(abortIncompleteMultipartUpload);
+          },
+          set: (root, value) {
+            final abortIncompleteMultipartUpload =
+                root.abortIncompleteMultipartUpload;
+            if (abortIncompleteMultipartUpload == null) return root;
+            if (value == null) return root;
+            return root.copyWith(
+              abortIncompleteMultipartUpload: nested.set(
+                abortIncompleteMultipartUpload,
+                value,
+              ),
+            );
+          },
+        );
+      }
+      if (pointer.startsWith('/expiration/')) {
+        final nested = LifecycleExpiration.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<LifecycleRule, Object?>(
+          path: expirationPointer + nested.path,
+          get: (root) {
+            final expiration = root.expiration;
+            return expiration == null ? null : nested.get(expiration);
+          },
+          set: (root, value) {
+            final expiration = root.expiration;
+            if (expiration == null) return root;
+            if (value == null) return root;
+            return root.copyWith(expiration: nested.set(expiration, value));
+          },
+        );
+      }
+      if (pointer.startsWith('/filter/')) {
+        final nested = LifecycleRuleFilter.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<LifecycleRule, Object?>(
+          path: filterPointer + nested.path,
+          get: (root) {
+            final filter = root.filter;
+            return filter == null ? null : nested.get(filter);
+          },
+          set: (root, value) {
+            final filter = root.filter;
+            if (filter == null) return root;
+            if (value == null) return root;
+            return root.copyWith(filter: nested.set(filter, value));
+          },
+        );
+      }
+      if (pointer.startsWith('/noncurrentVersionExpiration/')) {
+        final nested = NoncurrentVersionExpiration.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<LifecycleRule, Object?>(
+          path: noncurrentVersionExpirationPointer + nested.path,
+          get: (root) {
+            final noncurrentVersionExpiration =
+                root.noncurrentVersionExpiration;
+            return noncurrentVersionExpiration == null
+                ? null
+                : nested.get(noncurrentVersionExpiration);
+          },
+          set: (root, value) {
+            final noncurrentVersionExpiration =
+                root.noncurrentVersionExpiration;
+            if (noncurrentVersionExpiration == null) return root;
+            if (value == null) return root;
+            return root.copyWith(
+              noncurrentVersionExpiration: nested.set(
+                noncurrentVersionExpiration,
+                value,
+              ),
+            );
+          },
+        );
+      }
+      if (pointer.startsWith('/noncurrentVersionTransitions/')) {
+        final nested = NoncurrentVersionTransition.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<LifecycleRule, Object?>(
+          path: noncurrentVersionTransitionsPointer + nested.path,
+          get: (root) {
+            final noncurrentVersionTransitions =
+                root.noncurrentVersionTransitions;
+            return noncurrentVersionTransitions == null
+                ? null
+                : nested.get(noncurrentVersionTransitions);
+          },
+          set: (root, value) {
+            final noncurrentVersionTransitions =
+                root.noncurrentVersionTransitions;
+            if (noncurrentVersionTransitions == null) return root;
+            if (value == null) return root;
+            return root.copyWith(
+              noncurrentVersionTransitions: nested.set(
+                noncurrentVersionTransitions,
+                value,
+              ),
+            );
+          },
+        );
+      }
+      if (pointer.startsWith('/transitions/')) {
+        final nested = Transition.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<LifecycleRule, Object?>(
+          path: transitionsPointer + nested.path,
+          get: (root) {
+            final transitions = root.transitions;
+            return transitions == null ? null : nested.get(transitions);
+          },
+          set: (root, value) {
+            final transitions = root.transitions;
+            if (transitions == null) return root;
+            if (value == null) return root;
+            return root.copyWith(transitions: nested.set(transitions, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       abortIncompleteMultipartUploadPointer =>
         ZorphyLens<LifecycleRule, Object?>(
@@ -3939,6 +4515,23 @@ class LifecycleRuleMockData {
   }
 }
 
+class LifecycleRuleWireFixtures {
+  LifecycleRuleWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return LifecycleRuleMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['iD'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['prefix'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['status'] = 12345);
+    return maps;
+  }
+}
+
 final class LifecycleRuleAndOperator
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const LifecycleRuleAndOperator.fromTrusted({this.prefix, this.tags});
@@ -4105,6 +4698,27 @@ final class LifecycleRuleAndOperator
   static ZorphyLens<LifecycleRuleAndOperator, Object?>? resolvePath(
     String pointer,
   ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/tags/')) {
+        final nested = Tag.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<LifecycleRuleAndOperator, Object?>(
+          path: tagsPointer + nested.path,
+          get: (root) {
+            final tags = root.tags;
+            return tags == null ? null : nested.get(tags);
+          },
+          set: (root, value) {
+            final tags = root.tags;
+            if (tags == null) return root;
+            if (value == null) return root;
+            return root.copyWith(tags: nested.set(tags, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       prefixPointer => ZorphyLens<LifecycleRuleAndOperator, Object?>(
         path: prefixPointer,
@@ -4179,6 +4793,21 @@ class LifecycleRuleAndOperatorMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class LifecycleRuleAndOperatorWireFixtures {
+  LifecycleRuleAndOperatorWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return LifecycleRuleAndOperatorMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['prefix'] = 12345);
+    return maps;
   }
 }
 
@@ -4373,6 +5002,44 @@ final class LifecycleRuleFilter
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<LifecycleRuleFilter, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/and/')) {
+        final nested = LifecycleRuleAndOperator.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<LifecycleRuleFilter, Object?>(
+          path: andPointer + nested.path,
+          get: (root) {
+            final and = root.and;
+            return and == null ? null : nested.get(and);
+          },
+          set: (root, value) {
+            final and = root.and;
+            if (and == null) return root;
+            if (value == null) return root;
+            return root.copyWith(and: nested.set(and, value));
+          },
+        );
+      }
+      if (pointer.startsWith('/tag/')) {
+        final nested = Tag.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<LifecycleRuleFilter, Object?>(
+          path: tagPointer + nested.path,
+          get: (root) {
+            final tag = root.tag;
+            return tag == null ? null : nested.get(tag);
+          },
+          set: (root, value) {
+            final tag = root.tag;
+            if (tag == null) return root;
+            if (value == null) return root;
+            return root.copyWith(tag: nested.set(tag, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       andPointer => ZorphyLens<LifecycleRuleFilter, Object?>(
         path: andPointer,
@@ -4460,6 +5127,21 @@ class LifecycleRuleFilterMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class LifecycleRuleFilterWireFixtures {
+  LifecycleRuleFilterWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return LifecycleRuleFilterMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['prefix'] = 12345);
+    return maps;
   }
 }
 
@@ -4662,6 +5344,21 @@ class NoncurrentVersionExpirationMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class NoncurrentVersionExpirationWireFixtures {
+  NoncurrentVersionExpirationWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return NoncurrentVersionExpirationMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['noncurrentDays'] = 'not-an-int');
+    return maps;
   }
 }
 
@@ -4906,6 +5603,22 @@ class NoncurrentVersionTransitionMockData {
   }
 }
 
+class NoncurrentVersionTransitionWireFixtures {
+  NoncurrentVersionTransitionWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return NoncurrentVersionTransitionMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['noncurrentDays'] = 'not-an-int');
+    maps.add(Map<String, Object?>.of(base)..['storageClass'] = 12345);
+    return maps;
+  }
+}
+
 final class StorageClassAnalysis
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const StorageClassAnalysis.fromTrusted({this.dataExport});
@@ -5063,6 +5776,27 @@ final class StorageClassAnalysis
   static ZorphyLens<StorageClassAnalysis, Object?>? resolvePath(
     String pointer,
   ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/dataExport/')) {
+        final nested = StorageClassAnalysisDataExport.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<StorageClassAnalysis, Object?>(
+          path: dataExportPointer + nested.path,
+          get: (root) {
+            final dataExport = root.dataExport;
+            return dataExport == null ? null : nested.get(dataExport);
+          },
+          set: (root, value) {
+            final dataExport = root.dataExport;
+            if (dataExport == null) return root;
+            if (value == null) return root;
+            return root.copyWith(dataExport: nested.set(dataExport, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       dataExportPointer => ZorphyLens<StorageClassAnalysis, Object?>(
         path: dataExportPointer,
@@ -5126,6 +5860,19 @@ class StorageClassAnalysisMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class StorageClassAnalysisWireFixtures {
+  StorageClassAnalysisWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return StorageClassAnalysisMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final maps = <Map<String, Object?>>[];
+    return maps;
   }
 }
 
@@ -5456,6 +6203,25 @@ class CloudFunctionConfigurationMockData {
   }
 }
 
+class CloudFunctionConfigurationWireFixtures {
+  CloudFunctionConfigurationWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return CloudFunctionConfigurationMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['cloudFunction'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['event'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['events'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['id'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['invocationRole'] = 12345);
+    return maps;
+  }
+}
+
 final class CommonPrefix
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const CommonPrefix.fromTrusted({this.prefix});
@@ -5637,6 +6403,21 @@ class CommonPrefixMockData {
   }
 }
 
+class CommonPrefixWireFixtures {
+  CommonPrefixWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return CommonPrefixMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['prefix'] = 12345);
+    return maps;
+  }
+}
+
 final class CompletedMultipartUpload
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const CompletedMultipartUpload.fromTrusted({this.parts});
@@ -5788,6 +6569,27 @@ final class CompletedMultipartUpload
   static ZorphyLens<CompletedMultipartUpload, Object?>? resolvePath(
     String pointer,
   ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/parts/')) {
+        final nested = CompletedPart.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<CompletedMultipartUpload, Object?>(
+          path: partsPointer + nested.path,
+          get: (root) {
+            final parts = root.parts;
+            return parts == null ? null : nested.get(parts);
+          },
+          set: (root, value) {
+            final parts = root.parts;
+            if (parts == null) return root;
+            if (value == null) return root;
+            return root.copyWith(parts: nested.set(parts, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       partsPointer => ZorphyLens<CompletedMultipartUpload, Object?>(
         path: partsPointer,
@@ -5847,6 +6649,19 @@ class CompletedMultipartUploadMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class CompletedMultipartUploadWireFixtures {
+  CompletedMultipartUploadWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return CompletedMultipartUploadMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final maps = <Map<String, Object?>>[];
+    return maps;
   }
 }
 
@@ -6067,6 +6882,22 @@ class CompletedPartMockData {
 
   static List<CompletedPart> list({int count = 10}) {
     return List<CompletedPart>.generate(count, (index) => single(seed: index));
+  }
+}
+
+class CompletedPartWireFixtures {
+  CompletedPartWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return CompletedPartMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['eTag'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['partNumber'] = 'not-an-int');
+    return maps;
   }
 }
 
@@ -6305,6 +7136,24 @@ class ConditionMockData {
   }
 }
 
+class ConditionWireFixtures {
+  ConditionWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return ConditionMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(
+      Map<String, Object?>.of(base)..['httpErrorCodeReturnedEquals'] = 12345,
+    );
+    maps.add(Map<String, Object?>.of(base)..['keyPrefixEquals'] = 12345);
+    return maps;
+  }
+}
+
 final class ContinuationEvent
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const ContinuationEvent.fromTrusted();
@@ -6464,6 +7313,19 @@ class ContinuationEventMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class ContinuationEventWireFixtures {
+  ContinuationEventWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return ContinuationEventMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final maps = <Map<String, Object?>>[];
+    return maps;
   }
 }
 
@@ -6690,6 +7552,24 @@ class CopyObjectResultMockData {
   }
 }
 
+class CopyObjectResultWireFixtures {
+  CopyObjectResultWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return CopyObjectResultMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['eTag'] = 12345);
+    maps.add(
+      Map<String, Object?>.of(base)..['lastModified'] = 'not-a-datetime',
+    );
+    return maps;
+  }
+}
+
 final class CopyPartResult
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const CopyPartResult.fromTrusted({this.eTag, this.lastModified});
@@ -6910,6 +7790,24 @@ class CopyPartResultMockData {
   }
 }
 
+class CopyPartResultWireFixtures {
+  CopyPartResultWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return CopyPartResultMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['eTag'] = 12345);
+    maps.add(
+      Map<String, Object?>.of(base)..['lastModified'] = 'not-a-datetime',
+    );
+    return maps;
+  }
+}
+
 final class StorageClassAnalysisDataExport
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const StorageClassAnalysisDataExport.fromTrusted({
@@ -7094,6 +7992,27 @@ final class StorageClassAnalysisDataExport
   static ZorphyLens<StorageClassAnalysisDataExport, Object?>? resolvePath(
     String pointer,
   ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/destination/')) {
+        final nested = AnalyticsExportDestination.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<StorageClassAnalysisDataExport, Object?>(
+          path: destinationPointer + nested.path,
+          get: (root) {
+            final destination = root.destination;
+            return destination == null ? null : nested.get(destination);
+          },
+          set: (root, value) {
+            final destination = root.destination;
+            if (destination == null) return root;
+            if (value == null) return root;
+            return root.copyWith(destination: nested.set(destination, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       destinationPointer => ZorphyLens<StorageClassAnalysisDataExport, Object?>(
         path: destinationPointer,
@@ -7178,6 +8097,21 @@ class StorageClassAnalysisDataExportMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class StorageClassAnalysisDataExportWireFixtures {
+  StorageClassAnalysisDataExportWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return StorageClassAnalysisDataExportMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['outputSchemaVersion'] = 12345);
+    return maps;
   }
 }
 
@@ -7427,6 +8361,23 @@ class TransitionMockData {
   }
 }
 
+class TransitionWireFixtures {
+  TransitionWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return TransitionMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['date'] = 'not-a-datetime');
+    maps.add(Map<String, Object?>.of(base)..['days'] = 'not-an-int');
+    maps.add(Map<String, Object?>.of(base)..['storageClass'] = 12345);
+    return maps;
+  }
+}
+
 final class CORSConfiguration
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const CORSConfiguration.fromTrusted({this.cORSRules});
@@ -7581,6 +8532,27 @@ final class CORSConfiguration
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<CORSConfiguration, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/cORSRules/')) {
+        final nested = CORSRule.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<CORSConfiguration, Object?>(
+          path: cORSRulesPointer + nested.path,
+          get: (root) {
+            final cORSRules = root.cORSRules;
+            return cORSRules == null ? null : nested.get(cORSRules);
+          },
+          set: (root, value) {
+            final cORSRules = root.cORSRules;
+            if (cORSRules == null) return root;
+            if (value == null) return root;
+            return root.copyWith(cORSRules: nested.set(cORSRules, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       cORSRulesPointer => ZorphyLens<CORSConfiguration, Object?>(
         path: cORSRulesPointer,
@@ -7639,6 +8611,19 @@ class CORSConfigurationMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class CORSConfigurationWireFixtures {
+  CORSConfigurationWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return CORSConfigurationMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final maps = <Map<String, Object?>>[];
+    return maps;
   }
 }
 
@@ -7974,6 +8959,25 @@ class CORSRuleMockData {
   }
 }
 
+class CORSRuleWireFixtures {
+  CORSRuleWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return CORSRuleMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['allowedHeaders'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['allowedMethods'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['allowedOrigins'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['exposeHeaders'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['maxAgeSeconds'] = 'not-an-int');
+    return maps;
+  }
+}
+
 final class CreateBucketConfiguration
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const CreateBucketConfiguration.fromTrusted({this.locationConstraint});
@@ -8175,6 +9179,21 @@ class CreateBucketConfigurationMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class CreateBucketConfigurationWireFixtures {
+  CreateBucketConfigurationWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return CreateBucketConfigurationMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['locationConstraint'] = 12345);
+    return maps;
   }
 }
 
@@ -8582,6 +9601,30 @@ class CSVInputMockData {
   }
 }
 
+class CSVInputWireFixtures {
+  CSVInputWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return CSVInputMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(
+      Map<String, Object?>.of(base)
+        ..['allowQuotedRecordDelimiter'] = 'not-a-bool',
+    );
+    maps.add(Map<String, Object?>.of(base)..['comments'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['fieldDelimiter'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['fileHeaderInfo'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['quoteCharacter'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['quoteEscapeCharacter'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['recordDelimiter'] = 12345);
+    return maps;
+  }
+}
+
 final class CSVOutput implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const CSVOutput.fromTrusted({
     this.fieldDelimiter,
@@ -8916,6 +9959,25 @@ class CSVOutputMockData {
   }
 }
 
+class CSVOutputWireFixtures {
+  CSVOutputWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return CSVOutputMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['fieldDelimiter'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['quoteCharacter'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['quoteEscapeCharacter'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['quoteFields'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['recordDelimiter'] = 12345);
+    return maps;
+  }
+}
+
 final class DefaultRetention
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const DefaultRetention.fromTrusted({this.days, this.mode, this.years});
@@ -9160,6 +10222,23 @@ class DefaultRetentionMockData {
   }
 }
 
+class DefaultRetentionWireFixtures {
+  DefaultRetentionWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return DefaultRetentionMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['days'] = 'not-an-int');
+    maps.add(Map<String, Object?>.of(base)..['mode'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['years'] = 'not-an-int');
+    return maps;
+  }
+}
+
 final class Delete implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   Delete.fromTrusted({
     required List<ObjectIdentifier> objects,
@@ -9384,6 +10463,24 @@ class DeleteMockData {
 
   static List<Delete> list({int count = 10}) {
     return List<Delete>.generate(count, (index) => single(seed: index));
+  }
+}
+
+class DeleteWireFixtures {
+  DeleteWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return DeleteMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..remove('objects'));
+    maps.add(Map<String, Object?>.of(base)..['objects'] = 'not-a-list');
+    maps.add(Map<String, Object?>.of(base)..remove('quiet'));
+    maps.add(Map<String, Object?>.of(base)..['quiet'] = 'not-a-bool');
+    return maps;
   }
 }
 
@@ -9683,6 +10780,24 @@ class DeletedObjectMockData {
   }
 }
 
+class DeletedObjectWireFixtures {
+  DeletedObjectWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return DeletedObjectMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['deleteMarker'] = 'not-a-bool');
+    maps.add(Map<String, Object?>.of(base)..['deleteMarkerVersionId'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['key'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['versionId'] = 12345);
+    return maps;
+  }
+}
+
 final class DeleteMarkerEntry
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const DeleteMarkerEntry.fromTrusted({
@@ -9915,6 +11030,27 @@ final class DeleteMarkerEntry
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<DeleteMarkerEntry, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/owner/')) {
+        final nested = Owner.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<DeleteMarkerEntry, Object?>(
+          path: ownerPointer + nested.path,
+          get: (root) {
+            final owner = root.owner;
+            return owner == null ? null : nested.get(owner);
+          },
+          set: (root, value) {
+            final owner = root.owner;
+            if (owner == null) return root;
+            if (value == null) return root;
+            return root.copyWith(owner: nested.set(owner, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       isLatestPointer => ZorphyLens<DeleteMarkerEntry, Object?>(
         path: isLatestPointer,
@@ -10021,6 +11157,26 @@ class DeleteMarkerEntryMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class DeleteMarkerEntryWireFixtures {
+  DeleteMarkerEntryWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return DeleteMarkerEntryMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['isLatest'] = 'not-a-bool');
+    maps.add(Map<String, Object?>.of(base)..['key'] = 12345);
+    maps.add(
+      Map<String, Object?>.of(base)..['lastModified'] = 'not-a-datetime',
+    );
+    maps.add(Map<String, Object?>.of(base)..['versionId'] = 12345);
+    return maps;
   }
 }
 
@@ -10212,6 +11368,21 @@ class DeleteMarkerReplicationMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class DeleteMarkerReplicationWireFixtures {
+  DeleteMarkerReplicationWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return DeleteMarkerReplicationMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['status'] = 12345);
+    return maps;
   }
 }
 
@@ -10555,6 +11726,94 @@ final class Destination implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<Destination, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/accessControlTranslation/')) {
+        final nested = AccessControlTranslation.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<Destination, Object?>(
+          path: accessControlTranslationPointer + nested.path,
+          get: (root) {
+            final accessControlTranslation = root.accessControlTranslation;
+            return accessControlTranslation == null
+                ? null
+                : nested.get(accessControlTranslation);
+          },
+          set: (root, value) {
+            final accessControlTranslation = root.accessControlTranslation;
+            if (accessControlTranslation == null) return root;
+            if (value == null) return root;
+            return root.copyWith(
+              accessControlTranslation: nested.set(
+                accessControlTranslation,
+                value,
+              ),
+            );
+          },
+        );
+      }
+      if (pointer.startsWith('/encryptionConfiguration/')) {
+        final nested = EncryptionConfiguration.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<Destination, Object?>(
+          path: encryptionConfigurationPointer + nested.path,
+          get: (root) {
+            final encryptionConfiguration = root.encryptionConfiguration;
+            return encryptionConfiguration == null
+                ? null
+                : nested.get(encryptionConfiguration);
+          },
+          set: (root, value) {
+            final encryptionConfiguration = root.encryptionConfiguration;
+            if (encryptionConfiguration == null) return root;
+            if (value == null) return root;
+            return root.copyWith(
+              encryptionConfiguration: nested.set(
+                encryptionConfiguration,
+                value,
+              ),
+            );
+          },
+        );
+      }
+      if (pointer.startsWith('/metrics/')) {
+        final nested = Metrics.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<Destination, Object?>(
+          path: metricsPointer + nested.path,
+          get: (root) {
+            final metrics = root.metrics;
+            return metrics == null ? null : nested.get(metrics);
+          },
+          set: (root, value) {
+            final metrics = root.metrics;
+            if (metrics == null) return root;
+            if (value == null) return root;
+            return root.copyWith(metrics: nested.set(metrics, value));
+          },
+        );
+      }
+      if (pointer.startsWith('/replicationTime/')) {
+        final nested = ReplicationTime.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<Destination, Object?>(
+          path: replicationTimePointer + nested.path,
+          get: (root) {
+            final replicationTime = root.replicationTime;
+            return replicationTime == null ? null : nested.get(replicationTime);
+          },
+          set: (root, value) {
+            final replicationTime = root.replicationTime;
+            if (replicationTime == null) return root;
+            if (value == null) return root;
+            return root.copyWith(
+              replicationTime: nested.set(replicationTime, value),
+            );
+          },
+        );
+      }
+    }
     return switch (pointer) {
       accessControlTranslationPointer => ZorphyLens<Destination, Object?>(
         path: accessControlTranslationPointer,
@@ -10696,6 +11955,23 @@ class DestinationMockData {
 
   static List<Destination> list({int count = 10}) {
     return List<Destination>.generate(count, (index) => single(seed: index));
+  }
+}
+
+class DestinationWireFixtures {
+  DestinationWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return DestinationMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['account'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['bucket'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['storageClass'] = 12345);
+    return maps;
   }
 }
 
@@ -10961,6 +12237,23 @@ class EncryptionMockData {
   }
 }
 
+class EncryptionWireFixtures {
+  EncryptionWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return EncryptionMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['encryptionType'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['kMSContext'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['kMSKeyId'] = 12345);
+    return maps;
+  }
+}
+
 final class EncryptionConfiguration
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const EncryptionConfiguration.fromTrusted({this.replicaKmsKeyID});
@@ -11160,6 +12453,21 @@ class EncryptionConfigurationMockData {
   }
 }
 
+class EncryptionConfigurationWireFixtures {
+  EncryptionConfigurationWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return EncryptionConfigurationMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['replicaKmsKeyID'] = 12345);
+    return maps;
+  }
+}
+
 final class EndEvent implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const EndEvent.fromTrusted();
 
@@ -11313,6 +12621,19 @@ class EndEventMockData {
 
   static List<EndEvent> list({int count = 10}) {
     return List<EndEvent>.generate(count, (index) => single(seed: index));
+  }
+}
+
+class EndEventWireFixtures {
+  EndEventWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return EndEventMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final maps = <Map<String, Object?>>[];
+    return maps;
   }
 }
 
@@ -11584,6 +12905,24 @@ class ErrorMockData {
   }
 }
 
+class ErrorWireFixtures {
+  ErrorWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return ErrorMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['code'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['key'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['message'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['versionId'] = 12345);
+    return maps;
+  }
+}
+
 final class ErrorDocument
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const ErrorDocument.fromTrusted({this.key});
@@ -11762,6 +13101,21 @@ class ErrorDocumentMockData {
 
   static List<ErrorDocument> list({int count = 10}) {
     return List<ErrorDocument>.generate(count, (index) => single(seed: index));
+  }
+}
+
+class ErrorDocumentWireFixtures {
+  ErrorDocumentWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return ErrorDocumentMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['key'] = 12345);
+    return maps;
   }
 }
 
@@ -11953,6 +13307,21 @@ class ExistingObjectReplicationMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class ExistingObjectReplicationWireFixtures {
+  ExistingObjectReplicationWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return ExistingObjectReplicationMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['status'] = 12345);
+    return maps;
   }
 }
 
@@ -12159,6 +13528,22 @@ class FilterRuleMockData {
   }
 }
 
+class FilterRuleWireFixtures {
+  FilterRuleWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return FilterRuleMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['name'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['value'] = 12345);
+    return maps;
+  }
+}
+
 final class GlacierJobParameters
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const GlacierJobParameters.fromTrusted({this.tier});
@@ -12349,6 +13734,21 @@ class GlacierJobParametersMockData {
   }
 }
 
+class GlacierJobParametersWireFixtures {
+  GlacierJobParametersWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return GlacierJobParametersMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['tier'] = 12345);
+    return maps;
+  }
+}
+
 final class Grant implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const Grant.fromTrusted({this.grantee, this.permission});
 
@@ -12512,6 +13912,27 @@ final class Grant implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<Grant, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/grantee/')) {
+        final nested = Grantee.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<Grant, Object?>(
+          path: granteePointer + nested.path,
+          get: (root) {
+            final grantee = root.grantee;
+            return grantee == null ? null : nested.get(grantee);
+          },
+          set: (root, value) {
+            final grantee = root.grantee;
+            if (grantee == null) return root;
+            if (value == null) return root;
+            return root.copyWith(grantee: nested.set(grantee, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       granteePointer => ZorphyLens<Grant, Object?>(
         path: granteePointer,
@@ -12576,6 +13997,21 @@ class GrantMockData {
 
   static List<Grant> list({int count = 10}) {
     return List<Grant>.generate(count, (index) => single(seed: index));
+  }
+}
+
+class GrantWireFixtures {
+  GrantWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return GrantMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['permission'] = 12345);
+    return maps;
   }
 }
 
@@ -12892,6 +14328,25 @@ class GranteeMockData {
   }
 }
 
+class GranteeWireFixtures {
+  GranteeWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return GranteeMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['displayName'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['emailAddress'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['iD'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['type'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['uRI'] = 12345);
+    return maps;
+  }
+}
+
 final class IndexDocument
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const IndexDocument.fromTrusted({this.suffix});
@@ -13072,6 +14527,21 @@ class IndexDocumentMockData {
 
   static List<IndexDocument> list({int count = 10}) {
     return List<IndexDocument>.generate(count, (index) => single(seed: index));
+  }
+}
+
+class IndexDocumentWireFixtures {
+  IndexDocumentWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return IndexDocumentMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['suffix'] = 12345);
+    return maps;
   }
 }
 
@@ -13280,6 +14750,22 @@ class InitiatorMockData {
 
   static List<Initiator> list({int count = 10}) {
     return List<Initiator>.generate(count, (index) => single(seed: index));
+  }
+}
+
+class InitiatorWireFixtures {
+  InitiatorWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return InitiatorMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['displayName'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['iD'] = 12345);
+    return maps;
   }
 }
 
@@ -13525,6 +15011,61 @@ final class InputSerialization
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<InputSerialization, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/cSV/')) {
+        final nested = CSVInput.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<InputSerialization, Object?>(
+          path: cSVPointer + nested.path,
+          get: (root) {
+            final cSV = root.cSV;
+            return cSV == null ? null : nested.get(cSV);
+          },
+          set: (root, value) {
+            final cSV = root.cSV;
+            if (cSV == null) return root;
+            if (value == null) return root;
+            return root.copyWith(cSV: nested.set(cSV, value));
+          },
+        );
+      }
+      if (pointer.startsWith('/jSON/')) {
+        final nested = JSONInput.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<InputSerialization, Object?>(
+          path: jSONPointer + nested.path,
+          get: (root) {
+            final jSON = root.jSON;
+            return jSON == null ? null : nested.get(jSON);
+          },
+          set: (root, value) {
+            final jSON = root.jSON;
+            if (jSON == null) return root;
+            if (value == null) return root;
+            return root.copyWith(jSON: nested.set(jSON, value));
+          },
+        );
+      }
+      if (pointer.startsWith('/parquet/')) {
+        final nested = ParquetInput.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<InputSerialization, Object?>(
+          path: parquetPointer + nested.path,
+          get: (root) {
+            final parquet = root.parquet;
+            return parquet == null ? null : nested.get(parquet);
+          },
+          set: (root, value) {
+            final parquet = root.parquet;
+            if (parquet == null) return root;
+            if (value == null) return root;
+            return root.copyWith(parquet: nested.set(parquet, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       compressionTypePointer => ZorphyLens<InputSerialization, Object?>(
         path: compressionTypePointer,
@@ -13620,6 +15161,21 @@ class InputSerializationMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class InputSerializationWireFixtures {
+  InputSerializationWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return InputSerializationMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['compressionType'] = 12345);
+    return maps;
   }
 }
 
@@ -13945,6 +15501,61 @@ final class InventoryConfiguration
   static ZorphyLens<InventoryConfiguration, Object?>? resolvePath(
     String pointer,
   ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/destination/')) {
+        final nested = InventoryDestination.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<InventoryConfiguration, Object?>(
+          path: destinationPointer + nested.path,
+          get: (root) {
+            final destination = root.destination;
+            return destination == null ? null : nested.get(destination);
+          },
+          set: (root, value) {
+            final destination = root.destination;
+            if (destination == null) return root;
+            if (value == null) return root;
+            return root.copyWith(destination: nested.set(destination, value));
+          },
+        );
+      }
+      if (pointer.startsWith('/filter/')) {
+        final nested = InventoryFilter.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<InventoryConfiguration, Object?>(
+          path: filterPointer + nested.path,
+          get: (root) {
+            final filter = root.filter;
+            return filter == null ? null : nested.get(filter);
+          },
+          set: (root, value) {
+            final filter = root.filter;
+            if (filter == null) return root;
+            if (value == null) return root;
+            return root.copyWith(filter: nested.set(filter, value));
+          },
+        );
+      }
+      if (pointer.startsWith('/schedule/')) {
+        final nested = InventorySchedule.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<InventoryConfiguration, Object?>(
+          path: schedulePointer + nested.path,
+          get: (root) {
+            final schedule = root.schedule;
+            return schedule == null ? null : nested.get(schedule);
+          },
+          set: (root, value) {
+            final schedule = root.schedule;
+            if (schedule == null) return root;
+            if (value == null) return root;
+            return root.copyWith(schedule: nested.set(schedule, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       destinationPointer => ZorphyLens<InventoryConfiguration, Object?>(
         path: destinationPointer,
@@ -14083,6 +15694,24 @@ class InventoryConfigurationMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class InventoryConfigurationWireFixtures {
+  InventoryConfigurationWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return InventoryConfigurationMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['id'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['includedObjectVersions'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['isEnabled'] = 'not-a-bool');
+    maps.add(Map<String, Object?>.of(base)..['optionalFields'] = 12345);
+    return maps;
   }
 }
 
@@ -14247,6 +15876,31 @@ final class InventoryDestination
   static ZorphyLens<InventoryDestination, Object?>? resolvePath(
     String pointer,
   ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/s3BucketDestination/')) {
+        final nested = InventoryS3BucketDestination.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<InventoryDestination, Object?>(
+          path: s3BucketDestinationPointer + nested.path,
+          get: (root) {
+            final s3BucketDestination = root.s3BucketDestination;
+            return s3BucketDestination == null
+                ? null
+                : nested.get(s3BucketDestination);
+          },
+          set: (root, value) {
+            final s3BucketDestination = root.s3BucketDestination;
+            if (s3BucketDestination == null) return root;
+            if (value == null) return root;
+            return root.copyWith(
+              s3BucketDestination: nested.set(s3BucketDestination, value),
+            );
+          },
+        );
+      }
+    }
     return switch (pointer) {
       s3BucketDestinationPointer => ZorphyLens<InventoryDestination, Object?>(
         path: s3BucketDestinationPointer,
@@ -14312,6 +15966,19 @@ class InventoryDestinationMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class InventoryDestinationWireFixtures {
+  InventoryDestinationWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return InventoryDestinationMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final maps = <Map<String, Object?>>[];
+    return maps;
   }
 }
 
@@ -14496,6 +16163,44 @@ final class InventoryEncryption
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<InventoryEncryption, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/sSEKMS/')) {
+        final nested = SSEKMS.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<InventoryEncryption, Object?>(
+          path: sSEKMSPointer + nested.path,
+          get: (root) {
+            final sSEKMS = root.sSEKMS;
+            return sSEKMS == null ? null : nested.get(sSEKMS);
+          },
+          set: (root, value) {
+            final sSEKMS = root.sSEKMS;
+            if (sSEKMS == null) return root;
+            if (value == null) return root;
+            return root.copyWith(sSEKMS: nested.set(sSEKMS, value));
+          },
+        );
+      }
+      if (pointer.startsWith('/sSES3/')) {
+        final nested = S3ManagedEncryption.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<InventoryEncryption, Object?>(
+          path: sSES3Pointer + nested.path,
+          get: (root) {
+            final sSES3 = root.sSES3;
+            return sSES3 == null ? null : nested.get(sSES3);
+          },
+          set: (root, value) {
+            final sSES3 = root.sSES3;
+            if (sSES3 == null) return root;
+            if (value == null) return root;
+            return root.copyWith(sSES3: nested.set(sSES3, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       sSEKMSPointer => ZorphyLens<InventoryEncryption, Object?>(
         path: sSEKMSPointer,
@@ -14574,6 +16279,19 @@ class InventoryEncryptionMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class InventoryEncryptionWireFixtures {
+  InventoryEncryptionWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return InventoryEncryptionMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final maps = <Map<String, Object?>>[];
+    return maps;
   }
 }
 
@@ -14760,6 +16478,21 @@ class InventoryFilterMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class InventoryFilterWireFixtures {
+  InventoryFilterWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return InventoryFilterMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['prefix'] = 12345);
+    return maps;
   }
 }
 
@@ -15002,6 +16735,27 @@ final class InventoryS3BucketDestination
   static ZorphyLens<InventoryS3BucketDestination, Object?>? resolvePath(
     String pointer,
   ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/encryption/')) {
+        final nested = InventoryEncryption.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<InventoryS3BucketDestination, Object?>(
+          path: encryptionPointer + nested.path,
+          get: (root) {
+            final encryption = root.encryption;
+            return encryption == null ? null : nested.get(encryption);
+          },
+          set: (root, value) {
+            final encryption = root.encryption;
+            if (encryption == null) return root;
+            if (value == null) return root;
+            return root.copyWith(encryption: nested.set(encryption, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       accountIdPointer => ZorphyLens<InventoryS3BucketDestination, Object?>(
         path: accountIdPointer,
@@ -15116,6 +16870,24 @@ class InventoryS3BucketDestinationMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class InventoryS3BucketDestinationWireFixtures {
+  InventoryS3BucketDestinationWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return InventoryS3BucketDestinationMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['accountId'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['bucket'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['format'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['prefix'] = 12345);
+    return maps;
   }
 }
 
@@ -15306,6 +17078,21 @@ class InventoryScheduleMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class InventoryScheduleWireFixtures {
+  InventoryScheduleWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return InventoryScheduleMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['frequency'] = 12345);
+    return maps;
   }
 }
 
@@ -15514,6 +17301,27 @@ final class LoggingEnabled
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<LoggingEnabled, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/targetGrants/')) {
+        final nested = TargetGrant.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<LoggingEnabled, Object?>(
+          path: targetGrantsPointer + nested.path,
+          get: (root) {
+            final targetGrants = root.targetGrants;
+            return targetGrants == null ? null : nested.get(targetGrants);
+          },
+          set: (root, value) {
+            final targetGrants = root.targetGrants;
+            if (targetGrants == null) return root;
+            if (value == null) return root;
+            return root.copyWith(targetGrants: nested.set(targetGrants, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       targetBucketPointer => ZorphyLens<LoggingEnabled, Object?>(
         path: targetBucketPointer,
@@ -15599,6 +17407,22 @@ class LoggingEnabledMockData {
 
   static List<LoggingEnabled> list({int count = 10}) {
     return List<LoggingEnabled>.generate(count, (index) => single(seed: index));
+  }
+}
+
+class LoggingEnabledWireFixtures {
+  LoggingEnabledWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return LoggingEnabledMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['targetBucket'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['targetPrefix'] = 12345);
+    return maps;
   }
 }
 
@@ -15811,6 +17635,22 @@ class MetadataEntryMockData {
   }
 }
 
+class MetadataEntryWireFixtures {
+  MetadataEntryWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return MetadataEntryMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['name'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['value'] = 12345);
+    return maps;
+  }
+}
+
 final class JSONInput implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const JSONInput.fromTrusted({this.type});
 
@@ -15986,6 +17826,21 @@ class JSONInputMockData {
 
   static List<JSONInput> list({int count = 10}) {
     return List<JSONInput>.generate(count, (index) => single(seed: index));
+  }
+}
+
+class JSONInputWireFixtures {
+  JSONInputWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return JSONInputMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['type'] = 12345);
+    return maps;
   }
 }
 
@@ -16170,6 +18025,21 @@ class JSONOutputMockData {
 
   static List<JSONOutput> list({int count = 10}) {
     return List<JSONOutput>.generate(count, (index) => single(seed: index));
+  }
+}
+
+class JSONOutputWireFixtures {
+  JSONOutputWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return JSONOutputMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['recordDelimiter'] = 12345);
+    return maps;
   }
 }
 
@@ -16407,6 +18277,27 @@ final class LambdaFunctionConfiguration
   static ZorphyLens<LambdaFunctionConfiguration, Object?>? resolvePath(
     String pointer,
   ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/filter/')) {
+        final nested = NotificationConfigurationFilter.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<LambdaFunctionConfiguration, Object?>(
+          path: filterPointer + nested.path,
+          get: (root) {
+            final filter = root.filter;
+            return filter == null ? null : nested.get(filter);
+          },
+          set: (root, value) {
+            final filter = root.filter;
+            if (filter == null) return root;
+            if (value == null) return root;
+            return root.copyWith(filter: nested.set(filter, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       eventsPointer => ZorphyLens<LambdaFunctionConfiguration, Object?>(
         path: eventsPointer,
@@ -16510,6 +18401,23 @@ class LambdaFunctionConfigurationMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class LambdaFunctionConfigurationWireFixtures {
+  LambdaFunctionConfigurationWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return LambdaFunctionConfigurationMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['events'] = 'not-a-list');
+    maps.add(Map<String, Object?>.of(base)..['id'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['lambdaFunctionArn'] = 12345);
+    return maps;
   }
 }
 
@@ -16794,6 +18702,44 @@ final class MultipartUpload
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<MultipartUpload, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/initiator/')) {
+        final nested = Initiator.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<MultipartUpload, Object?>(
+          path: initiatorPointer + nested.path,
+          get: (root) {
+            final initiator = root.initiator;
+            return initiator == null ? null : nested.get(initiator);
+          },
+          set: (root, value) {
+            final initiator = root.initiator;
+            if (initiator == null) return root;
+            if (value == null) return root;
+            return root.copyWith(initiator: nested.set(initiator, value));
+          },
+        );
+      }
+      if (pointer.startsWith('/owner/')) {
+        final nested = Owner.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<MultipartUpload, Object?>(
+          path: ownerPointer + nested.path,
+          get: (root) {
+            final owner = root.owner;
+            return owner == null ? null : nested.get(owner);
+          },
+          set: (root, value) {
+            final owner = root.owner;
+            if (owner == null) return root;
+            if (value == null) return root;
+            return root.copyWith(owner: nested.set(owner, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       initiatedPointer => ZorphyLens<MultipartUpload, Object?>(
         path: initiatedPointer,
@@ -16911,6 +18857,24 @@ class MultipartUploadMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class MultipartUploadWireFixtures {
+  MultipartUploadWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return MultipartUploadMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['initiated'] = 'not-a-datetime');
+    maps.add(Map<String, Object?>.of(base)..['key'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['storageClass'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['uploadId'] = 12345);
+    return maps;
   }
 }
 
@@ -17081,6 +19045,29 @@ final class Metrics implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<Metrics, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/eventThreshold/')) {
+        final nested = ReplicationTimeValue.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<Metrics, Object?>(
+          path: eventThresholdPointer + nested.path,
+          get: (root) {
+            final eventThreshold = root.eventThreshold;
+            return eventThreshold == null ? null : nested.get(eventThreshold);
+          },
+          set: (root, value) {
+            final eventThreshold = root.eventThreshold;
+            if (eventThreshold == null) return root;
+            if (value == null) return root;
+            return root.copyWith(
+              eventThreshold: nested.set(eventThreshold, value),
+            );
+          },
+        );
+      }
+    }
     return switch (pointer) {
       eventThresholdPointer => ZorphyLens<Metrics, Object?>(
         path: eventThresholdPointer,
@@ -17155,6 +19142,21 @@ class MetricsMockData {
 
   static List<Metrics> list({int count = 10}) {
     return List<Metrics>.generate(count, (index) => single(seed: index));
+  }
+}
+
+class MetricsWireFixtures {
+  MetricsWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return MetricsMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['status'] = 12345);
+    return maps;
   }
 }
 
@@ -17319,6 +19321,27 @@ final class MetricsAndOperator
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<MetricsAndOperator, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/tags/')) {
+        final nested = Tag.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<MetricsAndOperator, Object?>(
+          path: tagsPointer + nested.path,
+          get: (root) {
+            final tags = root.tags;
+            return tags == null ? null : nested.get(tags);
+          },
+          set: (root, value) {
+            final tags = root.tags;
+            if (tags == null) return root;
+            if (value == null) return root;
+            return root.copyWith(tags: nested.set(tags, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       prefixPointer => ZorphyLens<MetricsAndOperator, Object?>(
         path: prefixPointer,
@@ -17392,6 +19415,21 @@ class MetricsAndOperatorMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class MetricsAndOperatorWireFixtures {
+  MetricsAndOperatorWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return MetricsAndOperatorMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['prefix'] = 12345);
+    return maps;
   }
 }
 
@@ -17560,6 +19598,27 @@ final class MetricsConfiguration
   static ZorphyLens<MetricsConfiguration, Object?>? resolvePath(
     String pointer,
   ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/filter/')) {
+        final nested = MetricsFilter.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<MetricsConfiguration, Object?>(
+          path: filterPointer + nested.path,
+          get: (root) {
+            final filter = root.filter;
+            return filter == null ? null : nested.get(filter);
+          },
+          set: (root, value) {
+            final filter = root.filter;
+            if (filter == null) return root;
+            if (value == null) return root;
+            return root.copyWith(filter: nested.set(filter, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       filterPointer => ZorphyLens<MetricsConfiguration, Object?>(
         path: filterPointer,
@@ -17632,6 +19691,21 @@ class MetricsConfigurationMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class MetricsConfigurationWireFixtures {
+  MetricsConfigurationWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return MetricsConfigurationMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['id'] = 12345);
+    return maps;
   }
 }
 
@@ -17825,6 +19899,44 @@ final class MetricsFilter
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<MetricsFilter, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/and/')) {
+        final nested = MetricsAndOperator.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<MetricsFilter, Object?>(
+          path: andPointer + nested.path,
+          get: (root) {
+            final and = root.and;
+            return and == null ? null : nested.get(and);
+          },
+          set: (root, value) {
+            final and = root.and;
+            if (and == null) return root;
+            if (value == null) return root;
+            return root.copyWith(and: nested.set(and, value));
+          },
+        );
+      }
+      if (pointer.startsWith('/tag/')) {
+        final nested = Tag.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<MetricsFilter, Object?>(
+          path: tagPointer + nested.path,
+          get: (root) {
+            final tag = root.tag;
+            return tag == null ? null : nested.get(tag);
+          },
+          set: (root, value) {
+            final tag = root.tag;
+            if (tag == null) return root;
+            if (value == null) return root;
+            return root.copyWith(tag: nested.set(tag, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       andPointer => ZorphyLens<MetricsFilter, Object?>(
         path: andPointer,
@@ -17904,6 +20016,21 @@ class MetricsFilterMockData {
 
   static List<MetricsFilter> list({int count = 10}) {
     return List<MetricsFilter>.generate(count, (index) => single(seed: index));
+  }
+}
+
+class MetricsFilterWireFixtures {
+  MetricsFilterWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return MetricsFilterMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['prefix'] = 12345);
+    return maps;
   }
 }
 
@@ -18318,6 +20445,30 @@ class NotificationConfigurationMockData {
   }
 }
 
+class NotificationConfigurationWireFixtures {
+  NotificationConfigurationWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return NotificationConfigurationMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(
+      Map<String, Object?>.of(base)
+        ..['lambdaFunctionConfigurations'] = 'not-a-list',
+    );
+    maps.add(
+      Map<String, Object?>.of(base)..['queueConfigurations'] = 'not-a-list',
+    );
+    maps.add(
+      Map<String, Object?>.of(base)..['topicConfigurations'] = 'not-a-list',
+    );
+    return maps;
+  }
+}
+
 final class NotificationConfigurationDeprecated
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const NotificationConfigurationDeprecated.fromTrusted({
@@ -18571,6 +20722,76 @@ final class NotificationConfigurationDeprecated
   static ZorphyLens<NotificationConfigurationDeprecated, Object?>? resolvePath(
     String pointer,
   ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/cloudFunctionConfiguration/')) {
+        final nested = CloudFunctionConfiguration.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<NotificationConfigurationDeprecated, Object?>(
+          path: cloudFunctionConfigurationPointer + nested.path,
+          get: (root) {
+            final cloudFunctionConfiguration = root.cloudFunctionConfiguration;
+            return cloudFunctionConfiguration == null
+                ? null
+                : nested.get(cloudFunctionConfiguration);
+          },
+          set: (root, value) {
+            final cloudFunctionConfiguration = root.cloudFunctionConfiguration;
+            if (cloudFunctionConfiguration == null) return root;
+            if (value == null) return root;
+            return root.copyWith(
+              cloudFunctionConfiguration: nested.set(
+                cloudFunctionConfiguration,
+                value,
+              ),
+            );
+          },
+        );
+      }
+      if (pointer.startsWith('/queueConfiguration/')) {
+        final nested = QueueConfigurationDeprecated.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<NotificationConfigurationDeprecated, Object?>(
+          path: queueConfigurationPointer + nested.path,
+          get: (root) {
+            final queueConfiguration = root.queueConfiguration;
+            return queueConfiguration == null
+                ? null
+                : nested.get(queueConfiguration);
+          },
+          set: (root, value) {
+            final queueConfiguration = root.queueConfiguration;
+            if (queueConfiguration == null) return root;
+            if (value == null) return root;
+            return root.copyWith(
+              queueConfiguration: nested.set(queueConfiguration, value),
+            );
+          },
+        );
+      }
+      if (pointer.startsWith('/topicConfiguration/')) {
+        final nested = TopicConfigurationDeprecated.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<NotificationConfigurationDeprecated, Object?>(
+          path: topicConfigurationPointer + nested.path,
+          get: (root) {
+            final topicConfiguration = root.topicConfiguration;
+            return topicConfiguration == null
+                ? null
+                : nested.get(topicConfiguration);
+          },
+          set: (root, value) {
+            final topicConfiguration = root.topicConfiguration;
+            if (topicConfiguration == null) return root;
+            if (value == null) return root;
+            return root.copyWith(
+              topicConfiguration: nested.set(topicConfiguration, value),
+            );
+          },
+        );
+      }
+    }
     return switch (pointer) {
       cloudFunctionConfigurationPointer =>
         ZorphyLens<NotificationConfigurationDeprecated, Object?>(
@@ -18684,6 +20905,20 @@ class NotificationConfigurationDeprecatedMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class NotificationConfigurationDeprecatedWireFixtures {
+  NotificationConfigurationDeprecatedWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return NotificationConfigurationDeprecatedMockData.single(seed: seed)
+        .toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final maps = <Map<String, Object?>>[];
+    return maps;
   }
 }
 
@@ -18837,6 +21072,27 @@ final class NotificationConfigurationFilter
   static ZorphyLens<NotificationConfigurationFilter, Object?>? resolvePath(
     String pointer,
   ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/key/')) {
+        final nested = S3KeyFilter.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<NotificationConfigurationFilter, Object?>(
+          path: keyPointer + nested.path,
+          get: (root) {
+            final key = root.key;
+            return key == null ? null : nested.get(key);
+          },
+          set: (root, value) {
+            final key = root.key;
+            if (key == null) return root;
+            if (value == null) return root;
+            return root.copyWith(key: nested.set(key, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       keyPointer => ZorphyLens<NotificationConfigurationFilter, Object?>(
         path: keyPointer,
@@ -18899,6 +21155,19 @@ class NotificationConfigurationFilterMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class NotificationConfigurationFilterWireFixtures {
+  NotificationConfigurationFilterWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return NotificationConfigurationFilterMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final maps = <Map<String, Object?>>[];
+    return maps;
   }
 }
 
@@ -19148,6 +21417,27 @@ final class S3Object implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<S3Object, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/owner/')) {
+        final nested = Owner.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<S3Object, Object?>(
+          path: ownerPointer + nested.path,
+          get: (root) {
+            final owner = root.owner;
+            return owner == null ? null : nested.get(owner);
+          },
+          set: (root, value) {
+            final owner = root.owner;
+            if (owner == null) return root;
+            if (value == null) return root;
+            return root.copyWith(owner: nested.set(owner, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       eTagPointer => ZorphyLens<S3Object, Object?>(
         path: eTagPointer,
@@ -19262,6 +21552,27 @@ class S3ObjectMockData {
 
   static List<S3Object> list({int count = 10}) {
     return List<S3Object>.generate(count, (index) => single(seed: index));
+  }
+}
+
+class S3ObjectWireFixtures {
+  S3ObjectWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return S3ObjectMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['eTag'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['key'] = 12345);
+    maps.add(
+      Map<String, Object?>.of(base)..['lastModified'] = 'not-a-datetime',
+    );
+    maps.add(Map<String, Object?>.of(base)..['size'] = 'not-an-int');
+    maps.add(Map<String, Object?>.of(base)..['storageClass'] = 12345);
+    return maps;
   }
 }
 
@@ -19487,6 +21798,22 @@ class ObjectIdentifierMockData {
   }
 }
 
+class ObjectIdentifierWireFixtures {
+  ObjectIdentifierWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return ObjectIdentifierMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['key'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['versionId'] = 12345);
+    return maps;
+  }
+}
+
 final class ObjectLockConfiguration
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const ObjectLockConfiguration.fromTrusted({
@@ -19663,6 +21990,27 @@ final class ObjectLockConfiguration
   static ZorphyLens<ObjectLockConfiguration, Object?>? resolvePath(
     String pointer,
   ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/rule/')) {
+        final nested = ObjectLockRule.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<ObjectLockConfiguration, Object?>(
+          path: rulePointer + nested.path,
+          get: (root) {
+            final rule = root.rule;
+            return rule == null ? null : nested.get(rule);
+          },
+          set: (root, value) {
+            final rule = root.rule;
+            if (rule == null) return root;
+            if (value == null) return root;
+            return root.copyWith(rule: nested.set(rule, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       objectLockEnabledPointer => ZorphyLens<ObjectLockConfiguration, Object?>(
         path: objectLockEnabledPointer,
@@ -19738,6 +22086,21 @@ class ObjectLockConfigurationMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class ObjectLockConfigurationWireFixtures {
+  ObjectLockConfigurationWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return ObjectLockConfigurationMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['objectLockEnabled'] = 12345);
+    return maps;
   }
 }
 
@@ -19926,6 +22289,21 @@ class ObjectLockLegalHoldMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class ObjectLockLegalHoldWireFixtures {
+  ObjectLockLegalHoldWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return ObjectLockLegalHoldMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['status'] = 12345);
+    return maps;
   }
 }
 
@@ -20162,6 +22540,24 @@ class ObjectLockRetentionMockData {
   }
 }
 
+class ObjectLockRetentionWireFixtures {
+  ObjectLockRetentionWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return ObjectLockRetentionMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['mode'] = 12345);
+    maps.add(
+      Map<String, Object?>.of(base)..['retainUntilDate'] = 'not-a-datetime',
+    );
+    return maps;
+  }
+}
+
 final class ObjectLockRule
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const ObjectLockRule.fromTrusted({this.defaultRetention});
@@ -20317,6 +22713,31 @@ final class ObjectLockRule
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<ObjectLockRule, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/defaultRetention/')) {
+        final nested = DefaultRetention.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<ObjectLockRule, Object?>(
+          path: defaultRetentionPointer + nested.path,
+          get: (root) {
+            final defaultRetention = root.defaultRetention;
+            return defaultRetention == null
+                ? null
+                : nested.get(defaultRetention);
+          },
+          set: (root, value) {
+            final defaultRetention = root.defaultRetention;
+            if (defaultRetention == null) return root;
+            if (value == null) return root;
+            return root.copyWith(
+              defaultRetention: nested.set(defaultRetention, value),
+            );
+          },
+        );
+      }
+    }
     return switch (pointer) {
       defaultRetentionPointer => ZorphyLens<ObjectLockRule, Object?>(
         path: defaultRetentionPointer,
@@ -20376,6 +22797,19 @@ class ObjectLockRuleMockData {
 
   static List<ObjectLockRule> list({int count = 10}) {
     return List<ObjectLockRule>.generate(count, (index) => single(seed: index));
+  }
+}
+
+class ObjectLockRuleWireFixtures {
+  ObjectLockRuleWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return ObjectLockRuleMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final maps = <Map<String, Object?>>[];
+    return maps;
   }
 }
 
@@ -20674,6 +23108,27 @@ final class ObjectVersion
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<ObjectVersion, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/owner/')) {
+        final nested = Owner.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<ObjectVersion, Object?>(
+          path: ownerPointer + nested.path,
+          get: (root) {
+            final owner = root.owner;
+            return owner == null ? null : nested.get(owner);
+          },
+          set: (root, value) {
+            final owner = root.owner;
+            if (owner == null) return root;
+            if (value == null) return root;
+            return root.copyWith(owner: nested.set(owner, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       eTagPointer => ZorphyLens<ObjectVersion, Object?>(
         path: eTagPointer,
@@ -20810,6 +23265,29 @@ class ObjectVersionMockData {
 
   static List<ObjectVersion> list({int count = 10}) {
     return List<ObjectVersion>.generate(count, (index) => single(seed: index));
+  }
+}
+
+class ObjectVersionWireFixtures {
+  ObjectVersionWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return ObjectVersionMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['eTag'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['isLatest'] = 'not-a-bool');
+    maps.add(Map<String, Object?>.of(base)..['key'] = 12345);
+    maps.add(
+      Map<String, Object?>.of(base)..['lastModified'] = 'not-a-datetime',
+    );
+    maps.add(Map<String, Object?>.of(base)..['size'] = 'not-an-int');
+    maps.add(Map<String, Object?>.of(base)..['storageClass'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['versionId'] = 12345);
+    return maps;
   }
 }
 
@@ -20957,6 +23435,27 @@ final class OutputLocation
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<OutputLocation, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/s3/')) {
+        final nested = S3Location.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<OutputLocation, Object?>(
+          path: s3Pointer + nested.path,
+          get: (root) {
+            final s3 = root.s3;
+            return s3 == null ? null : nested.get(s3);
+          },
+          set: (root, value) {
+            final s3 = root.s3;
+            if (s3 == null) return root;
+            if (value == null) return root;
+            return root.copyWith(s3: nested.set(s3, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       s3Pointer => ZorphyLens<OutputLocation, Object?>(
         path: s3Pointer,
@@ -21012,6 +23511,19 @@ class OutputLocationMockData {
 
   static List<OutputLocation> list({int count = 10}) {
     return List<OutputLocation>.generate(count, (index) => single(seed: index));
+  }
+}
+
+class OutputLocationWireFixtures {
+  OutputLocationWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return OutputLocationMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final maps = <Map<String, Object?>>[];
+    return maps;
   }
 }
 
@@ -21191,6 +23703,44 @@ final class OutputSerialization
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<OutputSerialization, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/cSV/')) {
+        final nested = CSVOutput.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<OutputSerialization, Object?>(
+          path: cSVPointer + nested.path,
+          get: (root) {
+            final cSV = root.cSV;
+            return cSV == null ? null : nested.get(cSV);
+          },
+          set: (root, value) {
+            final cSV = root.cSV;
+            if (cSV == null) return root;
+            if (value == null) return root;
+            return root.copyWith(cSV: nested.set(cSV, value));
+          },
+        );
+      }
+      if (pointer.startsWith('/jSON/')) {
+        final nested = JSONOutput.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<OutputSerialization, Object?>(
+          path: jSONPointer + nested.path,
+          get: (root) {
+            final jSON = root.jSON;
+            return jSON == null ? null : nested.get(jSON);
+          },
+          set: (root, value) {
+            final jSON = root.jSON;
+            if (jSON == null) return root;
+            if (value == null) return root;
+            return root.copyWith(jSON: nested.set(jSON, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       cSVPointer => ZorphyLens<OutputSerialization, Object?>(
         path: cSVPointer,
@@ -21262,6 +23812,19 @@ class OutputSerializationMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class OutputSerializationWireFixtures {
+  OutputSerializationWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return OutputSerializationMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final maps = <Map<String, Object?>>[];
+    return maps;
   }
 }
 
@@ -21469,6 +24032,22 @@ class OwnerMockData {
   }
 }
 
+class OwnerWireFixtures {
+  OwnerWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return OwnerMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['displayName'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['iD'] = 12345);
+    return maps;
+  }
+}
+
 final class ParquetInput
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const ParquetInput.fromTrusted();
@@ -21625,6 +24204,19 @@ class ParquetInputMockData {
 
   static List<ParquetInput> list({int count = 10}) {
     return List<ParquetInput>.generate(count, (index) => single(seed: index));
+  }
+}
+
+class ParquetInputWireFixtures {
+  ParquetInputWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return ParquetInputMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final maps = <Map<String, Object?>>[];
+    return maps;
   }
 }
 
@@ -21910,6 +24502,26 @@ class PartMockData {
   }
 }
 
+class PartWireFixtures {
+  PartWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return PartMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['eTag'] = 12345);
+    maps.add(
+      Map<String, Object?>.of(base)..['lastModified'] = 'not-a-datetime',
+    );
+    maps.add(Map<String, Object?>.of(base)..['partNumber'] = 'not-an-int');
+    maps.add(Map<String, Object?>.of(base)..['size'] = 'not-an-int');
+    return maps;
+  }
+}
+
 final class PolicyStatus
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const PolicyStatus.fromTrusted({this.isPublic});
@@ -22090,6 +24702,21 @@ class PolicyStatusMockData {
 
   static List<PolicyStatus> list({int count = 10}) {
     return List<PolicyStatus>.generate(count, (index) => single(seed: index));
+  }
+}
+
+class PolicyStatusWireFixtures {
+  PolicyStatusWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return PolicyStatusMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['isPublic'] = 'not-a-bool');
+    return maps;
   }
 }
 
@@ -22356,6 +24983,23 @@ class ProgressMockData {
   }
 }
 
+class ProgressWireFixtures {
+  ProgressWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return ProgressMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['bytesProcessed'] = 'not-an-int');
+    maps.add(Map<String, Object?>.of(base)..['bytesReturned'] = 'not-an-int');
+    maps.add(Map<String, Object?>.of(base)..['bytesScanned'] = 'not-an-int');
+    return maps;
+  }
+}
+
 final class ProgressEvent
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const ProgressEvent.fromTrusted({this.details});
@@ -22507,6 +25151,27 @@ final class ProgressEvent
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<ProgressEvent, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/details/')) {
+        final nested = Progress.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<ProgressEvent, Object?>(
+          path: detailsPointer + nested.path,
+          get: (root) {
+            final details = root.details;
+            return details == null ? null : nested.get(details);
+          },
+          set: (root, value) {
+            final details = root.details;
+            if (details == null) return root;
+            if (value == null) return root;
+            return root.copyWith(details: nested.set(details, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       detailsPointer => ZorphyLens<ProgressEvent, Object?>(
         path: detailsPointer,
@@ -22562,6 +25227,19 @@ class ProgressEventMockData {
 
   static List<ProgressEvent> list({int count = 10}) {
     return List<ProgressEvent>.generate(count, (index) => single(seed: index));
+  }
+}
+
+class ProgressEventWireFixtures {
+  ProgressEventWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return ProgressEventMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final maps = <Map<String, Object?>>[];
+    return maps;
   }
 }
 
@@ -22885,6 +25563,30 @@ class PublicAccessBlockConfigurationMockData {
   }
 }
 
+class PublicAccessBlockConfigurationWireFixtures {
+  PublicAccessBlockConfigurationWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return PublicAccessBlockConfigurationMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['blockPublicAcls'] = 'not-a-bool');
+    maps.add(
+      Map<String, Object?>.of(base)..['blockPublicPolicy'] = 'not-a-bool',
+    );
+    maps.add(
+      Map<String, Object?>.of(base)..['ignorePublicAcls'] = 'not-a-bool',
+    );
+    maps.add(
+      Map<String, Object?>.of(base)..['restrictPublicBuckets'] = 'not-a-bool',
+    );
+    return maps;
+  }
+}
+
 final class QueueConfiguration
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   QueueConfiguration.fromTrusted({
@@ -23106,6 +25808,27 @@ final class QueueConfiguration
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<QueueConfiguration, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/filter/')) {
+        final nested = NotificationConfigurationFilter.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<QueueConfiguration, Object?>(
+          path: filterPointer + nested.path,
+          get: (root) {
+            final filter = root.filter;
+            return filter == null ? null : nested.get(filter);
+          },
+          set: (root, value) {
+            final filter = root.filter;
+            if (filter == null) return root;
+            if (value == null) return root;
+            return root.copyWith(filter: nested.set(filter, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       eventsPointer => ZorphyLens<QueueConfiguration, Object?>(
         path: eventsPointer,
@@ -23203,6 +25926,23 @@ class QueueConfigurationMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class QueueConfigurationWireFixtures {
+  QueueConfigurationWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return QueueConfigurationMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['events'] = 'not-a-list');
+    maps.add(Map<String, Object?>.of(base)..['id'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['queueArn'] = 12345);
+    return maps;
   }
 }
 
@@ -23491,6 +26231,24 @@ class QueueConfigurationDeprecatedMockData {
   }
 }
 
+class QueueConfigurationDeprecatedWireFixtures {
+  QueueConfigurationDeprecatedWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return QueueConfigurationDeprecatedMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['event'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['events'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['id'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['queue'] = 12345);
+    return maps;
+  }
+}
+
 final class RecordsEvent
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const RecordsEvent.fromTrusted({this.payload});
@@ -23671,6 +26429,21 @@ class RecordsEventMockData {
 
   static List<RecordsEvent> list({int count = 10}) {
     return List<RecordsEvent>.generate(count, (index) => single(seed: index));
+  }
+}
+
+class RecordsEventWireFixtures {
+  RecordsEventWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return RecordsEventMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['payload'] = 12345);
+    return maps;
   }
 }
 
@@ -24008,6 +26781,25 @@ class RedirectMockData {
   }
 }
 
+class RedirectWireFixtures {
+  RedirectWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return RedirectMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['hostName'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['httpRedirectCode'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['protocol'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['replaceKeyPrefixWith'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['replaceKeyWith'] = 12345);
+    return maps;
+  }
+}
+
 final class RedirectAllRequestsTo
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const RedirectAllRequestsTo.fromTrusted({this.hostName, this.protocol});
@@ -24243,6 +27035,22 @@ class RedirectAllRequestsToMockData {
   }
 }
 
+class RedirectAllRequestsToWireFixtures {
+  RedirectAllRequestsToWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return RedirectAllRequestsToMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['hostName'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['protocol'] = 12345);
+    return maps;
+  }
+}
+
 final class ReplicationConfiguration
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const ReplicationConfiguration.fromTrusted({this.role, this.rules});
@@ -24410,6 +27218,27 @@ final class ReplicationConfiguration
   static ZorphyLens<ReplicationConfiguration, Object?>? resolvePath(
     String pointer,
   ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/rules/')) {
+        final nested = ReplicationRule.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<ReplicationConfiguration, Object?>(
+          path: rulesPointer + nested.path,
+          get: (root) {
+            final rules = root.rules;
+            return rules == null ? null : nested.get(rules);
+          },
+          set: (root, value) {
+            final rules = root.rules;
+            if (rules == null) return root;
+            if (value == null) return root;
+            return root.copyWith(rules: nested.set(rules, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       rolePointer => ZorphyLens<ReplicationConfiguration, Object?>(
         path: rolePointer,
@@ -24484,6 +27313,21 @@ class ReplicationConfigurationMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class ReplicationConfigurationWireFixtures {
+  ReplicationConfigurationWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return ReplicationConfigurationMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['role'] = 12345);
+    return maps;
   }
 }
 
@@ -24882,6 +27726,116 @@ final class ReplicationRule
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<ReplicationRule, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/deleteMarkerReplication/')) {
+        final nested = DeleteMarkerReplication.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<ReplicationRule, Object?>(
+          path: deleteMarkerReplicationPointer + nested.path,
+          get: (root) {
+            final deleteMarkerReplication = root.deleteMarkerReplication;
+            return deleteMarkerReplication == null
+                ? null
+                : nested.get(deleteMarkerReplication);
+          },
+          set: (root, value) {
+            final deleteMarkerReplication = root.deleteMarkerReplication;
+            if (deleteMarkerReplication == null) return root;
+            if (value == null) return root;
+            return root.copyWith(
+              deleteMarkerReplication: nested.set(
+                deleteMarkerReplication,
+                value,
+              ),
+            );
+          },
+        );
+      }
+      if (pointer.startsWith('/destination/')) {
+        final nested = Destination.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<ReplicationRule, Object?>(
+          path: destinationPointer + nested.path,
+          get: (root) {
+            final destination = root.destination;
+            return destination == null ? null : nested.get(destination);
+          },
+          set: (root, value) {
+            final destination = root.destination;
+            if (destination == null) return root;
+            if (value == null) return root;
+            return root.copyWith(destination: nested.set(destination, value));
+          },
+        );
+      }
+      if (pointer.startsWith('/existingObjectReplication/')) {
+        final nested = ExistingObjectReplication.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<ReplicationRule, Object?>(
+          path: existingObjectReplicationPointer + nested.path,
+          get: (root) {
+            final existingObjectReplication = root.existingObjectReplication;
+            return existingObjectReplication == null
+                ? null
+                : nested.get(existingObjectReplication);
+          },
+          set: (root, value) {
+            final existingObjectReplication = root.existingObjectReplication;
+            if (existingObjectReplication == null) return root;
+            if (value == null) return root;
+            return root.copyWith(
+              existingObjectReplication: nested.set(
+                existingObjectReplication,
+                value,
+              ),
+            );
+          },
+        );
+      }
+      if (pointer.startsWith('/filter/')) {
+        final nested = ReplicationRuleFilter.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<ReplicationRule, Object?>(
+          path: filterPointer + nested.path,
+          get: (root) {
+            final filter = root.filter;
+            return filter == null ? null : nested.get(filter);
+          },
+          set: (root, value) {
+            final filter = root.filter;
+            if (filter == null) return root;
+            if (value == null) return root;
+            return root.copyWith(filter: nested.set(filter, value));
+          },
+        );
+      }
+      if (pointer.startsWith('/sourceSelectionCriteria/')) {
+        final nested = SourceSelectionCriteria.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<ReplicationRule, Object?>(
+          path: sourceSelectionCriteriaPointer + nested.path,
+          get: (root) {
+            final sourceSelectionCriteria = root.sourceSelectionCriteria;
+            return sourceSelectionCriteria == null
+                ? null
+                : nested.get(sourceSelectionCriteria);
+          },
+          set: (root, value) {
+            final sourceSelectionCriteria = root.sourceSelectionCriteria;
+            if (sourceSelectionCriteria == null) return root;
+            if (value == null) return root;
+            return root.copyWith(
+              sourceSelectionCriteria: nested.set(
+                sourceSelectionCriteria,
+                value,
+              ),
+            );
+          },
+        );
+      }
+    }
     return switch (pointer) {
       deleteMarkerReplicationPointer => ZorphyLens<ReplicationRule, Object?>(
         path: deleteMarkerReplicationPointer,
@@ -25058,6 +28012,24 @@ class ReplicationRuleMockData {
   }
 }
 
+class ReplicationRuleWireFixtures {
+  ReplicationRuleWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return ReplicationRuleMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['iD'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['prefix'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['priority'] = 'not-an-int');
+    maps.add(Map<String, Object?>.of(base)..['status'] = 12345);
+    return maps;
+  }
+}
+
 final class ReplicationRuleAndOperator
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const ReplicationRuleAndOperator.fromTrusted({this.prefix, this.tags});
@@ -25224,6 +28196,27 @@ final class ReplicationRuleAndOperator
   static ZorphyLens<ReplicationRuleAndOperator, Object?>? resolvePath(
     String pointer,
   ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/tags/')) {
+        final nested = Tag.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<ReplicationRuleAndOperator, Object?>(
+          path: tagsPointer + nested.path,
+          get: (root) {
+            final tags = root.tags;
+            return tags == null ? null : nested.get(tags);
+          },
+          set: (root, value) {
+            final tags = root.tags;
+            if (tags == null) return root;
+            if (value == null) return root;
+            return root.copyWith(tags: nested.set(tags, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       prefixPointer => ZorphyLens<ReplicationRuleAndOperator, Object?>(
         path: prefixPointer,
@@ -25301,6 +28294,21 @@ class ReplicationRuleAndOperatorMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class ReplicationRuleAndOperatorWireFixtures {
+  ReplicationRuleAndOperatorWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return ReplicationRuleAndOperatorMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['prefix'] = 12345);
+    return maps;
   }
 }
 
@@ -25498,6 +28506,44 @@ final class ReplicationRuleFilter
   static ZorphyLens<ReplicationRuleFilter, Object?>? resolvePath(
     String pointer,
   ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/and/')) {
+        final nested = ReplicationRuleAndOperator.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<ReplicationRuleFilter, Object?>(
+          path: andPointer + nested.path,
+          get: (root) {
+            final and = root.and;
+            return and == null ? null : nested.get(and);
+          },
+          set: (root, value) {
+            final and = root.and;
+            if (and == null) return root;
+            if (value == null) return root;
+            return root.copyWith(and: nested.set(and, value));
+          },
+        );
+      }
+      if (pointer.startsWith('/tag/')) {
+        final nested = Tag.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<ReplicationRuleFilter, Object?>(
+          path: tagPointer + nested.path,
+          get: (root) {
+            final tag = root.tag;
+            return tag == null ? null : nested.get(tag);
+          },
+          set: (root, value) {
+            final tag = root.tag;
+            if (tag == null) return root;
+            if (value == null) return root;
+            return root.copyWith(tag: nested.set(tag, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       andPointer => ZorphyLens<ReplicationRuleFilter, Object?>(
         path: andPointer,
@@ -25585,6 +28631,21 @@ class ReplicationRuleFilterMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class ReplicationRuleFilterWireFixtures {
+  ReplicationRuleFilterWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return ReplicationRuleFilterMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['prefix'] = 12345);
+    return maps;
   }
 }
 
@@ -25749,6 +28810,27 @@ final class ReplicationTime
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<ReplicationTime, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/time/')) {
+        final nested = ReplicationTimeValue.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<ReplicationTime, Object?>(
+          path: timePointer + nested.path,
+          get: (root) {
+            final time = root.time;
+            return time == null ? null : nested.get(time);
+          },
+          set: (root, value) {
+            final time = root.time;
+            if (time == null) return root;
+            if (value == null) return root;
+            return root.copyWith(time: nested.set(time, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       statusPointer => ZorphyLens<ReplicationTime, Object?>(
         path: statusPointer,
@@ -25820,6 +28902,21 @@ class ReplicationTimeMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class ReplicationTimeWireFixtures {
+  ReplicationTimeWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return ReplicationTimeMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['status'] = 12345);
+    return maps;
   }
 }
 
@@ -26010,6 +29107,21 @@ class ReplicationTimeValueMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class ReplicationTimeValueWireFixtures {
+  ReplicationTimeValueWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return ReplicationTimeValueMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['minutes'] = 'not-an-int');
+    return maps;
   }
 }
 
@@ -26207,6 +29319,21 @@ class RequestPaymentConfigurationMockData {
   }
 }
 
+class RequestPaymentConfigurationWireFixtures {
+  RequestPaymentConfigurationWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return RequestPaymentConfigurationMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['payer'] = 12345);
+    return maps;
+  }
+}
+
 final class RequestProgress
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const RequestProgress.fromTrusted({this.enabled});
@@ -26390,6 +29517,21 @@ class RequestProgressMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class RequestProgressWireFixtures {
+  RequestProgressWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return RequestProgressMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['enabled'] = 'not-a-bool');
+    return maps;
   }
 }
 
@@ -26713,6 +29855,71 @@ final class RestoreRequest
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<RestoreRequest, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/glacierJobParameters/')) {
+        final nested = GlacierJobParameters.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<RestoreRequest, Object?>(
+          path: glacierJobParametersPointer + nested.path,
+          get: (root) {
+            final glacierJobParameters = root.glacierJobParameters;
+            return glacierJobParameters == null
+                ? null
+                : nested.get(glacierJobParameters);
+          },
+          set: (root, value) {
+            final glacierJobParameters = root.glacierJobParameters;
+            if (glacierJobParameters == null) return root;
+            if (value == null) return root;
+            return root.copyWith(
+              glacierJobParameters: nested.set(glacierJobParameters, value),
+            );
+          },
+        );
+      }
+      if (pointer.startsWith('/outputLocation/')) {
+        final nested = OutputLocation.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<RestoreRequest, Object?>(
+          path: outputLocationPointer + nested.path,
+          get: (root) {
+            final outputLocation = root.outputLocation;
+            return outputLocation == null ? null : nested.get(outputLocation);
+          },
+          set: (root, value) {
+            final outputLocation = root.outputLocation;
+            if (outputLocation == null) return root;
+            if (value == null) return root;
+            return root.copyWith(
+              outputLocation: nested.set(outputLocation, value),
+            );
+          },
+        );
+      }
+      if (pointer.startsWith('/selectParameters/')) {
+        final nested = SelectParameters.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<RestoreRequest, Object?>(
+          path: selectParametersPointer + nested.path,
+          get: (root) {
+            final selectParameters = root.selectParameters;
+            return selectParameters == null
+                ? null
+                : nested.get(selectParameters);
+          },
+          set: (root, value) {
+            final selectParameters = root.selectParameters;
+            if (selectParameters == null) return root;
+            if (value == null) return root;
+            return root.copyWith(
+              selectParameters: nested.set(selectParameters, value),
+            );
+          },
+        );
+      }
+    }
     return switch (pointer) {
       daysPointer => ZorphyLens<RestoreRequest, Object?>(
         path: daysPointer,
@@ -26851,6 +30058,24 @@ class RestoreRequestMockData {
 
   static List<RestoreRequest> list({int count = 10}) {
     return List<RestoreRequest>.generate(count, (index) => single(seed: index));
+  }
+}
+
+class RestoreRequestWireFixtures {
+  RestoreRequestWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return RestoreRequestMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['days'] = 'not-an-int');
+    maps.add(Map<String, Object?>.of(base)..['description'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['tier'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['type'] = 12345);
+    return maps;
   }
 }
 
@@ -27040,6 +30265,44 @@ final class RoutingRule implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<RoutingRule, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/condition/')) {
+        final nested = Condition.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<RoutingRule, Object?>(
+          path: conditionPointer + nested.path,
+          get: (root) {
+            final condition = root.condition;
+            return condition == null ? null : nested.get(condition);
+          },
+          set: (root, value) {
+            final condition = root.condition;
+            if (condition == null) return root;
+            if (value == null) return root;
+            return root.copyWith(condition: nested.set(condition, value));
+          },
+        );
+      }
+      if (pointer.startsWith('/redirect/')) {
+        final nested = Redirect.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<RoutingRule, Object?>(
+          path: redirectPointer + nested.path,
+          get: (root) {
+            final redirect = root.redirect;
+            return redirect == null ? null : nested.get(redirect);
+          },
+          set: (root, value) {
+            final redirect = root.redirect;
+            if (redirect == null) return root;
+            if (value == null) return root;
+            return root.copyWith(redirect: nested.set(redirect, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       conditionPointer => ZorphyLens<RoutingRule, Object?>(
         path: conditionPointer,
@@ -27110,6 +30373,19 @@ class RoutingRuleMockData {
 
   static List<RoutingRule> list({int count = 10}) {
     return List<RoutingRule>.generate(count, (index) => single(seed: index));
+  }
+}
+
+class RoutingRuleWireFixtures {
+  RoutingRuleWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return RoutingRuleMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final maps = <Map<String, Object?>>[];
+    return maps;
   }
 }
 
@@ -27498,6 +30774,122 @@ final class Rule implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<Rule, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/abortIncompleteMultipartUpload/')) {
+        final nested = AbortIncompleteMultipartUpload.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<Rule, Object?>(
+          path: abortIncompleteMultipartUploadPointer + nested.path,
+          get: (root) {
+            final abortIncompleteMultipartUpload =
+                root.abortIncompleteMultipartUpload;
+            return abortIncompleteMultipartUpload == null
+                ? null
+                : nested.get(abortIncompleteMultipartUpload);
+          },
+          set: (root, value) {
+            final abortIncompleteMultipartUpload =
+                root.abortIncompleteMultipartUpload;
+            if (abortIncompleteMultipartUpload == null) return root;
+            if (value == null) return root;
+            return root.copyWith(
+              abortIncompleteMultipartUpload: nested.set(
+                abortIncompleteMultipartUpload,
+                value,
+              ),
+            );
+          },
+        );
+      }
+      if (pointer.startsWith('/expiration/')) {
+        final nested = LifecycleExpiration.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<Rule, Object?>(
+          path: expirationPointer + nested.path,
+          get: (root) {
+            final expiration = root.expiration;
+            return expiration == null ? null : nested.get(expiration);
+          },
+          set: (root, value) {
+            final expiration = root.expiration;
+            if (expiration == null) return root;
+            if (value == null) return root;
+            return root.copyWith(expiration: nested.set(expiration, value));
+          },
+        );
+      }
+      if (pointer.startsWith('/noncurrentVersionExpiration/')) {
+        final nested = NoncurrentVersionExpiration.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<Rule, Object?>(
+          path: noncurrentVersionExpirationPointer + nested.path,
+          get: (root) {
+            final noncurrentVersionExpiration =
+                root.noncurrentVersionExpiration;
+            return noncurrentVersionExpiration == null
+                ? null
+                : nested.get(noncurrentVersionExpiration);
+          },
+          set: (root, value) {
+            final noncurrentVersionExpiration =
+                root.noncurrentVersionExpiration;
+            if (noncurrentVersionExpiration == null) return root;
+            if (value == null) return root;
+            return root.copyWith(
+              noncurrentVersionExpiration: nested.set(
+                noncurrentVersionExpiration,
+                value,
+              ),
+            );
+          },
+        );
+      }
+      if (pointer.startsWith('/noncurrentVersionTransition/')) {
+        final nested = NoncurrentVersionTransition.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<Rule, Object?>(
+          path: noncurrentVersionTransitionPointer + nested.path,
+          get: (root) {
+            final noncurrentVersionTransition =
+                root.noncurrentVersionTransition;
+            return noncurrentVersionTransition == null
+                ? null
+                : nested.get(noncurrentVersionTransition);
+          },
+          set: (root, value) {
+            final noncurrentVersionTransition =
+                root.noncurrentVersionTransition;
+            if (noncurrentVersionTransition == null) return root;
+            if (value == null) return root;
+            return root.copyWith(
+              noncurrentVersionTransition: nested.set(
+                noncurrentVersionTransition,
+                value,
+              ),
+            );
+          },
+        );
+      }
+      if (pointer.startsWith('/transition/')) {
+        final nested = Transition.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<Rule, Object?>(
+          path: transitionPointer + nested.path,
+          get: (root) {
+            final transition = root.transition;
+            return transition == null ? null : nested.get(transition);
+          },
+          set: (root, value) {
+            final transition = root.transition;
+            if (transition == null) return root;
+            if (value == null) return root;
+            return root.copyWith(transition: nested.set(transition, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       abortIncompleteMultipartUploadPointer => ZorphyLens<Rule, Object?>(
         path: abortIncompleteMultipartUploadPointer,
@@ -27661,6 +31053,23 @@ class RuleMockData {
   }
 }
 
+class RuleWireFixtures {
+  RuleWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return RuleMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['iD'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['prefix'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['status'] = 12345);
+    return maps;
+  }
+}
+
 final class S3KeyFilter implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const S3KeyFilter.fromTrusted({this.filterRules});
 
@@ -27812,6 +31221,27 @@ final class S3KeyFilter implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<S3KeyFilter, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/filterRules/')) {
+        final nested = FilterRule.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<S3KeyFilter, Object?>(
+          path: filterRulesPointer + nested.path,
+          get: (root) {
+            final filterRules = root.filterRules;
+            return filterRules == null ? null : nested.get(filterRules);
+          },
+          set: (root, value) {
+            final filterRules = root.filterRules;
+            if (filterRules == null) return root;
+            if (value == null) return root;
+            return root.copyWith(filterRules: nested.set(filterRules, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       filterRulesPointer => ZorphyLens<S3KeyFilter, Object?>(
         path: filterRulesPointer,
@@ -27867,6 +31297,19 @@ class S3KeyFilterMockData {
 
   static List<S3KeyFilter> list({int count = 10}) {
     return List<S3KeyFilter>.generate(count, (index) => single(seed: index));
+  }
+}
+
+class S3KeyFilterWireFixtures {
+  S3KeyFilterWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return S3KeyFilterMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final maps = <Map<String, Object?>>[];
+    return maps;
   }
 }
 
@@ -28232,6 +31675,82 @@ final class S3Location implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<S3Location, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/accessControlList/')) {
+        final nested = Grant.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<S3Location, Object?>(
+          path: accessControlListPointer + nested.path,
+          get: (root) {
+            final accessControlList = root.accessControlList;
+            return accessControlList == null
+                ? null
+                : nested.get(accessControlList);
+          },
+          set: (root, value) {
+            final accessControlList = root.accessControlList;
+            if (accessControlList == null) return root;
+            if (value == null) return root;
+            return root.copyWith(
+              accessControlList: nested.set(accessControlList, value),
+            );
+          },
+        );
+      }
+      if (pointer.startsWith('/encryption/')) {
+        final nested = Encryption.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<S3Location, Object?>(
+          path: encryptionPointer + nested.path,
+          get: (root) {
+            final encryption = root.encryption;
+            return encryption == null ? null : nested.get(encryption);
+          },
+          set: (root, value) {
+            final encryption = root.encryption;
+            if (encryption == null) return root;
+            if (value == null) return root;
+            return root.copyWith(encryption: nested.set(encryption, value));
+          },
+        );
+      }
+      if (pointer.startsWith('/tagging/')) {
+        final nested = Tagging.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<S3Location, Object?>(
+          path: taggingPointer + nested.path,
+          get: (root) {
+            final tagging = root.tagging;
+            return tagging == null ? null : nested.get(tagging);
+          },
+          set: (root, value) {
+            final tagging = root.tagging;
+            if (tagging == null) return root;
+            if (value == null) return root;
+            return root.copyWith(tagging: nested.set(tagging, value));
+          },
+        );
+      }
+      if (pointer.startsWith('/userMetadata/')) {
+        final nested = MetadataEntry.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<S3Location, Object?>(
+          path: userMetadataPointer + nested.path,
+          get: (root) {
+            final userMetadata = root.userMetadata;
+            return userMetadata == null ? null : nested.get(userMetadata);
+          },
+          set: (root, value) {
+            final userMetadata = root.userMetadata;
+            if (userMetadata == null) return root;
+            if (value == null) return root;
+            return root.copyWith(userMetadata: nested.set(userMetadata, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       accessControlListPointer => ZorphyLens<S3Location, Object?>(
         path: accessControlListPointer,
@@ -28375,6 +31894,24 @@ class S3LocationMockData {
 
   static List<S3Location> list({int count = 10}) {
     return List<S3Location>.generate(count, (index) => single(seed: index));
+  }
+}
+
+class S3LocationWireFixtures {
+  S3LocationWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return S3LocationMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['bucketName'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['cannedACL'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['prefix'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['storageClass'] = 12345);
+    return maps;
   }
 }
 
@@ -28576,6 +32113,22 @@ class ScanRangeMockData {
 
   static List<ScanRange> list({int count = 10}) {
     return List<ScanRange>.generate(count, (index) => single(seed: index));
+  }
+}
+
+class ScanRangeWireFixtures {
+  ScanRangeWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return ScanRangeMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['end'] = 'not-an-int');
+    maps.add(Map<String, Object?>.of(base)..['start'] = 'not-an-int');
+    return maps;
   }
 }
 
@@ -28872,6 +32425,95 @@ final class SelectObjectContentEventStream
   static ZorphyLens<SelectObjectContentEventStream, Object?>? resolvePath(
     String pointer,
   ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/cont/')) {
+        final nested = ContinuationEvent.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<SelectObjectContentEventStream, Object?>(
+          path: contPointer + nested.path,
+          get: (root) {
+            final cont = root.cont;
+            return cont == null ? null : nested.get(cont);
+          },
+          set: (root, value) {
+            final cont = root.cont;
+            if (cont == null) return root;
+            if (value == null) return root;
+            return root.copyWith(cont: nested.set(cont, value));
+          },
+        );
+      }
+      if (pointer.startsWith('/end/')) {
+        final nested = EndEvent.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<SelectObjectContentEventStream, Object?>(
+          path: endPointer + nested.path,
+          get: (root) {
+            final end = root.end;
+            return end == null ? null : nested.get(end);
+          },
+          set: (root, value) {
+            final end = root.end;
+            if (end == null) return root;
+            if (value == null) return root;
+            return root.copyWith(end: nested.set(end, value));
+          },
+        );
+      }
+      if (pointer.startsWith('/progress/')) {
+        final nested = ProgressEvent.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<SelectObjectContentEventStream, Object?>(
+          path: progressPointer + nested.path,
+          get: (root) {
+            final progress = root.progress;
+            return progress == null ? null : nested.get(progress);
+          },
+          set: (root, value) {
+            final progress = root.progress;
+            if (progress == null) return root;
+            if (value == null) return root;
+            return root.copyWith(progress: nested.set(progress, value));
+          },
+        );
+      }
+      if (pointer.startsWith('/records/')) {
+        final nested = RecordsEvent.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<SelectObjectContentEventStream, Object?>(
+          path: recordsPointer + nested.path,
+          get: (root) {
+            final records = root.records;
+            return records == null ? null : nested.get(records);
+          },
+          set: (root, value) {
+            final records = root.records;
+            if (records == null) return root;
+            if (value == null) return root;
+            return root.copyWith(records: nested.set(records, value));
+          },
+        );
+      }
+      if (pointer.startsWith('/stats/')) {
+        final nested = StatsEvent.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<SelectObjectContentEventStream, Object?>(
+          path: statsPointer + nested.path,
+          get: (root) {
+            final stats = root.stats;
+            return stats == null ? null : nested.get(stats);
+          },
+          set: (root, value) {
+            final stats = root.stats;
+            if (stats == null) return root;
+            if (value == null) return root;
+            return root.copyWith(stats: nested.set(stats, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       contPointer => ZorphyLens<SelectObjectContentEventStream, Object?>(
         path: contPointer,
@@ -28982,6 +32624,19 @@ class SelectObjectContentEventStreamMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class SelectObjectContentEventStreamWireFixtures {
+  SelectObjectContentEventStreamWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return SelectObjectContentEventStreamMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final maps = <Map<String, Object?>>[];
+    return maps;
   }
 }
 
@@ -29233,6 +32888,52 @@ final class SelectParameters
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<SelectParameters, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/inputSerialization/')) {
+        final nested = InputSerialization.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<SelectParameters, Object?>(
+          path: inputSerializationPointer + nested.path,
+          get: (root) {
+            final inputSerialization = root.inputSerialization;
+            return inputSerialization == null
+                ? null
+                : nested.get(inputSerialization);
+          },
+          set: (root, value) {
+            final inputSerialization = root.inputSerialization;
+            if (inputSerialization == null) return root;
+            if (value == null) return root;
+            return root.copyWith(
+              inputSerialization: nested.set(inputSerialization, value),
+            );
+          },
+        );
+      }
+      if (pointer.startsWith('/outputSerialization/')) {
+        final nested = OutputSerialization.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<SelectParameters, Object?>(
+          path: outputSerializationPointer + nested.path,
+          get: (root) {
+            final outputSerialization = root.outputSerialization;
+            return outputSerialization == null
+                ? null
+                : nested.get(outputSerialization);
+          },
+          set: (root, value) {
+            final outputSerialization = root.outputSerialization;
+            if (outputSerialization == null) return root;
+            if (value == null) return root;
+            return root.copyWith(
+              outputSerialization: nested.set(outputSerialization, value),
+            );
+          },
+        );
+      }
+    }
     return switch (pointer) {
       expressionPointer => ZorphyLens<SelectParameters, Object?>(
         path: expressionPointer,
@@ -29338,6 +33039,22 @@ class SelectParametersMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class SelectParametersWireFixtures {
+  SelectParametersWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return SelectParametersMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['expression'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['expressionType'] = 12345);
+    return maps;
   }
 }
 
@@ -29583,6 +33300,22 @@ class ServerSideEncryptionByDefaultMockData {
   }
 }
 
+class ServerSideEncryptionByDefaultWireFixtures {
+  ServerSideEncryptionByDefaultWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return ServerSideEncryptionByDefaultMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['kMSMasterKeyID'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['sSEAlgorithm'] = 12345);
+    return maps;
+  }
+}
+
 final class ServerSideEncryptionConfiguration
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const ServerSideEncryptionConfiguration.fromTrusted({this.rules});
@@ -29735,6 +33468,27 @@ final class ServerSideEncryptionConfiguration
   static ZorphyLens<ServerSideEncryptionConfiguration, Object?>? resolvePath(
     String pointer,
   ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/rules/')) {
+        final nested = ServerSideEncryptionRule.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<ServerSideEncryptionConfiguration, Object?>(
+          path: rulesPointer + nested.path,
+          get: (root) {
+            final rules = root.rules;
+            return rules == null ? null : nested.get(rules);
+          },
+          set: (root, value) {
+            final rules = root.rules;
+            if (rules == null) return root;
+            if (value == null) return root;
+            return root.copyWith(rules: nested.set(rules, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       rulesPointer => ZorphyLens<ServerSideEncryptionConfiguration, Object?>(
         path: rulesPointer,
@@ -29804,6 +33558,20 @@ class ServerSideEncryptionConfigurationMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class ServerSideEncryptionConfigurationWireFixtures {
+  ServerSideEncryptionConfigurationWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return ServerSideEncryptionConfigurationMockData.single(seed: seed)
+        .toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final maps = <Map<String, Object?>>[];
+    return maps;
   }
 }
 
@@ -29979,6 +33747,36 @@ final class ServerSideEncryptionRule
   static ZorphyLens<ServerSideEncryptionRule, Object?>? resolvePath(
     String pointer,
   ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/applyServerSideEncryptionByDefault/')) {
+        final nested = ServerSideEncryptionByDefault.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<ServerSideEncryptionRule, Object?>(
+          path: applyServerSideEncryptionByDefaultPointer + nested.path,
+          get: (root) {
+            final applyServerSideEncryptionByDefault =
+                root.applyServerSideEncryptionByDefault;
+            return applyServerSideEncryptionByDefault == null
+                ? null
+                : nested.get(applyServerSideEncryptionByDefault);
+          },
+          set: (root, value) {
+            final applyServerSideEncryptionByDefault =
+                root.applyServerSideEncryptionByDefault;
+            if (applyServerSideEncryptionByDefault == null) return root;
+            if (value == null) return root;
+            return root.copyWith(
+              applyServerSideEncryptionByDefault: nested.set(
+                applyServerSideEncryptionByDefault,
+                value,
+              ),
+            );
+          },
+        );
+      }
+    }
     return switch (pointer) {
       applyServerSideEncryptionByDefaultPointer =>
         ZorphyLens<ServerSideEncryptionRule, Object?>(
@@ -30055,6 +33853,19 @@ class ServerSideEncryptionRuleMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class ServerSideEncryptionRuleWireFixtures {
+  ServerSideEncryptionRuleWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return ServerSideEncryptionRuleMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final maps = <Map<String, Object?>>[];
+    return maps;
   }
 }
 
@@ -30220,6 +34031,31 @@ final class SourceSelectionCriteria
   static ZorphyLens<SourceSelectionCriteria, Object?>? resolvePath(
     String pointer,
   ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/sseKmsEncryptedObjects/')) {
+        final nested = SseKmsEncryptedObjects.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<SourceSelectionCriteria, Object?>(
+          path: sseKmsEncryptedObjectsPointer + nested.path,
+          get: (root) {
+            final sseKmsEncryptedObjects = root.sseKmsEncryptedObjects;
+            return sseKmsEncryptedObjects == null
+                ? null
+                : nested.get(sseKmsEncryptedObjects);
+          },
+          set: (root, value) {
+            final sseKmsEncryptedObjects = root.sseKmsEncryptedObjects;
+            if (sseKmsEncryptedObjects == null) return root;
+            if (value == null) return root;
+            return root.copyWith(
+              sseKmsEncryptedObjects: nested.set(sseKmsEncryptedObjects, value),
+            );
+          },
+        );
+      }
+    }
     return switch (pointer) {
       sseKmsEncryptedObjectsPointer =>
         ZorphyLens<SourceSelectionCriteria, Object?>(
@@ -30286,6 +34122,19 @@ class SourceSelectionCriteriaMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class SourceSelectionCriteriaWireFixtures {
+  SourceSelectionCriteriaWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return SourceSelectionCriteriaMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final maps = <Map<String, Object?>>[];
+    return maps;
   }
 }
 
@@ -30460,6 +34309,21 @@ class SSEKMSMockData {
 
   static List<SSEKMS> list({int count = 10}) {
     return List<SSEKMS>.generate(count, (index) => single(seed: index));
+  }
+}
+
+class SSEKMSWireFixtures {
+  SSEKMSWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return SSEKMSMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['keyId'] = 12345);
+    return maps;
   }
 }
 
@@ -30654,6 +34518,21 @@ class SseKmsEncryptedObjectsMockData {
   }
 }
 
+class SseKmsEncryptedObjectsWireFixtures {
+  SseKmsEncryptedObjectsWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return SseKmsEncryptedObjectsMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['status'] = 12345);
+    return maps;
+  }
+}
+
 final class S3ManagedEncryption
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const S3ManagedEncryption.fromTrusted();
@@ -30815,6 +34694,19 @@ class S3ManagedEncryptionMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class S3ManagedEncryptionWireFixtures {
+  S3ManagedEncryptionWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return S3ManagedEncryptionMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final maps = <Map<String, Object?>>[];
+    return maps;
   }
 }
 
@@ -31077,6 +34969,23 @@ class StatsMockData {
   }
 }
 
+class StatsWireFixtures {
+  StatsWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return StatsMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['bytesProcessed'] = 'not-an-int');
+    maps.add(Map<String, Object?>.of(base)..['bytesReturned'] = 'not-an-int');
+    maps.add(Map<String, Object?>.of(base)..['bytesScanned'] = 'not-an-int');
+    return maps;
+  }
+}
+
 final class StatsEvent implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const StatsEvent.fromTrusted({this.details});
 
@@ -31223,6 +35132,27 @@ final class StatsEvent implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<StatsEvent, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/details/')) {
+        final nested = Stats.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<StatsEvent, Object?>(
+          path: detailsPointer + nested.path,
+          get: (root) {
+            final details = root.details;
+            return details == null ? null : nested.get(details);
+          },
+          set: (root, value) {
+            final details = root.details;
+            if (details == null) return root;
+            if (value == null) return root;
+            return root.copyWith(details: nested.set(details, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       detailsPointer => ZorphyLens<StatsEvent, Object?>(
         path: detailsPointer,
@@ -31278,6 +35208,19 @@ class StatsEventMockData {
 
   static List<StatsEvent> list({int count = 10}) {
     return List<StatsEvent>.generate(count, (index) => single(seed: index));
+  }
+}
+
+class StatsEventWireFixtures {
+  StatsEventWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return StatsEventMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final maps = <Map<String, Object?>>[];
+    return maps;
   }
 }
 
@@ -31476,6 +35419,22 @@ class TagMockData {
   }
 }
 
+class TagWireFixtures {
+  TagWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return TagMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['key'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['value'] = 12345);
+    return maps;
+  }
+}
+
 final class Tagging implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const Tagging.fromTrusted({this.tagSet});
 
@@ -31618,6 +35577,27 @@ final class Tagging implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<Tagging, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/tagSet/')) {
+        final nested = Tag.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<Tagging, Object?>(
+          path: tagSetPointer + nested.path,
+          get: (root) {
+            final tagSet = root.tagSet;
+            return tagSet == null ? null : nested.get(tagSet);
+          },
+          set: (root, value) {
+            final tagSet = root.tagSet;
+            if (tagSet == null) return root;
+            if (value == null) return root;
+            return root.copyWith(tagSet: nested.set(tagSet, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       tagSetPointer => ZorphyLens<Tagging, Object?>(
         path: tagSetPointer,
@@ -31673,6 +35653,19 @@ class TaggingMockData {
 
   static List<Tagging> list({int count = 10}) {
     return List<Tagging>.generate(count, (index) => single(seed: index));
+  }
+}
+
+class TaggingWireFixtures {
+  TaggingWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return TaggingMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final maps = <Map<String, Object?>>[];
+    return maps;
   }
 }
 
@@ -31844,6 +35837,27 @@ final class TargetGrant implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<TargetGrant, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/grantee/')) {
+        final nested = Grantee.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<TargetGrant, Object?>(
+          path: granteePointer + nested.path,
+          get: (root) {
+            final grantee = root.grantee;
+            return grantee == null ? null : nested.get(grantee);
+          },
+          set: (root, value) {
+            final grantee = root.grantee;
+            if (grantee == null) return root;
+            if (value == null) return root;
+            return root.copyWith(grantee: nested.set(grantee, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       granteePointer => ZorphyLens<TargetGrant, Object?>(
         path: granteePointer,
@@ -31914,6 +35928,21 @@ class TargetGrantMockData {
 
   static List<TargetGrant> list({int count = 10}) {
     return List<TargetGrant>.generate(count, (index) => single(seed: index));
+  }
+}
+
+class TargetGrantWireFixtures {
+  TargetGrantWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return TargetGrantMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['permission'] = 12345);
+    return maps;
   }
 }
 
@@ -32138,6 +36167,27 @@ final class TopicConfiguration
   ///
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<TopicConfiguration, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/filter/')) {
+        final nested = NotificationConfigurationFilter.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<TopicConfiguration, Object?>(
+          path: filterPointer + nested.path,
+          get: (root) {
+            final filter = root.filter;
+            return filter == null ? null : nested.get(filter);
+          },
+          set: (root, value) {
+            final filter = root.filter;
+            if (filter == null) return root;
+            if (value == null) return root;
+            return root.copyWith(filter: nested.set(filter, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       eventsPointer => ZorphyLens<TopicConfiguration, Object?>(
         path: eventsPointer,
@@ -32235,6 +36285,23 @@ class TopicConfigurationMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class TopicConfigurationWireFixtures {
+  TopicConfigurationWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return TopicConfigurationMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['events'] = 'not-a-list');
+    maps.add(Map<String, Object?>.of(base)..['id'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['topicArn'] = 12345);
+    return maps;
   }
 }
 
@@ -32523,6 +36590,24 @@ class TopicConfigurationDeprecatedMockData {
   }
 }
 
+class TopicConfigurationDeprecatedWireFixtures {
+  TopicConfigurationDeprecatedWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return TopicConfigurationDeprecatedMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['event'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['events'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['id'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['topic'] = 12345);
+    return maps;
+  }
+}
+
 final class VersioningConfiguration
     implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   const VersioningConfiguration.fromTrusted({this.mFADelete, this.status});
@@ -32751,6 +36836,22 @@ class VersioningConfigurationMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class VersioningConfigurationWireFixtures {
+  VersioningConfigurationWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return VersioningConfigurationMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final base = validMap();
+    final maps = <Map<String, Object?>>[];
+    maps.add(Map<String, Object?>.of(base)..['mFADelete'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..['status'] = 12345);
+    return maps;
   }
 }
 
@@ -33041,6 +37142,86 @@ final class WebsiteConfiguration
   static ZorphyLens<WebsiteConfiguration, Object?>? resolvePath(
     String pointer,
   ) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/errorDocument/')) {
+        final nested = ErrorDocument.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<WebsiteConfiguration, Object?>(
+          path: errorDocumentPointer + nested.path,
+          get: (root) {
+            final errorDocument = root.errorDocument;
+            return errorDocument == null ? null : nested.get(errorDocument);
+          },
+          set: (root, value) {
+            final errorDocument = root.errorDocument;
+            if (errorDocument == null) return root;
+            if (value == null) return root;
+            return root.copyWith(
+              errorDocument: nested.set(errorDocument, value),
+            );
+          },
+        );
+      }
+      if (pointer.startsWith('/indexDocument/')) {
+        final nested = IndexDocument.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<WebsiteConfiguration, Object?>(
+          path: indexDocumentPointer + nested.path,
+          get: (root) {
+            final indexDocument = root.indexDocument;
+            return indexDocument == null ? null : nested.get(indexDocument);
+          },
+          set: (root, value) {
+            final indexDocument = root.indexDocument;
+            if (indexDocument == null) return root;
+            if (value == null) return root;
+            return root.copyWith(
+              indexDocument: nested.set(indexDocument, value),
+            );
+          },
+        );
+      }
+      if (pointer.startsWith('/redirectAllRequestsTo/')) {
+        final nested = RedirectAllRequestsTo.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<WebsiteConfiguration, Object?>(
+          path: redirectAllRequestsToPointer + nested.path,
+          get: (root) {
+            final redirectAllRequestsTo = root.redirectAllRequestsTo;
+            return redirectAllRequestsTo == null
+                ? null
+                : nested.get(redirectAllRequestsTo);
+          },
+          set: (root, value) {
+            final redirectAllRequestsTo = root.redirectAllRequestsTo;
+            if (redirectAllRequestsTo == null) return root;
+            if (value == null) return root;
+            return root.copyWith(
+              redirectAllRequestsTo: nested.set(redirectAllRequestsTo, value),
+            );
+          },
+        );
+      }
+      if (pointer.startsWith('/routingRules/')) {
+        final nested = RoutingRule.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<WebsiteConfiguration, Object?>(
+          path: routingRulesPointer + nested.path,
+          get: (root) {
+            final routingRules = root.routingRules;
+            return routingRules == null ? null : nested.get(routingRules);
+          },
+          set: (root, value) {
+            final routingRules = root.routingRules;
+            if (routingRules == null) return root;
+            if (value == null) return root;
+            return root.copyWith(routingRules: nested.set(routingRules, value));
+          },
+        );
+      }
+    }
     return switch (pointer) {
       errorDocumentPointer => ZorphyLens<WebsiteConfiguration, Object?>(
         path: errorDocumentPointer,
@@ -33155,6 +37336,19 @@ class WebsiteConfigurationMockData {
       count,
       (index) => single(seed: index),
     );
+  }
+}
+
+class WebsiteConfigurationWireFixtures {
+  WebsiteConfigurationWireFixtures._();
+
+  static Map<String, Object?> validMap({int seed = 0}) {
+    return WebsiteConfigurationMockData.single(seed: seed).toWire();
+  }
+
+  static List<Map<String, Object?>> corruptMaps() {
+    final maps = <Map<String, Object?>>[];
+    return maps;
   }
 }
 
@@ -45391,18 +49585,55 @@ final class _AnalyticsAndOperatorDescriptor
     implements ZorphyValueDescriptor<AnalyticsAndOperator> {
   const _AnalyticsAndOperatorDescriptor._();
 
+  static final List<ZorphyDescriptorField<AnalyticsAndOperator, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<AnalyticsAndOperator, Object?>(
+      'prefix',
+      (entity) => entity.prefix,
+      (entity, value) => entity.copyWith(prefix: value as String?),
+    )),
+    (ZorphyDescriptorField<AnalyticsAndOperator, Object?>(
+      'key',
+      (entity) => entity.tags != null ? entity.tags!.key : null,
+      (entity, value) => entity.tags != null
+          ? entity.copyWith(tags: entity.tags!.copyWith(key: value as String?))
+          : entity,
+    )),
+    (ZorphyDescriptorField<AnalyticsAndOperator, Object?>(
+      'value',
+      (entity) => entity.tags != null ? entity.tags!.value : null,
+      (entity, value) => entity.tags != null
+          ? entity.copyWith(
+              tags: entity.tags!.copyWith(value: value as String?),
+            )
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    AnalyticsAndOperator.prefixPointer,
+    '/tags/key',
+    '/tags/value',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    AnalyticsAndOperator.prefixPointer,
+    '/tags/key',
+    '/tags/value',
+  ];
+
   String get typeName {
     return 'AnalyticsAndOperator';
   }
 
-  List<Field<AnalyticsAndOperator, Object?>> get fields {
+  List<ZorphyDescriptorField<AnalyticsAndOperator, Object?>> get fields {
     return [
-      Field<AnalyticsAndOperator, Object?>(
+      ZorphyDescriptorField<AnalyticsAndOperator, Object?>(
         'prefix',
         (entity) => entity.prefix,
         (entity, value) => entity.copyWith(prefix: value as String?),
       ),
-      Field<AnalyticsAndOperator, Object?>(
+      ZorphyDescriptorField<AnalyticsAndOperator, Object?>(
         'tags',
         (entity) => entity.tags,
         (entity, value) => entity.copyWith(tags: value as Tag?),
@@ -45421,12 +49652,25 @@ final class _AnalyticsAndOperatorDescriptor
     return AnalyticsAndOperator.fromWire(raw, mode: mode);
   }
 
-  Field<AnalyticsAndOperator, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<AnalyticsAndOperator, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<AnalyticsAndOperator, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -45437,23 +49681,350 @@ final class _AnalyticsConfigurationDescriptor
     implements ZorphyValueDescriptor<AnalyticsConfiguration> {
   const _AnalyticsConfigurationDescriptor._();
 
+  static final List<ZorphyDescriptorField<AnalyticsConfiguration, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<AnalyticsConfiguration, Object?>(
+      'prefix',
+      (entity) => entity.filter != null && entity.filter!.and != null
+          ? entity.filter!.and!.prefix
+          : null,
+      (entity, value) => entity.filter != null && entity.filter!.and != null
+          ? entity.copyWith(
+              filter: entity.filter!.copyWith(
+                and: entity.filter!.and!.copyWith(prefix: value as String?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<AnalyticsConfiguration, Object?>(
+      'key',
+      (entity) =>
+          entity.filter != null &&
+              entity.filter!.and != null &&
+              entity.filter!.and!.tags != null
+          ? entity.filter!.and!.tags!.key
+          : null,
+      (entity, value) =>
+          entity.filter != null &&
+              entity.filter!.and != null &&
+              entity.filter!.and!.tags != null
+          ? entity.copyWith(
+              filter: entity.filter!.copyWith(
+                and: entity.filter!.and!.copyWith(
+                  tags: entity.filter!.and!.tags!.copyWith(
+                    key: value as String?,
+                  ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<AnalyticsConfiguration, Object?>(
+      'value',
+      (entity) =>
+          entity.filter != null &&
+              entity.filter!.and != null &&
+              entity.filter!.and!.tags != null
+          ? entity.filter!.and!.tags!.value
+          : null,
+      (entity, value) =>
+          entity.filter != null &&
+              entity.filter!.and != null &&
+              entity.filter!.and!.tags != null
+          ? entity.copyWith(
+              filter: entity.filter!.copyWith(
+                and: entity.filter!.and!.copyWith(
+                  tags: entity.filter!.and!.tags!.copyWith(
+                    value: value as String?,
+                  ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<AnalyticsConfiguration, Object?>(
+      'prefix',
+      (entity) => entity.filter != null ? entity.filter!.prefix : null,
+      (entity, value) => entity.filter != null
+          ? entity.copyWith(
+              filter: entity.filter!.copyWith(prefix: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<AnalyticsConfiguration, Object?>(
+      'tag',
+      (entity) => entity.filter != null ? entity.filter!.tag : null,
+      (entity, value) => entity.filter != null
+          ? entity.copyWith(filter: entity.filter!.copyWith(tag: value as Tag?))
+          : entity,
+    )),
+    (ZorphyDescriptorField<AnalyticsConfiguration, Object?>(
+      'id',
+      (entity) => entity.id,
+      (entity, value) => entity.copyWith(id: value as String?),
+    )),
+    (ZorphyDescriptorField<AnalyticsConfiguration, Object?>(
+      'bucket',
+      (entity) =>
+          entity.storageClassAnalysis != null &&
+              entity.storageClassAnalysis!.dataExport != null &&
+              entity.storageClassAnalysis!.dataExport!.destination != null &&
+              entity
+                      .storageClassAnalysis!
+                      .dataExport!
+                      .destination!
+                      .s3BucketDestination !=
+                  null
+          ? entity
+                .storageClassAnalysis!
+                .dataExport!
+                .destination!
+                .s3BucketDestination!
+                .bucket
+          : null,
+      (entity, value) =>
+          entity.storageClassAnalysis != null &&
+              entity.storageClassAnalysis!.dataExport != null &&
+              entity.storageClassAnalysis!.dataExport!.destination != null &&
+              entity
+                      .storageClassAnalysis!
+                      .dataExport!
+                      .destination!
+                      .s3BucketDestination !=
+                  null
+          ? entity.copyWith(
+              storageClassAnalysis: entity.storageClassAnalysis!.copyWith(
+                dataExport: entity.storageClassAnalysis!.dataExport!.copyWith(
+                  destination: entity
+                      .storageClassAnalysis!
+                      .dataExport!
+                      .destination!
+                      .copyWith(
+                        s3BucketDestination: entity
+                            .storageClassAnalysis!
+                            .dataExport!
+                            .destination!
+                            .s3BucketDestination!
+                            .copyWith(bucket: value as String?),
+                      ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<AnalyticsConfiguration, Object?>(
+      'bucketAccountId',
+      (entity) =>
+          entity.storageClassAnalysis != null &&
+              entity.storageClassAnalysis!.dataExport != null &&
+              entity.storageClassAnalysis!.dataExport!.destination != null &&
+              entity
+                      .storageClassAnalysis!
+                      .dataExport!
+                      .destination!
+                      .s3BucketDestination !=
+                  null
+          ? entity
+                .storageClassAnalysis!
+                .dataExport!
+                .destination!
+                .s3BucketDestination!
+                .bucketAccountId
+          : null,
+      (entity, value) =>
+          entity.storageClassAnalysis != null &&
+              entity.storageClassAnalysis!.dataExport != null &&
+              entity.storageClassAnalysis!.dataExport!.destination != null &&
+              entity
+                      .storageClassAnalysis!
+                      .dataExport!
+                      .destination!
+                      .s3BucketDestination !=
+                  null
+          ? entity.copyWith(
+              storageClassAnalysis: entity.storageClassAnalysis!.copyWith(
+                dataExport: entity.storageClassAnalysis!.dataExport!.copyWith(
+                  destination: entity
+                      .storageClassAnalysis!
+                      .dataExport!
+                      .destination!
+                      .copyWith(
+                        s3BucketDestination: entity
+                            .storageClassAnalysis!
+                            .dataExport!
+                            .destination!
+                            .s3BucketDestination!
+                            .copyWith(bucketAccountId: value as String?),
+                      ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<AnalyticsConfiguration, Object?>(
+      'format',
+      (entity) =>
+          entity.storageClassAnalysis != null &&
+              entity.storageClassAnalysis!.dataExport != null &&
+              entity.storageClassAnalysis!.dataExport!.destination != null &&
+              entity
+                      .storageClassAnalysis!
+                      .dataExport!
+                      .destination!
+                      .s3BucketDestination !=
+                  null
+          ? entity
+                .storageClassAnalysis!
+                .dataExport!
+                .destination!
+                .s3BucketDestination!
+                .format
+          : null,
+      (entity, value) =>
+          entity.storageClassAnalysis != null &&
+              entity.storageClassAnalysis!.dataExport != null &&
+              entity.storageClassAnalysis!.dataExport!.destination != null &&
+              entity
+                      .storageClassAnalysis!
+                      .dataExport!
+                      .destination!
+                      .s3BucketDestination !=
+                  null
+          ? entity.copyWith(
+              storageClassAnalysis: entity.storageClassAnalysis!.copyWith(
+                dataExport: entity.storageClassAnalysis!.dataExport!.copyWith(
+                  destination: entity
+                      .storageClassAnalysis!
+                      .dataExport!
+                      .destination!
+                      .copyWith(
+                        s3BucketDestination: entity
+                            .storageClassAnalysis!
+                            .dataExport!
+                            .destination!
+                            .s3BucketDestination!
+                            .copyWith(format: value as String?),
+                      ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<AnalyticsConfiguration, Object?>(
+      'prefix',
+      (entity) =>
+          entity.storageClassAnalysis != null &&
+              entity.storageClassAnalysis!.dataExport != null &&
+              entity.storageClassAnalysis!.dataExport!.destination != null &&
+              entity
+                      .storageClassAnalysis!
+                      .dataExport!
+                      .destination!
+                      .s3BucketDestination !=
+                  null
+          ? entity
+                .storageClassAnalysis!
+                .dataExport!
+                .destination!
+                .s3BucketDestination!
+                .prefix
+          : null,
+      (entity, value) =>
+          entity.storageClassAnalysis != null &&
+              entity.storageClassAnalysis!.dataExport != null &&
+              entity.storageClassAnalysis!.dataExport!.destination != null &&
+              entity
+                      .storageClassAnalysis!
+                      .dataExport!
+                      .destination!
+                      .s3BucketDestination !=
+                  null
+          ? entity.copyWith(
+              storageClassAnalysis: entity.storageClassAnalysis!.copyWith(
+                dataExport: entity.storageClassAnalysis!.dataExport!.copyWith(
+                  destination: entity
+                      .storageClassAnalysis!
+                      .dataExport!
+                      .destination!
+                      .copyWith(
+                        s3BucketDestination: entity
+                            .storageClassAnalysis!
+                            .dataExport!
+                            .destination!
+                            .s3BucketDestination!
+                            .copyWith(prefix: value as String?),
+                      ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<AnalyticsConfiguration, Object?>(
+      'outputSchemaVersion',
+      (entity) =>
+          entity.storageClassAnalysis != null &&
+              entity.storageClassAnalysis!.dataExport != null
+          ? entity.storageClassAnalysis!.dataExport!.outputSchemaVersion
+          : null,
+      (entity, value) =>
+          entity.storageClassAnalysis != null &&
+              entity.storageClassAnalysis!.dataExport != null
+          ? entity.copyWith(
+              storageClassAnalysis: entity.storageClassAnalysis!.copyWith(
+                dataExport: entity.storageClassAnalysis!.dataExport!.copyWith(
+                  outputSchemaVersion: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/filter/and/prefix',
+    '/filter/and/tags/key',
+    '/filter/and/tags/value',
+    '/filter/prefix',
+    '/filter/tag',
+    AnalyticsConfiguration.idPointer,
+    '/storageClassAnalysis/dataExport/destination/s3BucketDestination/bucket',
+    '/storageClassAnalysis/dataExport/destination/s3BucketDestination/bucketAccountId',
+    '/storageClassAnalysis/dataExport/destination/s3BucketDestination/format',
+    '/storageClassAnalysis/dataExport/destination/s3BucketDestination/prefix',
+    '/storageClassAnalysis/dataExport/outputSchemaVersion',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/filter/and/prefix',
+    '/filter/and/tags/key',
+    '/filter/and/tags/value',
+    '/filter/prefix',
+    '/filter/tag',
+    AnalyticsConfiguration.idPointer,
+    '/storageClassAnalysis/dataExport/destination/s3BucketDestination/bucket',
+    '/storageClassAnalysis/dataExport/destination/s3BucketDestination/bucketAccountId',
+    '/storageClassAnalysis/dataExport/destination/s3BucketDestination/format',
+    '/storageClassAnalysis/dataExport/destination/s3BucketDestination/prefix',
+    '/storageClassAnalysis/dataExport/outputSchemaVersion',
+  ];
+
   String get typeName {
     return 'AnalyticsConfiguration';
   }
 
-  List<Field<AnalyticsConfiguration, Object?>> get fields {
+  List<ZorphyDescriptorField<AnalyticsConfiguration, Object?>> get fields {
     return [
-      Field<AnalyticsConfiguration, Object?>(
+      ZorphyDescriptorField<AnalyticsConfiguration, Object?>(
         'filter',
         (entity) => entity.filter,
         (entity, value) => entity.copyWith(filter: value as AnalyticsFilter?),
       ),
-      Field<AnalyticsConfiguration, Object?>(
+      ZorphyDescriptorField<AnalyticsConfiguration, Object?>(
         'id',
         (entity) => entity.id,
         (entity, value) => entity.copyWith(id: value as String?),
       ),
-      Field<AnalyticsConfiguration, Object?>(
+      ZorphyDescriptorField<AnalyticsConfiguration, Object?>(
         'storageClassAnalysis',
         (entity) => entity.storageClassAnalysis,
         (entity, value) => entity.copyWith(
@@ -45474,12 +50045,25 @@ final class _AnalyticsConfigurationDescriptor
     return AnalyticsConfiguration.fromWire(raw, mode: mode);
   }
 
-  Field<AnalyticsConfiguration, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<AnalyticsConfiguration, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<AnalyticsConfiguration, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -45490,13 +50074,83 @@ final class _AnalyticsExportDestinationDescriptor
     implements ZorphyValueDescriptor<AnalyticsExportDestination> {
   const _AnalyticsExportDestinationDescriptor._();
 
+  static final List<ZorphyDescriptorField<AnalyticsExportDestination, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<AnalyticsExportDestination, Object?>(
+      'bucket',
+      (entity) => entity.s3BucketDestination != null
+          ? entity.s3BucketDestination!.bucket
+          : null,
+      (entity, value) => entity.s3BucketDestination != null
+          ? entity.copyWith(
+              s3BucketDestination: entity.s3BucketDestination!.copyWith(
+                bucket: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<AnalyticsExportDestination, Object?>(
+      'bucketAccountId',
+      (entity) => entity.s3BucketDestination != null
+          ? entity.s3BucketDestination!.bucketAccountId
+          : null,
+      (entity, value) => entity.s3BucketDestination != null
+          ? entity.copyWith(
+              s3BucketDestination: entity.s3BucketDestination!.copyWith(
+                bucketAccountId: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<AnalyticsExportDestination, Object?>(
+      'format',
+      (entity) => entity.s3BucketDestination != null
+          ? entity.s3BucketDestination!.format
+          : null,
+      (entity, value) => entity.s3BucketDestination != null
+          ? entity.copyWith(
+              s3BucketDestination: entity.s3BucketDestination!.copyWith(
+                format: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<AnalyticsExportDestination, Object?>(
+      'prefix',
+      (entity) => entity.s3BucketDestination != null
+          ? entity.s3BucketDestination!.prefix
+          : null,
+      (entity, value) => entity.s3BucketDestination != null
+          ? entity.copyWith(
+              s3BucketDestination: entity.s3BucketDestination!.copyWith(
+                prefix: value as String?,
+              ),
+            )
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/s3BucketDestination/bucket',
+    '/s3BucketDestination/bucketAccountId',
+    '/s3BucketDestination/format',
+    '/s3BucketDestination/prefix',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/s3BucketDestination/bucket',
+    '/s3BucketDestination/bucketAccountId',
+    '/s3BucketDestination/format',
+    '/s3BucketDestination/prefix',
+  ];
+
   String get typeName {
     return 'AnalyticsExportDestination';
   }
 
-  List<Field<AnalyticsExportDestination, Object?>> get fields {
+  List<ZorphyDescriptorField<AnalyticsExportDestination, Object?>> get fields {
     return [
-      Field<AnalyticsExportDestination, Object?>(
+      ZorphyDescriptorField<AnalyticsExportDestination, Object?>(
         's3BucketDestination',
         (entity) => entity.s3BucketDestination,
         (entity, value) => entity.copyWith(
@@ -45517,12 +50171,25 @@ final class _AnalyticsExportDestinationDescriptor
     return AnalyticsExportDestination.fromWire(raw, mode: mode);
   }
 
-  Field<AnalyticsExportDestination, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<AnalyticsExportDestination, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<AnalyticsExportDestination, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -45533,23 +50200,86 @@ final class _AnalyticsFilterDescriptor
     implements ZorphyValueDescriptor<AnalyticsFilter> {
   const _AnalyticsFilterDescriptor._();
 
+  static final List<ZorphyDescriptorField<AnalyticsFilter, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<AnalyticsFilter, Object?>(
+      'prefix',
+      (entity) => entity.and != null ? entity.and!.prefix : null,
+      (entity, value) => entity.and != null
+          ? entity.copyWith(and: entity.and!.copyWith(prefix: value as String?))
+          : entity,
+    )),
+    (ZorphyDescriptorField<AnalyticsFilter, Object?>(
+      'key',
+      (entity) => entity.and != null && entity.and!.tags != null
+          ? entity.and!.tags!.key
+          : null,
+      (entity, value) => entity.and != null && entity.and!.tags != null
+          ? entity.copyWith(
+              and: entity.and!.copyWith(
+                tags: entity.and!.tags!.copyWith(key: value as String?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<AnalyticsFilter, Object?>(
+      'value',
+      (entity) => entity.and != null && entity.and!.tags != null
+          ? entity.and!.tags!.value
+          : null,
+      (entity, value) => entity.and != null && entity.and!.tags != null
+          ? entity.copyWith(
+              and: entity.and!.copyWith(
+                tags: entity.and!.tags!.copyWith(value: value as String?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<AnalyticsFilter, Object?>(
+      'prefix',
+      (entity) => entity.prefix,
+      (entity, value) => entity.copyWith(prefix: value as String?),
+    )),
+    (ZorphyDescriptorField<AnalyticsFilter, Object?>(
+      'tag',
+      (entity) => entity.tag,
+      (entity, value) => entity.copyWith(tag: value as Tag?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/and/prefix',
+    '/and/tags/key',
+    '/and/tags/value',
+    AnalyticsFilter.prefixPointer,
+    AnalyticsFilter.tagPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/and/prefix',
+    '/and/tags/key',
+    '/and/tags/value',
+    AnalyticsFilter.prefixPointer,
+    AnalyticsFilter.tagPointer,
+  ];
+
   String get typeName {
     return 'AnalyticsFilter';
   }
 
-  List<Field<AnalyticsFilter, Object?>> get fields {
+  List<ZorphyDescriptorField<AnalyticsFilter, Object?>> get fields {
     return [
-      Field<AnalyticsFilter, Object?>(
+      ZorphyDescriptorField<AnalyticsFilter, Object?>(
         'and',
         (entity) => entity.and,
         (entity, value) => entity.copyWith(and: value as AnalyticsAndOperator?),
       ),
-      Field<AnalyticsFilter, Object?>(
+      ZorphyDescriptorField<AnalyticsFilter, Object?>(
         'prefix',
         (entity) => entity.prefix,
         (entity, value) => entity.copyWith(prefix: value as String?),
       ),
-      Field<AnalyticsFilter, Object?>(
+      ZorphyDescriptorField<AnalyticsFilter, Object?>(
         'tag',
         (entity) => entity.tag,
         (entity, value) => entity.copyWith(tag: value as Tag?),
@@ -45568,12 +50298,26 @@ final class _AnalyticsFilterDescriptor
     return AnalyticsFilter.fromWire(raw, mode: mode);
   }
 
-  Field<AnalyticsFilter, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<AnalyticsFilter, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<AnalyticsFilter, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -45584,28 +50328,69 @@ final class _AnalyticsS3BucketDestinationDescriptor
     implements ZorphyValueDescriptor<AnalyticsS3BucketDestination> {
   const _AnalyticsS3BucketDestinationDescriptor._();
 
+  static final List<
+    ZorphyDescriptorField<AnalyticsS3BucketDestination, Object?>
+  >
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<AnalyticsS3BucketDestination, Object?>(
+      'bucket',
+      (entity) => entity.bucket,
+      (entity, value) => entity.copyWith(bucket: value as String?),
+    )),
+    (ZorphyDescriptorField<AnalyticsS3BucketDestination, Object?>(
+      'bucketAccountId',
+      (entity) => entity.bucketAccountId,
+      (entity, value) => entity.copyWith(bucketAccountId: value as String?),
+    )),
+    (ZorphyDescriptorField<AnalyticsS3BucketDestination, Object?>(
+      'format',
+      (entity) => entity.format,
+      (entity, value) => entity.copyWith(format: value as String?),
+    )),
+    (ZorphyDescriptorField<AnalyticsS3BucketDestination, Object?>(
+      'prefix',
+      (entity) => entity.prefix,
+      (entity, value) => entity.copyWith(prefix: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    AnalyticsS3BucketDestination.bucketPointer,
+    AnalyticsS3BucketDestination.bucketAccountIdPointer,
+    AnalyticsS3BucketDestination.formatPointer,
+    AnalyticsS3BucketDestination.prefixPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    AnalyticsS3BucketDestination.bucketPointer,
+    AnalyticsS3BucketDestination.bucketAccountIdPointer,
+    AnalyticsS3BucketDestination.formatPointer,
+    AnalyticsS3BucketDestination.prefixPointer,
+  ];
+
   String get typeName {
     return 'AnalyticsS3BucketDestination';
   }
 
-  List<Field<AnalyticsS3BucketDestination, Object?>> get fields {
+  List<ZorphyDescriptorField<AnalyticsS3BucketDestination, Object?>>
+  get fields {
     return [
-      Field<AnalyticsS3BucketDestination, Object?>(
+      ZorphyDescriptorField<AnalyticsS3BucketDestination, Object?>(
         'bucket',
         (entity) => entity.bucket,
         (entity, value) => entity.copyWith(bucket: value as String?),
       ),
-      Field<AnalyticsS3BucketDestination, Object?>(
+      ZorphyDescriptorField<AnalyticsS3BucketDestination, Object?>(
         'bucketAccountId',
         (entity) => entity.bucketAccountId,
         (entity, value) => entity.copyWith(bucketAccountId: value as String?),
       ),
-      Field<AnalyticsS3BucketDestination, Object?>(
+      ZorphyDescriptorField<AnalyticsS3BucketDestination, Object?>(
         'format',
         (entity) => entity.format,
         (entity, value) => entity.copyWith(format: value as String?),
       ),
-      Field<AnalyticsS3BucketDestination, Object?>(
+      ZorphyDescriptorField<AnalyticsS3BucketDestination, Object?>(
         'prefix',
         (entity) => entity.prefix,
         (entity, value) => entity.copyWith(prefix: value as String?),
@@ -45624,14 +50409,25 @@ final class _AnalyticsS3BucketDestinationDescriptor
     return AnalyticsS3BucketDestination.fromWire(raw, mode: mode);
   }
 
-  Field<AnalyticsS3BucketDestination, Object?>? fieldByPath(
+  ZorphyDescriptorField<AnalyticsS3BucketDestination, Object?>? fieldByPath(
     String jsonPointer,
   ) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<AnalyticsS3BucketDestination, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -45642,13 +50438,33 @@ final class _AbortIncompleteMultipartUploadDescriptor
     implements ZorphyValueDescriptor<AbortIncompleteMultipartUpload> {
   const _AbortIncompleteMultipartUploadDescriptor._();
 
+  static final List<
+    ZorphyDescriptorField<AbortIncompleteMultipartUpload, Object?>
+  >
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<AbortIncompleteMultipartUpload, Object?>(
+      'daysAfterInitiation',
+      (entity) => entity.daysAfterInitiation,
+      (entity, value) => entity.copyWith(daysAfterInitiation: value as int?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    AbortIncompleteMultipartUpload.daysAfterInitiationPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    AbortIncompleteMultipartUpload.daysAfterInitiationPointer,
+  ];
+
   String get typeName {
     return 'AbortIncompleteMultipartUpload';
   }
 
-  List<Field<AbortIncompleteMultipartUpload, Object?>> get fields {
+  List<ZorphyDescriptorField<AbortIncompleteMultipartUpload, Object?>>
+  get fields {
     return [
-      Field<AbortIncompleteMultipartUpload, Object?>(
+      ZorphyDescriptorField<AbortIncompleteMultipartUpload, Object?>(
         'daysAfterInitiation',
         (entity) => entity.daysAfterInitiation,
         (entity, value) => entity.copyWith(daysAfterInitiation: value as int?),
@@ -45667,14 +50483,25 @@ final class _AbortIncompleteMultipartUploadDescriptor
     return AbortIncompleteMultipartUpload.fromWire(raw, mode: mode);
   }
 
-  Field<AbortIncompleteMultipartUpload, Object?>? fieldByPath(
+  ZorphyDescriptorField<AbortIncompleteMultipartUpload, Object?>? fieldByPath(
     String jsonPointer,
   ) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<AbortIncompleteMultipartUpload, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -45685,13 +50512,30 @@ final class _AccelerateConfigurationDescriptor
     implements ZorphyValueDescriptor<AccelerateConfiguration> {
   const _AccelerateConfigurationDescriptor._();
 
+  static final List<ZorphyDescriptorField<AccelerateConfiguration, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<AccelerateConfiguration, Object?>(
+      'status',
+      (entity) => entity.status,
+      (entity, value) => entity.copyWith(status: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    AccelerateConfiguration.statusPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    AccelerateConfiguration.statusPointer,
+  ];
+
   String get typeName {
     return 'AccelerateConfiguration';
   }
 
-  List<Field<AccelerateConfiguration, Object?>> get fields {
+  List<ZorphyDescriptorField<AccelerateConfiguration, Object?>> get fields {
     return [
-      Field<AccelerateConfiguration, Object?>(
+      ZorphyDescriptorField<AccelerateConfiguration, Object?>(
         'status',
         (entity) => entity.status,
         (entity, value) => entity.copyWith(status: value as String?),
@@ -45710,12 +50554,25 @@ final class _AccelerateConfigurationDescriptor
     return AccelerateConfiguration.fromWire(raw, mode: mode);
   }
 
-  Field<AccelerateConfiguration, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<AccelerateConfiguration, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<AccelerateConfiguration, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -45726,18 +50583,142 @@ final class _AccessControlPolicyDescriptor
     implements ZorphyValueDescriptor<AccessControlPolicy> {
   const _AccessControlPolicyDescriptor._();
 
+  static final List<ZorphyDescriptorField<AccessControlPolicy, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<AccessControlPolicy, Object?>(
+      'displayName',
+      (entity) => entity.grants != null && entity.grants!.grantee != null
+          ? entity.grants!.grantee!.displayName
+          : null,
+      (entity, value) => entity.grants != null && entity.grants!.grantee != null
+          ? entity.copyWith(
+              grants: entity.grants!.copyWith(
+                grantee: entity.grants!.grantee!.copyWith(
+                  displayName: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<AccessControlPolicy, Object?>(
+      'emailAddress',
+      (entity) => entity.grants != null && entity.grants!.grantee != null
+          ? entity.grants!.grantee!.emailAddress
+          : null,
+      (entity, value) => entity.grants != null && entity.grants!.grantee != null
+          ? entity.copyWith(
+              grants: entity.grants!.copyWith(
+                grantee: entity.grants!.grantee!.copyWith(
+                  emailAddress: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<AccessControlPolicy, Object?>(
+      'iD',
+      (entity) => entity.grants != null && entity.grants!.grantee != null
+          ? entity.grants!.grantee!.iD
+          : null,
+      (entity, value) => entity.grants != null && entity.grants!.grantee != null
+          ? entity.copyWith(
+              grants: entity.grants!.copyWith(
+                grantee: entity.grants!.grantee!.copyWith(iD: value as String?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<AccessControlPolicy, Object?>(
+      'type',
+      (entity) => entity.grants != null && entity.grants!.grantee != null
+          ? entity.grants!.grantee!.type
+          : null,
+      (entity, value) => entity.grants != null && entity.grants!.grantee != null
+          ? entity.copyWith(
+              grants: entity.grants!.copyWith(
+                grantee: entity.grants!.grantee!.copyWith(
+                  type: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<AccessControlPolicy, Object?>(
+      'uRI',
+      (entity) => entity.grants != null && entity.grants!.grantee != null
+          ? entity.grants!.grantee!.uRI
+          : null,
+      (entity, value) => entity.grants != null && entity.grants!.grantee != null
+          ? entity.copyWith(
+              grants: entity.grants!.copyWith(
+                grantee: entity.grants!.grantee!.copyWith(
+                  uRI: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<AccessControlPolicy, Object?>(
+      'permission',
+      (entity) => entity.grants != null ? entity.grants!.permission : null,
+      (entity, value) => entity.grants != null
+          ? entity.copyWith(
+              grants: entity.grants!.copyWith(permission: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<AccessControlPolicy, Object?>(
+      'displayName',
+      (entity) => entity.owner != null ? entity.owner!.displayName : null,
+      (entity, value) => entity.owner != null
+          ? entity.copyWith(
+              owner: entity.owner!.copyWith(displayName: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<AccessControlPolicy, Object?>(
+      'iD',
+      (entity) => entity.owner != null ? entity.owner!.iD : null,
+      (entity, value) => entity.owner != null
+          ? entity.copyWith(owner: entity.owner!.copyWith(iD: value as String?))
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/grants/grantee/displayName',
+    '/grants/grantee/emailAddress',
+    '/grants/grantee/iD',
+    '/grants/grantee/type',
+    '/grants/grantee/uRI',
+    '/grants/permission',
+    '/owner/displayName',
+    '/owner/iD',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/grants/grantee/displayName',
+    '/grants/grantee/emailAddress',
+    '/grants/grantee/iD',
+    '/grants/grantee/type',
+    '/grants/grantee/uRI',
+    '/grants/permission',
+    '/owner/displayName',
+    '/owner/iD',
+  ];
+
   String get typeName {
     return 'AccessControlPolicy';
   }
 
-  List<Field<AccessControlPolicy, Object?>> get fields {
+  List<ZorphyDescriptorField<AccessControlPolicy, Object?>> get fields {
     return [
-      Field<AccessControlPolicy, Object?>(
+      ZorphyDescriptorField<AccessControlPolicy, Object?>(
         'grants',
         (entity) => entity.grants,
         (entity, value) => entity.copyWith(grants: value as Grant?),
       ),
-      Field<AccessControlPolicy, Object?>(
+      ZorphyDescriptorField<AccessControlPolicy, Object?>(
         'owner',
         (entity) => entity.owner,
         (entity, value) => entity.copyWith(owner: value as Owner?),
@@ -45756,12 +50737,25 @@ final class _AccessControlPolicyDescriptor
     return AccessControlPolicy.fromWire(raw, mode: mode);
   }
 
-  Field<AccessControlPolicy, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<AccessControlPolicy, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<AccessControlPolicy, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -45772,13 +50766,30 @@ final class _AccessControlTranslationDescriptor
     implements ZorphyValueDescriptor<AccessControlTranslation> {
   const _AccessControlTranslationDescriptor._();
 
+  static final List<ZorphyDescriptorField<AccessControlTranslation, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<AccessControlTranslation, Object?>(
+      'owner',
+      (entity) => entity.owner,
+      (entity, value) => entity.copyWith(owner: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    AccessControlTranslation.ownerPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    AccessControlTranslation.ownerPointer,
+  ];
+
   String get typeName {
     return 'AccessControlTranslation';
   }
 
-  List<Field<AccessControlTranslation, Object?>> get fields {
+  List<ZorphyDescriptorField<AccessControlTranslation, Object?>> get fields {
     return [
-      Field<AccessControlTranslation, Object?>(
+      ZorphyDescriptorField<AccessControlTranslation, Object?>(
         'owner',
         (entity) => entity.owner,
         (entity, value) => entity.copyWith(owner: value as String?),
@@ -45797,12 +50808,25 @@ final class _AccessControlTranslationDescriptor
     return AccessControlTranslation.fromWire(raw, mode: mode);
   }
 
-  Field<AccessControlTranslation, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<AccessControlTranslation, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<AccessControlTranslation, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -45812,18 +50836,42 @@ final class _AccessControlTranslationDescriptor
 final class _BucketDescriptor implements ZorphyValueDescriptor<Bucket> {
   const _BucketDescriptor._();
 
+  static final List<ZorphyDescriptorField<Bucket, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<Bucket, Object?>(
+      'creationDate',
+      (entity) => entity.creationDate,
+      (entity, value) => entity.copyWith(creationDate: value as DateTime?),
+    )),
+    (ZorphyDescriptorField<Bucket, Object?>(
+      'name',
+      (entity) => entity.name,
+      (entity, value) => entity.copyWith(name: value as String),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    Bucket.creationDatePointer,
+    Bucket.namePointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    Bucket.creationDatePointer,
+    Bucket.namePointer,
+  ];
+
   String get typeName {
     return 'Bucket';
   }
 
-  List<Field<Bucket, Object?>> get fields {
+  List<ZorphyDescriptorField<Bucket, Object?>> get fields {
     return [
-      Field<Bucket, Object?>(
+      ZorphyDescriptorField<Bucket, Object?>(
         'creationDate',
         (entity) => entity.creationDate,
         (entity, value) => entity.copyWith(creationDate: value as DateTime?),
       ),
-      Field<Bucket, Object?>(
+      ZorphyDescriptorField<Bucket, Object?>(
         'name',
         (entity) => entity.name,
         (entity, value) => entity.copyWith(name: value as String),
@@ -45842,12 +50890,24 @@ final class _BucketDescriptor implements ZorphyValueDescriptor<Bucket> {
     return Bucket.fromWire(raw, mode: mode);
   }
 
-  Field<Bucket, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<Bucket, Object?>? fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<Bucket, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -45858,13 +50918,368 @@ final class _BucketLifecycleConfigurationDescriptor
     implements ZorphyValueDescriptor<BucketLifecycleConfiguration> {
   const _BucketLifecycleConfigurationDescriptor._();
 
+  static final List<
+    ZorphyDescriptorField<BucketLifecycleConfiguration, Object?>
+  >
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<BucketLifecycleConfiguration, Object?>(
+      'daysAfterInitiation',
+      (entity) =>
+          entity.rules != null &&
+              entity.rules!.abortIncompleteMultipartUpload != null
+          ? entity.rules!.abortIncompleteMultipartUpload!.daysAfterInitiation
+          : null,
+      (entity, value) =>
+          entity.rules != null &&
+              entity.rules!.abortIncompleteMultipartUpload != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                abortIncompleteMultipartUpload: entity
+                    .rules!
+                    .abortIncompleteMultipartUpload!
+                    .copyWith(daysAfterInitiation: value as int?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<BucketLifecycleConfiguration, Object?>(
+      'date',
+      (entity) => entity.rules != null && entity.rules!.expiration != null
+          ? entity.rules!.expiration!.date
+          : null,
+      (entity, value) =>
+          entity.rules != null && entity.rules!.expiration != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                expiration: entity.rules!.expiration!.copyWith(
+                  date: value as DateTime?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<BucketLifecycleConfiguration, Object?>(
+      'days',
+      (entity) => entity.rules != null && entity.rules!.expiration != null
+          ? entity.rules!.expiration!.days
+          : null,
+      (entity, value) =>
+          entity.rules != null && entity.rules!.expiration != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                expiration: entity.rules!.expiration!.copyWith(
+                  days: value as int?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<BucketLifecycleConfiguration, Object?>(
+      'expiredObjectDeleteMarker',
+      (entity) => entity.rules != null && entity.rules!.expiration != null
+          ? entity.rules!.expiration!.expiredObjectDeleteMarker
+          : null,
+      (entity, value) =>
+          entity.rules != null && entity.rules!.expiration != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                expiration: entity.rules!.expiration!.copyWith(
+                  expiredObjectDeleteMarker: value as bool?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<BucketLifecycleConfiguration, Object?>(
+      'prefix',
+      (entity) =>
+          entity.rules != null &&
+              entity.rules!.filter != null &&
+              entity.rules!.filter!.and != null
+          ? entity.rules!.filter!.and!.prefix
+          : null,
+      (entity, value) =>
+          entity.rules != null &&
+              entity.rules!.filter != null &&
+              entity.rules!.filter!.and != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                filter: entity.rules!.filter!.copyWith(
+                  and: entity.rules!.filter!.and!.copyWith(
+                    prefix: value as String?,
+                  ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<BucketLifecycleConfiguration, Object?>(
+      'key',
+      (entity) =>
+          entity.rules != null &&
+              entity.rules!.filter != null &&
+              entity.rules!.filter!.and != null &&
+              entity.rules!.filter!.and!.tags != null
+          ? entity.rules!.filter!.and!.tags!.key
+          : null,
+      (entity, value) =>
+          entity.rules != null &&
+              entity.rules!.filter != null &&
+              entity.rules!.filter!.and != null &&
+              entity.rules!.filter!.and!.tags != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                filter: entity.rules!.filter!.copyWith(
+                  and: entity.rules!.filter!.and!.copyWith(
+                    tags: entity.rules!.filter!.and!.tags!.copyWith(
+                      key: value as String?,
+                    ),
+                  ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<BucketLifecycleConfiguration, Object?>(
+      'value',
+      (entity) =>
+          entity.rules != null &&
+              entity.rules!.filter != null &&
+              entity.rules!.filter!.and != null &&
+              entity.rules!.filter!.and!.tags != null
+          ? entity.rules!.filter!.and!.tags!.value
+          : null,
+      (entity, value) =>
+          entity.rules != null &&
+              entity.rules!.filter != null &&
+              entity.rules!.filter!.and != null &&
+              entity.rules!.filter!.and!.tags != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                filter: entity.rules!.filter!.copyWith(
+                  and: entity.rules!.filter!.and!.copyWith(
+                    tags: entity.rules!.filter!.and!.tags!.copyWith(
+                      value: value as String?,
+                    ),
+                  ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<BucketLifecycleConfiguration, Object?>(
+      'prefix',
+      (entity) => entity.rules != null && entity.rules!.filter != null
+          ? entity.rules!.filter!.prefix
+          : null,
+      (entity, value) => entity.rules != null && entity.rules!.filter != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                filter: entity.rules!.filter!.copyWith(
+                  prefix: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<BucketLifecycleConfiguration, Object?>(
+      'tag',
+      (entity) => entity.rules != null && entity.rules!.filter != null
+          ? entity.rules!.filter!.tag
+          : null,
+      (entity, value) => entity.rules != null && entity.rules!.filter != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                filter: entity.rules!.filter!.copyWith(tag: value as Tag?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<BucketLifecycleConfiguration, Object?>(
+      'iD',
+      (entity) => entity.rules != null ? entity.rules!.iD : null,
+      (entity, value) => entity.rules != null
+          ? entity.copyWith(rules: entity.rules!.copyWith(iD: value as String?))
+          : entity,
+    )),
+    (ZorphyDescriptorField<BucketLifecycleConfiguration, Object?>(
+      'noncurrentDays',
+      (entity) =>
+          entity.rules != null &&
+              entity.rules!.noncurrentVersionExpiration != null
+          ? entity.rules!.noncurrentVersionExpiration!.noncurrentDays
+          : null,
+      (entity, value) =>
+          entity.rules != null &&
+              entity.rules!.noncurrentVersionExpiration != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                noncurrentVersionExpiration: entity
+                    .rules!
+                    .noncurrentVersionExpiration!
+                    .copyWith(noncurrentDays: value as int?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<BucketLifecycleConfiguration, Object?>(
+      'noncurrentDays',
+      (entity) =>
+          entity.rules != null &&
+              entity.rules!.noncurrentVersionTransitions != null
+          ? entity.rules!.noncurrentVersionTransitions!.noncurrentDays
+          : null,
+      (entity, value) =>
+          entity.rules != null &&
+              entity.rules!.noncurrentVersionTransitions != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                noncurrentVersionTransitions: entity
+                    .rules!
+                    .noncurrentVersionTransitions!
+                    .copyWith(noncurrentDays: value as int?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<BucketLifecycleConfiguration, Object?>(
+      'storageClass',
+      (entity) =>
+          entity.rules != null &&
+              entity.rules!.noncurrentVersionTransitions != null
+          ? entity.rules!.noncurrentVersionTransitions!.storageClass
+          : null,
+      (entity, value) =>
+          entity.rules != null &&
+              entity.rules!.noncurrentVersionTransitions != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                noncurrentVersionTransitions: entity
+                    .rules!
+                    .noncurrentVersionTransitions!
+                    .copyWith(storageClass: value as String?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<BucketLifecycleConfiguration, Object?>(
+      'prefix',
+      (entity) => entity.rules != null ? entity.rules!.prefix : null,
+      (entity, value) => entity.rules != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(prefix: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<BucketLifecycleConfiguration, Object?>(
+      'status',
+      (entity) => entity.rules != null ? entity.rules!.status : null,
+      (entity, value) => entity.rules != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(status: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<BucketLifecycleConfiguration, Object?>(
+      'date',
+      (entity) => entity.rules != null && entity.rules!.transitions != null
+          ? entity.rules!.transitions!.date
+          : null,
+      (entity, value) =>
+          entity.rules != null && entity.rules!.transitions != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                transitions: entity.rules!.transitions!.copyWith(
+                  date: value as DateTime?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<BucketLifecycleConfiguration, Object?>(
+      'days',
+      (entity) => entity.rules != null && entity.rules!.transitions != null
+          ? entity.rules!.transitions!.days
+          : null,
+      (entity, value) =>
+          entity.rules != null && entity.rules!.transitions != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                transitions: entity.rules!.transitions!.copyWith(
+                  days: value as int?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<BucketLifecycleConfiguration, Object?>(
+      'storageClass',
+      (entity) => entity.rules != null && entity.rules!.transitions != null
+          ? entity.rules!.transitions!.storageClass
+          : null,
+      (entity, value) =>
+          entity.rules != null && entity.rules!.transitions != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                transitions: entity.rules!.transitions!.copyWith(
+                  storageClass: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/rules/abortIncompleteMultipartUpload/daysAfterInitiation',
+    '/rules/expiration/date',
+    '/rules/expiration/days',
+    '/rules/expiration/expiredObjectDeleteMarker',
+    '/rules/filter/and/prefix',
+    '/rules/filter/and/tags/key',
+    '/rules/filter/and/tags/value',
+    '/rules/filter/prefix',
+    '/rules/filter/tag',
+    '/rules/iD',
+    '/rules/noncurrentVersionExpiration/noncurrentDays',
+    '/rules/noncurrentVersionTransitions/noncurrentDays',
+    '/rules/noncurrentVersionTransitions/storageClass',
+    '/rules/prefix',
+    '/rules/status',
+    '/rules/transitions/date',
+    '/rules/transitions/days',
+    '/rules/transitions/storageClass',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/rules/abortIncompleteMultipartUpload/daysAfterInitiation',
+    '/rules/expiration/date',
+    '/rules/expiration/days',
+    '/rules/expiration/expiredObjectDeleteMarker',
+    '/rules/filter/and/prefix',
+    '/rules/filter/and/tags/key',
+    '/rules/filter/and/tags/value',
+    '/rules/filter/prefix',
+    '/rules/filter/tag',
+    '/rules/iD',
+    '/rules/noncurrentVersionExpiration/noncurrentDays',
+    '/rules/noncurrentVersionTransitions/noncurrentDays',
+    '/rules/noncurrentVersionTransitions/storageClass',
+    '/rules/prefix',
+    '/rules/status',
+    '/rules/transitions/date',
+    '/rules/transitions/days',
+    '/rules/transitions/storageClass',
+  ];
+
   String get typeName {
     return 'BucketLifecycleConfiguration';
   }
 
-  List<Field<BucketLifecycleConfiguration, Object?>> get fields {
+  List<ZorphyDescriptorField<BucketLifecycleConfiguration, Object?>>
+  get fields {
     return [
-      Field<BucketLifecycleConfiguration, Object?>(
+      ZorphyDescriptorField<BucketLifecycleConfiguration, Object?>(
         'rules',
         (entity) => entity.rules,
         (entity, value) => entity.copyWith(rules: value as LifecycleRule?),
@@ -45883,14 +51298,25 @@ final class _BucketLifecycleConfigurationDescriptor
     return BucketLifecycleConfiguration.fromWire(raw, mode: mode);
   }
 
-  Field<BucketLifecycleConfiguration, Object?>? fieldByPath(
+  ZorphyDescriptorField<BucketLifecycleConfiguration, Object?>? fieldByPath(
     String jsonPointer,
   ) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<BucketLifecycleConfiguration, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -45901,13 +51327,194 @@ final class _BucketLoggingStatusDescriptor
     implements ZorphyValueDescriptor<BucketLoggingStatus> {
   const _BucketLoggingStatusDescriptor._();
 
+  static final List<ZorphyDescriptorField<BucketLoggingStatus, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<BucketLoggingStatus, Object?>(
+      'targetBucket',
+      (entity) => entity.loggingEnabled != null
+          ? entity.loggingEnabled!.targetBucket
+          : null,
+      (entity, value) => entity.loggingEnabled != null
+          ? entity.copyWith(
+              loggingEnabled: entity.loggingEnabled!.copyWith(
+                targetBucket: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<BucketLoggingStatus, Object?>(
+      'displayName',
+      (entity) =>
+          entity.loggingEnabled != null &&
+              entity.loggingEnabled!.targetGrants != null &&
+              entity.loggingEnabled!.targetGrants!.grantee != null
+          ? entity.loggingEnabled!.targetGrants!.grantee!.displayName
+          : null,
+      (entity, value) =>
+          entity.loggingEnabled != null &&
+              entity.loggingEnabled!.targetGrants != null &&
+              entity.loggingEnabled!.targetGrants!.grantee != null
+          ? entity.copyWith(
+              loggingEnabled: entity.loggingEnabled!.copyWith(
+                targetGrants: entity.loggingEnabled!.targetGrants!.copyWith(
+                  grantee: entity.loggingEnabled!.targetGrants!.grantee!
+                      .copyWith(displayName: value as String?),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<BucketLoggingStatus, Object?>(
+      'emailAddress',
+      (entity) =>
+          entity.loggingEnabled != null &&
+              entity.loggingEnabled!.targetGrants != null &&
+              entity.loggingEnabled!.targetGrants!.grantee != null
+          ? entity.loggingEnabled!.targetGrants!.grantee!.emailAddress
+          : null,
+      (entity, value) =>
+          entity.loggingEnabled != null &&
+              entity.loggingEnabled!.targetGrants != null &&
+              entity.loggingEnabled!.targetGrants!.grantee != null
+          ? entity.copyWith(
+              loggingEnabled: entity.loggingEnabled!.copyWith(
+                targetGrants: entity.loggingEnabled!.targetGrants!.copyWith(
+                  grantee: entity.loggingEnabled!.targetGrants!.grantee!
+                      .copyWith(emailAddress: value as String?),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<BucketLoggingStatus, Object?>(
+      'iD',
+      (entity) =>
+          entity.loggingEnabled != null &&
+              entity.loggingEnabled!.targetGrants != null &&
+              entity.loggingEnabled!.targetGrants!.grantee != null
+          ? entity.loggingEnabled!.targetGrants!.grantee!.iD
+          : null,
+      (entity, value) =>
+          entity.loggingEnabled != null &&
+              entity.loggingEnabled!.targetGrants != null &&
+              entity.loggingEnabled!.targetGrants!.grantee != null
+          ? entity.copyWith(
+              loggingEnabled: entity.loggingEnabled!.copyWith(
+                targetGrants: entity.loggingEnabled!.targetGrants!.copyWith(
+                  grantee: entity.loggingEnabled!.targetGrants!.grantee!
+                      .copyWith(iD: value as String?),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<BucketLoggingStatus, Object?>(
+      'type',
+      (entity) =>
+          entity.loggingEnabled != null &&
+              entity.loggingEnabled!.targetGrants != null &&
+              entity.loggingEnabled!.targetGrants!.grantee != null
+          ? entity.loggingEnabled!.targetGrants!.grantee!.type
+          : null,
+      (entity, value) =>
+          entity.loggingEnabled != null &&
+              entity.loggingEnabled!.targetGrants != null &&
+              entity.loggingEnabled!.targetGrants!.grantee != null
+          ? entity.copyWith(
+              loggingEnabled: entity.loggingEnabled!.copyWith(
+                targetGrants: entity.loggingEnabled!.targetGrants!.copyWith(
+                  grantee: entity.loggingEnabled!.targetGrants!.grantee!
+                      .copyWith(type: value as String?),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<BucketLoggingStatus, Object?>(
+      'uRI',
+      (entity) =>
+          entity.loggingEnabled != null &&
+              entity.loggingEnabled!.targetGrants != null &&
+              entity.loggingEnabled!.targetGrants!.grantee != null
+          ? entity.loggingEnabled!.targetGrants!.grantee!.uRI
+          : null,
+      (entity, value) =>
+          entity.loggingEnabled != null &&
+              entity.loggingEnabled!.targetGrants != null &&
+              entity.loggingEnabled!.targetGrants!.grantee != null
+          ? entity.copyWith(
+              loggingEnabled: entity.loggingEnabled!.copyWith(
+                targetGrants: entity.loggingEnabled!.targetGrants!.copyWith(
+                  grantee: entity.loggingEnabled!.targetGrants!.grantee!
+                      .copyWith(uRI: value as String?),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<BucketLoggingStatus, Object?>(
+      'permission',
+      (entity) =>
+          entity.loggingEnabled != null &&
+              entity.loggingEnabled!.targetGrants != null
+          ? entity.loggingEnabled!.targetGrants!.permission
+          : null,
+      (entity, value) =>
+          entity.loggingEnabled != null &&
+              entity.loggingEnabled!.targetGrants != null
+          ? entity.copyWith(
+              loggingEnabled: entity.loggingEnabled!.copyWith(
+                targetGrants: entity.loggingEnabled!.targetGrants!.copyWith(
+                  permission: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<BucketLoggingStatus, Object?>(
+      'targetPrefix',
+      (entity) => entity.loggingEnabled != null
+          ? entity.loggingEnabled!.targetPrefix
+          : null,
+      (entity, value) => entity.loggingEnabled != null
+          ? entity.copyWith(
+              loggingEnabled: entity.loggingEnabled!.copyWith(
+                targetPrefix: value as String?,
+              ),
+            )
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/loggingEnabled/targetBucket',
+    '/loggingEnabled/targetGrants/grantee/displayName',
+    '/loggingEnabled/targetGrants/grantee/emailAddress',
+    '/loggingEnabled/targetGrants/grantee/iD',
+    '/loggingEnabled/targetGrants/grantee/type',
+    '/loggingEnabled/targetGrants/grantee/uRI',
+    '/loggingEnabled/targetGrants/permission',
+    '/loggingEnabled/targetPrefix',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/loggingEnabled/targetBucket',
+    '/loggingEnabled/targetGrants/grantee/displayName',
+    '/loggingEnabled/targetGrants/grantee/emailAddress',
+    '/loggingEnabled/targetGrants/grantee/iD',
+    '/loggingEnabled/targetGrants/grantee/type',
+    '/loggingEnabled/targetGrants/grantee/uRI',
+    '/loggingEnabled/targetGrants/permission',
+    '/loggingEnabled/targetPrefix',
+  ];
+
   String get typeName {
     return 'BucketLoggingStatus';
   }
 
-  List<Field<BucketLoggingStatus, Object?>> get fields {
+  List<ZorphyDescriptorField<BucketLoggingStatus, Object?>> get fields {
     return [
-      Field<BucketLoggingStatus, Object?>(
+      ZorphyDescriptorField<BucketLoggingStatus, Object?>(
         'loggingEnabled',
         (entity) => entity.loggingEnabled,
         (entity, value) =>
@@ -45927,12 +51534,25 @@ final class _BucketLoggingStatusDescriptor
     return BucketLoggingStatus.fromWire(raw, mode: mode);
   }
 
-  Field<BucketLoggingStatus, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<BucketLoggingStatus, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<BucketLoggingStatus, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -45943,13 +51563,250 @@ final class _LifecycleConfigurationDescriptor
     implements ZorphyValueDescriptor<LifecycleConfiguration> {
   const _LifecycleConfigurationDescriptor._();
 
+  static final List<ZorphyDescriptorField<LifecycleConfiguration, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<LifecycleConfiguration, Object?>(
+      'daysAfterInitiation',
+      (entity) =>
+          entity.rules != null &&
+              entity.rules!.abortIncompleteMultipartUpload != null
+          ? entity.rules!.abortIncompleteMultipartUpload!.daysAfterInitiation
+          : null,
+      (entity, value) =>
+          entity.rules != null &&
+              entity.rules!.abortIncompleteMultipartUpload != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                abortIncompleteMultipartUpload: entity
+                    .rules!
+                    .abortIncompleteMultipartUpload!
+                    .copyWith(daysAfterInitiation: value as int?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<LifecycleConfiguration, Object?>(
+      'date',
+      (entity) => entity.rules != null && entity.rules!.expiration != null
+          ? entity.rules!.expiration!.date
+          : null,
+      (entity, value) =>
+          entity.rules != null && entity.rules!.expiration != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                expiration: entity.rules!.expiration!.copyWith(
+                  date: value as DateTime?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<LifecycleConfiguration, Object?>(
+      'days',
+      (entity) => entity.rules != null && entity.rules!.expiration != null
+          ? entity.rules!.expiration!.days
+          : null,
+      (entity, value) =>
+          entity.rules != null && entity.rules!.expiration != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                expiration: entity.rules!.expiration!.copyWith(
+                  days: value as int?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<LifecycleConfiguration, Object?>(
+      'expiredObjectDeleteMarker',
+      (entity) => entity.rules != null && entity.rules!.expiration != null
+          ? entity.rules!.expiration!.expiredObjectDeleteMarker
+          : null,
+      (entity, value) =>
+          entity.rules != null && entity.rules!.expiration != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                expiration: entity.rules!.expiration!.copyWith(
+                  expiredObjectDeleteMarker: value as bool?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<LifecycleConfiguration, Object?>(
+      'iD',
+      (entity) => entity.rules != null ? entity.rules!.iD : null,
+      (entity, value) => entity.rules != null
+          ? entity.copyWith(rules: entity.rules!.copyWith(iD: value as String?))
+          : entity,
+    )),
+    (ZorphyDescriptorField<LifecycleConfiguration, Object?>(
+      'noncurrentDays',
+      (entity) =>
+          entity.rules != null &&
+              entity.rules!.noncurrentVersionExpiration != null
+          ? entity.rules!.noncurrentVersionExpiration!.noncurrentDays
+          : null,
+      (entity, value) =>
+          entity.rules != null &&
+              entity.rules!.noncurrentVersionExpiration != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                noncurrentVersionExpiration: entity
+                    .rules!
+                    .noncurrentVersionExpiration!
+                    .copyWith(noncurrentDays: value as int?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<LifecycleConfiguration, Object?>(
+      'noncurrentDays',
+      (entity) =>
+          entity.rules != null &&
+              entity.rules!.noncurrentVersionTransition != null
+          ? entity.rules!.noncurrentVersionTransition!.noncurrentDays
+          : null,
+      (entity, value) =>
+          entity.rules != null &&
+              entity.rules!.noncurrentVersionTransition != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                noncurrentVersionTransition: entity
+                    .rules!
+                    .noncurrentVersionTransition!
+                    .copyWith(noncurrentDays: value as int?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<LifecycleConfiguration, Object?>(
+      'storageClass',
+      (entity) =>
+          entity.rules != null &&
+              entity.rules!.noncurrentVersionTransition != null
+          ? entity.rules!.noncurrentVersionTransition!.storageClass
+          : null,
+      (entity, value) =>
+          entity.rules != null &&
+              entity.rules!.noncurrentVersionTransition != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                noncurrentVersionTransition: entity
+                    .rules!
+                    .noncurrentVersionTransition!
+                    .copyWith(storageClass: value as String?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<LifecycleConfiguration, Object?>(
+      'prefix',
+      (entity) => entity.rules != null ? entity.rules!.prefix : null,
+      (entity, value) => entity.rules != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(prefix: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<LifecycleConfiguration, Object?>(
+      'status',
+      (entity) => entity.rules != null ? entity.rules!.status : null,
+      (entity, value) => entity.rules != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(status: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<LifecycleConfiguration, Object?>(
+      'date',
+      (entity) => entity.rules != null && entity.rules!.transition != null
+          ? entity.rules!.transition!.date
+          : null,
+      (entity, value) =>
+          entity.rules != null && entity.rules!.transition != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                transition: entity.rules!.transition!.copyWith(
+                  date: value as DateTime?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<LifecycleConfiguration, Object?>(
+      'days',
+      (entity) => entity.rules != null && entity.rules!.transition != null
+          ? entity.rules!.transition!.days
+          : null,
+      (entity, value) =>
+          entity.rules != null && entity.rules!.transition != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                transition: entity.rules!.transition!.copyWith(
+                  days: value as int?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<LifecycleConfiguration, Object?>(
+      'storageClass',
+      (entity) => entity.rules != null && entity.rules!.transition != null
+          ? entity.rules!.transition!.storageClass
+          : null,
+      (entity, value) =>
+          entity.rules != null && entity.rules!.transition != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                transition: entity.rules!.transition!.copyWith(
+                  storageClass: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/rules/abortIncompleteMultipartUpload/daysAfterInitiation',
+    '/rules/expiration/date',
+    '/rules/expiration/days',
+    '/rules/expiration/expiredObjectDeleteMarker',
+    '/rules/iD',
+    '/rules/noncurrentVersionExpiration/noncurrentDays',
+    '/rules/noncurrentVersionTransition/noncurrentDays',
+    '/rules/noncurrentVersionTransition/storageClass',
+    '/rules/prefix',
+    '/rules/status',
+    '/rules/transition/date',
+    '/rules/transition/days',
+    '/rules/transition/storageClass',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/rules/abortIncompleteMultipartUpload/daysAfterInitiation',
+    '/rules/expiration/date',
+    '/rules/expiration/days',
+    '/rules/expiration/expiredObjectDeleteMarker',
+    '/rules/iD',
+    '/rules/noncurrentVersionExpiration/noncurrentDays',
+    '/rules/noncurrentVersionTransition/noncurrentDays',
+    '/rules/noncurrentVersionTransition/storageClass',
+    '/rules/prefix',
+    '/rules/status',
+    '/rules/transition/date',
+    '/rules/transition/days',
+    '/rules/transition/storageClass',
+  ];
+
   String get typeName {
     return 'LifecycleConfiguration';
   }
 
-  List<Field<LifecycleConfiguration, Object?>> get fields {
+  List<ZorphyDescriptorField<LifecycleConfiguration, Object?>> get fields {
     return [
-      Field<LifecycleConfiguration, Object?>(
+      ZorphyDescriptorField<LifecycleConfiguration, Object?>(
         'rules',
         (entity) => entity.rules,
         (entity, value) => entity.copyWith(rules: value as Rule?),
@@ -45968,12 +51825,25 @@ final class _LifecycleConfigurationDescriptor
     return LifecycleConfiguration.fromWire(raw, mode: mode);
   }
 
-  Field<LifecycleConfiguration, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<LifecycleConfiguration, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<LifecycleConfiguration, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -45984,23 +51854,55 @@ final class _LifecycleExpirationDescriptor
     implements ZorphyValueDescriptor<LifecycleExpiration> {
   const _LifecycleExpirationDescriptor._();
 
+  static final List<ZorphyDescriptorField<LifecycleExpiration, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<LifecycleExpiration, Object?>(
+      'date',
+      (entity) => entity.date,
+      (entity, value) => entity.copyWith(date: value as DateTime?),
+    )),
+    (ZorphyDescriptorField<LifecycleExpiration, Object?>(
+      'days',
+      (entity) => entity.days,
+      (entity, value) => entity.copyWith(days: value as int?),
+    )),
+    (ZorphyDescriptorField<LifecycleExpiration, Object?>(
+      'expiredObjectDeleteMarker',
+      (entity) => entity.expiredObjectDeleteMarker,
+      (entity, value) =>
+          entity.copyWith(expiredObjectDeleteMarker: value as bool?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    LifecycleExpiration.datePointer,
+    LifecycleExpiration.daysPointer,
+    LifecycleExpiration.expiredObjectDeleteMarkerPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    LifecycleExpiration.datePointer,
+    LifecycleExpiration.daysPointer,
+    LifecycleExpiration.expiredObjectDeleteMarkerPointer,
+  ];
+
   String get typeName {
     return 'LifecycleExpiration';
   }
 
-  List<Field<LifecycleExpiration, Object?>> get fields {
+  List<ZorphyDescriptorField<LifecycleExpiration, Object?>> get fields {
     return [
-      Field<LifecycleExpiration, Object?>(
+      ZorphyDescriptorField<LifecycleExpiration, Object?>(
         'date',
         (entity) => entity.date,
         (entity, value) => entity.copyWith(date: value as DateTime?),
       ),
-      Field<LifecycleExpiration, Object?>(
+      ZorphyDescriptorField<LifecycleExpiration, Object?>(
         'days',
         (entity) => entity.days,
         (entity, value) => entity.copyWith(days: value as int?),
       ),
-      Field<LifecycleExpiration, Object?>(
+      ZorphyDescriptorField<LifecycleExpiration, Object?>(
         'expiredObjectDeleteMarker',
         (entity) => entity.expiredObjectDeleteMarker,
         (entity, value) =>
@@ -46020,12 +51922,25 @@ final class _LifecycleExpirationDescriptor
     return LifecycleExpiration.fromWire(raw, mode: mode);
   }
 
-  Field<LifecycleExpiration, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<LifecycleExpiration, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<LifecycleExpiration, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -46036,13 +51951,261 @@ final class _LifecycleRuleDescriptor
     implements ZorphyValueDescriptor<LifecycleRule> {
   const _LifecycleRuleDescriptor._();
 
+  static final List<ZorphyDescriptorField<LifecycleRule, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<LifecycleRule, Object?>(
+      'daysAfterInitiation',
+      (entity) => entity.abortIncompleteMultipartUpload != null
+          ? entity.abortIncompleteMultipartUpload!.daysAfterInitiation
+          : null,
+      (entity, value) => entity.abortIncompleteMultipartUpload != null
+          ? entity.copyWith(
+              abortIncompleteMultipartUpload: entity
+                  .abortIncompleteMultipartUpload!
+                  .copyWith(daysAfterInitiation: value as int?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<LifecycleRule, Object?>(
+      'date',
+      (entity) => entity.expiration != null ? entity.expiration!.date : null,
+      (entity, value) => entity.expiration != null
+          ? entity.copyWith(
+              expiration: entity.expiration!.copyWith(date: value as DateTime?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<LifecycleRule, Object?>(
+      'days',
+      (entity) => entity.expiration != null ? entity.expiration!.days : null,
+      (entity, value) => entity.expiration != null
+          ? entity.copyWith(
+              expiration: entity.expiration!.copyWith(days: value as int?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<LifecycleRule, Object?>(
+      'expiredObjectDeleteMarker',
+      (entity) => entity.expiration != null
+          ? entity.expiration!.expiredObjectDeleteMarker
+          : null,
+      (entity, value) => entity.expiration != null
+          ? entity.copyWith(
+              expiration: entity.expiration!.copyWith(
+                expiredObjectDeleteMarker: value as bool?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<LifecycleRule, Object?>(
+      'prefix',
+      (entity) => entity.filter != null && entity.filter!.and != null
+          ? entity.filter!.and!.prefix
+          : null,
+      (entity, value) => entity.filter != null && entity.filter!.and != null
+          ? entity.copyWith(
+              filter: entity.filter!.copyWith(
+                and: entity.filter!.and!.copyWith(prefix: value as String?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<LifecycleRule, Object?>(
+      'key',
+      (entity) =>
+          entity.filter != null &&
+              entity.filter!.and != null &&
+              entity.filter!.and!.tags != null
+          ? entity.filter!.and!.tags!.key
+          : null,
+      (entity, value) =>
+          entity.filter != null &&
+              entity.filter!.and != null &&
+              entity.filter!.and!.tags != null
+          ? entity.copyWith(
+              filter: entity.filter!.copyWith(
+                and: entity.filter!.and!.copyWith(
+                  tags: entity.filter!.and!.tags!.copyWith(
+                    key: value as String?,
+                  ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<LifecycleRule, Object?>(
+      'value',
+      (entity) =>
+          entity.filter != null &&
+              entity.filter!.and != null &&
+              entity.filter!.and!.tags != null
+          ? entity.filter!.and!.tags!.value
+          : null,
+      (entity, value) =>
+          entity.filter != null &&
+              entity.filter!.and != null &&
+              entity.filter!.and!.tags != null
+          ? entity.copyWith(
+              filter: entity.filter!.copyWith(
+                and: entity.filter!.and!.copyWith(
+                  tags: entity.filter!.and!.tags!.copyWith(
+                    value: value as String?,
+                  ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<LifecycleRule, Object?>(
+      'prefix',
+      (entity) => entity.filter != null ? entity.filter!.prefix : null,
+      (entity, value) => entity.filter != null
+          ? entity.copyWith(
+              filter: entity.filter!.copyWith(prefix: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<LifecycleRule, Object?>(
+      'tag',
+      (entity) => entity.filter != null ? entity.filter!.tag : null,
+      (entity, value) => entity.filter != null
+          ? entity.copyWith(filter: entity.filter!.copyWith(tag: value as Tag?))
+          : entity,
+    )),
+    (ZorphyDescriptorField<LifecycleRule, Object?>(
+      'iD',
+      (entity) => entity.iD,
+      (entity, value) => entity.copyWith(iD: value as String?),
+    )),
+    (ZorphyDescriptorField<LifecycleRule, Object?>(
+      'noncurrentDays',
+      (entity) => entity.noncurrentVersionExpiration != null
+          ? entity.noncurrentVersionExpiration!.noncurrentDays
+          : null,
+      (entity, value) => entity.noncurrentVersionExpiration != null
+          ? entity.copyWith(
+              noncurrentVersionExpiration: entity.noncurrentVersionExpiration!
+                  .copyWith(noncurrentDays: value as int?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<LifecycleRule, Object?>(
+      'noncurrentDays',
+      (entity) => entity.noncurrentVersionTransitions != null
+          ? entity.noncurrentVersionTransitions!.noncurrentDays
+          : null,
+      (entity, value) => entity.noncurrentVersionTransitions != null
+          ? entity.copyWith(
+              noncurrentVersionTransitions: entity.noncurrentVersionTransitions!
+                  .copyWith(noncurrentDays: value as int?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<LifecycleRule, Object?>(
+      'storageClass',
+      (entity) => entity.noncurrentVersionTransitions != null
+          ? entity.noncurrentVersionTransitions!.storageClass
+          : null,
+      (entity, value) => entity.noncurrentVersionTransitions != null
+          ? entity.copyWith(
+              noncurrentVersionTransitions: entity.noncurrentVersionTransitions!
+                  .copyWith(storageClass: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<LifecycleRule, Object?>(
+      'prefix',
+      (entity) => entity.prefix,
+      (entity, value) => entity.copyWith(prefix: value as String?),
+    )),
+    (ZorphyDescriptorField<LifecycleRule, Object?>(
+      'status',
+      (entity) => entity.status,
+      (entity, value) => entity.copyWith(status: value as String?),
+    )),
+    (ZorphyDescriptorField<LifecycleRule, Object?>(
+      'date',
+      (entity) => entity.transitions != null ? entity.transitions!.date : null,
+      (entity, value) => entity.transitions != null
+          ? entity.copyWith(
+              transitions: entity.transitions!.copyWith(
+                date: value as DateTime?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<LifecycleRule, Object?>(
+      'days',
+      (entity) => entity.transitions != null ? entity.transitions!.days : null,
+      (entity, value) => entity.transitions != null
+          ? entity.copyWith(
+              transitions: entity.transitions!.copyWith(days: value as int?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<LifecycleRule, Object?>(
+      'storageClass',
+      (entity) =>
+          entity.transitions != null ? entity.transitions!.storageClass : null,
+      (entity, value) => entity.transitions != null
+          ? entity.copyWith(
+              transitions: entity.transitions!.copyWith(
+                storageClass: value as String?,
+              ),
+            )
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/abortIncompleteMultipartUpload/daysAfterInitiation',
+    '/expiration/date',
+    '/expiration/days',
+    '/expiration/expiredObjectDeleteMarker',
+    '/filter/and/prefix',
+    '/filter/and/tags/key',
+    '/filter/and/tags/value',
+    '/filter/prefix',
+    '/filter/tag',
+    LifecycleRule.iDPointer,
+    '/noncurrentVersionExpiration/noncurrentDays',
+    '/noncurrentVersionTransitions/noncurrentDays',
+    '/noncurrentVersionTransitions/storageClass',
+    LifecycleRule.prefixPointer,
+    LifecycleRule.statusPointer,
+    '/transitions/date',
+    '/transitions/days',
+    '/transitions/storageClass',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/abortIncompleteMultipartUpload/daysAfterInitiation',
+    '/expiration/date',
+    '/expiration/days',
+    '/expiration/expiredObjectDeleteMarker',
+    '/filter/and/prefix',
+    '/filter/and/tags/key',
+    '/filter/and/tags/value',
+    '/filter/prefix',
+    '/filter/tag',
+    LifecycleRule.iDPointer,
+    '/noncurrentVersionExpiration/noncurrentDays',
+    '/noncurrentVersionTransitions/noncurrentDays',
+    '/noncurrentVersionTransitions/storageClass',
+    LifecycleRule.prefixPointer,
+    LifecycleRule.statusPointer,
+    '/transitions/date',
+    '/transitions/days',
+    '/transitions/storageClass',
+  ];
+
   String get typeName {
     return 'LifecycleRule';
   }
 
-  List<Field<LifecycleRule, Object?>> get fields {
+  List<ZorphyDescriptorField<LifecycleRule, Object?>> get fields {
     return [
-      Field<LifecycleRule, Object?>(
+      ZorphyDescriptorField<LifecycleRule, Object?>(
         'abortIncompleteMultipartUpload',
         (entity) => entity.abortIncompleteMultipartUpload,
         (entity, value) => entity.copyWith(
@@ -46050,48 +52213,48 @@ final class _LifecycleRuleDescriptor
               value as AbortIncompleteMultipartUpload?,
         ),
       ),
-      Field<LifecycleRule, Object?>(
+      ZorphyDescriptorField<LifecycleRule, Object?>(
         'expiration',
         (entity) => entity.expiration,
         (entity, value) =>
             entity.copyWith(expiration: value as LifecycleExpiration?),
       ),
-      Field<LifecycleRule, Object?>(
+      ZorphyDescriptorField<LifecycleRule, Object?>(
         'filter',
         (entity) => entity.filter,
         (entity, value) =>
             entity.copyWith(filter: value as LifecycleRuleFilter?),
       ),
-      Field<LifecycleRule, Object?>(
+      ZorphyDescriptorField<LifecycleRule, Object?>(
         'iD',
         (entity) => entity.iD,
         (entity, value) => entity.copyWith(iD: value as String?),
       ),
-      Field<LifecycleRule, Object?>(
+      ZorphyDescriptorField<LifecycleRule, Object?>(
         'noncurrentVersionExpiration',
         (entity) => entity.noncurrentVersionExpiration,
         (entity, value) => entity.copyWith(
           noncurrentVersionExpiration: value as NoncurrentVersionExpiration?,
         ),
       ),
-      Field<LifecycleRule, Object?>(
+      ZorphyDescriptorField<LifecycleRule, Object?>(
         'noncurrentVersionTransitions',
         (entity) => entity.noncurrentVersionTransitions,
         (entity, value) => entity.copyWith(
           noncurrentVersionTransitions: value as NoncurrentVersionTransition?,
         ),
       ),
-      Field<LifecycleRule, Object?>(
+      ZorphyDescriptorField<LifecycleRule, Object?>(
         'prefix',
         (entity) => entity.prefix,
         (entity, value) => entity.copyWith(prefix: value as String?),
       ),
-      Field<LifecycleRule, Object?>(
+      ZorphyDescriptorField<LifecycleRule, Object?>(
         'status',
         (entity) => entity.status,
         (entity, value) => entity.copyWith(status: value as String?),
       ),
-      Field<LifecycleRule, Object?>(
+      ZorphyDescriptorField<LifecycleRule, Object?>(
         'transitions',
         (entity) => entity.transitions,
         (entity, value) => entity.copyWith(transitions: value as Transition?),
@@ -46110,12 +52273,26 @@ final class _LifecycleRuleDescriptor
     return LifecycleRule.fromWire(raw, mode: mode);
   }
 
-  Field<LifecycleRule, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<LifecycleRule, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<LifecycleRule, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -46126,18 +52303,55 @@ final class _LifecycleRuleAndOperatorDescriptor
     implements ZorphyValueDescriptor<LifecycleRuleAndOperator> {
   const _LifecycleRuleAndOperatorDescriptor._();
 
+  static final List<ZorphyDescriptorField<LifecycleRuleAndOperator, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<LifecycleRuleAndOperator, Object?>(
+      'prefix',
+      (entity) => entity.prefix,
+      (entity, value) => entity.copyWith(prefix: value as String?),
+    )),
+    (ZorphyDescriptorField<LifecycleRuleAndOperator, Object?>(
+      'key',
+      (entity) => entity.tags != null ? entity.tags!.key : null,
+      (entity, value) => entity.tags != null
+          ? entity.copyWith(tags: entity.tags!.copyWith(key: value as String?))
+          : entity,
+    )),
+    (ZorphyDescriptorField<LifecycleRuleAndOperator, Object?>(
+      'value',
+      (entity) => entity.tags != null ? entity.tags!.value : null,
+      (entity, value) => entity.tags != null
+          ? entity.copyWith(
+              tags: entity.tags!.copyWith(value: value as String?),
+            )
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    LifecycleRuleAndOperator.prefixPointer,
+    '/tags/key',
+    '/tags/value',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    LifecycleRuleAndOperator.prefixPointer,
+    '/tags/key',
+    '/tags/value',
+  ];
+
   String get typeName {
     return 'LifecycleRuleAndOperator';
   }
 
-  List<Field<LifecycleRuleAndOperator, Object?>> get fields {
+  List<ZorphyDescriptorField<LifecycleRuleAndOperator, Object?>> get fields {
     return [
-      Field<LifecycleRuleAndOperator, Object?>(
+      ZorphyDescriptorField<LifecycleRuleAndOperator, Object?>(
         'prefix',
         (entity) => entity.prefix,
         (entity, value) => entity.copyWith(prefix: value as String?),
       ),
-      Field<LifecycleRuleAndOperator, Object?>(
+      ZorphyDescriptorField<LifecycleRuleAndOperator, Object?>(
         'tags',
         (entity) => entity.tags,
         (entity, value) => entity.copyWith(tags: value as Tag?),
@@ -46156,12 +52370,25 @@ final class _LifecycleRuleAndOperatorDescriptor
     return LifecycleRuleAndOperator.fromWire(raw, mode: mode);
   }
 
-  Field<LifecycleRuleAndOperator, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<LifecycleRuleAndOperator, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<LifecycleRuleAndOperator, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -46172,24 +52399,87 @@ final class _LifecycleRuleFilterDescriptor
     implements ZorphyValueDescriptor<LifecycleRuleFilter> {
   const _LifecycleRuleFilterDescriptor._();
 
+  static final List<ZorphyDescriptorField<LifecycleRuleFilter, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<LifecycleRuleFilter, Object?>(
+      'prefix',
+      (entity) => entity.and != null ? entity.and!.prefix : null,
+      (entity, value) => entity.and != null
+          ? entity.copyWith(and: entity.and!.copyWith(prefix: value as String?))
+          : entity,
+    )),
+    (ZorphyDescriptorField<LifecycleRuleFilter, Object?>(
+      'key',
+      (entity) => entity.and != null && entity.and!.tags != null
+          ? entity.and!.tags!.key
+          : null,
+      (entity, value) => entity.and != null && entity.and!.tags != null
+          ? entity.copyWith(
+              and: entity.and!.copyWith(
+                tags: entity.and!.tags!.copyWith(key: value as String?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<LifecycleRuleFilter, Object?>(
+      'value',
+      (entity) => entity.and != null && entity.and!.tags != null
+          ? entity.and!.tags!.value
+          : null,
+      (entity, value) => entity.and != null && entity.and!.tags != null
+          ? entity.copyWith(
+              and: entity.and!.copyWith(
+                tags: entity.and!.tags!.copyWith(value: value as String?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<LifecycleRuleFilter, Object?>(
+      'prefix',
+      (entity) => entity.prefix,
+      (entity, value) => entity.copyWith(prefix: value as String?),
+    )),
+    (ZorphyDescriptorField<LifecycleRuleFilter, Object?>(
+      'tag',
+      (entity) => entity.tag,
+      (entity, value) => entity.copyWith(tag: value as Tag?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/and/prefix',
+    '/and/tags/key',
+    '/and/tags/value',
+    LifecycleRuleFilter.prefixPointer,
+    LifecycleRuleFilter.tagPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/and/prefix',
+    '/and/tags/key',
+    '/and/tags/value',
+    LifecycleRuleFilter.prefixPointer,
+    LifecycleRuleFilter.tagPointer,
+  ];
+
   String get typeName {
     return 'LifecycleRuleFilter';
   }
 
-  List<Field<LifecycleRuleFilter, Object?>> get fields {
+  List<ZorphyDescriptorField<LifecycleRuleFilter, Object?>> get fields {
     return [
-      Field<LifecycleRuleFilter, Object?>(
+      ZorphyDescriptorField<LifecycleRuleFilter, Object?>(
         'and',
         (entity) => entity.and,
         (entity, value) =>
             entity.copyWith(and: value as LifecycleRuleAndOperator?),
       ),
-      Field<LifecycleRuleFilter, Object?>(
+      ZorphyDescriptorField<LifecycleRuleFilter, Object?>(
         'prefix',
         (entity) => entity.prefix,
         (entity, value) => entity.copyWith(prefix: value as String?),
       ),
-      Field<LifecycleRuleFilter, Object?>(
+      ZorphyDescriptorField<LifecycleRuleFilter, Object?>(
         'tag',
         (entity) => entity.tag,
         (entity, value) => entity.copyWith(tag: value as Tag?),
@@ -46208,12 +52498,25 @@ final class _LifecycleRuleFilterDescriptor
     return LifecycleRuleFilter.fromWire(raw, mode: mode);
   }
 
-  Field<LifecycleRuleFilter, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<LifecycleRuleFilter, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<LifecycleRuleFilter, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -46224,13 +52527,30 @@ final class _NoncurrentVersionExpirationDescriptor
     implements ZorphyValueDescriptor<NoncurrentVersionExpiration> {
   const _NoncurrentVersionExpirationDescriptor._();
 
+  static final List<ZorphyDescriptorField<NoncurrentVersionExpiration, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<NoncurrentVersionExpiration, Object?>(
+      'noncurrentDays',
+      (entity) => entity.noncurrentDays,
+      (entity, value) => entity.copyWith(noncurrentDays: value as int?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    NoncurrentVersionExpiration.noncurrentDaysPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    NoncurrentVersionExpiration.noncurrentDaysPointer,
+  ];
+
   String get typeName {
     return 'NoncurrentVersionExpiration';
   }
 
-  List<Field<NoncurrentVersionExpiration, Object?>> get fields {
+  List<ZorphyDescriptorField<NoncurrentVersionExpiration, Object?>> get fields {
     return [
-      Field<NoncurrentVersionExpiration, Object?>(
+      ZorphyDescriptorField<NoncurrentVersionExpiration, Object?>(
         'noncurrentDays',
         (entity) => entity.noncurrentDays,
         (entity, value) => entity.copyWith(noncurrentDays: value as int?),
@@ -46249,12 +52569,25 @@ final class _NoncurrentVersionExpirationDescriptor
     return NoncurrentVersionExpiration.fromWire(raw, mode: mode);
   }
 
-  Field<NoncurrentVersionExpiration, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<NoncurrentVersionExpiration, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<NoncurrentVersionExpiration, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -46265,18 +52598,42 @@ final class _NoncurrentVersionTransitionDescriptor
     implements ZorphyValueDescriptor<NoncurrentVersionTransition> {
   const _NoncurrentVersionTransitionDescriptor._();
 
+  static final List<ZorphyDescriptorField<NoncurrentVersionTransition, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<NoncurrentVersionTransition, Object?>(
+      'noncurrentDays',
+      (entity) => entity.noncurrentDays,
+      (entity, value) => entity.copyWith(noncurrentDays: value as int?),
+    )),
+    (ZorphyDescriptorField<NoncurrentVersionTransition, Object?>(
+      'storageClass',
+      (entity) => entity.storageClass,
+      (entity, value) => entity.copyWith(storageClass: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    NoncurrentVersionTransition.noncurrentDaysPointer,
+    NoncurrentVersionTransition.storageClassPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    NoncurrentVersionTransition.noncurrentDaysPointer,
+    NoncurrentVersionTransition.storageClassPointer,
+  ];
+
   String get typeName {
     return 'NoncurrentVersionTransition';
   }
 
-  List<Field<NoncurrentVersionTransition, Object?>> get fields {
+  List<ZorphyDescriptorField<NoncurrentVersionTransition, Object?>> get fields {
     return [
-      Field<NoncurrentVersionTransition, Object?>(
+      ZorphyDescriptorField<NoncurrentVersionTransition, Object?>(
         'noncurrentDays',
         (entity) => entity.noncurrentDays,
         (entity, value) => entity.copyWith(noncurrentDays: value as int?),
       ),
-      Field<NoncurrentVersionTransition, Object?>(
+      ZorphyDescriptorField<NoncurrentVersionTransition, Object?>(
         'storageClass',
         (entity) => entity.storageClass,
         (entity, value) => entity.copyWith(storageClass: value as String?),
@@ -46295,12 +52652,25 @@ final class _NoncurrentVersionTransitionDescriptor
     return NoncurrentVersionTransition.fromWire(raw, mode: mode);
   }
 
-  Field<NoncurrentVersionTransition, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<NoncurrentVersionTransition, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<NoncurrentVersionTransition, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -46311,13 +52681,146 @@ final class _StorageClassAnalysisDescriptor
     implements ZorphyValueDescriptor<StorageClassAnalysis> {
   const _StorageClassAnalysisDescriptor._();
 
+  static final List<ZorphyDescriptorField<StorageClassAnalysis, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<StorageClassAnalysis, Object?>(
+      'bucket',
+      (entity) =>
+          entity.dataExport != null &&
+              entity.dataExport!.destination != null &&
+              entity.dataExport!.destination!.s3BucketDestination != null
+          ? entity.dataExport!.destination!.s3BucketDestination!.bucket
+          : null,
+      (entity, value) =>
+          entity.dataExport != null &&
+              entity.dataExport!.destination != null &&
+              entity.dataExport!.destination!.s3BucketDestination != null
+          ? entity.copyWith(
+              dataExport: entity.dataExport!.copyWith(
+                destination: entity.dataExport!.destination!.copyWith(
+                  s3BucketDestination: entity
+                      .dataExport!
+                      .destination!
+                      .s3BucketDestination!
+                      .copyWith(bucket: value as String?),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<StorageClassAnalysis, Object?>(
+      'bucketAccountId',
+      (entity) =>
+          entity.dataExport != null &&
+              entity.dataExport!.destination != null &&
+              entity.dataExport!.destination!.s3BucketDestination != null
+          ? entity.dataExport!.destination!.s3BucketDestination!.bucketAccountId
+          : null,
+      (entity, value) =>
+          entity.dataExport != null &&
+              entity.dataExport!.destination != null &&
+              entity.dataExport!.destination!.s3BucketDestination != null
+          ? entity.copyWith(
+              dataExport: entity.dataExport!.copyWith(
+                destination: entity.dataExport!.destination!.copyWith(
+                  s3BucketDestination: entity
+                      .dataExport!
+                      .destination!
+                      .s3BucketDestination!
+                      .copyWith(bucketAccountId: value as String?),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<StorageClassAnalysis, Object?>(
+      'format',
+      (entity) =>
+          entity.dataExport != null &&
+              entity.dataExport!.destination != null &&
+              entity.dataExport!.destination!.s3BucketDestination != null
+          ? entity.dataExport!.destination!.s3BucketDestination!.format
+          : null,
+      (entity, value) =>
+          entity.dataExport != null &&
+              entity.dataExport!.destination != null &&
+              entity.dataExport!.destination!.s3BucketDestination != null
+          ? entity.copyWith(
+              dataExport: entity.dataExport!.copyWith(
+                destination: entity.dataExport!.destination!.copyWith(
+                  s3BucketDestination: entity
+                      .dataExport!
+                      .destination!
+                      .s3BucketDestination!
+                      .copyWith(format: value as String?),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<StorageClassAnalysis, Object?>(
+      'prefix',
+      (entity) =>
+          entity.dataExport != null &&
+              entity.dataExport!.destination != null &&
+              entity.dataExport!.destination!.s3BucketDestination != null
+          ? entity.dataExport!.destination!.s3BucketDestination!.prefix
+          : null,
+      (entity, value) =>
+          entity.dataExport != null &&
+              entity.dataExport!.destination != null &&
+              entity.dataExport!.destination!.s3BucketDestination != null
+          ? entity.copyWith(
+              dataExport: entity.dataExport!.copyWith(
+                destination: entity.dataExport!.destination!.copyWith(
+                  s3BucketDestination: entity
+                      .dataExport!
+                      .destination!
+                      .s3BucketDestination!
+                      .copyWith(prefix: value as String?),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<StorageClassAnalysis, Object?>(
+      'outputSchemaVersion',
+      (entity) => entity.dataExport != null
+          ? entity.dataExport!.outputSchemaVersion
+          : null,
+      (entity, value) => entity.dataExport != null
+          ? entity.copyWith(
+              dataExport: entity.dataExport!.copyWith(
+                outputSchemaVersion: value as String?,
+              ),
+            )
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/dataExport/destination/s3BucketDestination/bucket',
+    '/dataExport/destination/s3BucketDestination/bucketAccountId',
+    '/dataExport/destination/s3BucketDestination/format',
+    '/dataExport/destination/s3BucketDestination/prefix',
+    '/dataExport/outputSchemaVersion',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/dataExport/destination/s3BucketDestination/bucket',
+    '/dataExport/destination/s3BucketDestination/bucketAccountId',
+    '/dataExport/destination/s3BucketDestination/format',
+    '/dataExport/destination/s3BucketDestination/prefix',
+    '/dataExport/outputSchemaVersion',
+  ];
+
   String get typeName {
     return 'StorageClassAnalysis';
   }
 
-  List<Field<StorageClassAnalysis, Object?>> get fields {
+  List<ZorphyDescriptorField<StorageClassAnalysis, Object?>> get fields {
     return [
-      Field<StorageClassAnalysis, Object?>(
+      ZorphyDescriptorField<StorageClassAnalysis, Object?>(
         'dataExport',
         (entity) => entity.dataExport,
         (entity, value) => entity.copyWith(
@@ -46338,12 +52841,25 @@ final class _StorageClassAnalysisDescriptor
     return StorageClassAnalysis.fromWire(raw, mode: mode);
   }
 
-  Field<StorageClassAnalysis, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<StorageClassAnalysis, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<StorageClassAnalysis, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -46354,33 +52870,78 @@ final class _CloudFunctionConfigurationDescriptor
     implements ZorphyValueDescriptor<CloudFunctionConfiguration> {
   const _CloudFunctionConfigurationDescriptor._();
 
+  static final List<ZorphyDescriptorField<CloudFunctionConfiguration, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<CloudFunctionConfiguration, Object?>(
+      'cloudFunction',
+      (entity) => entity.cloudFunction,
+      (entity, value) => entity.copyWith(cloudFunction: value as String?),
+    )),
+    (ZorphyDescriptorField<CloudFunctionConfiguration, Object?>(
+      'event',
+      (entity) => entity.event,
+      (entity, value) => entity.copyWith(event: value as String?),
+    )),
+    (ZorphyDescriptorField<CloudFunctionConfiguration, Object?>(
+      'events',
+      (entity) => entity.events,
+      (entity, value) => entity.copyWith(events: value as String?),
+    )),
+    (ZorphyDescriptorField<CloudFunctionConfiguration, Object?>(
+      'id',
+      (entity) => entity.id,
+      (entity, value) => entity.copyWith(id: value as String?),
+    )),
+    (ZorphyDescriptorField<CloudFunctionConfiguration, Object?>(
+      'invocationRole',
+      (entity) => entity.invocationRole,
+      (entity, value) => entity.copyWith(invocationRole: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    CloudFunctionConfiguration.cloudFunctionPointer,
+    CloudFunctionConfiguration.eventPointer,
+    CloudFunctionConfiguration.eventsPointer,
+    CloudFunctionConfiguration.idPointer,
+    CloudFunctionConfiguration.invocationRolePointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    CloudFunctionConfiguration.cloudFunctionPointer,
+    CloudFunctionConfiguration.eventPointer,
+    CloudFunctionConfiguration.eventsPointer,
+    CloudFunctionConfiguration.idPointer,
+    CloudFunctionConfiguration.invocationRolePointer,
+  ];
+
   String get typeName {
     return 'CloudFunctionConfiguration';
   }
 
-  List<Field<CloudFunctionConfiguration, Object?>> get fields {
+  List<ZorphyDescriptorField<CloudFunctionConfiguration, Object?>> get fields {
     return [
-      Field<CloudFunctionConfiguration, Object?>(
+      ZorphyDescriptorField<CloudFunctionConfiguration, Object?>(
         'cloudFunction',
         (entity) => entity.cloudFunction,
         (entity, value) => entity.copyWith(cloudFunction: value as String?),
       ),
-      Field<CloudFunctionConfiguration, Object?>(
+      ZorphyDescriptorField<CloudFunctionConfiguration, Object?>(
         'event',
         (entity) => entity.event,
         (entity, value) => entity.copyWith(event: value as String?),
       ),
-      Field<CloudFunctionConfiguration, Object?>(
+      ZorphyDescriptorField<CloudFunctionConfiguration, Object?>(
         'events',
         (entity) => entity.events,
         (entity, value) => entity.copyWith(events: value as String?),
       ),
-      Field<CloudFunctionConfiguration, Object?>(
+      ZorphyDescriptorField<CloudFunctionConfiguration, Object?>(
         'id',
         (entity) => entity.id,
         (entity, value) => entity.copyWith(id: value as String?),
       ),
-      Field<CloudFunctionConfiguration, Object?>(
+      ZorphyDescriptorField<CloudFunctionConfiguration, Object?>(
         'invocationRole',
         (entity) => entity.invocationRole,
         (entity, value) => entity.copyWith(invocationRole: value as String?),
@@ -46399,12 +52960,25 @@ final class _CloudFunctionConfigurationDescriptor
     return CloudFunctionConfiguration.fromWire(raw, mode: mode);
   }
 
-  Field<CloudFunctionConfiguration, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<CloudFunctionConfiguration, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<CloudFunctionConfiguration, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -46415,13 +52989,28 @@ final class _CommonPrefixDescriptor
     implements ZorphyValueDescriptor<CommonPrefix> {
   const _CommonPrefixDescriptor._();
 
+  static final List<ZorphyDescriptorField<CommonPrefix, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<CommonPrefix, Object?>(
+      'prefix',
+      (entity) => entity.prefix,
+      (entity, value) => entity.copyWith(prefix: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [CommonPrefix.prefixPointer];
+
+  static final List<String> _descriptorWirePointers = [
+    CommonPrefix.prefixPointer,
+  ];
+
   String get typeName {
     return 'CommonPrefix';
   }
 
-  List<Field<CommonPrefix, Object?>> get fields {
+  List<ZorphyDescriptorField<CommonPrefix, Object?>> get fields {
     return [
-      Field<CommonPrefix, Object?>(
+      ZorphyDescriptorField<CommonPrefix, Object?>(
         'prefix',
         (entity) => entity.prefix,
         (entity, value) => entity.copyWith(prefix: value as String?),
@@ -46440,12 +53029,26 @@ final class _CommonPrefixDescriptor
     return CommonPrefix.fromWire(raw, mode: mode);
   }
 
-  Field<CommonPrefix, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<CommonPrefix, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<CommonPrefix, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -46456,13 +53059,45 @@ final class _CompletedMultipartUploadDescriptor
     implements ZorphyValueDescriptor<CompletedMultipartUpload> {
   const _CompletedMultipartUploadDescriptor._();
 
+  static final List<ZorphyDescriptorField<CompletedMultipartUpload, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<CompletedMultipartUpload, Object?>(
+      'eTag',
+      (entity) => entity.parts != null ? entity.parts!.eTag : null,
+      (entity, value) => entity.parts != null
+          ? entity.copyWith(
+              parts: entity.parts!.copyWith(eTag: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<CompletedMultipartUpload, Object?>(
+      'partNumber',
+      (entity) => entity.parts != null ? entity.parts!.partNumber : null,
+      (entity, value) => entity.parts != null
+          ? entity.copyWith(
+              parts: entity.parts!.copyWith(partNumber: value as int?),
+            )
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/parts/eTag',
+    '/parts/partNumber',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/parts/eTag',
+    '/parts/partNumber',
+  ];
+
   String get typeName {
     return 'CompletedMultipartUpload';
   }
 
-  List<Field<CompletedMultipartUpload, Object?>> get fields {
+  List<ZorphyDescriptorField<CompletedMultipartUpload, Object?>> get fields {
     return [
-      Field<CompletedMultipartUpload, Object?>(
+      ZorphyDescriptorField<CompletedMultipartUpload, Object?>(
         'parts',
         (entity) => entity.parts,
         (entity, value) => entity.copyWith(parts: value as CompletedPart?),
@@ -46481,12 +53116,25 @@ final class _CompletedMultipartUploadDescriptor
     return CompletedMultipartUpload.fromWire(raw, mode: mode);
   }
 
-  Field<CompletedMultipartUpload, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<CompletedMultipartUpload, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<CompletedMultipartUpload, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -46497,18 +53145,42 @@ final class _CompletedPartDescriptor
     implements ZorphyValueDescriptor<CompletedPart> {
   const _CompletedPartDescriptor._();
 
+  static final List<ZorphyDescriptorField<CompletedPart, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<CompletedPart, Object?>(
+      'eTag',
+      (entity) => entity.eTag,
+      (entity, value) => entity.copyWith(eTag: value as String?),
+    )),
+    (ZorphyDescriptorField<CompletedPart, Object?>(
+      'partNumber',
+      (entity) => entity.partNumber,
+      (entity, value) => entity.copyWith(partNumber: value as int?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    CompletedPart.eTagPointer,
+    CompletedPart.partNumberPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    CompletedPart.eTagPointer,
+    CompletedPart.partNumberPointer,
+  ];
+
   String get typeName {
     return 'CompletedPart';
   }
 
-  List<Field<CompletedPart, Object?>> get fields {
+  List<ZorphyDescriptorField<CompletedPart, Object?>> get fields {
     return [
-      Field<CompletedPart, Object?>(
+      ZorphyDescriptorField<CompletedPart, Object?>(
         'eTag',
         (entity) => entity.eTag,
         (entity, value) => entity.copyWith(eTag: value as String?),
       ),
-      Field<CompletedPart, Object?>(
+      ZorphyDescriptorField<CompletedPart, Object?>(
         'partNumber',
         (entity) => entity.partNumber,
         (entity, value) => entity.copyWith(partNumber: value as int?),
@@ -46527,12 +53199,26 @@ final class _CompletedPartDescriptor
     return CompletedPart.fromWire(raw, mode: mode);
   }
 
-  Field<CompletedPart, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<CompletedPart, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<CompletedPart, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -46542,19 +53228,44 @@ final class _CompletedPartDescriptor
 final class _ConditionDescriptor implements ZorphyValueDescriptor<Condition> {
   const _ConditionDescriptor._();
 
+  static final List<ZorphyDescriptorField<Condition, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<Condition, Object?>(
+      'httpErrorCodeReturnedEquals',
+      (entity) => entity.httpErrorCodeReturnedEquals,
+      (entity, value) =>
+          entity.copyWith(httpErrorCodeReturnedEquals: value as String?),
+    )),
+    (ZorphyDescriptorField<Condition, Object?>(
+      'keyPrefixEquals',
+      (entity) => entity.keyPrefixEquals,
+      (entity, value) => entity.copyWith(keyPrefixEquals: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    Condition.httpErrorCodeReturnedEqualsPointer,
+    Condition.keyPrefixEqualsPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    Condition.httpErrorCodeReturnedEqualsPointer,
+    Condition.keyPrefixEqualsPointer,
+  ];
+
   String get typeName {
     return 'Condition';
   }
 
-  List<Field<Condition, Object?>> get fields {
+  List<ZorphyDescriptorField<Condition, Object?>> get fields {
     return [
-      Field<Condition, Object?>(
+      ZorphyDescriptorField<Condition, Object?>(
         'httpErrorCodeReturnedEquals',
         (entity) => entity.httpErrorCodeReturnedEquals,
         (entity, value) =>
             entity.copyWith(httpErrorCodeReturnedEquals: value as String?),
       ),
-      Field<Condition, Object?>(
+      ZorphyDescriptorField<Condition, Object?>(
         'keyPrefixEquals',
         (entity) => entity.keyPrefixEquals,
         (entity, value) => entity.copyWith(keyPrefixEquals: value as String?),
@@ -46573,12 +53284,24 @@ final class _ConditionDescriptor implements ZorphyValueDescriptor<Condition> {
     return Condition.fromWire(raw, mode: mode);
   }
 
-  Field<Condition, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<Condition, Object?>? fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<Condition, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -46589,11 +53312,18 @@ final class _ContinuationEventDescriptor
     implements ZorphyValueDescriptor<ContinuationEvent> {
   const _ContinuationEventDescriptor._();
 
+  static final List<ZorphyDescriptorField<ContinuationEvent, Object?>>
+  _descriptorAllFields = [];
+
+  static final List<String> _descriptorPointers = [];
+
+  static final List<String> _descriptorWirePointers = [];
+
   String get typeName {
     return 'ContinuationEvent';
   }
 
-  List<Field<ContinuationEvent, Object?>> get fields {
+  List<ZorphyDescriptorField<ContinuationEvent, Object?>> get fields {
     return [];
   }
 
@@ -46608,12 +53338,25 @@ final class _ContinuationEventDescriptor
     return ContinuationEvent.fromWire(raw, mode: mode);
   }
 
-  Field<ContinuationEvent, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<ContinuationEvent, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<ContinuationEvent, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -46624,18 +53367,42 @@ final class _CopyObjectResultDescriptor
     implements ZorphyValueDescriptor<CopyObjectResult> {
   const _CopyObjectResultDescriptor._();
 
+  static final List<ZorphyDescriptorField<CopyObjectResult, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<CopyObjectResult, Object?>(
+      'eTag',
+      (entity) => entity.eTag,
+      (entity, value) => entity.copyWith(eTag: value as String?),
+    )),
+    (ZorphyDescriptorField<CopyObjectResult, Object?>(
+      'lastModified',
+      (entity) => entity.lastModified,
+      (entity, value) => entity.copyWith(lastModified: value as DateTime?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    CopyObjectResult.eTagPointer,
+    CopyObjectResult.lastModifiedPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    CopyObjectResult.eTagPointer,
+    CopyObjectResult.lastModifiedPointer,
+  ];
+
   String get typeName {
     return 'CopyObjectResult';
   }
 
-  List<Field<CopyObjectResult, Object?>> get fields {
+  List<ZorphyDescriptorField<CopyObjectResult, Object?>> get fields {
     return [
-      Field<CopyObjectResult, Object?>(
+      ZorphyDescriptorField<CopyObjectResult, Object?>(
         'eTag',
         (entity) => entity.eTag,
         (entity, value) => entity.copyWith(eTag: value as String?),
       ),
-      Field<CopyObjectResult, Object?>(
+      ZorphyDescriptorField<CopyObjectResult, Object?>(
         'lastModified',
         (entity) => entity.lastModified,
         (entity, value) => entity.copyWith(lastModified: value as DateTime?),
@@ -46654,12 +53421,26 @@ final class _CopyObjectResultDescriptor
     return CopyObjectResult.fromWire(raw, mode: mode);
   }
 
-  Field<CopyObjectResult, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<CopyObjectResult, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<CopyObjectResult, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -46670,18 +53451,42 @@ final class _CopyPartResultDescriptor
     implements ZorphyValueDescriptor<CopyPartResult> {
   const _CopyPartResultDescriptor._();
 
+  static final List<ZorphyDescriptorField<CopyPartResult, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<CopyPartResult, Object?>(
+      'eTag',
+      (entity) => entity.eTag,
+      (entity, value) => entity.copyWith(eTag: value as String?),
+    )),
+    (ZorphyDescriptorField<CopyPartResult, Object?>(
+      'lastModified',
+      (entity) => entity.lastModified,
+      (entity, value) => entity.copyWith(lastModified: value as DateTime?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    CopyPartResult.eTagPointer,
+    CopyPartResult.lastModifiedPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    CopyPartResult.eTagPointer,
+    CopyPartResult.lastModifiedPointer,
+  ];
+
   String get typeName {
     return 'CopyPartResult';
   }
 
-  List<Field<CopyPartResult, Object?>> get fields {
+  List<ZorphyDescriptorField<CopyPartResult, Object?>> get fields {
     return [
-      Field<CopyPartResult, Object?>(
+      ZorphyDescriptorField<CopyPartResult, Object?>(
         'eTag',
         (entity) => entity.eTag,
         (entity, value) => entity.copyWith(eTag: value as String?),
       ),
-      Field<CopyPartResult, Object?>(
+      ZorphyDescriptorField<CopyPartResult, Object?>(
         'lastModified',
         (entity) => entity.lastModified,
         (entity, value) => entity.copyWith(lastModified: value as DateTime?),
@@ -46700,12 +53505,26 @@ final class _CopyPartResultDescriptor
     return CopyPartResult.fromWire(raw, mode: mode);
   }
 
-  Field<CopyPartResult, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<CopyPartResult, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<CopyPartResult, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -46716,19 +53535,119 @@ final class _StorageClassAnalysisDataExportDescriptor
     implements ZorphyValueDescriptor<StorageClassAnalysisDataExport> {
   const _StorageClassAnalysisDataExportDescriptor._();
 
+  static final List<
+    ZorphyDescriptorField<StorageClassAnalysisDataExport, Object?>
+  >
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<StorageClassAnalysisDataExport, Object?>(
+      'bucket',
+      (entity) =>
+          entity.destination != null &&
+              entity.destination!.s3BucketDestination != null
+          ? entity.destination!.s3BucketDestination!.bucket
+          : null,
+      (entity, value) =>
+          entity.destination != null &&
+              entity.destination!.s3BucketDestination != null
+          ? entity.copyWith(
+              destination: entity.destination!.copyWith(
+                s3BucketDestination: entity.destination!.s3BucketDestination!
+                    .copyWith(bucket: value as String?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<StorageClassAnalysisDataExport, Object?>(
+      'bucketAccountId',
+      (entity) =>
+          entity.destination != null &&
+              entity.destination!.s3BucketDestination != null
+          ? entity.destination!.s3BucketDestination!.bucketAccountId
+          : null,
+      (entity, value) =>
+          entity.destination != null &&
+              entity.destination!.s3BucketDestination != null
+          ? entity.copyWith(
+              destination: entity.destination!.copyWith(
+                s3BucketDestination: entity.destination!.s3BucketDestination!
+                    .copyWith(bucketAccountId: value as String?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<StorageClassAnalysisDataExport, Object?>(
+      'format',
+      (entity) =>
+          entity.destination != null &&
+              entity.destination!.s3BucketDestination != null
+          ? entity.destination!.s3BucketDestination!.format
+          : null,
+      (entity, value) =>
+          entity.destination != null &&
+              entity.destination!.s3BucketDestination != null
+          ? entity.copyWith(
+              destination: entity.destination!.copyWith(
+                s3BucketDestination: entity.destination!.s3BucketDestination!
+                    .copyWith(format: value as String?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<StorageClassAnalysisDataExport, Object?>(
+      'prefix',
+      (entity) =>
+          entity.destination != null &&
+              entity.destination!.s3BucketDestination != null
+          ? entity.destination!.s3BucketDestination!.prefix
+          : null,
+      (entity, value) =>
+          entity.destination != null &&
+              entity.destination!.s3BucketDestination != null
+          ? entity.copyWith(
+              destination: entity.destination!.copyWith(
+                s3BucketDestination: entity.destination!.s3BucketDestination!
+                    .copyWith(prefix: value as String?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<StorageClassAnalysisDataExport, Object?>(
+      'outputSchemaVersion',
+      (entity) => entity.outputSchemaVersion,
+      (entity, value) => entity.copyWith(outputSchemaVersion: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/destination/s3BucketDestination/bucket',
+    '/destination/s3BucketDestination/bucketAccountId',
+    '/destination/s3BucketDestination/format',
+    '/destination/s3BucketDestination/prefix',
+    StorageClassAnalysisDataExport.outputSchemaVersionPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/destination/s3BucketDestination/bucket',
+    '/destination/s3BucketDestination/bucketAccountId',
+    '/destination/s3BucketDestination/format',
+    '/destination/s3BucketDestination/prefix',
+    StorageClassAnalysisDataExport.outputSchemaVersionPointer,
+  ];
+
   String get typeName {
     return 'StorageClassAnalysisDataExport';
   }
 
-  List<Field<StorageClassAnalysisDataExport, Object?>> get fields {
+  List<ZorphyDescriptorField<StorageClassAnalysisDataExport, Object?>>
+  get fields {
     return [
-      Field<StorageClassAnalysisDataExport, Object?>(
+      ZorphyDescriptorField<StorageClassAnalysisDataExport, Object?>(
         'destination',
         (entity) => entity.destination,
         (entity, value) =>
             entity.copyWith(destination: value as AnalyticsExportDestination?),
       ),
-      Field<StorageClassAnalysisDataExport, Object?>(
+      ZorphyDescriptorField<StorageClassAnalysisDataExport, Object?>(
         'outputSchemaVersion',
         (entity) => entity.outputSchemaVersion,
         (entity, value) =>
@@ -46748,14 +53667,25 @@ final class _StorageClassAnalysisDataExportDescriptor
     return StorageClassAnalysisDataExport.fromWire(raw, mode: mode);
   }
 
-  Field<StorageClassAnalysisDataExport, Object?>? fieldByPath(
+  ZorphyDescriptorField<StorageClassAnalysisDataExport, Object?>? fieldByPath(
     String jsonPointer,
   ) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<StorageClassAnalysisDataExport, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -46765,23 +53695,54 @@ final class _StorageClassAnalysisDataExportDescriptor
 final class _TransitionDescriptor implements ZorphyValueDescriptor<Transition> {
   const _TransitionDescriptor._();
 
+  static final List<ZorphyDescriptorField<Transition, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<Transition, Object?>(
+      'date',
+      (entity) => entity.date,
+      (entity, value) => entity.copyWith(date: value as DateTime?),
+    )),
+    (ZorphyDescriptorField<Transition, Object?>(
+      'days',
+      (entity) => entity.days,
+      (entity, value) => entity.copyWith(days: value as int?),
+    )),
+    (ZorphyDescriptorField<Transition, Object?>(
+      'storageClass',
+      (entity) => entity.storageClass,
+      (entity, value) => entity.copyWith(storageClass: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    Transition.datePointer,
+    Transition.daysPointer,
+    Transition.storageClassPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    Transition.datePointer,
+    Transition.daysPointer,
+    Transition.storageClassPointer,
+  ];
+
   String get typeName {
     return 'Transition';
   }
 
-  List<Field<Transition, Object?>> get fields {
+  List<ZorphyDescriptorField<Transition, Object?>> get fields {
     return [
-      Field<Transition, Object?>(
+      ZorphyDescriptorField<Transition, Object?>(
         'date',
         (entity) => entity.date,
         (entity, value) => entity.copyWith(date: value as DateTime?),
       ),
-      Field<Transition, Object?>(
+      ZorphyDescriptorField<Transition, Object?>(
         'days',
         (entity) => entity.days,
         (entity, value) => entity.copyWith(days: value as int?),
       ),
-      Field<Transition, Object?>(
+      ZorphyDescriptorField<Transition, Object?>(
         'storageClass',
         (entity) => entity.storageClass,
         (entity, value) => entity.copyWith(storageClass: value as String?),
@@ -46800,12 +53761,24 @@ final class _TransitionDescriptor implements ZorphyValueDescriptor<Transition> {
     return Transition.fromWire(raw, mode: mode);
   }
 
-  Field<Transition, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<Transition, Object?>? fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<Transition, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -46816,13 +53789,93 @@ final class _CORSConfigurationDescriptor
     implements ZorphyValueDescriptor<CORSConfiguration> {
   const _CORSConfigurationDescriptor._();
 
+  static final List<ZorphyDescriptorField<CORSConfiguration, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<CORSConfiguration, Object?>(
+      'allowedHeaders',
+      (entity) =>
+          entity.cORSRules != null ? entity.cORSRules!.allowedHeaders : null,
+      (entity, value) => entity.cORSRules != null
+          ? entity.copyWith(
+              cORSRules: entity.cORSRules!.copyWith(
+                allowedHeaders: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<CORSConfiguration, Object?>(
+      'allowedMethods',
+      (entity) =>
+          entity.cORSRules != null ? entity.cORSRules!.allowedMethods : null,
+      (entity, value) => entity.cORSRules != null
+          ? entity.copyWith(
+              cORSRules: entity.cORSRules!.copyWith(
+                allowedMethods: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<CORSConfiguration, Object?>(
+      'allowedOrigins',
+      (entity) =>
+          entity.cORSRules != null ? entity.cORSRules!.allowedOrigins : null,
+      (entity, value) => entity.cORSRules != null
+          ? entity.copyWith(
+              cORSRules: entity.cORSRules!.copyWith(
+                allowedOrigins: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<CORSConfiguration, Object?>(
+      'exposeHeaders',
+      (entity) =>
+          entity.cORSRules != null ? entity.cORSRules!.exposeHeaders : null,
+      (entity, value) => entity.cORSRules != null
+          ? entity.copyWith(
+              cORSRules: entity.cORSRules!.copyWith(
+                exposeHeaders: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<CORSConfiguration, Object?>(
+      'maxAgeSeconds',
+      (entity) =>
+          entity.cORSRules != null ? entity.cORSRules!.maxAgeSeconds : null,
+      (entity, value) => entity.cORSRules != null
+          ? entity.copyWith(
+              cORSRules: entity.cORSRules!.copyWith(
+                maxAgeSeconds: value as int?,
+              ),
+            )
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/cORSRules/allowedHeaders',
+    '/cORSRules/allowedMethods',
+    '/cORSRules/allowedOrigins',
+    '/cORSRules/exposeHeaders',
+    '/cORSRules/maxAgeSeconds',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/cORSRules/allowedHeaders',
+    '/cORSRules/allowedMethods',
+    '/cORSRules/allowedOrigins',
+    '/cORSRules/exposeHeaders',
+    '/cORSRules/maxAgeSeconds',
+  ];
+
   String get typeName {
     return 'CORSConfiguration';
   }
 
-  List<Field<CORSConfiguration, Object?>> get fields {
+  List<ZorphyDescriptorField<CORSConfiguration, Object?>> get fields {
     return [
-      Field<CORSConfiguration, Object?>(
+      ZorphyDescriptorField<CORSConfiguration, Object?>(
         'cORSRules',
         (entity) => entity.cORSRules,
         (entity, value) => entity.copyWith(cORSRules: value as CORSRule?),
@@ -46841,12 +53894,25 @@ final class _CORSConfigurationDescriptor
     return CORSConfiguration.fromWire(raw, mode: mode);
   }
 
-  Field<CORSConfiguration, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<CORSConfiguration, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<CORSConfiguration, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -46856,33 +53922,78 @@ final class _CORSConfigurationDescriptor
 final class _CORSRuleDescriptor implements ZorphyValueDescriptor<CORSRule> {
   const _CORSRuleDescriptor._();
 
+  static final List<ZorphyDescriptorField<CORSRule, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<CORSRule, Object?>(
+      'allowedHeaders',
+      (entity) => entity.allowedHeaders,
+      (entity, value) => entity.copyWith(allowedHeaders: value as String?),
+    )),
+    (ZorphyDescriptorField<CORSRule, Object?>(
+      'allowedMethods',
+      (entity) => entity.allowedMethods,
+      (entity, value) => entity.copyWith(allowedMethods: value as String?),
+    )),
+    (ZorphyDescriptorField<CORSRule, Object?>(
+      'allowedOrigins',
+      (entity) => entity.allowedOrigins,
+      (entity, value) => entity.copyWith(allowedOrigins: value as String?),
+    )),
+    (ZorphyDescriptorField<CORSRule, Object?>(
+      'exposeHeaders',
+      (entity) => entity.exposeHeaders,
+      (entity, value) => entity.copyWith(exposeHeaders: value as String?),
+    )),
+    (ZorphyDescriptorField<CORSRule, Object?>(
+      'maxAgeSeconds',
+      (entity) => entity.maxAgeSeconds,
+      (entity, value) => entity.copyWith(maxAgeSeconds: value as int?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    CORSRule.allowedHeadersPointer,
+    CORSRule.allowedMethodsPointer,
+    CORSRule.allowedOriginsPointer,
+    CORSRule.exposeHeadersPointer,
+    CORSRule.maxAgeSecondsPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    CORSRule.allowedHeadersPointer,
+    CORSRule.allowedMethodsPointer,
+    CORSRule.allowedOriginsPointer,
+    CORSRule.exposeHeadersPointer,
+    CORSRule.maxAgeSecondsPointer,
+  ];
+
   String get typeName {
     return 'CORSRule';
   }
 
-  List<Field<CORSRule, Object?>> get fields {
+  List<ZorphyDescriptorField<CORSRule, Object?>> get fields {
     return [
-      Field<CORSRule, Object?>(
+      ZorphyDescriptorField<CORSRule, Object?>(
         'allowedHeaders',
         (entity) => entity.allowedHeaders,
         (entity, value) => entity.copyWith(allowedHeaders: value as String?),
       ),
-      Field<CORSRule, Object?>(
+      ZorphyDescriptorField<CORSRule, Object?>(
         'allowedMethods',
         (entity) => entity.allowedMethods,
         (entity, value) => entity.copyWith(allowedMethods: value as String?),
       ),
-      Field<CORSRule, Object?>(
+      ZorphyDescriptorField<CORSRule, Object?>(
         'allowedOrigins',
         (entity) => entity.allowedOrigins,
         (entity, value) => entity.copyWith(allowedOrigins: value as String?),
       ),
-      Field<CORSRule, Object?>(
+      ZorphyDescriptorField<CORSRule, Object?>(
         'exposeHeaders',
         (entity) => entity.exposeHeaders,
         (entity, value) => entity.copyWith(exposeHeaders: value as String?),
       ),
-      Field<CORSRule, Object?>(
+      ZorphyDescriptorField<CORSRule, Object?>(
         'maxAgeSeconds',
         (entity) => entity.maxAgeSeconds,
         (entity, value) => entity.copyWith(maxAgeSeconds: value as int?),
@@ -46901,12 +54012,24 @@ final class _CORSRuleDescriptor implements ZorphyValueDescriptor<CORSRule> {
     return CORSRule.fromWire(raw, mode: mode);
   }
 
-  Field<CORSRule, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<CORSRule, Object?>? fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<CORSRule, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -46917,13 +54040,30 @@ final class _CreateBucketConfigurationDescriptor
     implements ZorphyValueDescriptor<CreateBucketConfiguration> {
   const _CreateBucketConfigurationDescriptor._();
 
+  static final List<ZorphyDescriptorField<CreateBucketConfiguration, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<CreateBucketConfiguration, Object?>(
+      'locationConstraint',
+      (entity) => entity.locationConstraint,
+      (entity, value) => entity.copyWith(locationConstraint: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    CreateBucketConfiguration.locationConstraintPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    CreateBucketConfiguration.locationConstraintPointer,
+  ];
+
   String get typeName {
     return 'CreateBucketConfiguration';
   }
 
-  List<Field<CreateBucketConfiguration, Object?>> get fields {
+  List<ZorphyDescriptorField<CreateBucketConfiguration, Object?>> get fields {
     return [
-      Field<CreateBucketConfiguration, Object?>(
+      ZorphyDescriptorField<CreateBucketConfiguration, Object?>(
         'locationConstraint',
         (entity) => entity.locationConstraint,
         (entity, value) =>
@@ -46943,12 +54083,25 @@ final class _CreateBucketConfigurationDescriptor
     return CreateBucketConfiguration.fromWire(raw, mode: mode);
   }
 
-  Field<CreateBucketConfiguration, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<CreateBucketConfiguration, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<CreateBucketConfiguration, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -46958,45 +54111,106 @@ final class _CreateBucketConfigurationDescriptor
 final class _CSVInputDescriptor implements ZorphyValueDescriptor<CSVInput> {
   const _CSVInputDescriptor._();
 
+  static final List<ZorphyDescriptorField<CSVInput, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<CSVInput, Object?>(
+      'allowQuotedRecordDelimiter',
+      (entity) => entity.allowQuotedRecordDelimiter,
+      (entity, value) =>
+          entity.copyWith(allowQuotedRecordDelimiter: value as bool?),
+    )),
+    (ZorphyDescriptorField<CSVInput, Object?>(
+      'comments',
+      (entity) => entity.comments,
+      (entity, value) => entity.copyWith(comments: value as String?),
+    )),
+    (ZorphyDescriptorField<CSVInput, Object?>(
+      'fieldDelimiter',
+      (entity) => entity.fieldDelimiter,
+      (entity, value) => entity.copyWith(fieldDelimiter: value as String?),
+    )),
+    (ZorphyDescriptorField<CSVInput, Object?>(
+      'fileHeaderInfo',
+      (entity) => entity.fileHeaderInfo,
+      (entity, value) => entity.copyWith(fileHeaderInfo: value as String?),
+    )),
+    (ZorphyDescriptorField<CSVInput, Object?>(
+      'quoteCharacter',
+      (entity) => entity.quoteCharacter,
+      (entity, value) => entity.copyWith(quoteCharacter: value as String?),
+    )),
+    (ZorphyDescriptorField<CSVInput, Object?>(
+      'quoteEscapeCharacter',
+      (entity) => entity.quoteEscapeCharacter,
+      (entity, value) =>
+          entity.copyWith(quoteEscapeCharacter: value as String?),
+    )),
+    (ZorphyDescriptorField<CSVInput, Object?>(
+      'recordDelimiter',
+      (entity) => entity.recordDelimiter,
+      (entity, value) => entity.copyWith(recordDelimiter: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    CSVInput.allowQuotedRecordDelimiterPointer,
+    CSVInput.commentsPointer,
+    CSVInput.fieldDelimiterPointer,
+    CSVInput.fileHeaderInfoPointer,
+    CSVInput.quoteCharacterPointer,
+    CSVInput.quoteEscapeCharacterPointer,
+    CSVInput.recordDelimiterPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    CSVInput.allowQuotedRecordDelimiterPointer,
+    CSVInput.commentsPointer,
+    CSVInput.fieldDelimiterPointer,
+    CSVInput.fileHeaderInfoPointer,
+    CSVInput.quoteCharacterPointer,
+    CSVInput.quoteEscapeCharacterPointer,
+    CSVInput.recordDelimiterPointer,
+  ];
+
   String get typeName {
     return 'CSVInput';
   }
 
-  List<Field<CSVInput, Object?>> get fields {
+  List<ZorphyDescriptorField<CSVInput, Object?>> get fields {
     return [
-      Field<CSVInput, Object?>(
+      ZorphyDescriptorField<CSVInput, Object?>(
         'allowQuotedRecordDelimiter',
         (entity) => entity.allowQuotedRecordDelimiter,
         (entity, value) =>
             entity.copyWith(allowQuotedRecordDelimiter: value as bool?),
       ),
-      Field<CSVInput, Object?>(
+      ZorphyDescriptorField<CSVInput, Object?>(
         'comments',
         (entity) => entity.comments,
         (entity, value) => entity.copyWith(comments: value as String?),
       ),
-      Field<CSVInput, Object?>(
+      ZorphyDescriptorField<CSVInput, Object?>(
         'fieldDelimiter',
         (entity) => entity.fieldDelimiter,
         (entity, value) => entity.copyWith(fieldDelimiter: value as String?),
       ),
-      Field<CSVInput, Object?>(
+      ZorphyDescriptorField<CSVInput, Object?>(
         'fileHeaderInfo',
         (entity) => entity.fileHeaderInfo,
         (entity, value) => entity.copyWith(fileHeaderInfo: value as String?),
       ),
-      Field<CSVInput, Object?>(
+      ZorphyDescriptorField<CSVInput, Object?>(
         'quoteCharacter',
         (entity) => entity.quoteCharacter,
         (entity, value) => entity.copyWith(quoteCharacter: value as String?),
       ),
-      Field<CSVInput, Object?>(
+      ZorphyDescriptorField<CSVInput, Object?>(
         'quoteEscapeCharacter',
         (entity) => entity.quoteEscapeCharacter,
         (entity, value) =>
             entity.copyWith(quoteEscapeCharacter: value as String?),
       ),
-      Field<CSVInput, Object?>(
+      ZorphyDescriptorField<CSVInput, Object?>(
         'recordDelimiter',
         (entity) => entity.recordDelimiter,
         (entity, value) => entity.copyWith(recordDelimiter: value as String?),
@@ -47015,12 +54229,24 @@ final class _CSVInputDescriptor implements ZorphyValueDescriptor<CSVInput> {
     return CSVInput.fromWire(raw, mode: mode);
   }
 
-  Field<CSVInput, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<CSVInput, Object?>? fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<CSVInput, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -47030,34 +54256,80 @@ final class _CSVInputDescriptor implements ZorphyValueDescriptor<CSVInput> {
 final class _CSVOutputDescriptor implements ZorphyValueDescriptor<CSVOutput> {
   const _CSVOutputDescriptor._();
 
+  static final List<ZorphyDescriptorField<CSVOutput, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<CSVOutput, Object?>(
+      'fieldDelimiter',
+      (entity) => entity.fieldDelimiter,
+      (entity, value) => entity.copyWith(fieldDelimiter: value as String?),
+    )),
+    (ZorphyDescriptorField<CSVOutput, Object?>(
+      'quoteCharacter',
+      (entity) => entity.quoteCharacter,
+      (entity, value) => entity.copyWith(quoteCharacter: value as String?),
+    )),
+    (ZorphyDescriptorField<CSVOutput, Object?>(
+      'quoteEscapeCharacter',
+      (entity) => entity.quoteEscapeCharacter,
+      (entity, value) =>
+          entity.copyWith(quoteEscapeCharacter: value as String?),
+    )),
+    (ZorphyDescriptorField<CSVOutput, Object?>(
+      'quoteFields',
+      (entity) => entity.quoteFields,
+      (entity, value) => entity.copyWith(quoteFields: value as String?),
+    )),
+    (ZorphyDescriptorField<CSVOutput, Object?>(
+      'recordDelimiter',
+      (entity) => entity.recordDelimiter,
+      (entity, value) => entity.copyWith(recordDelimiter: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    CSVOutput.fieldDelimiterPointer,
+    CSVOutput.quoteCharacterPointer,
+    CSVOutput.quoteEscapeCharacterPointer,
+    CSVOutput.quoteFieldsPointer,
+    CSVOutput.recordDelimiterPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    CSVOutput.fieldDelimiterPointer,
+    CSVOutput.quoteCharacterPointer,
+    CSVOutput.quoteEscapeCharacterPointer,
+    CSVOutput.quoteFieldsPointer,
+    CSVOutput.recordDelimiterPointer,
+  ];
+
   String get typeName {
     return 'CSVOutput';
   }
 
-  List<Field<CSVOutput, Object?>> get fields {
+  List<ZorphyDescriptorField<CSVOutput, Object?>> get fields {
     return [
-      Field<CSVOutput, Object?>(
+      ZorphyDescriptorField<CSVOutput, Object?>(
         'fieldDelimiter',
         (entity) => entity.fieldDelimiter,
         (entity, value) => entity.copyWith(fieldDelimiter: value as String?),
       ),
-      Field<CSVOutput, Object?>(
+      ZorphyDescriptorField<CSVOutput, Object?>(
         'quoteCharacter',
         (entity) => entity.quoteCharacter,
         (entity, value) => entity.copyWith(quoteCharacter: value as String?),
       ),
-      Field<CSVOutput, Object?>(
+      ZorphyDescriptorField<CSVOutput, Object?>(
         'quoteEscapeCharacter',
         (entity) => entity.quoteEscapeCharacter,
         (entity, value) =>
             entity.copyWith(quoteEscapeCharacter: value as String?),
       ),
-      Field<CSVOutput, Object?>(
+      ZorphyDescriptorField<CSVOutput, Object?>(
         'quoteFields',
         (entity) => entity.quoteFields,
         (entity, value) => entity.copyWith(quoteFields: value as String?),
       ),
-      Field<CSVOutput, Object?>(
+      ZorphyDescriptorField<CSVOutput, Object?>(
         'recordDelimiter',
         (entity) => entity.recordDelimiter,
         (entity, value) => entity.copyWith(recordDelimiter: value as String?),
@@ -47076,12 +54348,24 @@ final class _CSVOutputDescriptor implements ZorphyValueDescriptor<CSVOutput> {
     return CSVOutput.fromWire(raw, mode: mode);
   }
 
-  Field<CSVOutput, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<CSVOutput, Object?>? fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<CSVOutput, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -47092,23 +54376,54 @@ final class _DefaultRetentionDescriptor
     implements ZorphyValueDescriptor<DefaultRetention> {
   const _DefaultRetentionDescriptor._();
 
+  static final List<ZorphyDescriptorField<DefaultRetention, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<DefaultRetention, Object?>(
+      'days',
+      (entity) => entity.days,
+      (entity, value) => entity.copyWith(days: value as int?),
+    )),
+    (ZorphyDescriptorField<DefaultRetention, Object?>(
+      'mode',
+      (entity) => entity.mode,
+      (entity, value) => entity.copyWith(mode: value as String?),
+    )),
+    (ZorphyDescriptorField<DefaultRetention, Object?>(
+      'years',
+      (entity) => entity.years,
+      (entity, value) => entity.copyWith(years: value as int?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    DefaultRetention.daysPointer,
+    DefaultRetention.modePointer,
+    DefaultRetention.yearsPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    DefaultRetention.daysPointer,
+    DefaultRetention.modePointer,
+    DefaultRetention.yearsPointer,
+  ];
+
   String get typeName {
     return 'DefaultRetention';
   }
 
-  List<Field<DefaultRetention, Object?>> get fields {
+  List<ZorphyDescriptorField<DefaultRetention, Object?>> get fields {
     return [
-      Field<DefaultRetention, Object?>(
+      ZorphyDescriptorField<DefaultRetention, Object?>(
         'days',
         (entity) => entity.days,
         (entity, value) => entity.copyWith(days: value as int?),
       ),
-      Field<DefaultRetention, Object?>(
+      ZorphyDescriptorField<DefaultRetention, Object?>(
         'mode',
         (entity) => entity.mode,
         (entity, value) => entity.copyWith(mode: value as String?),
       ),
-      Field<DefaultRetention, Object?>(
+      ZorphyDescriptorField<DefaultRetention, Object?>(
         'years',
         (entity) => entity.years,
         (entity, value) => entity.copyWith(years: value as int?),
@@ -47127,12 +54442,26 @@ final class _DefaultRetentionDescriptor
     return DefaultRetention.fromWire(raw, mode: mode);
   }
 
-  Field<DefaultRetention, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<DefaultRetention, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<DefaultRetention, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -47142,19 +54471,44 @@ final class _DefaultRetentionDescriptor
 final class _DeleteDescriptor implements ZorphyValueDescriptor<Delete> {
   const _DeleteDescriptor._();
 
+  static final List<ZorphyDescriptorField<Delete, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<Delete, Object?>(
+      'objects',
+      (entity) => entity.objects,
+      (entity, value) =>
+          entity.copyWith(objects: value as List<ObjectIdentifier>),
+    )),
+    (ZorphyDescriptorField<Delete, Object?>(
+      'quiet',
+      (entity) => entity.quiet,
+      (entity, value) => entity.copyWith(quiet: value as bool),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    Delete.objectsPointer,
+    Delete.quietPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    Delete.objectsPointer,
+    Delete.quietPointer,
+  ];
+
   String get typeName {
     return 'Delete';
   }
 
-  List<Field<Delete, Object?>> get fields {
+  List<ZorphyDescriptorField<Delete, Object?>> get fields {
     return [
-      Field<Delete, Object?>(
+      ZorphyDescriptorField<Delete, Object?>(
         'objects',
         (entity) => entity.objects,
         (entity, value) =>
             entity.copyWith(objects: value as List<ObjectIdentifier>),
       ),
-      Field<Delete, Object?>(
+      ZorphyDescriptorField<Delete, Object?>(
         'quiet',
         (entity) => entity.quiet,
         (entity, value) => entity.copyWith(quiet: value as bool),
@@ -47173,12 +54527,24 @@ final class _DeleteDescriptor implements ZorphyValueDescriptor<Delete> {
     return Delete.fromWire(raw, mode: mode);
   }
 
-  Field<Delete, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<Delete, Object?>? fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<Delete, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -47189,29 +54555,68 @@ final class _DeletedObjectDescriptor
     implements ZorphyValueDescriptor<DeletedObject> {
   const _DeletedObjectDescriptor._();
 
+  static final List<ZorphyDescriptorField<DeletedObject, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<DeletedObject, Object?>(
+      'deleteMarker',
+      (entity) => entity.deleteMarker,
+      (entity, value) => entity.copyWith(deleteMarker: value as bool?),
+    )),
+    (ZorphyDescriptorField<DeletedObject, Object?>(
+      'deleteMarkerVersionId',
+      (entity) => entity.deleteMarkerVersionId,
+      (entity, value) =>
+          entity.copyWith(deleteMarkerVersionId: value as String?),
+    )),
+    (ZorphyDescriptorField<DeletedObject, Object?>(
+      'key',
+      (entity) => entity.key,
+      (entity, value) => entity.copyWith(key: value as String?),
+    )),
+    (ZorphyDescriptorField<DeletedObject, Object?>(
+      'versionId',
+      (entity) => entity.versionId,
+      (entity, value) => entity.copyWith(versionId: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    DeletedObject.deleteMarkerPointer,
+    DeletedObject.deleteMarkerVersionIdPointer,
+    DeletedObject.keyPointer,
+    DeletedObject.versionIdPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    DeletedObject.deleteMarkerPointer,
+    DeletedObject.deleteMarkerVersionIdPointer,
+    DeletedObject.keyPointer,
+    DeletedObject.versionIdPointer,
+  ];
+
   String get typeName {
     return 'DeletedObject';
   }
 
-  List<Field<DeletedObject, Object?>> get fields {
+  List<ZorphyDescriptorField<DeletedObject, Object?>> get fields {
     return [
-      Field<DeletedObject, Object?>(
+      ZorphyDescriptorField<DeletedObject, Object?>(
         'deleteMarker',
         (entity) => entity.deleteMarker,
         (entity, value) => entity.copyWith(deleteMarker: value as bool?),
       ),
-      Field<DeletedObject, Object?>(
+      ZorphyDescriptorField<DeletedObject, Object?>(
         'deleteMarkerVersionId',
         (entity) => entity.deleteMarkerVersionId,
         (entity, value) =>
             entity.copyWith(deleteMarkerVersionId: value as String?),
       ),
-      Field<DeletedObject, Object?>(
+      ZorphyDescriptorField<DeletedObject, Object?>(
         'key',
         (entity) => entity.key,
         (entity, value) => entity.copyWith(key: value as String?),
       ),
-      Field<DeletedObject, Object?>(
+      ZorphyDescriptorField<DeletedObject, Object?>(
         'versionId',
         (entity) => entity.versionId,
         (entity, value) => entity.copyWith(versionId: value as String?),
@@ -47230,12 +54635,26 @@ final class _DeletedObjectDescriptor
     return DeletedObject.fromWire(raw, mode: mode);
   }
 
-  Field<DeletedObject, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<DeletedObject, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<DeletedObject, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -47246,33 +54665,91 @@ final class _DeleteMarkerEntryDescriptor
     implements ZorphyValueDescriptor<DeleteMarkerEntry> {
   const _DeleteMarkerEntryDescriptor._();
 
+  static final List<ZorphyDescriptorField<DeleteMarkerEntry, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<DeleteMarkerEntry, Object?>(
+      'isLatest',
+      (entity) => entity.isLatest,
+      (entity, value) => entity.copyWith(isLatest: value as bool?),
+    )),
+    (ZorphyDescriptorField<DeleteMarkerEntry, Object?>(
+      'key',
+      (entity) => entity.key,
+      (entity, value) => entity.copyWith(key: value as String?),
+    )),
+    (ZorphyDescriptorField<DeleteMarkerEntry, Object?>(
+      'lastModified',
+      (entity) => entity.lastModified,
+      (entity, value) => entity.copyWith(lastModified: value as DateTime?),
+    )),
+    (ZorphyDescriptorField<DeleteMarkerEntry, Object?>(
+      'displayName',
+      (entity) => entity.owner != null ? entity.owner!.displayName : null,
+      (entity, value) => entity.owner != null
+          ? entity.copyWith(
+              owner: entity.owner!.copyWith(displayName: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<DeleteMarkerEntry, Object?>(
+      'iD',
+      (entity) => entity.owner != null ? entity.owner!.iD : null,
+      (entity, value) => entity.owner != null
+          ? entity.copyWith(owner: entity.owner!.copyWith(iD: value as String?))
+          : entity,
+    )),
+    (ZorphyDescriptorField<DeleteMarkerEntry, Object?>(
+      'versionId',
+      (entity) => entity.versionId,
+      (entity, value) => entity.copyWith(versionId: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    DeleteMarkerEntry.isLatestPointer,
+    DeleteMarkerEntry.keyPointer,
+    DeleteMarkerEntry.lastModifiedPointer,
+    '/owner/displayName',
+    '/owner/iD',
+    DeleteMarkerEntry.versionIdPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    DeleteMarkerEntry.isLatestPointer,
+    DeleteMarkerEntry.keyPointer,
+    DeleteMarkerEntry.lastModifiedPointer,
+    '/owner/displayName',
+    '/owner/iD',
+    DeleteMarkerEntry.versionIdPointer,
+  ];
+
   String get typeName {
     return 'DeleteMarkerEntry';
   }
 
-  List<Field<DeleteMarkerEntry, Object?>> get fields {
+  List<ZorphyDescriptorField<DeleteMarkerEntry, Object?>> get fields {
     return [
-      Field<DeleteMarkerEntry, Object?>(
+      ZorphyDescriptorField<DeleteMarkerEntry, Object?>(
         'isLatest',
         (entity) => entity.isLatest,
         (entity, value) => entity.copyWith(isLatest: value as bool?),
       ),
-      Field<DeleteMarkerEntry, Object?>(
+      ZorphyDescriptorField<DeleteMarkerEntry, Object?>(
         'key',
         (entity) => entity.key,
         (entity, value) => entity.copyWith(key: value as String?),
       ),
-      Field<DeleteMarkerEntry, Object?>(
+      ZorphyDescriptorField<DeleteMarkerEntry, Object?>(
         'lastModified',
         (entity) => entity.lastModified,
         (entity, value) => entity.copyWith(lastModified: value as DateTime?),
       ),
-      Field<DeleteMarkerEntry, Object?>(
+      ZorphyDescriptorField<DeleteMarkerEntry, Object?>(
         'owner',
         (entity) => entity.owner,
         (entity, value) => entity.copyWith(owner: value as Owner?),
       ),
-      Field<DeleteMarkerEntry, Object?>(
+      ZorphyDescriptorField<DeleteMarkerEntry, Object?>(
         'versionId',
         (entity) => entity.versionId,
         (entity, value) => entity.copyWith(versionId: value as String?),
@@ -47291,12 +54768,25 @@ final class _DeleteMarkerEntryDescriptor
     return DeleteMarkerEntry.fromWire(raw, mode: mode);
   }
 
-  Field<DeleteMarkerEntry, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<DeleteMarkerEntry, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<DeleteMarkerEntry, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -47307,13 +54797,30 @@ final class _DeleteMarkerReplicationDescriptor
     implements ZorphyValueDescriptor<DeleteMarkerReplication> {
   const _DeleteMarkerReplicationDescriptor._();
 
+  static final List<ZorphyDescriptorField<DeleteMarkerReplication, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<DeleteMarkerReplication, Object?>(
+      'status',
+      (entity) => entity.status,
+      (entity, value) => entity.copyWith(status: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    DeleteMarkerReplication.statusPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    DeleteMarkerReplication.statusPointer,
+  ];
+
   String get typeName {
     return 'DeleteMarkerReplication';
   }
 
-  List<Field<DeleteMarkerReplication, Object?>> get fields {
+  List<ZorphyDescriptorField<DeleteMarkerReplication, Object?>> get fields {
     return [
-      Field<DeleteMarkerReplication, Object?>(
+      ZorphyDescriptorField<DeleteMarkerReplication, Object?>(
         'status',
         (entity) => entity.status,
         (entity, value) => entity.copyWith(status: value as String?),
@@ -47332,12 +54839,25 @@ final class _DeleteMarkerReplicationDescriptor
     return DeleteMarkerReplication.fromWire(raw, mode: mode);
   }
 
-  Field<DeleteMarkerReplication, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<DeleteMarkerReplication, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<DeleteMarkerReplication, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -47348,48 +54868,167 @@ final class _DestinationDescriptor
     implements ZorphyValueDescriptor<Destination> {
   const _DestinationDescriptor._();
 
+  static final List<ZorphyDescriptorField<Destination, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<Destination, Object?>(
+      'owner',
+      (entity) => entity.accessControlTranslation != null
+          ? entity.accessControlTranslation!.owner
+          : null,
+      (entity, value) => entity.accessControlTranslation != null
+          ? entity.copyWith(
+              accessControlTranslation: entity.accessControlTranslation!
+                  .copyWith(owner: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<Destination, Object?>(
+      'account',
+      (entity) => entity.account,
+      (entity, value) => entity.copyWith(account: value as String?),
+    )),
+    (ZorphyDescriptorField<Destination, Object?>(
+      'bucket',
+      (entity) => entity.bucket,
+      (entity, value) => entity.copyWith(bucket: value as String?),
+    )),
+    (ZorphyDescriptorField<Destination, Object?>(
+      'replicaKmsKeyID',
+      (entity) => entity.encryptionConfiguration != null
+          ? entity.encryptionConfiguration!.replicaKmsKeyID
+          : null,
+      (entity, value) => entity.encryptionConfiguration != null
+          ? entity.copyWith(
+              encryptionConfiguration: entity.encryptionConfiguration!.copyWith(
+                replicaKmsKeyID: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<Destination, Object?>(
+      'minutes',
+      (entity) =>
+          entity.metrics != null && entity.metrics!.eventThreshold != null
+          ? entity.metrics!.eventThreshold!.minutes
+          : null,
+      (entity, value) =>
+          entity.metrics != null && entity.metrics!.eventThreshold != null
+          ? entity.copyWith(
+              metrics: entity.metrics!.copyWith(
+                eventThreshold: entity.metrics!.eventThreshold!.copyWith(
+                  minutes: value as int?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<Destination, Object?>(
+      'status',
+      (entity) => entity.metrics != null ? entity.metrics!.status : null,
+      (entity, value) => entity.metrics != null
+          ? entity.copyWith(
+              metrics: entity.metrics!.copyWith(status: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<Destination, Object?>(
+      'status',
+      (entity) => entity.replicationTime != null
+          ? entity.replicationTime!.status
+          : null,
+      (entity, value) => entity.replicationTime != null
+          ? entity.copyWith(
+              replicationTime: entity.replicationTime!.copyWith(
+                status: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<Destination, Object?>(
+      'time',
+      (entity) =>
+          entity.replicationTime != null ? entity.replicationTime!.time : null,
+      (entity, value) => entity.replicationTime != null
+          ? entity.copyWith(
+              replicationTime: entity.replicationTime!.copyWith(
+                time: value as ReplicationTimeValue?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<Destination, Object?>(
+      'storageClass',
+      (entity) => entity.storageClass,
+      (entity, value) => entity.copyWith(storageClass: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/accessControlTranslation/owner',
+    Destination.accountPointer,
+    Destination.bucketPointer,
+    '/encryptionConfiguration/replicaKmsKeyID',
+    '/metrics/eventThreshold/minutes',
+    '/metrics/status',
+    '/replicationTime/status',
+    '/replicationTime/time',
+    Destination.storageClassPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/accessControlTranslation/owner',
+    Destination.accountPointer,
+    Destination.bucketPointer,
+    '/encryptionConfiguration/replicaKmsKeyID',
+    '/metrics/eventThreshold/minutes',
+    '/metrics/status',
+    '/replicationTime/status',
+    '/replicationTime/time',
+    Destination.storageClassPointer,
+  ];
+
   String get typeName {
     return 'Destination';
   }
 
-  List<Field<Destination, Object?>> get fields {
+  List<ZorphyDescriptorField<Destination, Object?>> get fields {
     return [
-      Field<Destination, Object?>(
+      ZorphyDescriptorField<Destination, Object?>(
         'accessControlTranslation',
         (entity) => entity.accessControlTranslation,
         (entity, value) => entity.copyWith(
           accessControlTranslation: value as AccessControlTranslation?,
         ),
       ),
-      Field<Destination, Object?>(
+      ZorphyDescriptorField<Destination, Object?>(
         'account',
         (entity) => entity.account,
         (entity, value) => entity.copyWith(account: value as String?),
       ),
-      Field<Destination, Object?>(
+      ZorphyDescriptorField<Destination, Object?>(
         'bucket',
         (entity) => entity.bucket,
         (entity, value) => entity.copyWith(bucket: value as String?),
       ),
-      Field<Destination, Object?>(
+      ZorphyDescriptorField<Destination, Object?>(
         'encryptionConfiguration',
         (entity) => entity.encryptionConfiguration,
         (entity, value) => entity.copyWith(
           encryptionConfiguration: value as EncryptionConfiguration?,
         ),
       ),
-      Field<Destination, Object?>(
+      ZorphyDescriptorField<Destination, Object?>(
         'metrics',
         (entity) => entity.metrics,
         (entity, value) => entity.copyWith(metrics: value as Metrics?),
       ),
-      Field<Destination, Object?>(
+      ZorphyDescriptorField<Destination, Object?>(
         'replicationTime',
         (entity) => entity.replicationTime,
         (entity, value) =>
             entity.copyWith(replicationTime: value as ReplicationTime?),
       ),
-      Field<Destination, Object?>(
+      ZorphyDescriptorField<Destination, Object?>(
         'storageClass',
         (entity) => entity.storageClass,
         (entity, value) => entity.copyWith(storageClass: value as String?),
@@ -47408,12 +55047,24 @@ final class _DestinationDescriptor
     return Destination.fromWire(raw, mode: mode);
   }
 
-  Field<Destination, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<Destination, Object?>? fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<Destination, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -47423,23 +55074,54 @@ final class _DestinationDescriptor
 final class _EncryptionDescriptor implements ZorphyValueDescriptor<Encryption> {
   const _EncryptionDescriptor._();
 
+  static final List<ZorphyDescriptorField<Encryption, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<Encryption, Object?>(
+      'encryptionType',
+      (entity) => entity.encryptionType,
+      (entity, value) => entity.copyWith(encryptionType: value as String?),
+    )),
+    (ZorphyDescriptorField<Encryption, Object?>(
+      'kMSContext',
+      (entity) => entity.kMSContext,
+      (entity, value) => entity.copyWith(kMSContext: value as String?),
+    )),
+    (ZorphyDescriptorField<Encryption, Object?>(
+      'kMSKeyId',
+      (entity) => entity.kMSKeyId,
+      (entity, value) => entity.copyWith(kMSKeyId: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    Encryption.encryptionTypePointer,
+    Encryption.kMSContextPointer,
+    Encryption.kMSKeyIdPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    Encryption.encryptionTypePointer,
+    Encryption.kMSContextPointer,
+    Encryption.kMSKeyIdPointer,
+  ];
+
   String get typeName {
     return 'Encryption';
   }
 
-  List<Field<Encryption, Object?>> get fields {
+  List<ZorphyDescriptorField<Encryption, Object?>> get fields {
     return [
-      Field<Encryption, Object?>(
+      ZorphyDescriptorField<Encryption, Object?>(
         'encryptionType',
         (entity) => entity.encryptionType,
         (entity, value) => entity.copyWith(encryptionType: value as String?),
       ),
-      Field<Encryption, Object?>(
+      ZorphyDescriptorField<Encryption, Object?>(
         'kMSContext',
         (entity) => entity.kMSContext,
         (entity, value) => entity.copyWith(kMSContext: value as String?),
       ),
-      Field<Encryption, Object?>(
+      ZorphyDescriptorField<Encryption, Object?>(
         'kMSKeyId',
         (entity) => entity.kMSKeyId,
         (entity, value) => entity.copyWith(kMSKeyId: value as String?),
@@ -47458,12 +55140,24 @@ final class _EncryptionDescriptor implements ZorphyValueDescriptor<Encryption> {
     return Encryption.fromWire(raw, mode: mode);
   }
 
-  Field<Encryption, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<Encryption, Object?>? fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<Encryption, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -47474,13 +55168,30 @@ final class _EncryptionConfigurationDescriptor
     implements ZorphyValueDescriptor<EncryptionConfiguration> {
   const _EncryptionConfigurationDescriptor._();
 
+  static final List<ZorphyDescriptorField<EncryptionConfiguration, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<EncryptionConfiguration, Object?>(
+      'replicaKmsKeyID',
+      (entity) => entity.replicaKmsKeyID,
+      (entity, value) => entity.copyWith(replicaKmsKeyID: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    EncryptionConfiguration.replicaKmsKeyIDPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    EncryptionConfiguration.replicaKmsKeyIDPointer,
+  ];
+
   String get typeName {
     return 'EncryptionConfiguration';
   }
 
-  List<Field<EncryptionConfiguration, Object?>> get fields {
+  List<ZorphyDescriptorField<EncryptionConfiguration, Object?>> get fields {
     return [
-      Field<EncryptionConfiguration, Object?>(
+      ZorphyDescriptorField<EncryptionConfiguration, Object?>(
         'replicaKmsKeyID',
         (entity) => entity.replicaKmsKeyID,
         (entity, value) => entity.copyWith(replicaKmsKeyID: value as String?),
@@ -47499,12 +55210,25 @@ final class _EncryptionConfigurationDescriptor
     return EncryptionConfiguration.fromWire(raw, mode: mode);
   }
 
-  Field<EncryptionConfiguration, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<EncryptionConfiguration, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<EncryptionConfiguration, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -47514,11 +55238,18 @@ final class _EncryptionConfigurationDescriptor
 final class _EndEventDescriptor implements ZorphyValueDescriptor<EndEvent> {
   const _EndEventDescriptor._();
 
+  static final List<ZorphyDescriptorField<EndEvent, Object?>>
+  _descriptorAllFields = [];
+
+  static final List<String> _descriptorPointers = [];
+
+  static final List<String> _descriptorWirePointers = [];
+
   String get typeName {
     return 'EndEvent';
   }
 
-  List<Field<EndEvent, Object?>> get fields {
+  List<ZorphyDescriptorField<EndEvent, Object?>> get fields {
     return [];
   }
 
@@ -47533,12 +55264,24 @@ final class _EndEventDescriptor implements ZorphyValueDescriptor<EndEvent> {
     return EndEvent.fromWire(raw, mode: mode);
   }
 
-  Field<EndEvent, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<EndEvent, Object?>? fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<EndEvent, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -47548,28 +55291,66 @@ final class _EndEventDescriptor implements ZorphyValueDescriptor<EndEvent> {
 final class _ErrorDescriptor implements ZorphyValueDescriptor<Error> {
   const _ErrorDescriptor._();
 
+  static final List<ZorphyDescriptorField<Error, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<Error, Object?>(
+      'code',
+      (entity) => entity.code,
+      (entity, value) => entity.copyWith(code: value as String?),
+    )),
+    (ZorphyDescriptorField<Error, Object?>(
+      'key',
+      (entity) => entity.key,
+      (entity, value) => entity.copyWith(key: value as String?),
+    )),
+    (ZorphyDescriptorField<Error, Object?>(
+      'message',
+      (entity) => entity.message,
+      (entity, value) => entity.copyWith(message: value as String?),
+    )),
+    (ZorphyDescriptorField<Error, Object?>(
+      'versionId',
+      (entity) => entity.versionId,
+      (entity, value) => entity.copyWith(versionId: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    Error.codePointer,
+    Error.keyPointer,
+    Error.messagePointer,
+    Error.versionIdPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    Error.codePointer,
+    Error.keyPointer,
+    Error.messagePointer,
+    Error.versionIdPointer,
+  ];
+
   String get typeName {
     return 'Error';
   }
 
-  List<Field<Error, Object?>> get fields {
+  List<ZorphyDescriptorField<Error, Object?>> get fields {
     return [
-      Field<Error, Object?>(
+      ZorphyDescriptorField<Error, Object?>(
         'code',
         (entity) => entity.code,
         (entity, value) => entity.copyWith(code: value as String?),
       ),
-      Field<Error, Object?>(
+      ZorphyDescriptorField<Error, Object?>(
         'key',
         (entity) => entity.key,
         (entity, value) => entity.copyWith(key: value as String?),
       ),
-      Field<Error, Object?>(
+      ZorphyDescriptorField<Error, Object?>(
         'message',
         (entity) => entity.message,
         (entity, value) => entity.copyWith(message: value as String?),
       ),
-      Field<Error, Object?>(
+      ZorphyDescriptorField<Error, Object?>(
         'versionId',
         (entity) => entity.versionId,
         (entity, value) => entity.copyWith(versionId: value as String?),
@@ -47588,12 +55369,24 @@ final class _ErrorDescriptor implements ZorphyValueDescriptor<Error> {
     return Error.fromWire(raw, mode: mode);
   }
 
-  Field<Error, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<Error, Object?>? fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<Error, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -47604,13 +55397,28 @@ final class _ErrorDocumentDescriptor
     implements ZorphyValueDescriptor<ErrorDocument> {
   const _ErrorDocumentDescriptor._();
 
+  static final List<ZorphyDescriptorField<ErrorDocument, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<ErrorDocument, Object?>(
+      'key',
+      (entity) => entity.key,
+      (entity, value) => entity.copyWith(key: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [ErrorDocument.keyPointer];
+
+  static final List<String> _descriptorWirePointers = [
+    ErrorDocument.keyPointer,
+  ];
+
   String get typeName {
     return 'ErrorDocument';
   }
 
-  List<Field<ErrorDocument, Object?>> get fields {
+  List<ZorphyDescriptorField<ErrorDocument, Object?>> get fields {
     return [
-      Field<ErrorDocument, Object?>(
+      ZorphyDescriptorField<ErrorDocument, Object?>(
         'key',
         (entity) => entity.key,
         (entity, value) => entity.copyWith(key: value as String?),
@@ -47629,12 +55437,26 @@ final class _ErrorDocumentDescriptor
     return ErrorDocument.fromWire(raw, mode: mode);
   }
 
-  Field<ErrorDocument, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<ErrorDocument, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<ErrorDocument, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -47645,13 +55467,30 @@ final class _ExistingObjectReplicationDescriptor
     implements ZorphyValueDescriptor<ExistingObjectReplication> {
   const _ExistingObjectReplicationDescriptor._();
 
+  static final List<ZorphyDescriptorField<ExistingObjectReplication, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<ExistingObjectReplication, Object?>(
+      'status',
+      (entity) => entity.status,
+      (entity, value) => entity.copyWith(status: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    ExistingObjectReplication.statusPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    ExistingObjectReplication.statusPointer,
+  ];
+
   String get typeName {
     return 'ExistingObjectReplication';
   }
 
-  List<Field<ExistingObjectReplication, Object?>> get fields {
+  List<ZorphyDescriptorField<ExistingObjectReplication, Object?>> get fields {
     return [
-      Field<ExistingObjectReplication, Object?>(
+      ZorphyDescriptorField<ExistingObjectReplication, Object?>(
         'status',
         (entity) => entity.status,
         (entity, value) => entity.copyWith(status: value as String?),
@@ -47670,12 +55509,25 @@ final class _ExistingObjectReplicationDescriptor
     return ExistingObjectReplication.fromWire(raw, mode: mode);
   }
 
-  Field<ExistingObjectReplication, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<ExistingObjectReplication, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<ExistingObjectReplication, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -47685,18 +55537,42 @@ final class _ExistingObjectReplicationDescriptor
 final class _FilterRuleDescriptor implements ZorphyValueDescriptor<FilterRule> {
   const _FilterRuleDescriptor._();
 
+  static final List<ZorphyDescriptorField<FilterRule, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<FilterRule, Object?>(
+      'name',
+      (entity) => entity.name,
+      (entity, value) => entity.copyWith(name: value as String?),
+    )),
+    (ZorphyDescriptorField<FilterRule, Object?>(
+      'value',
+      (entity) => entity.value,
+      (entity, value) => entity.copyWith(value: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    FilterRule.namePointer,
+    FilterRule.valuePointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    FilterRule.namePointer,
+    FilterRule.valuePointer,
+  ];
+
   String get typeName {
     return 'FilterRule';
   }
 
-  List<Field<FilterRule, Object?>> get fields {
+  List<ZorphyDescriptorField<FilterRule, Object?>> get fields {
     return [
-      Field<FilterRule, Object?>(
+      ZorphyDescriptorField<FilterRule, Object?>(
         'name',
         (entity) => entity.name,
         (entity, value) => entity.copyWith(name: value as String?),
       ),
-      Field<FilterRule, Object?>(
+      ZorphyDescriptorField<FilterRule, Object?>(
         'value',
         (entity) => entity.value,
         (entity, value) => entity.copyWith(value: value as String?),
@@ -47715,12 +55591,24 @@ final class _FilterRuleDescriptor implements ZorphyValueDescriptor<FilterRule> {
     return FilterRule.fromWire(raw, mode: mode);
   }
 
-  Field<FilterRule, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<FilterRule, Object?>? fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<FilterRule, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -47731,13 +55619,30 @@ final class _GlacierJobParametersDescriptor
     implements ZorphyValueDescriptor<GlacierJobParameters> {
   const _GlacierJobParametersDescriptor._();
 
+  static final List<ZorphyDescriptorField<GlacierJobParameters, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<GlacierJobParameters, Object?>(
+      'tier',
+      (entity) => entity.tier,
+      (entity, value) => entity.copyWith(tier: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    GlacierJobParameters.tierPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    GlacierJobParameters.tierPointer,
+  ];
+
   String get typeName {
     return 'GlacierJobParameters';
   }
 
-  List<Field<GlacierJobParameters, Object?>> get fields {
+  List<ZorphyDescriptorField<GlacierJobParameters, Object?>> get fields {
     return [
-      Field<GlacierJobParameters, Object?>(
+      ZorphyDescriptorField<GlacierJobParameters, Object?>(
         'tier',
         (entity) => entity.tier,
         (entity, value) => entity.copyWith(tier: value as String?),
@@ -47756,12 +55661,25 @@ final class _GlacierJobParametersDescriptor
     return GlacierJobParameters.fromWire(raw, mode: mode);
   }
 
-  Field<GlacierJobParameters, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<GlacierJobParameters, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<GlacierJobParameters, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -47771,18 +55689,90 @@ final class _GlacierJobParametersDescriptor
 final class _GrantDescriptor implements ZorphyValueDescriptor<Grant> {
   const _GrantDescriptor._();
 
+  static final List<ZorphyDescriptorField<Grant, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<Grant, Object?>(
+      'displayName',
+      (entity) => entity.grantee != null ? entity.grantee!.displayName : null,
+      (entity, value) => entity.grantee != null
+          ? entity.copyWith(
+              grantee: entity.grantee!.copyWith(displayName: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<Grant, Object?>(
+      'emailAddress',
+      (entity) => entity.grantee != null ? entity.grantee!.emailAddress : null,
+      (entity, value) => entity.grantee != null
+          ? entity.copyWith(
+              grantee: entity.grantee!.copyWith(emailAddress: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<Grant, Object?>(
+      'iD',
+      (entity) => entity.grantee != null ? entity.grantee!.iD : null,
+      (entity, value) => entity.grantee != null
+          ? entity.copyWith(
+              grantee: entity.grantee!.copyWith(iD: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<Grant, Object?>(
+      'type',
+      (entity) => entity.grantee != null ? entity.grantee!.type : null,
+      (entity, value) => entity.grantee != null
+          ? entity.copyWith(
+              grantee: entity.grantee!.copyWith(type: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<Grant, Object?>(
+      'uRI',
+      (entity) => entity.grantee != null ? entity.grantee!.uRI : null,
+      (entity, value) => entity.grantee != null
+          ? entity.copyWith(
+              grantee: entity.grantee!.copyWith(uRI: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<Grant, Object?>(
+      'permission',
+      (entity) => entity.permission,
+      (entity, value) => entity.copyWith(permission: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/grantee/displayName',
+    '/grantee/emailAddress',
+    '/grantee/iD',
+    '/grantee/type',
+    '/grantee/uRI',
+    Grant.permissionPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/grantee/displayName',
+    '/grantee/emailAddress',
+    '/grantee/iD',
+    '/grantee/type',
+    '/grantee/uRI',
+    Grant.permissionPointer,
+  ];
+
   String get typeName {
     return 'Grant';
   }
 
-  List<Field<Grant, Object?>> get fields {
+  List<ZorphyDescriptorField<Grant, Object?>> get fields {
     return [
-      Field<Grant, Object?>(
+      ZorphyDescriptorField<Grant, Object?>(
         'grantee',
         (entity) => entity.grantee,
         (entity, value) => entity.copyWith(grantee: value as Grantee?),
       ),
-      Field<Grant, Object?>(
+      ZorphyDescriptorField<Grant, Object?>(
         'permission',
         (entity) => entity.permission,
         (entity, value) => entity.copyWith(permission: value as String?),
@@ -47801,12 +55791,24 @@ final class _GrantDescriptor implements ZorphyValueDescriptor<Grant> {
     return Grant.fromWire(raw, mode: mode);
   }
 
-  Field<Grant, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<Grant, Object?>? fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<Grant, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -47816,33 +55818,78 @@ final class _GrantDescriptor implements ZorphyValueDescriptor<Grant> {
 final class _GranteeDescriptor implements ZorphyValueDescriptor<Grantee> {
   const _GranteeDescriptor._();
 
+  static final List<ZorphyDescriptorField<Grantee, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<Grantee, Object?>(
+      'displayName',
+      (entity) => entity.displayName,
+      (entity, value) => entity.copyWith(displayName: value as String?),
+    )),
+    (ZorphyDescriptorField<Grantee, Object?>(
+      'emailAddress',
+      (entity) => entity.emailAddress,
+      (entity, value) => entity.copyWith(emailAddress: value as String?),
+    )),
+    (ZorphyDescriptorField<Grantee, Object?>(
+      'iD',
+      (entity) => entity.iD,
+      (entity, value) => entity.copyWith(iD: value as String?),
+    )),
+    (ZorphyDescriptorField<Grantee, Object?>(
+      'type',
+      (entity) => entity.type,
+      (entity, value) => entity.copyWith(type: value as String?),
+    )),
+    (ZorphyDescriptorField<Grantee, Object?>(
+      'uRI',
+      (entity) => entity.uRI,
+      (entity, value) => entity.copyWith(uRI: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    Grantee.displayNamePointer,
+    Grantee.emailAddressPointer,
+    Grantee.iDPointer,
+    Grantee.typePointer,
+    Grantee.uRIPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    Grantee.displayNamePointer,
+    Grantee.emailAddressPointer,
+    Grantee.iDPointer,
+    Grantee.typePointer,
+    Grantee.uRIPointer,
+  ];
+
   String get typeName {
     return 'Grantee';
   }
 
-  List<Field<Grantee, Object?>> get fields {
+  List<ZorphyDescriptorField<Grantee, Object?>> get fields {
     return [
-      Field<Grantee, Object?>(
+      ZorphyDescriptorField<Grantee, Object?>(
         'displayName',
         (entity) => entity.displayName,
         (entity, value) => entity.copyWith(displayName: value as String?),
       ),
-      Field<Grantee, Object?>(
+      ZorphyDescriptorField<Grantee, Object?>(
         'emailAddress',
         (entity) => entity.emailAddress,
         (entity, value) => entity.copyWith(emailAddress: value as String?),
       ),
-      Field<Grantee, Object?>(
+      ZorphyDescriptorField<Grantee, Object?>(
         'iD',
         (entity) => entity.iD,
         (entity, value) => entity.copyWith(iD: value as String?),
       ),
-      Field<Grantee, Object?>(
+      ZorphyDescriptorField<Grantee, Object?>(
         'type',
         (entity) => entity.type,
         (entity, value) => entity.copyWith(type: value as String?),
       ),
-      Field<Grantee, Object?>(
+      ZorphyDescriptorField<Grantee, Object?>(
         'uRI',
         (entity) => entity.uRI,
         (entity, value) => entity.copyWith(uRI: value as String?),
@@ -47861,12 +55908,24 @@ final class _GranteeDescriptor implements ZorphyValueDescriptor<Grantee> {
     return Grantee.fromWire(raw, mode: mode);
   }
 
-  Field<Grantee, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<Grantee, Object?>? fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<Grantee, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -47877,13 +55936,28 @@ final class _IndexDocumentDescriptor
     implements ZorphyValueDescriptor<IndexDocument> {
   const _IndexDocumentDescriptor._();
 
+  static final List<ZorphyDescriptorField<IndexDocument, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<IndexDocument, Object?>(
+      'suffix',
+      (entity) => entity.suffix,
+      (entity, value) => entity.copyWith(suffix: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [IndexDocument.suffixPointer];
+
+  static final List<String> _descriptorWirePointers = [
+    IndexDocument.suffixPointer,
+  ];
+
   String get typeName {
     return 'IndexDocument';
   }
 
-  List<Field<IndexDocument, Object?>> get fields {
+  List<ZorphyDescriptorField<IndexDocument, Object?>> get fields {
     return [
-      Field<IndexDocument, Object?>(
+      ZorphyDescriptorField<IndexDocument, Object?>(
         'suffix',
         (entity) => entity.suffix,
         (entity, value) => entity.copyWith(suffix: value as String?),
@@ -47902,12 +55976,26 @@ final class _IndexDocumentDescriptor
     return IndexDocument.fromWire(raw, mode: mode);
   }
 
-  Field<IndexDocument, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<IndexDocument, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<IndexDocument, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -47917,18 +56005,42 @@ final class _IndexDocumentDescriptor
 final class _InitiatorDescriptor implements ZorphyValueDescriptor<Initiator> {
   const _InitiatorDescriptor._();
 
+  static final List<ZorphyDescriptorField<Initiator, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<Initiator, Object?>(
+      'displayName',
+      (entity) => entity.displayName,
+      (entity, value) => entity.copyWith(displayName: value as String?),
+    )),
+    (ZorphyDescriptorField<Initiator, Object?>(
+      'iD',
+      (entity) => entity.iD,
+      (entity, value) => entity.copyWith(iD: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    Initiator.displayNamePointer,
+    Initiator.iDPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    Initiator.displayNamePointer,
+    Initiator.iDPointer,
+  ];
+
   String get typeName {
     return 'Initiator';
   }
 
-  List<Field<Initiator, Object?>> get fields {
+  List<ZorphyDescriptorField<Initiator, Object?>> get fields {
     return [
-      Field<Initiator, Object?>(
+      ZorphyDescriptorField<Initiator, Object?>(
         'displayName',
         (entity) => entity.displayName,
         (entity, value) => entity.copyWith(displayName: value as String?),
       ),
-      Field<Initiator, Object?>(
+      ZorphyDescriptorField<Initiator, Object?>(
         'iD',
         (entity) => entity.iD,
         (entity, value) => entity.copyWith(iD: value as String?),
@@ -47947,12 +56059,24 @@ final class _InitiatorDescriptor implements ZorphyValueDescriptor<Initiator> {
     return Initiator.fromWire(raw, mode: mode);
   }
 
-  Field<Initiator, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<Initiator, Object?>? fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<Initiator, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -47963,28 +56087,141 @@ final class _InputSerializationDescriptor
     implements ZorphyValueDescriptor<InputSerialization> {
   const _InputSerializationDescriptor._();
 
+  static final List<ZorphyDescriptorField<InputSerialization, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<InputSerialization, Object?>(
+      'compressionType',
+      (entity) => entity.compressionType,
+      (entity, value) => entity.copyWith(compressionType: value as String?),
+    )),
+    (ZorphyDescriptorField<InputSerialization, Object?>(
+      'allowQuotedRecordDelimiter',
+      (entity) =>
+          entity.cSV != null ? entity.cSV!.allowQuotedRecordDelimiter : null,
+      (entity, value) => entity.cSV != null
+          ? entity.copyWith(
+              cSV: entity.cSV!.copyWith(
+                allowQuotedRecordDelimiter: value as bool?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<InputSerialization, Object?>(
+      'comments',
+      (entity) => entity.cSV != null ? entity.cSV!.comments : null,
+      (entity, value) => entity.cSV != null
+          ? entity.copyWith(
+              cSV: entity.cSV!.copyWith(comments: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<InputSerialization, Object?>(
+      'fieldDelimiter',
+      (entity) => entity.cSV != null ? entity.cSV!.fieldDelimiter : null,
+      (entity, value) => entity.cSV != null
+          ? entity.copyWith(
+              cSV: entity.cSV!.copyWith(fieldDelimiter: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<InputSerialization, Object?>(
+      'fileHeaderInfo',
+      (entity) => entity.cSV != null ? entity.cSV!.fileHeaderInfo : null,
+      (entity, value) => entity.cSV != null
+          ? entity.copyWith(
+              cSV: entity.cSV!.copyWith(fileHeaderInfo: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<InputSerialization, Object?>(
+      'quoteCharacter',
+      (entity) => entity.cSV != null ? entity.cSV!.quoteCharacter : null,
+      (entity, value) => entity.cSV != null
+          ? entity.copyWith(
+              cSV: entity.cSV!.copyWith(quoteCharacter: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<InputSerialization, Object?>(
+      'quoteEscapeCharacter',
+      (entity) => entity.cSV != null ? entity.cSV!.quoteEscapeCharacter : null,
+      (entity, value) => entity.cSV != null
+          ? entity.copyWith(
+              cSV: entity.cSV!.copyWith(quoteEscapeCharacter: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<InputSerialization, Object?>(
+      'recordDelimiter',
+      (entity) => entity.cSV != null ? entity.cSV!.recordDelimiter : null,
+      (entity, value) => entity.cSV != null
+          ? entity.copyWith(
+              cSV: entity.cSV!.copyWith(recordDelimiter: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<InputSerialization, Object?>(
+      'type',
+      (entity) => entity.jSON != null ? entity.jSON!.type : null,
+      (entity, value) => entity.jSON != null
+          ? entity.copyWith(jSON: entity.jSON!.copyWith(type: value as String?))
+          : entity,
+    )),
+    (ZorphyDescriptorField<InputSerialization, Object?>(
+      'parquet',
+      (entity) => entity.parquet,
+      (entity, value) => entity.copyWith(parquet: value as ParquetInput?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    InputSerialization.compressionTypePointer,
+    '/cSV/allowQuotedRecordDelimiter',
+    '/cSV/comments',
+    '/cSV/fieldDelimiter',
+    '/cSV/fileHeaderInfo',
+    '/cSV/quoteCharacter',
+    '/cSV/quoteEscapeCharacter',
+    '/cSV/recordDelimiter',
+    '/jSON/type',
+    InputSerialization.parquetPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    InputSerialization.compressionTypePointer,
+    '/cSV/allowQuotedRecordDelimiter',
+    '/cSV/comments',
+    '/cSV/fieldDelimiter',
+    '/cSV/fileHeaderInfo',
+    '/cSV/quoteCharacter',
+    '/cSV/quoteEscapeCharacter',
+    '/cSV/recordDelimiter',
+    '/jSON/type',
+    InputSerialization.parquetPointer,
+  ];
+
   String get typeName {
     return 'InputSerialization';
   }
 
-  List<Field<InputSerialization, Object?>> get fields {
+  List<ZorphyDescriptorField<InputSerialization, Object?>> get fields {
     return [
-      Field<InputSerialization, Object?>(
+      ZorphyDescriptorField<InputSerialization, Object?>(
         'compressionType',
         (entity) => entity.compressionType,
         (entity, value) => entity.copyWith(compressionType: value as String?),
       ),
-      Field<InputSerialization, Object?>(
+      ZorphyDescriptorField<InputSerialization, Object?>(
         'cSV',
         (entity) => entity.cSV,
         (entity, value) => entity.copyWith(cSV: value as CSVInput?),
       ),
-      Field<InputSerialization, Object?>(
+      ZorphyDescriptorField<InputSerialization, Object?>(
         'jSON',
         (entity) => entity.jSON,
         (entity, value) => entity.copyWith(jSON: value as JSONInput?),
       ),
-      Field<InputSerialization, Object?>(
+      ZorphyDescriptorField<InputSerialization, Object?>(
         'parquet',
         (entity) => entity.parquet,
         (entity, value) => entity.copyWith(parquet: value as ParquetInput?),
@@ -48003,12 +56240,25 @@ final class _InputSerializationDescriptor
     return InputSerialization.fromWire(raw, mode: mode);
   }
 
-  Field<InputSerialization, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<InputSerialization, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<InputSerialization, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -48019,45 +56269,253 @@ final class _InventoryConfigurationDescriptor
     implements ZorphyValueDescriptor<InventoryConfiguration> {
   const _InventoryConfigurationDescriptor._();
 
+  static final List<ZorphyDescriptorField<InventoryConfiguration, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<InventoryConfiguration, Object?>(
+      'accountId',
+      (entity) =>
+          entity.destination != null &&
+              entity.destination!.s3BucketDestination != null
+          ? entity.destination!.s3BucketDestination!.accountId
+          : null,
+      (entity, value) =>
+          entity.destination != null &&
+              entity.destination!.s3BucketDestination != null
+          ? entity.copyWith(
+              destination: entity.destination!.copyWith(
+                s3BucketDestination: entity.destination!.s3BucketDestination!
+                    .copyWith(accountId: value as String?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<InventoryConfiguration, Object?>(
+      'bucket',
+      (entity) =>
+          entity.destination != null &&
+              entity.destination!.s3BucketDestination != null
+          ? entity.destination!.s3BucketDestination!.bucket
+          : null,
+      (entity, value) =>
+          entity.destination != null &&
+              entity.destination!.s3BucketDestination != null
+          ? entity.copyWith(
+              destination: entity.destination!.copyWith(
+                s3BucketDestination: entity.destination!.s3BucketDestination!
+                    .copyWith(bucket: value as String?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<InventoryConfiguration, Object?>(
+      'keyId',
+      (entity) =>
+          entity.destination != null &&
+              entity.destination!.s3BucketDestination != null &&
+              entity.destination!.s3BucketDestination!.encryption != null &&
+              entity.destination!.s3BucketDestination!.encryption!.sSEKMS !=
+                  null
+          ? entity.destination!.s3BucketDestination!.encryption!.sSEKMS!.keyId
+          : null,
+      (entity, value) =>
+          entity.destination != null &&
+              entity.destination!.s3BucketDestination != null &&
+              entity.destination!.s3BucketDestination!.encryption != null &&
+              entity.destination!.s3BucketDestination!.encryption!.sSEKMS !=
+                  null
+          ? entity.copyWith(
+              destination: entity.destination!.copyWith(
+                s3BucketDestination: entity.destination!.s3BucketDestination!
+                    .copyWith(
+                      encryption: entity
+                          .destination!
+                          .s3BucketDestination!
+                          .encryption!
+                          .copyWith(
+                            sSEKMS: entity
+                                .destination!
+                                .s3BucketDestination!
+                                .encryption!
+                                .sSEKMS!
+                                .copyWith(keyId: value as String?),
+                          ),
+                    ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<InventoryConfiguration, Object?>(
+      'sSES3',
+      (entity) =>
+          entity.destination != null &&
+              entity.destination!.s3BucketDestination != null &&
+              entity.destination!.s3BucketDestination!.encryption != null
+          ? entity.destination!.s3BucketDestination!.encryption!.sSES3
+          : null,
+      (entity, value) =>
+          entity.destination != null &&
+              entity.destination!.s3BucketDestination != null &&
+              entity.destination!.s3BucketDestination!.encryption != null
+          ? entity.copyWith(
+              destination: entity.destination!.copyWith(
+                s3BucketDestination: entity.destination!.s3BucketDestination!
+                    .copyWith(
+                      encryption: entity
+                          .destination!
+                          .s3BucketDestination!
+                          .encryption!
+                          .copyWith(sSES3: value as S3ManagedEncryption?),
+                    ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<InventoryConfiguration, Object?>(
+      'format',
+      (entity) =>
+          entity.destination != null &&
+              entity.destination!.s3BucketDestination != null
+          ? entity.destination!.s3BucketDestination!.format
+          : null,
+      (entity, value) =>
+          entity.destination != null &&
+              entity.destination!.s3BucketDestination != null
+          ? entity.copyWith(
+              destination: entity.destination!.copyWith(
+                s3BucketDestination: entity.destination!.s3BucketDestination!
+                    .copyWith(format: value as String?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<InventoryConfiguration, Object?>(
+      'prefix',
+      (entity) =>
+          entity.destination != null &&
+              entity.destination!.s3BucketDestination != null
+          ? entity.destination!.s3BucketDestination!.prefix
+          : null,
+      (entity, value) =>
+          entity.destination != null &&
+              entity.destination!.s3BucketDestination != null
+          ? entity.copyWith(
+              destination: entity.destination!.copyWith(
+                s3BucketDestination: entity.destination!.s3BucketDestination!
+                    .copyWith(prefix: value as String?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<InventoryConfiguration, Object?>(
+      'prefix',
+      (entity) => entity.filter != null ? entity.filter!.prefix : null,
+      (entity, value) => entity.filter != null
+          ? entity.copyWith(
+              filter: entity.filter!.copyWith(prefix: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<InventoryConfiguration, Object?>(
+      'id',
+      (entity) => entity.id,
+      (entity, value) => entity.copyWith(id: value as String?),
+    )),
+    (ZorphyDescriptorField<InventoryConfiguration, Object?>(
+      'includedObjectVersions',
+      (entity) => entity.includedObjectVersions,
+      (entity, value) =>
+          entity.copyWith(includedObjectVersions: value as String?),
+    )),
+    (ZorphyDescriptorField<InventoryConfiguration, Object?>(
+      'isEnabled',
+      (entity) => entity.isEnabled,
+      (entity, value) => entity.copyWith(isEnabled: value as bool?),
+    )),
+    (ZorphyDescriptorField<InventoryConfiguration, Object?>(
+      'optionalFields',
+      (entity) => entity.optionalFields,
+      (entity, value) => entity.copyWith(optionalFields: value as String?),
+    )),
+    (ZorphyDescriptorField<InventoryConfiguration, Object?>(
+      'frequency',
+      (entity) => entity.schedule != null ? entity.schedule!.frequency : null,
+      (entity, value) => entity.schedule != null
+          ? entity.copyWith(
+              schedule: entity.schedule!.copyWith(frequency: value as String?),
+            )
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/destination/s3BucketDestination/accountId',
+    '/destination/s3BucketDestination/bucket',
+    '/destination/s3BucketDestination/encryption/sSEKMS/keyId',
+    '/destination/s3BucketDestination/encryption/sSES3',
+    '/destination/s3BucketDestination/format',
+    '/destination/s3BucketDestination/prefix',
+    '/filter/prefix',
+    InventoryConfiguration.idPointer,
+    InventoryConfiguration.includedObjectVersionsPointer,
+    InventoryConfiguration.isEnabledPointer,
+    InventoryConfiguration.optionalFieldsPointer,
+    '/schedule/frequency',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/destination/s3BucketDestination/accountId',
+    '/destination/s3BucketDestination/bucket',
+    '/destination/s3BucketDestination/encryption/sSEKMS/keyId',
+    '/destination/s3BucketDestination/encryption/sSES3',
+    '/destination/s3BucketDestination/format',
+    '/destination/s3BucketDestination/prefix',
+    '/filter/prefix',
+    InventoryConfiguration.idPointer,
+    InventoryConfiguration.includedObjectVersionsPointer,
+    InventoryConfiguration.isEnabledPointer,
+    InventoryConfiguration.optionalFieldsPointer,
+    '/schedule/frequency',
+  ];
+
   String get typeName {
     return 'InventoryConfiguration';
   }
 
-  List<Field<InventoryConfiguration, Object?>> get fields {
+  List<ZorphyDescriptorField<InventoryConfiguration, Object?>> get fields {
     return [
-      Field<InventoryConfiguration, Object?>(
+      ZorphyDescriptorField<InventoryConfiguration, Object?>(
         'destination',
         (entity) => entity.destination,
         (entity, value) =>
             entity.copyWith(destination: value as InventoryDestination?),
       ),
-      Field<InventoryConfiguration, Object?>(
+      ZorphyDescriptorField<InventoryConfiguration, Object?>(
         'filter',
         (entity) => entity.filter,
         (entity, value) => entity.copyWith(filter: value as InventoryFilter?),
       ),
-      Field<InventoryConfiguration, Object?>(
+      ZorphyDescriptorField<InventoryConfiguration, Object?>(
         'id',
         (entity) => entity.id,
         (entity, value) => entity.copyWith(id: value as String?),
       ),
-      Field<InventoryConfiguration, Object?>(
+      ZorphyDescriptorField<InventoryConfiguration, Object?>(
         'includedObjectVersions',
         (entity) => entity.includedObjectVersions,
         (entity, value) =>
             entity.copyWith(includedObjectVersions: value as String?),
       ),
-      Field<InventoryConfiguration, Object?>(
+      ZorphyDescriptorField<InventoryConfiguration, Object?>(
         'isEnabled',
         (entity) => entity.isEnabled,
         (entity, value) => entity.copyWith(isEnabled: value as bool?),
       ),
-      Field<InventoryConfiguration, Object?>(
+      ZorphyDescriptorField<InventoryConfiguration, Object?>(
         'optionalFields',
         (entity) => entity.optionalFields,
         (entity, value) => entity.copyWith(optionalFields: value as String?),
       ),
-      Field<InventoryConfiguration, Object?>(
+      ZorphyDescriptorField<InventoryConfiguration, Object?>(
         'schedule',
         (entity) => entity.schedule,
         (entity, value) =>
@@ -48077,12 +56535,25 @@ final class _InventoryConfigurationDescriptor
     return InventoryConfiguration.fromWire(raw, mode: mode);
   }
 
-  Field<InventoryConfiguration, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<InventoryConfiguration, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<InventoryConfiguration, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -48093,13 +56564,128 @@ final class _InventoryDestinationDescriptor
     implements ZorphyValueDescriptor<InventoryDestination> {
   const _InventoryDestinationDescriptor._();
 
+  static final List<ZorphyDescriptorField<InventoryDestination, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<InventoryDestination, Object?>(
+      'accountId',
+      (entity) => entity.s3BucketDestination != null
+          ? entity.s3BucketDestination!.accountId
+          : null,
+      (entity, value) => entity.s3BucketDestination != null
+          ? entity.copyWith(
+              s3BucketDestination: entity.s3BucketDestination!.copyWith(
+                accountId: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<InventoryDestination, Object?>(
+      'bucket',
+      (entity) => entity.s3BucketDestination != null
+          ? entity.s3BucketDestination!.bucket
+          : null,
+      (entity, value) => entity.s3BucketDestination != null
+          ? entity.copyWith(
+              s3BucketDestination: entity.s3BucketDestination!.copyWith(
+                bucket: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<InventoryDestination, Object?>(
+      'keyId',
+      (entity) =>
+          entity.s3BucketDestination != null &&
+              entity.s3BucketDestination!.encryption != null &&
+              entity.s3BucketDestination!.encryption!.sSEKMS != null
+          ? entity.s3BucketDestination!.encryption!.sSEKMS!.keyId
+          : null,
+      (entity, value) =>
+          entity.s3BucketDestination != null &&
+              entity.s3BucketDestination!.encryption != null &&
+              entity.s3BucketDestination!.encryption!.sSEKMS != null
+          ? entity.copyWith(
+              s3BucketDestination: entity.s3BucketDestination!.copyWith(
+                encryption: entity.s3BucketDestination!.encryption!.copyWith(
+                  sSEKMS: entity.s3BucketDestination!.encryption!.sSEKMS!
+                      .copyWith(keyId: value as String?),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<InventoryDestination, Object?>(
+      'sSES3',
+      (entity) =>
+          entity.s3BucketDestination != null &&
+              entity.s3BucketDestination!.encryption != null
+          ? entity.s3BucketDestination!.encryption!.sSES3
+          : null,
+      (entity, value) =>
+          entity.s3BucketDestination != null &&
+              entity.s3BucketDestination!.encryption != null
+          ? entity.copyWith(
+              s3BucketDestination: entity.s3BucketDestination!.copyWith(
+                encryption: entity.s3BucketDestination!.encryption!.copyWith(
+                  sSES3: value as S3ManagedEncryption?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<InventoryDestination, Object?>(
+      'format',
+      (entity) => entity.s3BucketDestination != null
+          ? entity.s3BucketDestination!.format
+          : null,
+      (entity, value) => entity.s3BucketDestination != null
+          ? entity.copyWith(
+              s3BucketDestination: entity.s3BucketDestination!.copyWith(
+                format: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<InventoryDestination, Object?>(
+      'prefix',
+      (entity) => entity.s3BucketDestination != null
+          ? entity.s3BucketDestination!.prefix
+          : null,
+      (entity, value) => entity.s3BucketDestination != null
+          ? entity.copyWith(
+              s3BucketDestination: entity.s3BucketDestination!.copyWith(
+                prefix: value as String?,
+              ),
+            )
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/s3BucketDestination/accountId',
+    '/s3BucketDestination/bucket',
+    '/s3BucketDestination/encryption/sSEKMS/keyId',
+    '/s3BucketDestination/encryption/sSES3',
+    '/s3BucketDestination/format',
+    '/s3BucketDestination/prefix',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/s3BucketDestination/accountId',
+    '/s3BucketDestination/bucket',
+    '/s3BucketDestination/encryption/sSEKMS/keyId',
+    '/s3BucketDestination/encryption/sSES3',
+    '/s3BucketDestination/format',
+    '/s3BucketDestination/prefix',
+  ];
+
   String get typeName {
     return 'InventoryDestination';
   }
 
-  List<Field<InventoryDestination, Object?>> get fields {
+  List<ZorphyDescriptorField<InventoryDestination, Object?>> get fields {
     return [
-      Field<InventoryDestination, Object?>(
+      ZorphyDescriptorField<InventoryDestination, Object?>(
         's3BucketDestination',
         (entity) => entity.s3BucketDestination,
         (entity, value) => entity.copyWith(
@@ -48120,12 +56706,25 @@ final class _InventoryDestinationDescriptor
     return InventoryDestination.fromWire(raw, mode: mode);
   }
 
-  Field<InventoryDestination, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<InventoryDestination, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<InventoryDestination, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -48136,18 +56735,46 @@ final class _InventoryEncryptionDescriptor
     implements ZorphyValueDescriptor<InventoryEncryption> {
   const _InventoryEncryptionDescriptor._();
 
+  static final List<ZorphyDescriptorField<InventoryEncryption, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<InventoryEncryption, Object?>(
+      'keyId',
+      (entity) => entity.sSEKMS != null ? entity.sSEKMS!.keyId : null,
+      (entity, value) => entity.sSEKMS != null
+          ? entity.copyWith(
+              sSEKMS: entity.sSEKMS!.copyWith(keyId: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<InventoryEncryption, Object?>(
+      'sSES3',
+      (entity) => entity.sSES3,
+      (entity, value) => entity.copyWith(sSES3: value as S3ManagedEncryption?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/sSEKMS/keyId',
+    InventoryEncryption.sSES3Pointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/sSEKMS/keyId',
+    InventoryEncryption.sSES3Pointer,
+  ];
+
   String get typeName {
     return 'InventoryEncryption';
   }
 
-  List<Field<InventoryEncryption, Object?>> get fields {
+  List<ZorphyDescriptorField<InventoryEncryption, Object?>> get fields {
     return [
-      Field<InventoryEncryption, Object?>(
+      ZorphyDescriptorField<InventoryEncryption, Object?>(
         'sSEKMS',
         (entity) => entity.sSEKMS,
         (entity, value) => entity.copyWith(sSEKMS: value as SSEKMS?),
       ),
-      Field<InventoryEncryption, Object?>(
+      ZorphyDescriptorField<InventoryEncryption, Object?>(
         'sSES3',
         (entity) => entity.sSES3,
         (entity, value) =>
@@ -48167,12 +56794,25 @@ final class _InventoryEncryptionDescriptor
     return InventoryEncryption.fromWire(raw, mode: mode);
   }
 
-  Field<InventoryEncryption, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<InventoryEncryption, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<InventoryEncryption, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -48183,13 +56823,30 @@ final class _InventoryFilterDescriptor
     implements ZorphyValueDescriptor<InventoryFilter> {
   const _InventoryFilterDescriptor._();
 
+  static final List<ZorphyDescriptorField<InventoryFilter, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<InventoryFilter, Object?>(
+      'prefix',
+      (entity) => entity.prefix,
+      (entity, value) => entity.copyWith(prefix: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    InventoryFilter.prefixPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    InventoryFilter.prefixPointer,
+  ];
+
   String get typeName {
     return 'InventoryFilter';
   }
 
-  List<Field<InventoryFilter, Object?>> get fields {
+  List<ZorphyDescriptorField<InventoryFilter, Object?>> get fields {
     return [
-      Field<InventoryFilter, Object?>(
+      ZorphyDescriptorField<InventoryFilter, Object?>(
         'prefix',
         (entity) => entity.prefix,
         (entity, value) => entity.copyWith(prefix: value as String?),
@@ -48208,12 +56865,26 @@ final class _InventoryFilterDescriptor
     return InventoryFilter.fromWire(raw, mode: mode);
   }
 
-  Field<InventoryFilter, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<InventoryFilter, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<InventoryFilter, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -48224,34 +56895,106 @@ final class _InventoryS3BucketDestinationDescriptor
     implements ZorphyValueDescriptor<InventoryS3BucketDestination> {
   const _InventoryS3BucketDestinationDescriptor._();
 
+  static final List<
+    ZorphyDescriptorField<InventoryS3BucketDestination, Object?>
+  >
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<InventoryS3BucketDestination, Object?>(
+      'accountId',
+      (entity) => entity.accountId,
+      (entity, value) => entity.copyWith(accountId: value as String?),
+    )),
+    (ZorphyDescriptorField<InventoryS3BucketDestination, Object?>(
+      'bucket',
+      (entity) => entity.bucket,
+      (entity, value) => entity.copyWith(bucket: value as String?),
+    )),
+    (ZorphyDescriptorField<InventoryS3BucketDestination, Object?>(
+      'keyId',
+      (entity) => entity.encryption != null && entity.encryption!.sSEKMS != null
+          ? entity.encryption!.sSEKMS!.keyId
+          : null,
+      (entity, value) =>
+          entity.encryption != null && entity.encryption!.sSEKMS != null
+          ? entity.copyWith(
+              encryption: entity.encryption!.copyWith(
+                sSEKMS: entity.encryption!.sSEKMS!.copyWith(
+                  keyId: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<InventoryS3BucketDestination, Object?>(
+      'sSES3',
+      (entity) => entity.encryption != null ? entity.encryption!.sSES3 : null,
+      (entity, value) => entity.encryption != null
+          ? entity.copyWith(
+              encryption: entity.encryption!.copyWith(
+                sSES3: value as S3ManagedEncryption?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<InventoryS3BucketDestination, Object?>(
+      'format',
+      (entity) => entity.format,
+      (entity, value) => entity.copyWith(format: value as String?),
+    )),
+    (ZorphyDescriptorField<InventoryS3BucketDestination, Object?>(
+      'prefix',
+      (entity) => entity.prefix,
+      (entity, value) => entity.copyWith(prefix: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    InventoryS3BucketDestination.accountIdPointer,
+    InventoryS3BucketDestination.bucketPointer,
+    '/encryption/sSEKMS/keyId',
+    '/encryption/sSES3',
+    InventoryS3BucketDestination.formatPointer,
+    InventoryS3BucketDestination.prefixPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    InventoryS3BucketDestination.accountIdPointer,
+    InventoryS3BucketDestination.bucketPointer,
+    '/encryption/sSEKMS/keyId',
+    '/encryption/sSES3',
+    InventoryS3BucketDestination.formatPointer,
+    InventoryS3BucketDestination.prefixPointer,
+  ];
+
   String get typeName {
     return 'InventoryS3BucketDestination';
   }
 
-  List<Field<InventoryS3BucketDestination, Object?>> get fields {
+  List<ZorphyDescriptorField<InventoryS3BucketDestination, Object?>>
+  get fields {
     return [
-      Field<InventoryS3BucketDestination, Object?>(
+      ZorphyDescriptorField<InventoryS3BucketDestination, Object?>(
         'accountId',
         (entity) => entity.accountId,
         (entity, value) => entity.copyWith(accountId: value as String?),
       ),
-      Field<InventoryS3BucketDestination, Object?>(
+      ZorphyDescriptorField<InventoryS3BucketDestination, Object?>(
         'bucket',
         (entity) => entity.bucket,
         (entity, value) => entity.copyWith(bucket: value as String?),
       ),
-      Field<InventoryS3BucketDestination, Object?>(
+      ZorphyDescriptorField<InventoryS3BucketDestination, Object?>(
         'encryption',
         (entity) => entity.encryption,
         (entity, value) =>
             entity.copyWith(encryption: value as InventoryEncryption?),
       ),
-      Field<InventoryS3BucketDestination, Object?>(
+      ZorphyDescriptorField<InventoryS3BucketDestination, Object?>(
         'format',
         (entity) => entity.format,
         (entity, value) => entity.copyWith(format: value as String?),
       ),
-      Field<InventoryS3BucketDestination, Object?>(
+      ZorphyDescriptorField<InventoryS3BucketDestination, Object?>(
         'prefix',
         (entity) => entity.prefix,
         (entity, value) => entity.copyWith(prefix: value as String?),
@@ -48270,14 +57013,25 @@ final class _InventoryS3BucketDestinationDescriptor
     return InventoryS3BucketDestination.fromWire(raw, mode: mode);
   }
 
-  Field<InventoryS3BucketDestination, Object?>? fieldByPath(
+  ZorphyDescriptorField<InventoryS3BucketDestination, Object?>? fieldByPath(
     String jsonPointer,
   ) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<InventoryS3BucketDestination, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -48288,13 +57042,30 @@ final class _InventoryScheduleDescriptor
     implements ZorphyValueDescriptor<InventorySchedule> {
   const _InventoryScheduleDescriptor._();
 
+  static final List<ZorphyDescriptorField<InventorySchedule, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<InventorySchedule, Object?>(
+      'frequency',
+      (entity) => entity.frequency,
+      (entity, value) => entity.copyWith(frequency: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    InventorySchedule.frequencyPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    InventorySchedule.frequencyPointer,
+  ];
+
   String get typeName {
     return 'InventorySchedule';
   }
 
-  List<Field<InventorySchedule, Object?>> get fields {
+  List<ZorphyDescriptorField<InventorySchedule, Object?>> get fields {
     return [
-      Field<InventorySchedule, Object?>(
+      ZorphyDescriptorField<InventorySchedule, Object?>(
         'frequency',
         (entity) => entity.frequency,
         (entity, value) => entity.copyWith(frequency: value as String?),
@@ -48313,12 +57084,25 @@ final class _InventoryScheduleDescriptor
     return InventorySchedule.fromWire(raw, mode: mode);
   }
 
-  Field<InventorySchedule, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<InventorySchedule, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<InventorySchedule, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -48329,23 +57113,156 @@ final class _LoggingEnabledDescriptor
     implements ZorphyValueDescriptor<LoggingEnabled> {
   const _LoggingEnabledDescriptor._();
 
+  static final List<ZorphyDescriptorField<LoggingEnabled, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<LoggingEnabled, Object?>(
+      'targetBucket',
+      (entity) => entity.targetBucket,
+      (entity, value) => entity.copyWith(targetBucket: value as String?),
+    )),
+    (ZorphyDescriptorField<LoggingEnabled, Object?>(
+      'displayName',
+      (entity) =>
+          entity.targetGrants != null && entity.targetGrants!.grantee != null
+          ? entity.targetGrants!.grantee!.displayName
+          : null,
+      (entity, value) =>
+          entity.targetGrants != null && entity.targetGrants!.grantee != null
+          ? entity.copyWith(
+              targetGrants: entity.targetGrants!.copyWith(
+                grantee: entity.targetGrants!.grantee!.copyWith(
+                  displayName: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<LoggingEnabled, Object?>(
+      'emailAddress',
+      (entity) =>
+          entity.targetGrants != null && entity.targetGrants!.grantee != null
+          ? entity.targetGrants!.grantee!.emailAddress
+          : null,
+      (entity, value) =>
+          entity.targetGrants != null && entity.targetGrants!.grantee != null
+          ? entity.copyWith(
+              targetGrants: entity.targetGrants!.copyWith(
+                grantee: entity.targetGrants!.grantee!.copyWith(
+                  emailAddress: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<LoggingEnabled, Object?>(
+      'iD',
+      (entity) =>
+          entity.targetGrants != null && entity.targetGrants!.grantee != null
+          ? entity.targetGrants!.grantee!.iD
+          : null,
+      (entity, value) =>
+          entity.targetGrants != null && entity.targetGrants!.grantee != null
+          ? entity.copyWith(
+              targetGrants: entity.targetGrants!.copyWith(
+                grantee: entity.targetGrants!.grantee!.copyWith(
+                  iD: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<LoggingEnabled, Object?>(
+      'type',
+      (entity) =>
+          entity.targetGrants != null && entity.targetGrants!.grantee != null
+          ? entity.targetGrants!.grantee!.type
+          : null,
+      (entity, value) =>
+          entity.targetGrants != null && entity.targetGrants!.grantee != null
+          ? entity.copyWith(
+              targetGrants: entity.targetGrants!.copyWith(
+                grantee: entity.targetGrants!.grantee!.copyWith(
+                  type: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<LoggingEnabled, Object?>(
+      'uRI',
+      (entity) =>
+          entity.targetGrants != null && entity.targetGrants!.grantee != null
+          ? entity.targetGrants!.grantee!.uRI
+          : null,
+      (entity, value) =>
+          entity.targetGrants != null && entity.targetGrants!.grantee != null
+          ? entity.copyWith(
+              targetGrants: entity.targetGrants!.copyWith(
+                grantee: entity.targetGrants!.grantee!.copyWith(
+                  uRI: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<LoggingEnabled, Object?>(
+      'permission',
+      (entity) =>
+          entity.targetGrants != null ? entity.targetGrants!.permission : null,
+      (entity, value) => entity.targetGrants != null
+          ? entity.copyWith(
+              targetGrants: entity.targetGrants!.copyWith(
+                permission: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<LoggingEnabled, Object?>(
+      'targetPrefix',
+      (entity) => entity.targetPrefix,
+      (entity, value) => entity.copyWith(targetPrefix: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    LoggingEnabled.targetBucketPointer,
+    '/targetGrants/grantee/displayName',
+    '/targetGrants/grantee/emailAddress',
+    '/targetGrants/grantee/iD',
+    '/targetGrants/grantee/type',
+    '/targetGrants/grantee/uRI',
+    '/targetGrants/permission',
+    LoggingEnabled.targetPrefixPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    LoggingEnabled.targetBucketPointer,
+    '/targetGrants/grantee/displayName',
+    '/targetGrants/grantee/emailAddress',
+    '/targetGrants/grantee/iD',
+    '/targetGrants/grantee/type',
+    '/targetGrants/grantee/uRI',
+    '/targetGrants/permission',
+    LoggingEnabled.targetPrefixPointer,
+  ];
+
   String get typeName {
     return 'LoggingEnabled';
   }
 
-  List<Field<LoggingEnabled, Object?>> get fields {
+  List<ZorphyDescriptorField<LoggingEnabled, Object?>> get fields {
     return [
-      Field<LoggingEnabled, Object?>(
+      ZorphyDescriptorField<LoggingEnabled, Object?>(
         'targetBucket',
         (entity) => entity.targetBucket,
         (entity, value) => entity.copyWith(targetBucket: value as String?),
       ),
-      Field<LoggingEnabled, Object?>(
+      ZorphyDescriptorField<LoggingEnabled, Object?>(
         'targetGrants',
         (entity) => entity.targetGrants,
         (entity, value) => entity.copyWith(targetGrants: value as TargetGrant?),
       ),
-      Field<LoggingEnabled, Object?>(
+      ZorphyDescriptorField<LoggingEnabled, Object?>(
         'targetPrefix',
         (entity) => entity.targetPrefix,
         (entity, value) => entity.copyWith(targetPrefix: value as String?),
@@ -48364,12 +57281,26 @@ final class _LoggingEnabledDescriptor
     return LoggingEnabled.fromWire(raw, mode: mode);
   }
 
-  Field<LoggingEnabled, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<LoggingEnabled, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<LoggingEnabled, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -48380,18 +57311,42 @@ final class _MetadataEntryDescriptor
     implements ZorphyValueDescriptor<MetadataEntry> {
   const _MetadataEntryDescriptor._();
 
+  static final List<ZorphyDescriptorField<MetadataEntry, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<MetadataEntry, Object?>(
+      'name',
+      (entity) => entity.name,
+      (entity, value) => entity.copyWith(name: value as String?),
+    )),
+    (ZorphyDescriptorField<MetadataEntry, Object?>(
+      'value',
+      (entity) => entity.value,
+      (entity, value) => entity.copyWith(value: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    MetadataEntry.namePointer,
+    MetadataEntry.valuePointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    MetadataEntry.namePointer,
+    MetadataEntry.valuePointer,
+  ];
+
   String get typeName {
     return 'MetadataEntry';
   }
 
-  List<Field<MetadataEntry, Object?>> get fields {
+  List<ZorphyDescriptorField<MetadataEntry, Object?>> get fields {
     return [
-      Field<MetadataEntry, Object?>(
+      ZorphyDescriptorField<MetadataEntry, Object?>(
         'name',
         (entity) => entity.name,
         (entity, value) => entity.copyWith(name: value as String?),
       ),
-      Field<MetadataEntry, Object?>(
+      ZorphyDescriptorField<MetadataEntry, Object?>(
         'value',
         (entity) => entity.value,
         (entity, value) => entity.copyWith(value: value as String?),
@@ -48410,12 +57365,26 @@ final class _MetadataEntryDescriptor
     return MetadataEntry.fromWire(raw, mode: mode);
   }
 
-  Field<MetadataEntry, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<MetadataEntry, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<MetadataEntry, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -48425,13 +57394,26 @@ final class _MetadataEntryDescriptor
 final class _JSONInputDescriptor implements ZorphyValueDescriptor<JSONInput> {
   const _JSONInputDescriptor._();
 
+  static final List<ZorphyDescriptorField<JSONInput, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<JSONInput, Object?>(
+      'type',
+      (entity) => entity.type,
+      (entity, value) => entity.copyWith(type: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [JSONInput.typePointer];
+
+  static final List<String> _descriptorWirePointers = [JSONInput.typePointer];
+
   String get typeName {
     return 'JSONInput';
   }
 
-  List<Field<JSONInput, Object?>> get fields {
+  List<ZorphyDescriptorField<JSONInput, Object?>> get fields {
     return [
-      Field<JSONInput, Object?>(
+      ZorphyDescriptorField<JSONInput, Object?>(
         'type',
         (entity) => entity.type,
         (entity, value) => entity.copyWith(type: value as String?),
@@ -48450,12 +57432,24 @@ final class _JSONInputDescriptor implements ZorphyValueDescriptor<JSONInput> {
     return JSONInput.fromWire(raw, mode: mode);
   }
 
-  Field<JSONInput, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<JSONInput, Object?>? fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<JSONInput, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -48465,13 +57459,30 @@ final class _JSONInputDescriptor implements ZorphyValueDescriptor<JSONInput> {
 final class _JSONOutputDescriptor implements ZorphyValueDescriptor<JSONOutput> {
   const _JSONOutputDescriptor._();
 
+  static final List<ZorphyDescriptorField<JSONOutput, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<JSONOutput, Object?>(
+      'recordDelimiter',
+      (entity) => entity.recordDelimiter,
+      (entity, value) => entity.copyWith(recordDelimiter: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    JSONOutput.recordDelimiterPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    JSONOutput.recordDelimiterPointer,
+  ];
+
   String get typeName {
     return 'JSONOutput';
   }
 
-  List<Field<JSONOutput, Object?>> get fields {
+  List<ZorphyDescriptorField<JSONOutput, Object?>> get fields {
     return [
-      Field<JSONOutput, Object?>(
+      ZorphyDescriptorField<JSONOutput, Object?>(
         'recordDelimiter',
         (entity) => entity.recordDelimiter,
         (entity, value) => entity.copyWith(recordDelimiter: value as String?),
@@ -48490,12 +57501,24 @@ final class _JSONOutputDescriptor implements ZorphyValueDescriptor<JSONOutput> {
     return JSONOutput.fromWire(raw, mode: mode);
   }
 
-  Field<JSONOutput, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<JSONOutput, Object?>? fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<JSONOutput, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -48506,29 +57529,110 @@ final class _LambdaFunctionConfigurationDescriptor
     implements ZorphyValueDescriptor<LambdaFunctionConfiguration> {
   const _LambdaFunctionConfigurationDescriptor._();
 
+  static final List<ZorphyDescriptorField<LambdaFunctionConfiguration, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<LambdaFunctionConfiguration, Object?>(
+      'events',
+      (entity) => entity.events,
+      (entity, value) => entity.copyWith(events: value as List<String>?),
+    )),
+    (ZorphyDescriptorField<LambdaFunctionConfiguration, Object?>(
+      'name',
+      (entity) =>
+          entity.filter != null &&
+              entity.filter!.key != null &&
+              entity.filter!.key!.filterRules != null
+          ? entity.filter!.key!.filterRules!.name
+          : null,
+      (entity, value) =>
+          entity.filter != null &&
+              entity.filter!.key != null &&
+              entity.filter!.key!.filterRules != null
+          ? entity.copyWith(
+              filter: entity.filter!.copyWith(
+                key: entity.filter!.key!.copyWith(
+                  filterRules: entity.filter!.key!.filterRules!.copyWith(
+                    name: value as String?,
+                  ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<LambdaFunctionConfiguration, Object?>(
+      'value',
+      (entity) =>
+          entity.filter != null &&
+              entity.filter!.key != null &&
+              entity.filter!.key!.filterRules != null
+          ? entity.filter!.key!.filterRules!.value
+          : null,
+      (entity, value) =>
+          entity.filter != null &&
+              entity.filter!.key != null &&
+              entity.filter!.key!.filterRules != null
+          ? entity.copyWith(
+              filter: entity.filter!.copyWith(
+                key: entity.filter!.key!.copyWith(
+                  filterRules: entity.filter!.key!.filterRules!.copyWith(
+                    value: value as String?,
+                  ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<LambdaFunctionConfiguration, Object?>(
+      'id',
+      (entity) => entity.id,
+      (entity, value) => entity.copyWith(id: value as String?),
+    )),
+    (ZorphyDescriptorField<LambdaFunctionConfiguration, Object?>(
+      'lambdaFunctionArn',
+      (entity) => entity.lambdaFunctionArn,
+      (entity, value) => entity.copyWith(lambdaFunctionArn: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    LambdaFunctionConfiguration.eventsPointer,
+    '/filter/key/filterRules/name',
+    '/filter/key/filterRules/value',
+    LambdaFunctionConfiguration.idPointer,
+    LambdaFunctionConfiguration.lambdaFunctionArnPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    LambdaFunctionConfiguration.eventsPointer,
+    '/filter/key/filterRules/name',
+    '/filter/key/filterRules/value',
+    LambdaFunctionConfiguration.idPointer,
+    LambdaFunctionConfiguration.lambdaFunctionArnPointer,
+  ];
+
   String get typeName {
     return 'LambdaFunctionConfiguration';
   }
 
-  List<Field<LambdaFunctionConfiguration, Object?>> get fields {
+  List<ZorphyDescriptorField<LambdaFunctionConfiguration, Object?>> get fields {
     return [
-      Field<LambdaFunctionConfiguration, Object?>(
+      ZorphyDescriptorField<LambdaFunctionConfiguration, Object?>(
         'events',
         (entity) => entity.events,
         (entity, value) => entity.copyWith(events: value as List<String>?),
       ),
-      Field<LambdaFunctionConfiguration, Object?>(
+      ZorphyDescriptorField<LambdaFunctionConfiguration, Object?>(
         'filter',
         (entity) => entity.filter,
         (entity, value) =>
             entity.copyWith(filter: value as NotificationConfigurationFilter?),
       ),
-      Field<LambdaFunctionConfiguration, Object?>(
+      ZorphyDescriptorField<LambdaFunctionConfiguration, Object?>(
         'id',
         (entity) => entity.id,
         (entity, value) => entity.copyWith(id: value as String?),
       ),
-      Field<LambdaFunctionConfiguration, Object?>(
+      ZorphyDescriptorField<LambdaFunctionConfiguration, Object?>(
         'lambdaFunctionArn',
         (entity) => entity.lambdaFunctionArn,
         (entity, value) => entity.copyWith(lambdaFunctionArn: value as String?),
@@ -48547,12 +57651,25 @@ final class _LambdaFunctionConfigurationDescriptor
     return LambdaFunctionConfiguration.fromWire(raw, mode: mode);
   }
 
-  Field<LambdaFunctionConfiguration, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<LambdaFunctionConfiguration, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<LambdaFunctionConfiguration, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -48563,38 +57680,121 @@ final class _MultipartUploadDescriptor
     implements ZorphyValueDescriptor<MultipartUpload> {
   const _MultipartUploadDescriptor._();
 
+  static final List<ZorphyDescriptorField<MultipartUpload, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<MultipartUpload, Object?>(
+      'initiated',
+      (entity) => entity.initiated,
+      (entity, value) => entity.copyWith(initiated: value as DateTime?),
+    )),
+    (ZorphyDescriptorField<MultipartUpload, Object?>(
+      'displayName',
+      (entity) =>
+          entity.initiator != null ? entity.initiator!.displayName : null,
+      (entity, value) => entity.initiator != null
+          ? entity.copyWith(
+              initiator: entity.initiator!.copyWith(
+                displayName: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<MultipartUpload, Object?>(
+      'iD',
+      (entity) => entity.initiator != null ? entity.initiator!.iD : null,
+      (entity, value) => entity.initiator != null
+          ? entity.copyWith(
+              initiator: entity.initiator!.copyWith(iD: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<MultipartUpload, Object?>(
+      'key',
+      (entity) => entity.key,
+      (entity, value) => entity.copyWith(key: value as String?),
+    )),
+    (ZorphyDescriptorField<MultipartUpload, Object?>(
+      'displayName',
+      (entity) => entity.owner != null ? entity.owner!.displayName : null,
+      (entity, value) => entity.owner != null
+          ? entity.copyWith(
+              owner: entity.owner!.copyWith(displayName: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<MultipartUpload, Object?>(
+      'iD',
+      (entity) => entity.owner != null ? entity.owner!.iD : null,
+      (entity, value) => entity.owner != null
+          ? entity.copyWith(owner: entity.owner!.copyWith(iD: value as String?))
+          : entity,
+    )),
+    (ZorphyDescriptorField<MultipartUpload, Object?>(
+      'storageClass',
+      (entity) => entity.storageClass,
+      (entity, value) => entity.copyWith(storageClass: value as String?),
+    )),
+    (ZorphyDescriptorField<MultipartUpload, Object?>(
+      'uploadId',
+      (entity) => entity.uploadId,
+      (entity, value) => entity.copyWith(uploadId: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    MultipartUpload.initiatedPointer,
+    '/initiator/displayName',
+    '/initiator/iD',
+    MultipartUpload.keyPointer,
+    '/owner/displayName',
+    '/owner/iD',
+    MultipartUpload.storageClassPointer,
+    MultipartUpload.uploadIdPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    MultipartUpload.initiatedPointer,
+    '/initiator/displayName',
+    '/initiator/iD',
+    MultipartUpload.keyPointer,
+    '/owner/displayName',
+    '/owner/iD',
+    MultipartUpload.storageClassPointer,
+    MultipartUpload.uploadIdPointer,
+  ];
+
   String get typeName {
     return 'MultipartUpload';
   }
 
-  List<Field<MultipartUpload, Object?>> get fields {
+  List<ZorphyDescriptorField<MultipartUpload, Object?>> get fields {
     return [
-      Field<MultipartUpload, Object?>(
+      ZorphyDescriptorField<MultipartUpload, Object?>(
         'initiated',
         (entity) => entity.initiated,
         (entity, value) => entity.copyWith(initiated: value as DateTime?),
       ),
-      Field<MultipartUpload, Object?>(
+      ZorphyDescriptorField<MultipartUpload, Object?>(
         'initiator',
         (entity) => entity.initiator,
         (entity, value) => entity.copyWith(initiator: value as Initiator?),
       ),
-      Field<MultipartUpload, Object?>(
+      ZorphyDescriptorField<MultipartUpload, Object?>(
         'key',
         (entity) => entity.key,
         (entity, value) => entity.copyWith(key: value as String?),
       ),
-      Field<MultipartUpload, Object?>(
+      ZorphyDescriptorField<MultipartUpload, Object?>(
         'owner',
         (entity) => entity.owner,
         (entity, value) => entity.copyWith(owner: value as Owner?),
       ),
-      Field<MultipartUpload, Object?>(
+      ZorphyDescriptorField<MultipartUpload, Object?>(
         'storageClass',
         (entity) => entity.storageClass,
         (entity, value) => entity.copyWith(storageClass: value as String?),
       ),
-      Field<MultipartUpload, Object?>(
+      ZorphyDescriptorField<MultipartUpload, Object?>(
         'uploadId',
         (entity) => entity.uploadId,
         (entity, value) => entity.copyWith(uploadId: value as String?),
@@ -48613,12 +57813,26 @@ final class _MultipartUploadDescriptor
     return MultipartUpload.fromWire(raw, mode: mode);
   }
 
-  Field<MultipartUpload, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<MultipartUpload, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<MultipartUpload, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -48628,19 +57842,50 @@ final class _MultipartUploadDescriptor
 final class _MetricsDescriptor implements ZorphyValueDescriptor<Metrics> {
   const _MetricsDescriptor._();
 
+  static final List<ZorphyDescriptorField<Metrics, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<Metrics, Object?>(
+      'minutes',
+      (entity) =>
+          entity.eventThreshold != null ? entity.eventThreshold!.minutes : null,
+      (entity, value) => entity.eventThreshold != null
+          ? entity.copyWith(
+              eventThreshold: entity.eventThreshold!.copyWith(
+                minutes: value as int?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<Metrics, Object?>(
+      'status',
+      (entity) => entity.status,
+      (entity, value) => entity.copyWith(status: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/eventThreshold/minutes',
+    Metrics.statusPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/eventThreshold/minutes',
+    Metrics.statusPointer,
+  ];
+
   String get typeName {
     return 'Metrics';
   }
 
-  List<Field<Metrics, Object?>> get fields {
+  List<ZorphyDescriptorField<Metrics, Object?>> get fields {
     return [
-      Field<Metrics, Object?>(
+      ZorphyDescriptorField<Metrics, Object?>(
         'eventThreshold',
         (entity) => entity.eventThreshold,
         (entity, value) =>
             entity.copyWith(eventThreshold: value as ReplicationTimeValue?),
       ),
-      Field<Metrics, Object?>(
+      ZorphyDescriptorField<Metrics, Object?>(
         'status',
         (entity) => entity.status,
         (entity, value) => entity.copyWith(status: value as String?),
@@ -48659,12 +57904,24 @@ final class _MetricsDescriptor implements ZorphyValueDescriptor<Metrics> {
     return Metrics.fromWire(raw, mode: mode);
   }
 
-  Field<Metrics, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<Metrics, Object?>? fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<Metrics, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -48675,18 +57932,55 @@ final class _MetricsAndOperatorDescriptor
     implements ZorphyValueDescriptor<MetricsAndOperator> {
   const _MetricsAndOperatorDescriptor._();
 
+  static final List<ZorphyDescriptorField<MetricsAndOperator, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<MetricsAndOperator, Object?>(
+      'prefix',
+      (entity) => entity.prefix,
+      (entity, value) => entity.copyWith(prefix: value as String?),
+    )),
+    (ZorphyDescriptorField<MetricsAndOperator, Object?>(
+      'key',
+      (entity) => entity.tags != null ? entity.tags!.key : null,
+      (entity, value) => entity.tags != null
+          ? entity.copyWith(tags: entity.tags!.copyWith(key: value as String?))
+          : entity,
+    )),
+    (ZorphyDescriptorField<MetricsAndOperator, Object?>(
+      'value',
+      (entity) => entity.tags != null ? entity.tags!.value : null,
+      (entity, value) => entity.tags != null
+          ? entity.copyWith(
+              tags: entity.tags!.copyWith(value: value as String?),
+            )
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    MetricsAndOperator.prefixPointer,
+    '/tags/key',
+    '/tags/value',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    MetricsAndOperator.prefixPointer,
+    '/tags/key',
+    '/tags/value',
+  ];
+
   String get typeName {
     return 'MetricsAndOperator';
   }
 
-  List<Field<MetricsAndOperator, Object?>> get fields {
+  List<ZorphyDescriptorField<MetricsAndOperator, Object?>> get fields {
     return [
-      Field<MetricsAndOperator, Object?>(
+      ZorphyDescriptorField<MetricsAndOperator, Object?>(
         'prefix',
         (entity) => entity.prefix,
         (entity, value) => entity.copyWith(prefix: value as String?),
       ),
-      Field<MetricsAndOperator, Object?>(
+      ZorphyDescriptorField<MetricsAndOperator, Object?>(
         'tags',
         (entity) => entity.tags,
         (entity, value) => entity.copyWith(tags: value as Tag?),
@@ -48705,12 +57999,25 @@ final class _MetricsAndOperatorDescriptor
     return MetricsAndOperator.fromWire(raw, mode: mode);
   }
 
-  Field<MetricsAndOperator, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<MetricsAndOperator, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<MetricsAndOperator, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -48721,18 +58028,120 @@ final class _MetricsConfigurationDescriptor
     implements ZorphyValueDescriptor<MetricsConfiguration> {
   const _MetricsConfigurationDescriptor._();
 
+  static final List<ZorphyDescriptorField<MetricsConfiguration, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<MetricsConfiguration, Object?>(
+      'prefix',
+      (entity) => entity.filter != null && entity.filter!.and != null
+          ? entity.filter!.and!.prefix
+          : null,
+      (entity, value) => entity.filter != null && entity.filter!.and != null
+          ? entity.copyWith(
+              filter: entity.filter!.copyWith(
+                and: entity.filter!.and!.copyWith(prefix: value as String?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<MetricsConfiguration, Object?>(
+      'key',
+      (entity) =>
+          entity.filter != null &&
+              entity.filter!.and != null &&
+              entity.filter!.and!.tags != null
+          ? entity.filter!.and!.tags!.key
+          : null,
+      (entity, value) =>
+          entity.filter != null &&
+              entity.filter!.and != null &&
+              entity.filter!.and!.tags != null
+          ? entity.copyWith(
+              filter: entity.filter!.copyWith(
+                and: entity.filter!.and!.copyWith(
+                  tags: entity.filter!.and!.tags!.copyWith(
+                    key: value as String?,
+                  ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<MetricsConfiguration, Object?>(
+      'value',
+      (entity) =>
+          entity.filter != null &&
+              entity.filter!.and != null &&
+              entity.filter!.and!.tags != null
+          ? entity.filter!.and!.tags!.value
+          : null,
+      (entity, value) =>
+          entity.filter != null &&
+              entity.filter!.and != null &&
+              entity.filter!.and!.tags != null
+          ? entity.copyWith(
+              filter: entity.filter!.copyWith(
+                and: entity.filter!.and!.copyWith(
+                  tags: entity.filter!.and!.tags!.copyWith(
+                    value: value as String?,
+                  ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<MetricsConfiguration, Object?>(
+      'prefix',
+      (entity) => entity.filter != null ? entity.filter!.prefix : null,
+      (entity, value) => entity.filter != null
+          ? entity.copyWith(
+              filter: entity.filter!.copyWith(prefix: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<MetricsConfiguration, Object?>(
+      'tag',
+      (entity) => entity.filter != null ? entity.filter!.tag : null,
+      (entity, value) => entity.filter != null
+          ? entity.copyWith(filter: entity.filter!.copyWith(tag: value as Tag?))
+          : entity,
+    )),
+    (ZorphyDescriptorField<MetricsConfiguration, Object?>(
+      'id',
+      (entity) => entity.id,
+      (entity, value) => entity.copyWith(id: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/filter/and/prefix',
+    '/filter/and/tags/key',
+    '/filter/and/tags/value',
+    '/filter/prefix',
+    '/filter/tag',
+    MetricsConfiguration.idPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/filter/and/prefix',
+    '/filter/and/tags/key',
+    '/filter/and/tags/value',
+    '/filter/prefix',
+    '/filter/tag',
+    MetricsConfiguration.idPointer,
+  ];
+
   String get typeName {
     return 'MetricsConfiguration';
   }
 
-  List<Field<MetricsConfiguration, Object?>> get fields {
+  List<ZorphyDescriptorField<MetricsConfiguration, Object?>> get fields {
     return [
-      Field<MetricsConfiguration, Object?>(
+      ZorphyDescriptorField<MetricsConfiguration, Object?>(
         'filter',
         (entity) => entity.filter,
         (entity, value) => entity.copyWith(filter: value as MetricsFilter?),
       ),
-      Field<MetricsConfiguration, Object?>(
+      ZorphyDescriptorField<MetricsConfiguration, Object?>(
         'id',
         (entity) => entity.id,
         (entity, value) => entity.copyWith(id: value as String?),
@@ -48751,12 +58160,25 @@ final class _MetricsConfigurationDescriptor
     return MetricsConfiguration.fromWire(raw, mode: mode);
   }
 
-  Field<MetricsConfiguration, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<MetricsConfiguration, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<MetricsConfiguration, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -48767,23 +58189,86 @@ final class _MetricsFilterDescriptor
     implements ZorphyValueDescriptor<MetricsFilter> {
   const _MetricsFilterDescriptor._();
 
+  static final List<ZorphyDescriptorField<MetricsFilter, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<MetricsFilter, Object?>(
+      'prefix',
+      (entity) => entity.and != null ? entity.and!.prefix : null,
+      (entity, value) => entity.and != null
+          ? entity.copyWith(and: entity.and!.copyWith(prefix: value as String?))
+          : entity,
+    )),
+    (ZorphyDescriptorField<MetricsFilter, Object?>(
+      'key',
+      (entity) => entity.and != null && entity.and!.tags != null
+          ? entity.and!.tags!.key
+          : null,
+      (entity, value) => entity.and != null && entity.and!.tags != null
+          ? entity.copyWith(
+              and: entity.and!.copyWith(
+                tags: entity.and!.tags!.copyWith(key: value as String?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<MetricsFilter, Object?>(
+      'value',
+      (entity) => entity.and != null && entity.and!.tags != null
+          ? entity.and!.tags!.value
+          : null,
+      (entity, value) => entity.and != null && entity.and!.tags != null
+          ? entity.copyWith(
+              and: entity.and!.copyWith(
+                tags: entity.and!.tags!.copyWith(value: value as String?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<MetricsFilter, Object?>(
+      'prefix',
+      (entity) => entity.prefix,
+      (entity, value) => entity.copyWith(prefix: value as String?),
+    )),
+    (ZorphyDescriptorField<MetricsFilter, Object?>(
+      'tag',
+      (entity) => entity.tag,
+      (entity, value) => entity.copyWith(tag: value as Tag?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/and/prefix',
+    '/and/tags/key',
+    '/and/tags/value',
+    MetricsFilter.prefixPointer,
+    MetricsFilter.tagPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/and/prefix',
+    '/and/tags/key',
+    '/and/tags/value',
+    MetricsFilter.prefixPointer,
+    MetricsFilter.tagPointer,
+  ];
+
   String get typeName {
     return 'MetricsFilter';
   }
 
-  List<Field<MetricsFilter, Object?>> get fields {
+  List<ZorphyDescriptorField<MetricsFilter, Object?>> get fields {
     return [
-      Field<MetricsFilter, Object?>(
+      ZorphyDescriptorField<MetricsFilter, Object?>(
         'and',
         (entity) => entity.and,
         (entity, value) => entity.copyWith(and: value as MetricsAndOperator?),
       ),
-      Field<MetricsFilter, Object?>(
+      ZorphyDescriptorField<MetricsFilter, Object?>(
         'prefix',
         (entity) => entity.prefix,
         (entity, value) => entity.copyWith(prefix: value as String?),
       ),
-      Field<MetricsFilter, Object?>(
+      ZorphyDescriptorField<MetricsFilter, Object?>(
         'tag',
         (entity) => entity.tag,
         (entity, value) => entity.copyWith(tag: value as Tag?),
@@ -48802,12 +58287,26 @@ final class _MetricsFilterDescriptor
     return MetricsFilter.fromWire(raw, mode: mode);
   }
 
-  Field<MetricsFilter, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<MetricsFilter, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<MetricsFilter, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -48818,13 +58317,51 @@ final class _NotificationConfigurationDescriptor
     implements ZorphyValueDescriptor<NotificationConfiguration> {
   const _NotificationConfigurationDescriptor._();
 
+  static final List<ZorphyDescriptorField<NotificationConfiguration, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<NotificationConfiguration, Object?>(
+      'lambdaFunctionConfigurations',
+      (entity) => entity.lambdaFunctionConfigurations,
+      (entity, value) => entity.copyWith(
+        lambdaFunctionConfigurations:
+            value as List<LambdaFunctionConfiguration>?,
+      ),
+    )),
+    (ZorphyDescriptorField<NotificationConfiguration, Object?>(
+      'queueConfigurations',
+      (entity) => entity.queueConfigurations,
+      (entity, value) => entity.copyWith(
+        queueConfigurations: value as List<QueueConfiguration>?,
+      ),
+    )),
+    (ZorphyDescriptorField<NotificationConfiguration, Object?>(
+      'topicConfigurations',
+      (entity) => entity.topicConfigurations,
+      (entity, value) => entity.copyWith(
+        topicConfigurations: value as List<TopicConfiguration>?,
+      ),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    NotificationConfiguration.lambdaFunctionConfigurationsPointer,
+    NotificationConfiguration.queueConfigurationsPointer,
+    NotificationConfiguration.topicConfigurationsPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    NotificationConfiguration.lambdaFunctionConfigurationsPointer,
+    NotificationConfiguration.queueConfigurationsPointer,
+    NotificationConfiguration.topicConfigurationsPointer,
+  ];
+
   String get typeName {
     return 'NotificationConfiguration';
   }
 
-  List<Field<NotificationConfiguration, Object?>> get fields {
+  List<ZorphyDescriptorField<NotificationConfiguration, Object?>> get fields {
     return [
-      Field<NotificationConfiguration, Object?>(
+      ZorphyDescriptorField<NotificationConfiguration, Object?>(
         'lambdaFunctionConfigurations',
         (entity) => entity.lambdaFunctionConfigurations,
         (entity, value) => entity.copyWith(
@@ -48832,14 +58369,14 @@ final class _NotificationConfigurationDescriptor
               value as List<LambdaFunctionConfiguration>?,
         ),
       ),
-      Field<NotificationConfiguration, Object?>(
+      ZorphyDescriptorField<NotificationConfiguration, Object?>(
         'queueConfigurations',
         (entity) => entity.queueConfigurations,
         (entity, value) => entity.copyWith(
           queueConfigurations: value as List<QueueConfiguration>?,
         ),
       ),
-      Field<NotificationConfiguration, Object?>(
+      ZorphyDescriptorField<NotificationConfiguration, Object?>(
         'topicConfigurations',
         (entity) => entity.topicConfigurations,
         (entity, value) => entity.copyWith(
@@ -48860,12 +58397,25 @@ final class _NotificationConfigurationDescriptor
     return NotificationConfiguration.fromWire(raw, mode: mode);
   }
 
-  Field<NotificationConfiguration, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<NotificationConfiguration, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<NotificationConfiguration, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -48876,27 +58426,230 @@ final class _NotificationConfigurationDeprecatedDescriptor
     implements ZorphyValueDescriptor<NotificationConfigurationDeprecated> {
   const _NotificationConfigurationDeprecatedDescriptor._();
 
+  static final List<
+    ZorphyDescriptorField<NotificationConfigurationDeprecated, Object?>
+  >
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<NotificationConfigurationDeprecated, Object?>(
+      'cloudFunction',
+      (entity) => entity.cloudFunctionConfiguration != null
+          ? entity.cloudFunctionConfiguration!.cloudFunction
+          : null,
+      (entity, value) => entity.cloudFunctionConfiguration != null
+          ? entity.copyWith(
+              cloudFunctionConfiguration: entity.cloudFunctionConfiguration!
+                  .copyWith(cloudFunction: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<NotificationConfigurationDeprecated, Object?>(
+      'event',
+      (entity) => entity.cloudFunctionConfiguration != null
+          ? entity.cloudFunctionConfiguration!.event
+          : null,
+      (entity, value) => entity.cloudFunctionConfiguration != null
+          ? entity.copyWith(
+              cloudFunctionConfiguration: entity.cloudFunctionConfiguration!
+                  .copyWith(event: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<NotificationConfigurationDeprecated, Object?>(
+      'events',
+      (entity) => entity.cloudFunctionConfiguration != null
+          ? entity.cloudFunctionConfiguration!.events
+          : null,
+      (entity, value) => entity.cloudFunctionConfiguration != null
+          ? entity.copyWith(
+              cloudFunctionConfiguration: entity.cloudFunctionConfiguration!
+                  .copyWith(events: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<NotificationConfigurationDeprecated, Object?>(
+      'id',
+      (entity) => entity.cloudFunctionConfiguration != null
+          ? entity.cloudFunctionConfiguration!.id
+          : null,
+      (entity, value) => entity.cloudFunctionConfiguration != null
+          ? entity.copyWith(
+              cloudFunctionConfiguration: entity.cloudFunctionConfiguration!
+                  .copyWith(id: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<NotificationConfigurationDeprecated, Object?>(
+      'invocationRole',
+      (entity) => entity.cloudFunctionConfiguration != null
+          ? entity.cloudFunctionConfiguration!.invocationRole
+          : null,
+      (entity, value) => entity.cloudFunctionConfiguration != null
+          ? entity.copyWith(
+              cloudFunctionConfiguration: entity.cloudFunctionConfiguration!
+                  .copyWith(invocationRole: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<NotificationConfigurationDeprecated, Object?>(
+      'event',
+      (entity) => entity.queueConfiguration != null
+          ? entity.queueConfiguration!.event
+          : null,
+      (entity, value) => entity.queueConfiguration != null
+          ? entity.copyWith(
+              queueConfiguration: entity.queueConfiguration!.copyWith(
+                event: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<NotificationConfigurationDeprecated, Object?>(
+      'events',
+      (entity) => entity.queueConfiguration != null
+          ? entity.queueConfiguration!.events
+          : null,
+      (entity, value) => entity.queueConfiguration != null
+          ? entity.copyWith(
+              queueConfiguration: entity.queueConfiguration!.copyWith(
+                events: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<NotificationConfigurationDeprecated, Object?>(
+      'id',
+      (entity) => entity.queueConfiguration != null
+          ? entity.queueConfiguration!.id
+          : null,
+      (entity, value) => entity.queueConfiguration != null
+          ? entity.copyWith(
+              queueConfiguration: entity.queueConfiguration!.copyWith(
+                id: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<NotificationConfigurationDeprecated, Object?>(
+      'queue',
+      (entity) => entity.queueConfiguration != null
+          ? entity.queueConfiguration!.queue
+          : null,
+      (entity, value) => entity.queueConfiguration != null
+          ? entity.copyWith(
+              queueConfiguration: entity.queueConfiguration!.copyWith(
+                queue: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<NotificationConfigurationDeprecated, Object?>(
+      'event',
+      (entity) => entity.topicConfiguration != null
+          ? entity.topicConfiguration!.event
+          : null,
+      (entity, value) => entity.topicConfiguration != null
+          ? entity.copyWith(
+              topicConfiguration: entity.topicConfiguration!.copyWith(
+                event: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<NotificationConfigurationDeprecated, Object?>(
+      'events',
+      (entity) => entity.topicConfiguration != null
+          ? entity.topicConfiguration!.events
+          : null,
+      (entity, value) => entity.topicConfiguration != null
+          ? entity.copyWith(
+              topicConfiguration: entity.topicConfiguration!.copyWith(
+                events: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<NotificationConfigurationDeprecated, Object?>(
+      'id',
+      (entity) => entity.topicConfiguration != null
+          ? entity.topicConfiguration!.id
+          : null,
+      (entity, value) => entity.topicConfiguration != null
+          ? entity.copyWith(
+              topicConfiguration: entity.topicConfiguration!.copyWith(
+                id: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<NotificationConfigurationDeprecated, Object?>(
+      'topic',
+      (entity) => entity.topicConfiguration != null
+          ? entity.topicConfiguration!.topic
+          : null,
+      (entity, value) => entity.topicConfiguration != null
+          ? entity.copyWith(
+              topicConfiguration: entity.topicConfiguration!.copyWith(
+                topic: value as String?,
+              ),
+            )
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/cloudFunctionConfiguration/cloudFunction',
+    '/cloudFunctionConfiguration/event',
+    '/cloudFunctionConfiguration/events',
+    '/cloudFunctionConfiguration/id',
+    '/cloudFunctionConfiguration/invocationRole',
+    '/queueConfiguration/event',
+    '/queueConfiguration/events',
+    '/queueConfiguration/id',
+    '/queueConfiguration/queue',
+    '/topicConfiguration/event',
+    '/topicConfiguration/events',
+    '/topicConfiguration/id',
+    '/topicConfiguration/topic',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/cloudFunctionConfiguration/cloudFunction',
+    '/cloudFunctionConfiguration/event',
+    '/cloudFunctionConfiguration/events',
+    '/cloudFunctionConfiguration/id',
+    '/cloudFunctionConfiguration/invocationRole',
+    '/queueConfiguration/event',
+    '/queueConfiguration/events',
+    '/queueConfiguration/id',
+    '/queueConfiguration/queue',
+    '/topicConfiguration/event',
+    '/topicConfiguration/events',
+    '/topicConfiguration/id',
+    '/topicConfiguration/topic',
+  ];
+
   String get typeName {
     return 'NotificationConfigurationDeprecated';
   }
 
-  List<Field<NotificationConfigurationDeprecated, Object?>> get fields {
+  List<ZorphyDescriptorField<NotificationConfigurationDeprecated, Object?>>
+  get fields {
     return [
-      Field<NotificationConfigurationDeprecated, Object?>(
+      ZorphyDescriptorField<NotificationConfigurationDeprecated, Object?>(
         'cloudFunctionConfiguration',
         (entity) => entity.cloudFunctionConfiguration,
         (entity, value) => entity.copyWith(
           cloudFunctionConfiguration: value as CloudFunctionConfiguration?,
         ),
       ),
-      Field<NotificationConfigurationDeprecated, Object?>(
+      ZorphyDescriptorField<NotificationConfigurationDeprecated, Object?>(
         'queueConfiguration',
         (entity) => entity.queueConfiguration,
         (entity, value) => entity.copyWith(
           queueConfiguration: value as QueueConfigurationDeprecated?,
         ),
       ),
-      Field<NotificationConfigurationDeprecated, Object?>(
+      ZorphyDescriptorField<NotificationConfigurationDeprecated, Object?>(
         'topicConfiguration',
         (entity) => entity.topicConfiguration,
         (entity, value) => entity.copyWith(
@@ -48917,14 +58670,24 @@ final class _NotificationConfigurationDeprecatedDescriptor
     return NotificationConfigurationDeprecated.fromWire(raw, mode: mode);
   }
 
-  Field<NotificationConfigurationDeprecated, Object?>? fieldByPath(
-    String jsonPointer,
-  ) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<NotificationConfigurationDeprecated, Object?>?
+  fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<NotificationConfigurationDeprecated, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -48935,13 +58698,60 @@ final class _NotificationConfigurationFilterDescriptor
     implements ZorphyValueDescriptor<NotificationConfigurationFilter> {
   const _NotificationConfigurationFilterDescriptor._();
 
+  static final List<
+    ZorphyDescriptorField<NotificationConfigurationFilter, Object?>
+  >
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<NotificationConfigurationFilter, Object?>(
+      'name',
+      (entity) => entity.key != null && entity.key!.filterRules != null
+          ? entity.key!.filterRules!.name
+          : null,
+      (entity, value) => entity.key != null && entity.key!.filterRules != null
+          ? entity.copyWith(
+              key: entity.key!.copyWith(
+                filterRules: entity.key!.filterRules!.copyWith(
+                  name: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<NotificationConfigurationFilter, Object?>(
+      'value',
+      (entity) => entity.key != null && entity.key!.filterRules != null
+          ? entity.key!.filterRules!.value
+          : null,
+      (entity, value) => entity.key != null && entity.key!.filterRules != null
+          ? entity.copyWith(
+              key: entity.key!.copyWith(
+                filterRules: entity.key!.filterRules!.copyWith(
+                  value: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/key/filterRules/name',
+    '/key/filterRules/value',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/key/filterRules/name',
+    '/key/filterRules/value',
+  ];
+
   String get typeName {
     return 'NotificationConfigurationFilter';
   }
 
-  List<Field<NotificationConfigurationFilter, Object?>> get fields {
+  List<ZorphyDescriptorField<NotificationConfigurationFilter, Object?>>
+  get fields {
     return [
-      Field<NotificationConfigurationFilter, Object?>(
+      ZorphyDescriptorField<NotificationConfigurationFilter, Object?>(
         'key',
         (entity) => entity.key,
         (entity, value) => entity.copyWith(key: value as S3KeyFilter?),
@@ -48960,14 +58770,25 @@ final class _NotificationConfigurationFilterDescriptor
     return NotificationConfigurationFilter.fromWire(raw, mode: mode);
   }
 
-  Field<NotificationConfigurationFilter, Object?>? fieldByPath(
+  ZorphyDescriptorField<NotificationConfigurationFilter, Object?>? fieldByPath(
     String jsonPointer,
   ) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<NotificationConfigurationFilter, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -48977,38 +58798,103 @@ final class _NotificationConfigurationFilterDescriptor
 final class _S3ObjectDescriptor implements ZorphyValueDescriptor<S3Object> {
   const _S3ObjectDescriptor._();
 
+  static final List<ZorphyDescriptorField<S3Object, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<S3Object, Object?>(
+      'eTag',
+      (entity) => entity.eTag,
+      (entity, value) => entity.copyWith(eTag: value as String?),
+    )),
+    (ZorphyDescriptorField<S3Object, Object?>(
+      'key',
+      (entity) => entity.key,
+      (entity, value) => entity.copyWith(key: value as String?),
+    )),
+    (ZorphyDescriptorField<S3Object, Object?>(
+      'lastModified',
+      (entity) => entity.lastModified,
+      (entity, value) => entity.copyWith(lastModified: value as DateTime?),
+    )),
+    (ZorphyDescriptorField<S3Object, Object?>(
+      'displayName',
+      (entity) => entity.owner != null ? entity.owner!.displayName : null,
+      (entity, value) => entity.owner != null
+          ? entity.copyWith(
+              owner: entity.owner!.copyWith(displayName: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<S3Object, Object?>(
+      'iD',
+      (entity) => entity.owner != null ? entity.owner!.iD : null,
+      (entity, value) => entity.owner != null
+          ? entity.copyWith(owner: entity.owner!.copyWith(iD: value as String?))
+          : entity,
+    )),
+    (ZorphyDescriptorField<S3Object, Object?>(
+      'size',
+      (entity) => entity.size,
+      (entity, value) => entity.copyWith(size: value as int?),
+    )),
+    (ZorphyDescriptorField<S3Object, Object?>(
+      'storageClass',
+      (entity) => entity.storageClass,
+      (entity, value) => entity.copyWith(storageClass: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    S3Object.eTagPointer,
+    S3Object.keyPointer,
+    S3Object.lastModifiedPointer,
+    '/owner/displayName',
+    '/owner/iD',
+    S3Object.sizePointer,
+    S3Object.storageClassPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    S3Object.eTagPointer,
+    S3Object.keyPointer,
+    S3Object.lastModifiedPointer,
+    '/owner/displayName',
+    '/owner/iD',
+    S3Object.sizePointer,
+    S3Object.storageClassPointer,
+  ];
+
   String get typeName {
     return 'S3Object';
   }
 
-  List<Field<S3Object, Object?>> get fields {
+  List<ZorphyDescriptorField<S3Object, Object?>> get fields {
     return [
-      Field<S3Object, Object?>(
+      ZorphyDescriptorField<S3Object, Object?>(
         'eTag',
         (entity) => entity.eTag,
         (entity, value) => entity.copyWith(eTag: value as String?),
       ),
-      Field<S3Object, Object?>(
+      ZorphyDescriptorField<S3Object, Object?>(
         'key',
         (entity) => entity.key,
         (entity, value) => entity.copyWith(key: value as String?),
       ),
-      Field<S3Object, Object?>(
+      ZorphyDescriptorField<S3Object, Object?>(
         'lastModified',
         (entity) => entity.lastModified,
         (entity, value) => entity.copyWith(lastModified: value as DateTime?),
       ),
-      Field<S3Object, Object?>(
+      ZorphyDescriptorField<S3Object, Object?>(
         'owner',
         (entity) => entity.owner,
         (entity, value) => entity.copyWith(owner: value as Owner?),
       ),
-      Field<S3Object, Object?>(
+      ZorphyDescriptorField<S3Object, Object?>(
         'size',
         (entity) => entity.size,
         (entity, value) => entity.copyWith(size: value as int?),
       ),
-      Field<S3Object, Object?>(
+      ZorphyDescriptorField<S3Object, Object?>(
         'storageClass',
         (entity) => entity.storageClass,
         (entity, value) => entity.copyWith(storageClass: value as String?),
@@ -49027,12 +58913,24 @@ final class _S3ObjectDescriptor implements ZorphyValueDescriptor<S3Object> {
     return S3Object.fromWire(raw, mode: mode);
   }
 
-  Field<S3Object, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<S3Object, Object?>? fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<S3Object, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -49043,18 +58941,42 @@ final class _ObjectIdentifierDescriptor
     implements ZorphyValueDescriptor<ObjectIdentifier> {
   const _ObjectIdentifierDescriptor._();
 
+  static final List<ZorphyDescriptorField<ObjectIdentifier, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<ObjectIdentifier, Object?>(
+      'key',
+      (entity) => entity.key,
+      (entity, value) => entity.copyWith(key: value as String?),
+    )),
+    (ZorphyDescriptorField<ObjectIdentifier, Object?>(
+      'versionId',
+      (entity) => entity.versionId,
+      (entity, value) => entity.copyWith(versionId: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    ObjectIdentifier.keyPointer,
+    ObjectIdentifier.versionIdPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    ObjectIdentifier.keyPointer,
+    ObjectIdentifier.versionIdPointer,
+  ];
+
   String get typeName {
     return 'ObjectIdentifier';
   }
 
-  List<Field<ObjectIdentifier, Object?>> get fields {
+  List<ZorphyDescriptorField<ObjectIdentifier, Object?>> get fields {
     return [
-      Field<ObjectIdentifier, Object?>(
+      ZorphyDescriptorField<ObjectIdentifier, Object?>(
         'key',
         (entity) => entity.key,
         (entity, value) => entity.copyWith(key: value as String?),
       ),
-      Field<ObjectIdentifier, Object?>(
+      ZorphyDescriptorField<ObjectIdentifier, Object?>(
         'versionId',
         (entity) => entity.versionId,
         (entity, value) => entity.copyWith(versionId: value as String?),
@@ -49073,12 +58995,26 @@ final class _ObjectIdentifierDescriptor
     return ObjectIdentifier.fromWire(raw, mode: mode);
   }
 
-  Field<ObjectIdentifier, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<ObjectIdentifier, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<ObjectIdentifier, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -49089,18 +59025,89 @@ final class _ObjectLockConfigurationDescriptor
     implements ZorphyValueDescriptor<ObjectLockConfiguration> {
   const _ObjectLockConfigurationDescriptor._();
 
+  static final List<ZorphyDescriptorField<ObjectLockConfiguration, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<ObjectLockConfiguration, Object?>(
+      'objectLockEnabled',
+      (entity) => entity.objectLockEnabled,
+      (entity, value) => entity.copyWith(objectLockEnabled: value as String?),
+    )),
+    (ZorphyDescriptorField<ObjectLockConfiguration, Object?>(
+      'days',
+      (entity) => entity.rule != null && entity.rule!.defaultRetention != null
+          ? entity.rule!.defaultRetention!.days
+          : null,
+      (entity, value) =>
+          entity.rule != null && entity.rule!.defaultRetention != null
+          ? entity.copyWith(
+              rule: entity.rule!.copyWith(
+                defaultRetention: entity.rule!.defaultRetention!.copyWith(
+                  days: value as int?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ObjectLockConfiguration, Object?>(
+      'mode',
+      (entity) => entity.rule != null && entity.rule!.defaultRetention != null
+          ? entity.rule!.defaultRetention!.mode
+          : null,
+      (entity, value) =>
+          entity.rule != null && entity.rule!.defaultRetention != null
+          ? entity.copyWith(
+              rule: entity.rule!.copyWith(
+                defaultRetention: entity.rule!.defaultRetention!.copyWith(
+                  mode: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ObjectLockConfiguration, Object?>(
+      'years',
+      (entity) => entity.rule != null && entity.rule!.defaultRetention != null
+          ? entity.rule!.defaultRetention!.years
+          : null,
+      (entity, value) =>
+          entity.rule != null && entity.rule!.defaultRetention != null
+          ? entity.copyWith(
+              rule: entity.rule!.copyWith(
+                defaultRetention: entity.rule!.defaultRetention!.copyWith(
+                  years: value as int?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    ObjectLockConfiguration.objectLockEnabledPointer,
+    '/rule/defaultRetention/days',
+    '/rule/defaultRetention/mode',
+    '/rule/defaultRetention/years',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    ObjectLockConfiguration.objectLockEnabledPointer,
+    '/rule/defaultRetention/days',
+    '/rule/defaultRetention/mode',
+    '/rule/defaultRetention/years',
+  ];
+
   String get typeName {
     return 'ObjectLockConfiguration';
   }
 
-  List<Field<ObjectLockConfiguration, Object?>> get fields {
+  List<ZorphyDescriptorField<ObjectLockConfiguration, Object?>> get fields {
     return [
-      Field<ObjectLockConfiguration, Object?>(
+      ZorphyDescriptorField<ObjectLockConfiguration, Object?>(
         'objectLockEnabled',
         (entity) => entity.objectLockEnabled,
         (entity, value) => entity.copyWith(objectLockEnabled: value as String?),
       ),
-      Field<ObjectLockConfiguration, Object?>(
+      ZorphyDescriptorField<ObjectLockConfiguration, Object?>(
         'rule',
         (entity) => entity.rule,
         (entity, value) => entity.copyWith(rule: value as ObjectLockRule?),
@@ -49119,12 +59126,25 @@ final class _ObjectLockConfigurationDescriptor
     return ObjectLockConfiguration.fromWire(raw, mode: mode);
   }
 
-  Field<ObjectLockConfiguration, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<ObjectLockConfiguration, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<ObjectLockConfiguration, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -49135,13 +59155,30 @@ final class _ObjectLockLegalHoldDescriptor
     implements ZorphyValueDescriptor<ObjectLockLegalHold> {
   const _ObjectLockLegalHoldDescriptor._();
 
+  static final List<ZorphyDescriptorField<ObjectLockLegalHold, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<ObjectLockLegalHold, Object?>(
+      'status',
+      (entity) => entity.status,
+      (entity, value) => entity.copyWith(status: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    ObjectLockLegalHold.statusPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    ObjectLockLegalHold.statusPointer,
+  ];
+
   String get typeName {
     return 'ObjectLockLegalHold';
   }
 
-  List<Field<ObjectLockLegalHold, Object?>> get fields {
+  List<ZorphyDescriptorField<ObjectLockLegalHold, Object?>> get fields {
     return [
-      Field<ObjectLockLegalHold, Object?>(
+      ZorphyDescriptorField<ObjectLockLegalHold, Object?>(
         'status',
         (entity) => entity.status,
         (entity, value) => entity.copyWith(status: value as String?),
@@ -49160,12 +59197,25 @@ final class _ObjectLockLegalHoldDescriptor
     return ObjectLockLegalHold.fromWire(raw, mode: mode);
   }
 
-  Field<ObjectLockLegalHold, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<ObjectLockLegalHold, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<ObjectLockLegalHold, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -49176,18 +59226,42 @@ final class _ObjectLockRetentionDescriptor
     implements ZorphyValueDescriptor<ObjectLockRetention> {
   const _ObjectLockRetentionDescriptor._();
 
+  static final List<ZorphyDescriptorField<ObjectLockRetention, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<ObjectLockRetention, Object?>(
+      'mode',
+      (entity) => entity.mode,
+      (entity, value) => entity.copyWith(mode: value as String?),
+    )),
+    (ZorphyDescriptorField<ObjectLockRetention, Object?>(
+      'retainUntilDate',
+      (entity) => entity.retainUntilDate,
+      (entity, value) => entity.copyWith(retainUntilDate: value as DateTime?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    ObjectLockRetention.modePointer,
+    ObjectLockRetention.retainUntilDatePointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    ObjectLockRetention.modePointer,
+    ObjectLockRetention.retainUntilDatePointer,
+  ];
+
   String get typeName {
     return 'ObjectLockRetention';
   }
 
-  List<Field<ObjectLockRetention, Object?>> get fields {
+  List<ZorphyDescriptorField<ObjectLockRetention, Object?>> get fields {
     return [
-      Field<ObjectLockRetention, Object?>(
+      ZorphyDescriptorField<ObjectLockRetention, Object?>(
         'mode',
         (entity) => entity.mode,
         (entity, value) => entity.copyWith(mode: value as String?),
       ),
-      Field<ObjectLockRetention, Object?>(
+      ZorphyDescriptorField<ObjectLockRetention, Object?>(
         'retainUntilDate',
         (entity) => entity.retainUntilDate,
         (entity, value) => entity.copyWith(retainUntilDate: value as DateTime?),
@@ -49206,12 +59280,25 @@ final class _ObjectLockRetentionDescriptor
     return ObjectLockRetention.fromWire(raw, mode: mode);
   }
 
-  Field<ObjectLockRetention, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<ObjectLockRetention, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<ObjectLockRetention, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -49222,13 +59309,68 @@ final class _ObjectLockRuleDescriptor
     implements ZorphyValueDescriptor<ObjectLockRule> {
   const _ObjectLockRuleDescriptor._();
 
+  static final List<ZorphyDescriptorField<ObjectLockRule, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<ObjectLockRule, Object?>(
+      'days',
+      (entity) => entity.defaultRetention != null
+          ? entity.defaultRetention!.days
+          : null,
+      (entity, value) => entity.defaultRetention != null
+          ? entity.copyWith(
+              defaultRetention: entity.defaultRetention!.copyWith(
+                days: value as int?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ObjectLockRule, Object?>(
+      'mode',
+      (entity) => entity.defaultRetention != null
+          ? entity.defaultRetention!.mode
+          : null,
+      (entity, value) => entity.defaultRetention != null
+          ? entity.copyWith(
+              defaultRetention: entity.defaultRetention!.copyWith(
+                mode: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ObjectLockRule, Object?>(
+      'years',
+      (entity) => entity.defaultRetention != null
+          ? entity.defaultRetention!.years
+          : null,
+      (entity, value) => entity.defaultRetention != null
+          ? entity.copyWith(
+              defaultRetention: entity.defaultRetention!.copyWith(
+                years: value as int?,
+              ),
+            )
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/defaultRetention/days',
+    '/defaultRetention/mode',
+    '/defaultRetention/years',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/defaultRetention/days',
+    '/defaultRetention/mode',
+    '/defaultRetention/years',
+  ];
+
   String get typeName {
     return 'ObjectLockRule';
   }
 
-  List<Field<ObjectLockRule, Object?>> get fields {
+  List<ZorphyDescriptorField<ObjectLockRule, Object?>> get fields {
     return [
-      Field<ObjectLockRule, Object?>(
+      ZorphyDescriptorField<ObjectLockRule, Object?>(
         'defaultRetention',
         (entity) => entity.defaultRetention,
         (entity, value) =>
@@ -49248,12 +59390,26 @@ final class _ObjectLockRuleDescriptor
     return ObjectLockRule.fromWire(raw, mode: mode);
   }
 
-  Field<ObjectLockRule, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<ObjectLockRule, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<ObjectLockRule, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -49264,48 +59420,127 @@ final class _ObjectVersionDescriptor
     implements ZorphyValueDescriptor<ObjectVersion> {
   const _ObjectVersionDescriptor._();
 
+  static final List<ZorphyDescriptorField<ObjectVersion, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<ObjectVersion, Object?>(
+      'eTag',
+      (entity) => entity.eTag,
+      (entity, value) => entity.copyWith(eTag: value as String?),
+    )),
+    (ZorphyDescriptorField<ObjectVersion, Object?>(
+      'isLatest',
+      (entity) => entity.isLatest,
+      (entity, value) => entity.copyWith(isLatest: value as bool?),
+    )),
+    (ZorphyDescriptorField<ObjectVersion, Object?>(
+      'key',
+      (entity) => entity.key,
+      (entity, value) => entity.copyWith(key: value as String?),
+    )),
+    (ZorphyDescriptorField<ObjectVersion, Object?>(
+      'lastModified',
+      (entity) => entity.lastModified,
+      (entity, value) => entity.copyWith(lastModified: value as DateTime?),
+    )),
+    (ZorphyDescriptorField<ObjectVersion, Object?>(
+      'displayName',
+      (entity) => entity.owner != null ? entity.owner!.displayName : null,
+      (entity, value) => entity.owner != null
+          ? entity.copyWith(
+              owner: entity.owner!.copyWith(displayName: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ObjectVersion, Object?>(
+      'iD',
+      (entity) => entity.owner != null ? entity.owner!.iD : null,
+      (entity, value) => entity.owner != null
+          ? entity.copyWith(owner: entity.owner!.copyWith(iD: value as String?))
+          : entity,
+    )),
+    (ZorphyDescriptorField<ObjectVersion, Object?>(
+      'size',
+      (entity) => entity.size,
+      (entity, value) => entity.copyWith(size: value as int?),
+    )),
+    (ZorphyDescriptorField<ObjectVersion, Object?>(
+      'storageClass',
+      (entity) => entity.storageClass,
+      (entity, value) => entity.copyWith(storageClass: value as String?),
+    )),
+    (ZorphyDescriptorField<ObjectVersion, Object?>(
+      'versionId',
+      (entity) => entity.versionId,
+      (entity, value) => entity.copyWith(versionId: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    ObjectVersion.eTagPointer,
+    ObjectVersion.isLatestPointer,
+    ObjectVersion.keyPointer,
+    ObjectVersion.lastModifiedPointer,
+    '/owner/displayName',
+    '/owner/iD',
+    ObjectVersion.sizePointer,
+    ObjectVersion.storageClassPointer,
+    ObjectVersion.versionIdPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    ObjectVersion.eTagPointer,
+    ObjectVersion.isLatestPointer,
+    ObjectVersion.keyPointer,
+    ObjectVersion.lastModifiedPointer,
+    '/owner/displayName',
+    '/owner/iD',
+    ObjectVersion.sizePointer,
+    ObjectVersion.storageClassPointer,
+    ObjectVersion.versionIdPointer,
+  ];
+
   String get typeName {
     return 'ObjectVersion';
   }
 
-  List<Field<ObjectVersion, Object?>> get fields {
+  List<ZorphyDescriptorField<ObjectVersion, Object?>> get fields {
     return [
-      Field<ObjectVersion, Object?>(
+      ZorphyDescriptorField<ObjectVersion, Object?>(
         'eTag',
         (entity) => entity.eTag,
         (entity, value) => entity.copyWith(eTag: value as String?),
       ),
-      Field<ObjectVersion, Object?>(
+      ZorphyDescriptorField<ObjectVersion, Object?>(
         'isLatest',
         (entity) => entity.isLatest,
         (entity, value) => entity.copyWith(isLatest: value as bool?),
       ),
-      Field<ObjectVersion, Object?>(
+      ZorphyDescriptorField<ObjectVersion, Object?>(
         'key',
         (entity) => entity.key,
         (entity, value) => entity.copyWith(key: value as String?),
       ),
-      Field<ObjectVersion, Object?>(
+      ZorphyDescriptorField<ObjectVersion, Object?>(
         'lastModified',
         (entity) => entity.lastModified,
         (entity, value) => entity.copyWith(lastModified: value as DateTime?),
       ),
-      Field<ObjectVersion, Object?>(
+      ZorphyDescriptorField<ObjectVersion, Object?>(
         'owner',
         (entity) => entity.owner,
         (entity, value) => entity.copyWith(owner: value as Owner?),
       ),
-      Field<ObjectVersion, Object?>(
+      ZorphyDescriptorField<ObjectVersion, Object?>(
         'size',
         (entity) => entity.size,
         (entity, value) => entity.copyWith(size: value as int?),
       ),
-      Field<ObjectVersion, Object?>(
+      ZorphyDescriptorField<ObjectVersion, Object?>(
         'storageClass',
         (entity) => entity.storageClass,
         (entity, value) => entity.copyWith(storageClass: value as String?),
       ),
-      Field<ObjectVersion, Object?>(
+      ZorphyDescriptorField<ObjectVersion, Object?>(
         'versionId',
         (entity) => entity.versionId,
         (entity, value) => entity.copyWith(versionId: value as String?),
@@ -49324,12 +59559,26 @@ final class _ObjectVersionDescriptor
     return ObjectVersion.fromWire(raw, mode: mode);
   }
 
-  Field<ObjectVersion, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<ObjectVersion, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<ObjectVersion, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -49340,13 +59589,343 @@ final class _OutputLocationDescriptor
     implements ZorphyValueDescriptor<OutputLocation> {
   const _OutputLocationDescriptor._();
 
+  static final List<ZorphyDescriptorField<OutputLocation, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<OutputLocation, Object?>(
+      'displayName',
+      (entity) =>
+          entity.s3 != null &&
+              entity.s3!.accessControlList != null &&
+              entity.s3!.accessControlList!.grantee != null
+          ? entity.s3!.accessControlList!.grantee!.displayName
+          : null,
+      (entity, value) =>
+          entity.s3 != null &&
+              entity.s3!.accessControlList != null &&
+              entity.s3!.accessControlList!.grantee != null
+          ? entity.copyWith(
+              s3: entity.s3!.copyWith(
+                accessControlList: entity.s3!.accessControlList!.copyWith(
+                  grantee: entity.s3!.accessControlList!.grantee!.copyWith(
+                    displayName: value as String?,
+                  ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<OutputLocation, Object?>(
+      'emailAddress',
+      (entity) =>
+          entity.s3 != null &&
+              entity.s3!.accessControlList != null &&
+              entity.s3!.accessControlList!.grantee != null
+          ? entity.s3!.accessControlList!.grantee!.emailAddress
+          : null,
+      (entity, value) =>
+          entity.s3 != null &&
+              entity.s3!.accessControlList != null &&
+              entity.s3!.accessControlList!.grantee != null
+          ? entity.copyWith(
+              s3: entity.s3!.copyWith(
+                accessControlList: entity.s3!.accessControlList!.copyWith(
+                  grantee: entity.s3!.accessControlList!.grantee!.copyWith(
+                    emailAddress: value as String?,
+                  ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<OutputLocation, Object?>(
+      'iD',
+      (entity) =>
+          entity.s3 != null &&
+              entity.s3!.accessControlList != null &&
+              entity.s3!.accessControlList!.grantee != null
+          ? entity.s3!.accessControlList!.grantee!.iD
+          : null,
+      (entity, value) =>
+          entity.s3 != null &&
+              entity.s3!.accessControlList != null &&
+              entity.s3!.accessControlList!.grantee != null
+          ? entity.copyWith(
+              s3: entity.s3!.copyWith(
+                accessControlList: entity.s3!.accessControlList!.copyWith(
+                  grantee: entity.s3!.accessControlList!.grantee!.copyWith(
+                    iD: value as String?,
+                  ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<OutputLocation, Object?>(
+      'type',
+      (entity) =>
+          entity.s3 != null &&
+              entity.s3!.accessControlList != null &&
+              entity.s3!.accessControlList!.grantee != null
+          ? entity.s3!.accessControlList!.grantee!.type
+          : null,
+      (entity, value) =>
+          entity.s3 != null &&
+              entity.s3!.accessControlList != null &&
+              entity.s3!.accessControlList!.grantee != null
+          ? entity.copyWith(
+              s3: entity.s3!.copyWith(
+                accessControlList: entity.s3!.accessControlList!.copyWith(
+                  grantee: entity.s3!.accessControlList!.grantee!.copyWith(
+                    type: value as String?,
+                  ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<OutputLocation, Object?>(
+      'uRI',
+      (entity) =>
+          entity.s3 != null &&
+              entity.s3!.accessControlList != null &&
+              entity.s3!.accessControlList!.grantee != null
+          ? entity.s3!.accessControlList!.grantee!.uRI
+          : null,
+      (entity, value) =>
+          entity.s3 != null &&
+              entity.s3!.accessControlList != null &&
+              entity.s3!.accessControlList!.grantee != null
+          ? entity.copyWith(
+              s3: entity.s3!.copyWith(
+                accessControlList: entity.s3!.accessControlList!.copyWith(
+                  grantee: entity.s3!.accessControlList!.grantee!.copyWith(
+                    uRI: value as String?,
+                  ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<OutputLocation, Object?>(
+      'permission',
+      (entity) => entity.s3 != null && entity.s3!.accessControlList != null
+          ? entity.s3!.accessControlList!.permission
+          : null,
+      (entity, value) =>
+          entity.s3 != null && entity.s3!.accessControlList != null
+          ? entity.copyWith(
+              s3: entity.s3!.copyWith(
+                accessControlList: entity.s3!.accessControlList!.copyWith(
+                  permission: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<OutputLocation, Object?>(
+      'bucketName',
+      (entity) => entity.s3 != null ? entity.s3!.bucketName : null,
+      (entity, value) => entity.s3 != null
+          ? entity.copyWith(
+              s3: entity.s3!.copyWith(bucketName: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<OutputLocation, Object?>(
+      'cannedACL',
+      (entity) => entity.s3 != null ? entity.s3!.cannedACL : null,
+      (entity, value) => entity.s3 != null
+          ? entity.copyWith(
+              s3: entity.s3!.copyWith(cannedACL: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<OutputLocation, Object?>(
+      'encryptionType',
+      (entity) => entity.s3 != null && entity.s3!.encryption != null
+          ? entity.s3!.encryption!.encryptionType
+          : null,
+      (entity, value) => entity.s3 != null && entity.s3!.encryption != null
+          ? entity.copyWith(
+              s3: entity.s3!.copyWith(
+                encryption: entity.s3!.encryption!.copyWith(
+                  encryptionType: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<OutputLocation, Object?>(
+      'kMSContext',
+      (entity) => entity.s3 != null && entity.s3!.encryption != null
+          ? entity.s3!.encryption!.kMSContext
+          : null,
+      (entity, value) => entity.s3 != null && entity.s3!.encryption != null
+          ? entity.copyWith(
+              s3: entity.s3!.copyWith(
+                encryption: entity.s3!.encryption!.copyWith(
+                  kMSContext: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<OutputLocation, Object?>(
+      'kMSKeyId',
+      (entity) => entity.s3 != null && entity.s3!.encryption != null
+          ? entity.s3!.encryption!.kMSKeyId
+          : null,
+      (entity, value) => entity.s3 != null && entity.s3!.encryption != null
+          ? entity.copyWith(
+              s3: entity.s3!.copyWith(
+                encryption: entity.s3!.encryption!.copyWith(
+                  kMSKeyId: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<OutputLocation, Object?>(
+      'prefix',
+      (entity) => entity.s3 != null ? entity.s3!.prefix : null,
+      (entity, value) => entity.s3 != null
+          ? entity.copyWith(s3: entity.s3!.copyWith(prefix: value as String?))
+          : entity,
+    )),
+    (ZorphyDescriptorField<OutputLocation, Object?>(
+      'storageClass',
+      (entity) => entity.s3 != null ? entity.s3!.storageClass : null,
+      (entity, value) => entity.s3 != null
+          ? entity.copyWith(
+              s3: entity.s3!.copyWith(storageClass: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<OutputLocation, Object?>(
+      'key',
+      (entity) =>
+          entity.s3 != null &&
+              entity.s3!.tagging != null &&
+              entity.s3!.tagging!.tagSet != null
+          ? entity.s3!.tagging!.tagSet!.key
+          : null,
+      (entity, value) =>
+          entity.s3 != null &&
+              entity.s3!.tagging != null &&
+              entity.s3!.tagging!.tagSet != null
+          ? entity.copyWith(
+              s3: entity.s3!.copyWith(
+                tagging: entity.s3!.tagging!.copyWith(
+                  tagSet: entity.s3!.tagging!.tagSet!.copyWith(
+                    key: value as String?,
+                  ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<OutputLocation, Object?>(
+      'value',
+      (entity) =>
+          entity.s3 != null &&
+              entity.s3!.tagging != null &&
+              entity.s3!.tagging!.tagSet != null
+          ? entity.s3!.tagging!.tagSet!.value
+          : null,
+      (entity, value) =>
+          entity.s3 != null &&
+              entity.s3!.tagging != null &&
+              entity.s3!.tagging!.tagSet != null
+          ? entity.copyWith(
+              s3: entity.s3!.copyWith(
+                tagging: entity.s3!.tagging!.copyWith(
+                  tagSet: entity.s3!.tagging!.tagSet!.copyWith(
+                    value: value as String?,
+                  ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<OutputLocation, Object?>(
+      'name',
+      (entity) => entity.s3 != null && entity.s3!.userMetadata != null
+          ? entity.s3!.userMetadata!.name
+          : null,
+      (entity, value) => entity.s3 != null && entity.s3!.userMetadata != null
+          ? entity.copyWith(
+              s3: entity.s3!.copyWith(
+                userMetadata: entity.s3!.userMetadata!.copyWith(
+                  name: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<OutputLocation, Object?>(
+      'value',
+      (entity) => entity.s3 != null && entity.s3!.userMetadata != null
+          ? entity.s3!.userMetadata!.value
+          : null,
+      (entity, value) => entity.s3 != null && entity.s3!.userMetadata != null
+          ? entity.copyWith(
+              s3: entity.s3!.copyWith(
+                userMetadata: entity.s3!.userMetadata!.copyWith(
+                  value: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/s3/accessControlList/grantee/displayName',
+    '/s3/accessControlList/grantee/emailAddress',
+    '/s3/accessControlList/grantee/iD',
+    '/s3/accessControlList/grantee/type',
+    '/s3/accessControlList/grantee/uRI',
+    '/s3/accessControlList/permission',
+    '/s3/bucketName',
+    '/s3/cannedACL',
+    '/s3/encryption/encryptionType',
+    '/s3/encryption/kMSContext',
+    '/s3/encryption/kMSKeyId',
+    '/s3/prefix',
+    '/s3/storageClass',
+    '/s3/tagging/tagSet/key',
+    '/s3/tagging/tagSet/value',
+    '/s3/userMetadata/name',
+    '/s3/userMetadata/value',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/s3/accessControlList/grantee/displayName',
+    '/s3/accessControlList/grantee/emailAddress',
+    '/s3/accessControlList/grantee/iD',
+    '/s3/accessControlList/grantee/type',
+    '/s3/accessControlList/grantee/uRI',
+    '/s3/accessControlList/permission',
+    '/s3/bucketName',
+    '/s3/cannedACL',
+    '/s3/encryption/encryptionType',
+    '/s3/encryption/kMSContext',
+    '/s3/encryption/kMSKeyId',
+    '/s3/prefix',
+    '/s3/storageClass',
+    '/s3/tagging/tagSet/key',
+    '/s3/tagging/tagSet/value',
+    '/s3/userMetadata/name',
+    '/s3/userMetadata/value',
+  ];
+
   String get typeName {
     return 'OutputLocation';
   }
 
-  List<Field<OutputLocation, Object?>> get fields {
+  List<ZorphyDescriptorField<OutputLocation, Object?>> get fields {
     return [
-      Field<OutputLocation, Object?>(
+      ZorphyDescriptorField<OutputLocation, Object?>(
         's3',
         (entity) => entity.s3,
         (entity, value) => entity.copyWith(s3: value as S3Location?),
@@ -49365,12 +59944,26 @@ final class _OutputLocationDescriptor
     return OutputLocation.fromWire(raw, mode: mode);
   }
 
-  Field<OutputLocation, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<OutputLocation, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<OutputLocation, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -49381,18 +59974,94 @@ final class _OutputSerializationDescriptor
     implements ZorphyValueDescriptor<OutputSerialization> {
   const _OutputSerializationDescriptor._();
 
+  static final List<ZorphyDescriptorField<OutputSerialization, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<OutputSerialization, Object?>(
+      'fieldDelimiter',
+      (entity) => entity.cSV != null ? entity.cSV!.fieldDelimiter : null,
+      (entity, value) => entity.cSV != null
+          ? entity.copyWith(
+              cSV: entity.cSV!.copyWith(fieldDelimiter: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<OutputSerialization, Object?>(
+      'quoteCharacter',
+      (entity) => entity.cSV != null ? entity.cSV!.quoteCharacter : null,
+      (entity, value) => entity.cSV != null
+          ? entity.copyWith(
+              cSV: entity.cSV!.copyWith(quoteCharacter: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<OutputSerialization, Object?>(
+      'quoteEscapeCharacter',
+      (entity) => entity.cSV != null ? entity.cSV!.quoteEscapeCharacter : null,
+      (entity, value) => entity.cSV != null
+          ? entity.copyWith(
+              cSV: entity.cSV!.copyWith(quoteEscapeCharacter: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<OutputSerialization, Object?>(
+      'quoteFields',
+      (entity) => entity.cSV != null ? entity.cSV!.quoteFields : null,
+      (entity, value) => entity.cSV != null
+          ? entity.copyWith(
+              cSV: entity.cSV!.copyWith(quoteFields: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<OutputSerialization, Object?>(
+      'recordDelimiter',
+      (entity) => entity.cSV != null ? entity.cSV!.recordDelimiter : null,
+      (entity, value) => entity.cSV != null
+          ? entity.copyWith(
+              cSV: entity.cSV!.copyWith(recordDelimiter: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<OutputSerialization, Object?>(
+      'recordDelimiter',
+      (entity) => entity.jSON != null ? entity.jSON!.recordDelimiter : null,
+      (entity, value) => entity.jSON != null
+          ? entity.copyWith(
+              jSON: entity.jSON!.copyWith(recordDelimiter: value as String?),
+            )
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/cSV/fieldDelimiter',
+    '/cSV/quoteCharacter',
+    '/cSV/quoteEscapeCharacter',
+    '/cSV/quoteFields',
+    '/cSV/recordDelimiter',
+    '/jSON/recordDelimiter',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/cSV/fieldDelimiter',
+    '/cSV/quoteCharacter',
+    '/cSV/quoteEscapeCharacter',
+    '/cSV/quoteFields',
+    '/cSV/recordDelimiter',
+    '/jSON/recordDelimiter',
+  ];
+
   String get typeName {
     return 'OutputSerialization';
   }
 
-  List<Field<OutputSerialization, Object?>> get fields {
+  List<ZorphyDescriptorField<OutputSerialization, Object?>> get fields {
     return [
-      Field<OutputSerialization, Object?>(
+      ZorphyDescriptorField<OutputSerialization, Object?>(
         'cSV',
         (entity) => entity.cSV,
         (entity, value) => entity.copyWith(cSV: value as CSVOutput?),
       ),
-      Field<OutputSerialization, Object?>(
+      ZorphyDescriptorField<OutputSerialization, Object?>(
         'jSON',
         (entity) => entity.jSON,
         (entity, value) => entity.copyWith(jSON: value as JSONOutput?),
@@ -49411,12 +60080,25 @@ final class _OutputSerializationDescriptor
     return OutputSerialization.fromWire(raw, mode: mode);
   }
 
-  Field<OutputSerialization, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<OutputSerialization, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<OutputSerialization, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -49426,18 +60108,42 @@ final class _OutputSerializationDescriptor
 final class _OwnerDescriptor implements ZorphyValueDescriptor<Owner> {
   const _OwnerDescriptor._();
 
+  static final List<ZorphyDescriptorField<Owner, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<Owner, Object?>(
+      'displayName',
+      (entity) => entity.displayName,
+      (entity, value) => entity.copyWith(displayName: value as String?),
+    )),
+    (ZorphyDescriptorField<Owner, Object?>(
+      'iD',
+      (entity) => entity.iD,
+      (entity, value) => entity.copyWith(iD: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    Owner.displayNamePointer,
+    Owner.iDPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    Owner.displayNamePointer,
+    Owner.iDPointer,
+  ];
+
   String get typeName {
     return 'Owner';
   }
 
-  List<Field<Owner, Object?>> get fields {
+  List<ZorphyDescriptorField<Owner, Object?>> get fields {
     return [
-      Field<Owner, Object?>(
+      ZorphyDescriptorField<Owner, Object?>(
         'displayName',
         (entity) => entity.displayName,
         (entity, value) => entity.copyWith(displayName: value as String?),
       ),
-      Field<Owner, Object?>(
+      ZorphyDescriptorField<Owner, Object?>(
         'iD',
         (entity) => entity.iD,
         (entity, value) => entity.copyWith(iD: value as String?),
@@ -49456,12 +60162,24 @@ final class _OwnerDescriptor implements ZorphyValueDescriptor<Owner> {
     return Owner.fromWire(raw, mode: mode);
   }
 
-  Field<Owner, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<Owner, Object?>? fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<Owner, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -49472,11 +60190,18 @@ final class _ParquetInputDescriptor
     implements ZorphyValueDescriptor<ParquetInput> {
   const _ParquetInputDescriptor._();
 
+  static final List<ZorphyDescriptorField<ParquetInput, Object?>>
+  _descriptorAllFields = [];
+
+  static final List<String> _descriptorPointers = [];
+
+  static final List<String> _descriptorWirePointers = [];
+
   String get typeName {
     return 'ParquetInput';
   }
 
-  List<Field<ParquetInput, Object?>> get fields {
+  List<ZorphyDescriptorField<ParquetInput, Object?>> get fields {
     return [];
   }
 
@@ -49491,12 +60216,26 @@ final class _ParquetInputDescriptor
     return ParquetInput.fromWire(raw, mode: mode);
   }
 
-  Field<ParquetInput, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<ParquetInput, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<ParquetInput, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -49506,28 +60245,66 @@ final class _ParquetInputDescriptor
 final class _PartDescriptor implements ZorphyValueDescriptor<Part> {
   const _PartDescriptor._();
 
+  static final List<ZorphyDescriptorField<Part, Object?>> _descriptorAllFields =
+      [
+        (ZorphyDescriptorField<Part, Object?>(
+          'eTag',
+          (entity) => entity.eTag,
+          (entity, value) => entity.copyWith(eTag: value as String?),
+        )),
+        (ZorphyDescriptorField<Part, Object?>(
+          'lastModified',
+          (entity) => entity.lastModified,
+          (entity, value) => entity.copyWith(lastModified: value as DateTime?),
+        )),
+        (ZorphyDescriptorField<Part, Object?>(
+          'partNumber',
+          (entity) => entity.partNumber,
+          (entity, value) => entity.copyWith(partNumber: value as int?),
+        )),
+        (ZorphyDescriptorField<Part, Object?>(
+          'size',
+          (entity) => entity.size,
+          (entity, value) => entity.copyWith(size: value as int?),
+        )),
+      ];
+
+  static final List<String> _descriptorPointers = [
+    Part.eTagPointer,
+    Part.lastModifiedPointer,
+    Part.partNumberPointer,
+    Part.sizePointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    Part.eTagPointer,
+    Part.lastModifiedPointer,
+    Part.partNumberPointer,
+    Part.sizePointer,
+  ];
+
   String get typeName {
     return 'Part';
   }
 
-  List<Field<Part, Object?>> get fields {
+  List<ZorphyDescriptorField<Part, Object?>> get fields {
     return [
-      Field<Part, Object?>(
+      ZorphyDescriptorField<Part, Object?>(
         'eTag',
         (entity) => entity.eTag,
         (entity, value) => entity.copyWith(eTag: value as String?),
       ),
-      Field<Part, Object?>(
+      ZorphyDescriptorField<Part, Object?>(
         'lastModified',
         (entity) => entity.lastModified,
         (entity, value) => entity.copyWith(lastModified: value as DateTime?),
       ),
-      Field<Part, Object?>(
+      ZorphyDescriptorField<Part, Object?>(
         'partNumber',
         (entity) => entity.partNumber,
         (entity, value) => entity.copyWith(partNumber: value as int?),
       ),
-      Field<Part, Object?>(
+      ZorphyDescriptorField<Part, Object?>(
         'size',
         (entity) => entity.size,
         (entity, value) => entity.copyWith(size: value as int?),
@@ -49546,12 +60323,24 @@ final class _PartDescriptor implements ZorphyValueDescriptor<Part> {
     return Part.fromWire(raw, mode: mode);
   }
 
-  Field<Part, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<Part, Object?>? fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<Part, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -49562,13 +60351,30 @@ final class _PolicyStatusDescriptor
     implements ZorphyValueDescriptor<PolicyStatus> {
   const _PolicyStatusDescriptor._();
 
+  static final List<ZorphyDescriptorField<PolicyStatus, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<PolicyStatus, Object?>(
+      'isPublic',
+      (entity) => entity.isPublic,
+      (entity, value) => entity.copyWith(isPublic: value as bool?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    PolicyStatus.isPublicPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    PolicyStatus.isPublicPointer,
+  ];
+
   String get typeName {
     return 'PolicyStatus';
   }
 
-  List<Field<PolicyStatus, Object?>> get fields {
+  List<ZorphyDescriptorField<PolicyStatus, Object?>> get fields {
     return [
-      Field<PolicyStatus, Object?>(
+      ZorphyDescriptorField<PolicyStatus, Object?>(
         'isPublic',
         (entity) => entity.isPublic,
         (entity, value) => entity.copyWith(isPublic: value as bool?),
@@ -49587,12 +60393,26 @@ final class _PolicyStatusDescriptor
     return PolicyStatus.fromWire(raw, mode: mode);
   }
 
-  Field<PolicyStatus, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<PolicyStatus, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<PolicyStatus, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -49602,23 +60422,54 @@ final class _PolicyStatusDescriptor
 final class _ProgressDescriptor implements ZorphyValueDescriptor<Progress> {
   const _ProgressDescriptor._();
 
+  static final List<ZorphyDescriptorField<Progress, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<Progress, Object?>(
+      'bytesProcessed',
+      (entity) => entity.bytesProcessed,
+      (entity, value) => entity.copyWith(bytesProcessed: value as int?),
+    )),
+    (ZorphyDescriptorField<Progress, Object?>(
+      'bytesReturned',
+      (entity) => entity.bytesReturned,
+      (entity, value) => entity.copyWith(bytesReturned: value as int?),
+    )),
+    (ZorphyDescriptorField<Progress, Object?>(
+      'bytesScanned',
+      (entity) => entity.bytesScanned,
+      (entity, value) => entity.copyWith(bytesScanned: value as int?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    Progress.bytesProcessedPointer,
+    Progress.bytesReturnedPointer,
+    Progress.bytesScannedPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    Progress.bytesProcessedPointer,
+    Progress.bytesReturnedPointer,
+    Progress.bytesScannedPointer,
+  ];
+
   String get typeName {
     return 'Progress';
   }
 
-  List<Field<Progress, Object?>> get fields {
+  List<ZorphyDescriptorField<Progress, Object?>> get fields {
     return [
-      Field<Progress, Object?>(
+      ZorphyDescriptorField<Progress, Object?>(
         'bytesProcessed',
         (entity) => entity.bytesProcessed,
         (entity, value) => entity.copyWith(bytesProcessed: value as int?),
       ),
-      Field<Progress, Object?>(
+      ZorphyDescriptorField<Progress, Object?>(
         'bytesReturned',
         (entity) => entity.bytesReturned,
         (entity, value) => entity.copyWith(bytesReturned: value as int?),
       ),
-      Field<Progress, Object?>(
+      ZorphyDescriptorField<Progress, Object?>(
         'bytesScanned',
         (entity) => entity.bytesScanned,
         (entity, value) => entity.copyWith(bytesScanned: value as int?),
@@ -49637,12 +60488,24 @@ final class _ProgressDescriptor implements ZorphyValueDescriptor<Progress> {
     return Progress.fromWire(raw, mode: mode);
   }
 
-  Field<Progress, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<Progress, Object?>? fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<Progress, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -49653,13 +60516,57 @@ final class _ProgressEventDescriptor
     implements ZorphyValueDescriptor<ProgressEvent> {
   const _ProgressEventDescriptor._();
 
+  static final List<ZorphyDescriptorField<ProgressEvent, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<ProgressEvent, Object?>(
+      'bytesProcessed',
+      (entity) =>
+          entity.details != null ? entity.details!.bytesProcessed : null,
+      (entity, value) => entity.details != null
+          ? entity.copyWith(
+              details: entity.details!.copyWith(bytesProcessed: value as int?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ProgressEvent, Object?>(
+      'bytesReturned',
+      (entity) => entity.details != null ? entity.details!.bytesReturned : null,
+      (entity, value) => entity.details != null
+          ? entity.copyWith(
+              details: entity.details!.copyWith(bytesReturned: value as int?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ProgressEvent, Object?>(
+      'bytesScanned',
+      (entity) => entity.details != null ? entity.details!.bytesScanned : null,
+      (entity, value) => entity.details != null
+          ? entity.copyWith(
+              details: entity.details!.copyWith(bytesScanned: value as int?),
+            )
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/details/bytesProcessed',
+    '/details/bytesReturned',
+    '/details/bytesScanned',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/details/bytesProcessed',
+    '/details/bytesReturned',
+    '/details/bytesScanned',
+  ];
+
   String get typeName {
     return 'ProgressEvent';
   }
 
-  List<Field<ProgressEvent, Object?>> get fields {
+  List<ZorphyDescriptorField<ProgressEvent, Object?>> get fields {
     return [
-      Field<ProgressEvent, Object?>(
+      ZorphyDescriptorField<ProgressEvent, Object?>(
         'details',
         (entity) => entity.details,
         (entity, value) => entity.copyWith(details: value as Progress?),
@@ -49678,12 +60585,26 @@ final class _ProgressEventDescriptor
     return ProgressEvent.fromWire(raw, mode: mode);
   }
 
-  Field<ProgressEvent, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<ProgressEvent, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<ProgressEvent, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -49694,28 +60615,69 @@ final class _PublicAccessBlockConfigurationDescriptor
     implements ZorphyValueDescriptor<PublicAccessBlockConfiguration> {
   const _PublicAccessBlockConfigurationDescriptor._();
 
+  static final List<
+    ZorphyDescriptorField<PublicAccessBlockConfiguration, Object?>
+  >
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<PublicAccessBlockConfiguration, Object?>(
+      'blockPublicAcls',
+      (entity) => entity.blockPublicAcls,
+      (entity, value) => entity.copyWith(blockPublicAcls: value as bool?),
+    )),
+    (ZorphyDescriptorField<PublicAccessBlockConfiguration, Object?>(
+      'blockPublicPolicy',
+      (entity) => entity.blockPublicPolicy,
+      (entity, value) => entity.copyWith(blockPublicPolicy: value as bool?),
+    )),
+    (ZorphyDescriptorField<PublicAccessBlockConfiguration, Object?>(
+      'ignorePublicAcls',
+      (entity) => entity.ignorePublicAcls,
+      (entity, value) => entity.copyWith(ignorePublicAcls: value as bool?),
+    )),
+    (ZorphyDescriptorField<PublicAccessBlockConfiguration, Object?>(
+      'restrictPublicBuckets',
+      (entity) => entity.restrictPublicBuckets,
+      (entity, value) => entity.copyWith(restrictPublicBuckets: value as bool?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    PublicAccessBlockConfiguration.blockPublicAclsPointer,
+    PublicAccessBlockConfiguration.blockPublicPolicyPointer,
+    PublicAccessBlockConfiguration.ignorePublicAclsPointer,
+    PublicAccessBlockConfiguration.restrictPublicBucketsPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    PublicAccessBlockConfiguration.blockPublicAclsPointer,
+    PublicAccessBlockConfiguration.blockPublicPolicyPointer,
+    PublicAccessBlockConfiguration.ignorePublicAclsPointer,
+    PublicAccessBlockConfiguration.restrictPublicBucketsPointer,
+  ];
+
   String get typeName {
     return 'PublicAccessBlockConfiguration';
   }
 
-  List<Field<PublicAccessBlockConfiguration, Object?>> get fields {
+  List<ZorphyDescriptorField<PublicAccessBlockConfiguration, Object?>>
+  get fields {
     return [
-      Field<PublicAccessBlockConfiguration, Object?>(
+      ZorphyDescriptorField<PublicAccessBlockConfiguration, Object?>(
         'blockPublicAcls',
         (entity) => entity.blockPublicAcls,
         (entity, value) => entity.copyWith(blockPublicAcls: value as bool?),
       ),
-      Field<PublicAccessBlockConfiguration, Object?>(
+      ZorphyDescriptorField<PublicAccessBlockConfiguration, Object?>(
         'blockPublicPolicy',
         (entity) => entity.blockPublicPolicy,
         (entity, value) => entity.copyWith(blockPublicPolicy: value as bool?),
       ),
-      Field<PublicAccessBlockConfiguration, Object?>(
+      ZorphyDescriptorField<PublicAccessBlockConfiguration, Object?>(
         'ignorePublicAcls',
         (entity) => entity.ignorePublicAcls,
         (entity, value) => entity.copyWith(ignorePublicAcls: value as bool?),
       ),
-      Field<PublicAccessBlockConfiguration, Object?>(
+      ZorphyDescriptorField<PublicAccessBlockConfiguration, Object?>(
         'restrictPublicBuckets',
         (entity) => entity.restrictPublicBuckets,
         (entity, value) =>
@@ -49735,14 +60697,25 @@ final class _PublicAccessBlockConfigurationDescriptor
     return PublicAccessBlockConfiguration.fromWire(raw, mode: mode);
   }
 
-  Field<PublicAccessBlockConfiguration, Object?>? fieldByPath(
+  ZorphyDescriptorField<PublicAccessBlockConfiguration, Object?>? fieldByPath(
     String jsonPointer,
   ) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<PublicAccessBlockConfiguration, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -49753,29 +60726,110 @@ final class _QueueConfigurationDescriptor
     implements ZorphyValueDescriptor<QueueConfiguration> {
   const _QueueConfigurationDescriptor._();
 
+  static final List<ZorphyDescriptorField<QueueConfiguration, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<QueueConfiguration, Object?>(
+      'events',
+      (entity) => entity.events,
+      (entity, value) => entity.copyWith(events: value as List<String>?),
+    )),
+    (ZorphyDescriptorField<QueueConfiguration, Object?>(
+      'name',
+      (entity) =>
+          entity.filter != null &&
+              entity.filter!.key != null &&
+              entity.filter!.key!.filterRules != null
+          ? entity.filter!.key!.filterRules!.name
+          : null,
+      (entity, value) =>
+          entity.filter != null &&
+              entity.filter!.key != null &&
+              entity.filter!.key!.filterRules != null
+          ? entity.copyWith(
+              filter: entity.filter!.copyWith(
+                key: entity.filter!.key!.copyWith(
+                  filterRules: entity.filter!.key!.filterRules!.copyWith(
+                    name: value as String?,
+                  ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<QueueConfiguration, Object?>(
+      'value',
+      (entity) =>
+          entity.filter != null &&
+              entity.filter!.key != null &&
+              entity.filter!.key!.filterRules != null
+          ? entity.filter!.key!.filterRules!.value
+          : null,
+      (entity, value) =>
+          entity.filter != null &&
+              entity.filter!.key != null &&
+              entity.filter!.key!.filterRules != null
+          ? entity.copyWith(
+              filter: entity.filter!.copyWith(
+                key: entity.filter!.key!.copyWith(
+                  filterRules: entity.filter!.key!.filterRules!.copyWith(
+                    value: value as String?,
+                  ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<QueueConfiguration, Object?>(
+      'id',
+      (entity) => entity.id,
+      (entity, value) => entity.copyWith(id: value as String?),
+    )),
+    (ZorphyDescriptorField<QueueConfiguration, Object?>(
+      'queueArn',
+      (entity) => entity.queueArn,
+      (entity, value) => entity.copyWith(queueArn: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    QueueConfiguration.eventsPointer,
+    '/filter/key/filterRules/name',
+    '/filter/key/filterRules/value',
+    QueueConfiguration.idPointer,
+    QueueConfiguration.queueArnPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    QueueConfiguration.eventsPointer,
+    '/filter/key/filterRules/name',
+    '/filter/key/filterRules/value',
+    QueueConfiguration.idPointer,
+    QueueConfiguration.queueArnPointer,
+  ];
+
   String get typeName {
     return 'QueueConfiguration';
   }
 
-  List<Field<QueueConfiguration, Object?>> get fields {
+  List<ZorphyDescriptorField<QueueConfiguration, Object?>> get fields {
     return [
-      Field<QueueConfiguration, Object?>(
+      ZorphyDescriptorField<QueueConfiguration, Object?>(
         'events',
         (entity) => entity.events,
         (entity, value) => entity.copyWith(events: value as List<String>?),
       ),
-      Field<QueueConfiguration, Object?>(
+      ZorphyDescriptorField<QueueConfiguration, Object?>(
         'filter',
         (entity) => entity.filter,
         (entity, value) =>
             entity.copyWith(filter: value as NotificationConfigurationFilter?),
       ),
-      Field<QueueConfiguration, Object?>(
+      ZorphyDescriptorField<QueueConfiguration, Object?>(
         'id',
         (entity) => entity.id,
         (entity, value) => entity.copyWith(id: value as String?),
       ),
-      Field<QueueConfiguration, Object?>(
+      ZorphyDescriptorField<QueueConfiguration, Object?>(
         'queueArn',
         (entity) => entity.queueArn,
         (entity, value) => entity.copyWith(queueArn: value as String?),
@@ -49794,12 +60848,25 @@ final class _QueueConfigurationDescriptor
     return QueueConfiguration.fromWire(raw, mode: mode);
   }
 
-  Field<QueueConfiguration, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<QueueConfiguration, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<QueueConfiguration, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -49810,28 +60877,69 @@ final class _QueueConfigurationDeprecatedDescriptor
     implements ZorphyValueDescriptor<QueueConfigurationDeprecated> {
   const _QueueConfigurationDeprecatedDescriptor._();
 
+  static final List<
+    ZorphyDescriptorField<QueueConfigurationDeprecated, Object?>
+  >
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<QueueConfigurationDeprecated, Object?>(
+      'event',
+      (entity) => entity.event,
+      (entity, value) => entity.copyWith(event: value as String?),
+    )),
+    (ZorphyDescriptorField<QueueConfigurationDeprecated, Object?>(
+      'events',
+      (entity) => entity.events,
+      (entity, value) => entity.copyWith(events: value as String?),
+    )),
+    (ZorphyDescriptorField<QueueConfigurationDeprecated, Object?>(
+      'id',
+      (entity) => entity.id,
+      (entity, value) => entity.copyWith(id: value as String?),
+    )),
+    (ZorphyDescriptorField<QueueConfigurationDeprecated, Object?>(
+      'queue',
+      (entity) => entity.queue,
+      (entity, value) => entity.copyWith(queue: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    QueueConfigurationDeprecated.eventPointer,
+    QueueConfigurationDeprecated.eventsPointer,
+    QueueConfigurationDeprecated.idPointer,
+    QueueConfigurationDeprecated.queuePointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    QueueConfigurationDeprecated.eventPointer,
+    QueueConfigurationDeprecated.eventsPointer,
+    QueueConfigurationDeprecated.idPointer,
+    QueueConfigurationDeprecated.queuePointer,
+  ];
+
   String get typeName {
     return 'QueueConfigurationDeprecated';
   }
 
-  List<Field<QueueConfigurationDeprecated, Object?>> get fields {
+  List<ZorphyDescriptorField<QueueConfigurationDeprecated, Object?>>
+  get fields {
     return [
-      Field<QueueConfigurationDeprecated, Object?>(
+      ZorphyDescriptorField<QueueConfigurationDeprecated, Object?>(
         'event',
         (entity) => entity.event,
         (entity, value) => entity.copyWith(event: value as String?),
       ),
-      Field<QueueConfigurationDeprecated, Object?>(
+      ZorphyDescriptorField<QueueConfigurationDeprecated, Object?>(
         'events',
         (entity) => entity.events,
         (entity, value) => entity.copyWith(events: value as String?),
       ),
-      Field<QueueConfigurationDeprecated, Object?>(
+      ZorphyDescriptorField<QueueConfigurationDeprecated, Object?>(
         'id',
         (entity) => entity.id,
         (entity, value) => entity.copyWith(id: value as String?),
       ),
-      Field<QueueConfigurationDeprecated, Object?>(
+      ZorphyDescriptorField<QueueConfigurationDeprecated, Object?>(
         'queue',
         (entity) => entity.queue,
         (entity, value) => entity.copyWith(queue: value as String?),
@@ -49850,14 +60958,25 @@ final class _QueueConfigurationDeprecatedDescriptor
     return QueueConfigurationDeprecated.fromWire(raw, mode: mode);
   }
 
-  Field<QueueConfigurationDeprecated, Object?>? fieldByPath(
+  ZorphyDescriptorField<QueueConfigurationDeprecated, Object?>? fieldByPath(
     String jsonPointer,
   ) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<QueueConfigurationDeprecated, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -49868,13 +60987,28 @@ final class _RecordsEventDescriptor
     implements ZorphyValueDescriptor<RecordsEvent> {
   const _RecordsEventDescriptor._();
 
+  static final List<ZorphyDescriptorField<RecordsEvent, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<RecordsEvent, Object?>(
+      'payload',
+      (entity) => entity.payload,
+      (entity, value) => entity.copyWith(payload: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [RecordsEvent.payloadPointer];
+
+  static final List<String> _descriptorWirePointers = [
+    RecordsEvent.payloadPointer,
+  ];
+
   String get typeName {
     return 'RecordsEvent';
   }
 
-  List<Field<RecordsEvent, Object?>> get fields {
+  List<ZorphyDescriptorField<RecordsEvent, Object?>> get fields {
     return [
-      Field<RecordsEvent, Object?>(
+      ZorphyDescriptorField<RecordsEvent, Object?>(
         'payload',
         (entity) => entity.payload,
         (entity, value) => entity.copyWith(payload: value as String?),
@@ -49893,12 +61027,26 @@ final class _RecordsEventDescriptor
     return RecordsEvent.fromWire(raw, mode: mode);
   }
 
-  Field<RecordsEvent, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<RecordsEvent, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<RecordsEvent, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -49908,34 +61056,80 @@ final class _RecordsEventDescriptor
 final class _RedirectDescriptor implements ZorphyValueDescriptor<Redirect> {
   const _RedirectDescriptor._();
 
+  static final List<ZorphyDescriptorField<Redirect, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<Redirect, Object?>(
+      'hostName',
+      (entity) => entity.hostName,
+      (entity, value) => entity.copyWith(hostName: value as String?),
+    )),
+    (ZorphyDescriptorField<Redirect, Object?>(
+      'httpRedirectCode',
+      (entity) => entity.httpRedirectCode,
+      (entity, value) => entity.copyWith(httpRedirectCode: value as String?),
+    )),
+    (ZorphyDescriptorField<Redirect, Object?>(
+      'protocol',
+      (entity) => entity.protocol,
+      (entity, value) => entity.copyWith(protocol: value as String?),
+    )),
+    (ZorphyDescriptorField<Redirect, Object?>(
+      'replaceKeyPrefixWith',
+      (entity) => entity.replaceKeyPrefixWith,
+      (entity, value) =>
+          entity.copyWith(replaceKeyPrefixWith: value as String?),
+    )),
+    (ZorphyDescriptorField<Redirect, Object?>(
+      'replaceKeyWith',
+      (entity) => entity.replaceKeyWith,
+      (entity, value) => entity.copyWith(replaceKeyWith: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    Redirect.hostNamePointer,
+    Redirect.httpRedirectCodePointer,
+    Redirect.protocolPointer,
+    Redirect.replaceKeyPrefixWithPointer,
+    Redirect.replaceKeyWithPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    Redirect.hostNamePointer,
+    Redirect.httpRedirectCodePointer,
+    Redirect.protocolPointer,
+    Redirect.replaceKeyPrefixWithPointer,
+    Redirect.replaceKeyWithPointer,
+  ];
+
   String get typeName {
     return 'Redirect';
   }
 
-  List<Field<Redirect, Object?>> get fields {
+  List<ZorphyDescriptorField<Redirect, Object?>> get fields {
     return [
-      Field<Redirect, Object?>(
+      ZorphyDescriptorField<Redirect, Object?>(
         'hostName',
         (entity) => entity.hostName,
         (entity, value) => entity.copyWith(hostName: value as String?),
       ),
-      Field<Redirect, Object?>(
+      ZorphyDescriptorField<Redirect, Object?>(
         'httpRedirectCode',
         (entity) => entity.httpRedirectCode,
         (entity, value) => entity.copyWith(httpRedirectCode: value as String?),
       ),
-      Field<Redirect, Object?>(
+      ZorphyDescriptorField<Redirect, Object?>(
         'protocol',
         (entity) => entity.protocol,
         (entity, value) => entity.copyWith(protocol: value as String?),
       ),
-      Field<Redirect, Object?>(
+      ZorphyDescriptorField<Redirect, Object?>(
         'replaceKeyPrefixWith',
         (entity) => entity.replaceKeyPrefixWith,
         (entity, value) =>
             entity.copyWith(replaceKeyPrefixWith: value as String?),
       ),
-      Field<Redirect, Object?>(
+      ZorphyDescriptorField<Redirect, Object?>(
         'replaceKeyWith',
         (entity) => entity.replaceKeyWith,
         (entity, value) => entity.copyWith(replaceKeyWith: value as String?),
@@ -49954,12 +61148,24 @@ final class _RedirectDescriptor implements ZorphyValueDescriptor<Redirect> {
     return Redirect.fromWire(raw, mode: mode);
   }
 
-  Field<Redirect, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<Redirect, Object?>? fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<Redirect, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -49970,18 +61176,42 @@ final class _RedirectAllRequestsToDescriptor
     implements ZorphyValueDescriptor<RedirectAllRequestsTo> {
   const _RedirectAllRequestsToDescriptor._();
 
+  static final List<ZorphyDescriptorField<RedirectAllRequestsTo, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<RedirectAllRequestsTo, Object?>(
+      'hostName',
+      (entity) => entity.hostName,
+      (entity, value) => entity.copyWith(hostName: value as String?),
+    )),
+    (ZorphyDescriptorField<RedirectAllRequestsTo, Object?>(
+      'protocol',
+      (entity) => entity.protocol,
+      (entity, value) => entity.copyWith(protocol: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    RedirectAllRequestsTo.hostNamePointer,
+    RedirectAllRequestsTo.protocolPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    RedirectAllRequestsTo.hostNamePointer,
+    RedirectAllRequestsTo.protocolPointer,
+  ];
+
   String get typeName {
     return 'RedirectAllRequestsTo';
   }
 
-  List<Field<RedirectAllRequestsTo, Object?>> get fields {
+  List<ZorphyDescriptorField<RedirectAllRequestsTo, Object?>> get fields {
     return [
-      Field<RedirectAllRequestsTo, Object?>(
+      ZorphyDescriptorField<RedirectAllRequestsTo, Object?>(
         'hostName',
         (entity) => entity.hostName,
         (entity, value) => entity.copyWith(hostName: value as String?),
       ),
-      Field<RedirectAllRequestsTo, Object?>(
+      ZorphyDescriptorField<RedirectAllRequestsTo, Object?>(
         'protocol',
         (entity) => entity.protocol,
         (entity, value) => entity.copyWith(protocol: value as String?),
@@ -50000,12 +61230,25 @@ final class _RedirectAllRequestsToDescriptor
     return RedirectAllRequestsTo.fromWire(raw, mode: mode);
   }
 
-  Field<RedirectAllRequestsTo, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<RedirectAllRequestsTo, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<RedirectAllRequestsTo, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -50016,18 +61259,479 @@ final class _ReplicationConfigurationDescriptor
     implements ZorphyValueDescriptor<ReplicationConfiguration> {
   const _ReplicationConfigurationDescriptor._();
 
+  static final List<ZorphyDescriptorField<ReplicationConfiguration, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<ReplicationConfiguration, Object?>(
+      'role',
+      (entity) => entity.role,
+      (entity, value) => entity.copyWith(role: value as String?),
+    )),
+    (ZorphyDescriptorField<ReplicationConfiguration, Object?>(
+      'status',
+      (entity) =>
+          entity.rules != null && entity.rules!.deleteMarkerReplication != null
+          ? entity.rules!.deleteMarkerReplication!.status
+          : null,
+      (entity, value) =>
+          entity.rules != null && entity.rules!.deleteMarkerReplication != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                deleteMarkerReplication: entity.rules!.deleteMarkerReplication!
+                    .copyWith(status: value as String?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationConfiguration, Object?>(
+      'owner',
+      (entity) =>
+          entity.rules != null &&
+              entity.rules!.destination != null &&
+              entity.rules!.destination!.accessControlTranslation != null
+          ? entity.rules!.destination!.accessControlTranslation!.owner
+          : null,
+      (entity, value) =>
+          entity.rules != null &&
+              entity.rules!.destination != null &&
+              entity.rules!.destination!.accessControlTranslation != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                destination: entity.rules!.destination!.copyWith(
+                  accessControlTranslation: entity
+                      .rules!
+                      .destination!
+                      .accessControlTranslation!
+                      .copyWith(owner: value as String?),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationConfiguration, Object?>(
+      'account',
+      (entity) => entity.rules != null && entity.rules!.destination != null
+          ? entity.rules!.destination!.account
+          : null,
+      (entity, value) =>
+          entity.rules != null && entity.rules!.destination != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                destination: entity.rules!.destination!.copyWith(
+                  account: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationConfiguration, Object?>(
+      'bucket',
+      (entity) => entity.rules != null && entity.rules!.destination != null
+          ? entity.rules!.destination!.bucket
+          : null,
+      (entity, value) =>
+          entity.rules != null && entity.rules!.destination != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                destination: entity.rules!.destination!.copyWith(
+                  bucket: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationConfiguration, Object?>(
+      'replicaKmsKeyID',
+      (entity) =>
+          entity.rules != null &&
+              entity.rules!.destination != null &&
+              entity.rules!.destination!.encryptionConfiguration != null
+          ? entity.rules!.destination!.encryptionConfiguration!.replicaKmsKeyID
+          : null,
+      (entity, value) =>
+          entity.rules != null &&
+              entity.rules!.destination != null &&
+              entity.rules!.destination!.encryptionConfiguration != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                destination: entity.rules!.destination!.copyWith(
+                  encryptionConfiguration: entity
+                      .rules!
+                      .destination!
+                      .encryptionConfiguration!
+                      .copyWith(replicaKmsKeyID: value as String?),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationConfiguration, Object?>(
+      'minutes',
+      (entity) =>
+          entity.rules != null &&
+              entity.rules!.destination != null &&
+              entity.rules!.destination!.metrics != null &&
+              entity.rules!.destination!.metrics!.eventThreshold != null
+          ? entity.rules!.destination!.metrics!.eventThreshold!.minutes
+          : null,
+      (entity, value) =>
+          entity.rules != null &&
+              entity.rules!.destination != null &&
+              entity.rules!.destination!.metrics != null &&
+              entity.rules!.destination!.metrics!.eventThreshold != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                destination: entity.rules!.destination!.copyWith(
+                  metrics: entity.rules!.destination!.metrics!.copyWith(
+                    eventThreshold: entity
+                        .rules!
+                        .destination!
+                        .metrics!
+                        .eventThreshold!
+                        .copyWith(minutes: value as int?),
+                  ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationConfiguration, Object?>(
+      'status',
+      (entity) =>
+          entity.rules != null &&
+              entity.rules!.destination != null &&
+              entity.rules!.destination!.metrics != null
+          ? entity.rules!.destination!.metrics!.status
+          : null,
+      (entity, value) =>
+          entity.rules != null &&
+              entity.rules!.destination != null &&
+              entity.rules!.destination!.metrics != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                destination: entity.rules!.destination!.copyWith(
+                  metrics: entity.rules!.destination!.metrics!.copyWith(
+                    status: value as String?,
+                  ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationConfiguration, Object?>(
+      'status',
+      (entity) =>
+          entity.rules != null &&
+              entity.rules!.destination != null &&
+              entity.rules!.destination!.replicationTime != null
+          ? entity.rules!.destination!.replicationTime!.status
+          : null,
+      (entity, value) =>
+          entity.rules != null &&
+              entity.rules!.destination != null &&
+              entity.rules!.destination!.replicationTime != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                destination: entity.rules!.destination!.copyWith(
+                  replicationTime: entity.rules!.destination!.replicationTime!
+                      .copyWith(status: value as String?),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationConfiguration, Object?>(
+      'time',
+      (entity) =>
+          entity.rules != null &&
+              entity.rules!.destination != null &&
+              entity.rules!.destination!.replicationTime != null
+          ? entity.rules!.destination!.replicationTime!.time
+          : null,
+      (entity, value) =>
+          entity.rules != null &&
+              entity.rules!.destination != null &&
+              entity.rules!.destination!.replicationTime != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                destination: entity.rules!.destination!.copyWith(
+                  replicationTime: entity.rules!.destination!.replicationTime!
+                      .copyWith(time: value as ReplicationTimeValue?),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationConfiguration, Object?>(
+      'storageClass',
+      (entity) => entity.rules != null && entity.rules!.destination != null
+          ? entity.rules!.destination!.storageClass
+          : null,
+      (entity, value) =>
+          entity.rules != null && entity.rules!.destination != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                destination: entity.rules!.destination!.copyWith(
+                  storageClass: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationConfiguration, Object?>(
+      'status',
+      (entity) =>
+          entity.rules != null &&
+              entity.rules!.existingObjectReplication != null
+          ? entity.rules!.existingObjectReplication!.status
+          : null,
+      (entity, value) =>
+          entity.rules != null &&
+              entity.rules!.existingObjectReplication != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                existingObjectReplication: entity
+                    .rules!
+                    .existingObjectReplication!
+                    .copyWith(status: value as String?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationConfiguration, Object?>(
+      'prefix',
+      (entity) =>
+          entity.rules != null &&
+              entity.rules!.filter != null &&
+              entity.rules!.filter!.and != null
+          ? entity.rules!.filter!.and!.prefix
+          : null,
+      (entity, value) =>
+          entity.rules != null &&
+              entity.rules!.filter != null &&
+              entity.rules!.filter!.and != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                filter: entity.rules!.filter!.copyWith(
+                  and: entity.rules!.filter!.and!.copyWith(
+                    prefix: value as String?,
+                  ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationConfiguration, Object?>(
+      'key',
+      (entity) =>
+          entity.rules != null &&
+              entity.rules!.filter != null &&
+              entity.rules!.filter!.and != null &&
+              entity.rules!.filter!.and!.tags != null
+          ? entity.rules!.filter!.and!.tags!.key
+          : null,
+      (entity, value) =>
+          entity.rules != null &&
+              entity.rules!.filter != null &&
+              entity.rules!.filter!.and != null &&
+              entity.rules!.filter!.and!.tags != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                filter: entity.rules!.filter!.copyWith(
+                  and: entity.rules!.filter!.and!.copyWith(
+                    tags: entity.rules!.filter!.and!.tags!.copyWith(
+                      key: value as String?,
+                    ),
+                  ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationConfiguration, Object?>(
+      'value',
+      (entity) =>
+          entity.rules != null &&
+              entity.rules!.filter != null &&
+              entity.rules!.filter!.and != null &&
+              entity.rules!.filter!.and!.tags != null
+          ? entity.rules!.filter!.and!.tags!.value
+          : null,
+      (entity, value) =>
+          entity.rules != null &&
+              entity.rules!.filter != null &&
+              entity.rules!.filter!.and != null &&
+              entity.rules!.filter!.and!.tags != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                filter: entity.rules!.filter!.copyWith(
+                  and: entity.rules!.filter!.and!.copyWith(
+                    tags: entity.rules!.filter!.and!.tags!.copyWith(
+                      value: value as String?,
+                    ),
+                  ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationConfiguration, Object?>(
+      'prefix',
+      (entity) => entity.rules != null && entity.rules!.filter != null
+          ? entity.rules!.filter!.prefix
+          : null,
+      (entity, value) => entity.rules != null && entity.rules!.filter != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                filter: entity.rules!.filter!.copyWith(
+                  prefix: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationConfiguration, Object?>(
+      'tag',
+      (entity) => entity.rules != null && entity.rules!.filter != null
+          ? entity.rules!.filter!.tag
+          : null,
+      (entity, value) => entity.rules != null && entity.rules!.filter != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                filter: entity.rules!.filter!.copyWith(tag: value as Tag?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationConfiguration, Object?>(
+      'iD',
+      (entity) => entity.rules != null ? entity.rules!.iD : null,
+      (entity, value) => entity.rules != null
+          ? entity.copyWith(rules: entity.rules!.copyWith(iD: value as String?))
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationConfiguration, Object?>(
+      'prefix',
+      (entity) => entity.rules != null ? entity.rules!.prefix : null,
+      (entity, value) => entity.rules != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(prefix: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationConfiguration, Object?>(
+      'priority',
+      (entity) => entity.rules != null ? entity.rules!.priority : null,
+      (entity, value) => entity.rules != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(priority: value as int?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationConfiguration, Object?>(
+      'status',
+      (entity) =>
+          entity.rules != null &&
+              entity.rules!.sourceSelectionCriteria != null &&
+              entity.rules!.sourceSelectionCriteria!.sseKmsEncryptedObjects !=
+                  null
+          ? entity
+                .rules!
+                .sourceSelectionCriteria!
+                .sseKmsEncryptedObjects!
+                .status
+          : null,
+      (entity, value) =>
+          entity.rules != null &&
+              entity.rules!.sourceSelectionCriteria != null &&
+              entity.rules!.sourceSelectionCriteria!.sseKmsEncryptedObjects !=
+                  null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                sourceSelectionCriteria: entity.rules!.sourceSelectionCriteria!
+                    .copyWith(
+                      sseKmsEncryptedObjects: entity
+                          .rules!
+                          .sourceSelectionCriteria!
+                          .sseKmsEncryptedObjects!
+                          .copyWith(status: value as String?),
+                    ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationConfiguration, Object?>(
+      'status',
+      (entity) => entity.rules != null ? entity.rules!.status : null,
+      (entity, value) => entity.rules != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(status: value as String?),
+            )
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    ReplicationConfiguration.rolePointer,
+    '/rules/deleteMarkerReplication/status',
+    '/rules/destination/accessControlTranslation/owner',
+    '/rules/destination/account',
+    '/rules/destination/bucket',
+    '/rules/destination/encryptionConfiguration/replicaKmsKeyID',
+    '/rules/destination/metrics/eventThreshold/minutes',
+    '/rules/destination/metrics/status',
+    '/rules/destination/replicationTime/status',
+    '/rules/destination/replicationTime/time',
+    '/rules/destination/storageClass',
+    '/rules/existingObjectReplication/status',
+    '/rules/filter/and/prefix',
+    '/rules/filter/and/tags/key',
+    '/rules/filter/and/tags/value',
+    '/rules/filter/prefix',
+    '/rules/filter/tag',
+    '/rules/iD',
+    '/rules/prefix',
+    '/rules/priority',
+    '/rules/sourceSelectionCriteria/sseKmsEncryptedObjects/status',
+    '/rules/status',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    ReplicationConfiguration.rolePointer,
+    '/rules/deleteMarkerReplication/status',
+    '/rules/destination/accessControlTranslation/owner',
+    '/rules/destination/account',
+    '/rules/destination/bucket',
+    '/rules/destination/encryptionConfiguration/replicaKmsKeyID',
+    '/rules/destination/metrics/eventThreshold/minutes',
+    '/rules/destination/metrics/status',
+    '/rules/destination/replicationTime/status',
+    '/rules/destination/replicationTime/time',
+    '/rules/destination/storageClass',
+    '/rules/existingObjectReplication/status',
+    '/rules/filter/and/prefix',
+    '/rules/filter/and/tags/key',
+    '/rules/filter/and/tags/value',
+    '/rules/filter/prefix',
+    '/rules/filter/tag',
+    '/rules/iD',
+    '/rules/prefix',
+    '/rules/priority',
+    '/rules/sourceSelectionCriteria/sseKmsEncryptedObjects/status',
+    '/rules/status',
+  ];
+
   String get typeName {
     return 'ReplicationConfiguration';
   }
 
-  List<Field<ReplicationConfiguration, Object?>> get fields {
+  List<ZorphyDescriptorField<ReplicationConfiguration, Object?>> get fields {
     return [
-      Field<ReplicationConfiguration, Object?>(
+      ZorphyDescriptorField<ReplicationConfiguration, Object?>(
         'role',
         (entity) => entity.role,
         (entity, value) => entity.copyWith(role: value as String?),
       ),
-      Field<ReplicationConfiguration, Object?>(
+      ZorphyDescriptorField<ReplicationConfiguration, Object?>(
         'rules',
         (entity) => entity.rules,
         (entity, value) => entity.copyWith(rules: value as ReplicationRule?),
@@ -50046,12 +61750,25 @@ final class _ReplicationConfigurationDescriptor
     return ReplicationConfiguration.fromWire(raw, mode: mode);
   }
 
-  Field<ReplicationConfiguration, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<ReplicationConfiguration, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<ReplicationConfiguration, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -50062,60 +61779,405 @@ final class _ReplicationRuleDescriptor
     implements ZorphyValueDescriptor<ReplicationRule> {
   const _ReplicationRuleDescriptor._();
 
+  static final List<ZorphyDescriptorField<ReplicationRule, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<ReplicationRule, Object?>(
+      'status',
+      (entity) => entity.deleteMarkerReplication != null
+          ? entity.deleteMarkerReplication!.status
+          : null,
+      (entity, value) => entity.deleteMarkerReplication != null
+          ? entity.copyWith(
+              deleteMarkerReplication: entity.deleteMarkerReplication!.copyWith(
+                status: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationRule, Object?>(
+      'owner',
+      (entity) =>
+          entity.destination != null &&
+              entity.destination!.accessControlTranslation != null
+          ? entity.destination!.accessControlTranslation!.owner
+          : null,
+      (entity, value) =>
+          entity.destination != null &&
+              entity.destination!.accessControlTranslation != null
+          ? entity.copyWith(
+              destination: entity.destination!.copyWith(
+                accessControlTranslation: entity
+                    .destination!
+                    .accessControlTranslation!
+                    .copyWith(owner: value as String?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationRule, Object?>(
+      'account',
+      (entity) =>
+          entity.destination != null ? entity.destination!.account : null,
+      (entity, value) => entity.destination != null
+          ? entity.copyWith(
+              destination: entity.destination!.copyWith(
+                account: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationRule, Object?>(
+      'bucket',
+      (entity) =>
+          entity.destination != null ? entity.destination!.bucket : null,
+      (entity, value) => entity.destination != null
+          ? entity.copyWith(
+              destination: entity.destination!.copyWith(
+                bucket: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationRule, Object?>(
+      'replicaKmsKeyID',
+      (entity) =>
+          entity.destination != null &&
+              entity.destination!.encryptionConfiguration != null
+          ? entity.destination!.encryptionConfiguration!.replicaKmsKeyID
+          : null,
+      (entity, value) =>
+          entity.destination != null &&
+              entity.destination!.encryptionConfiguration != null
+          ? entity.copyWith(
+              destination: entity.destination!.copyWith(
+                encryptionConfiguration: entity
+                    .destination!
+                    .encryptionConfiguration!
+                    .copyWith(replicaKmsKeyID: value as String?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationRule, Object?>(
+      'minutes',
+      (entity) =>
+          entity.destination != null &&
+              entity.destination!.metrics != null &&
+              entity.destination!.metrics!.eventThreshold != null
+          ? entity.destination!.metrics!.eventThreshold!.minutes
+          : null,
+      (entity, value) =>
+          entity.destination != null &&
+              entity.destination!.metrics != null &&
+              entity.destination!.metrics!.eventThreshold != null
+          ? entity.copyWith(
+              destination: entity.destination!.copyWith(
+                metrics: entity.destination!.metrics!.copyWith(
+                  eventThreshold: entity.destination!.metrics!.eventThreshold!
+                      .copyWith(minutes: value as int?),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationRule, Object?>(
+      'status',
+      (entity) =>
+          entity.destination != null && entity.destination!.metrics != null
+          ? entity.destination!.metrics!.status
+          : null,
+      (entity, value) =>
+          entity.destination != null && entity.destination!.metrics != null
+          ? entity.copyWith(
+              destination: entity.destination!.copyWith(
+                metrics: entity.destination!.metrics!.copyWith(
+                  status: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationRule, Object?>(
+      'status',
+      (entity) =>
+          entity.destination != null &&
+              entity.destination!.replicationTime != null
+          ? entity.destination!.replicationTime!.status
+          : null,
+      (entity, value) =>
+          entity.destination != null &&
+              entity.destination!.replicationTime != null
+          ? entity.copyWith(
+              destination: entity.destination!.copyWith(
+                replicationTime: entity.destination!.replicationTime!.copyWith(
+                  status: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationRule, Object?>(
+      'time',
+      (entity) =>
+          entity.destination != null &&
+              entity.destination!.replicationTime != null
+          ? entity.destination!.replicationTime!.time
+          : null,
+      (entity, value) =>
+          entity.destination != null &&
+              entity.destination!.replicationTime != null
+          ? entity.copyWith(
+              destination: entity.destination!.copyWith(
+                replicationTime: entity.destination!.replicationTime!.copyWith(
+                  time: value as ReplicationTimeValue?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationRule, Object?>(
+      'storageClass',
+      (entity) =>
+          entity.destination != null ? entity.destination!.storageClass : null,
+      (entity, value) => entity.destination != null
+          ? entity.copyWith(
+              destination: entity.destination!.copyWith(
+                storageClass: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationRule, Object?>(
+      'status',
+      (entity) => entity.existingObjectReplication != null
+          ? entity.existingObjectReplication!.status
+          : null,
+      (entity, value) => entity.existingObjectReplication != null
+          ? entity.copyWith(
+              existingObjectReplication: entity.existingObjectReplication!
+                  .copyWith(status: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationRule, Object?>(
+      'prefix',
+      (entity) => entity.filter != null && entity.filter!.and != null
+          ? entity.filter!.and!.prefix
+          : null,
+      (entity, value) => entity.filter != null && entity.filter!.and != null
+          ? entity.copyWith(
+              filter: entity.filter!.copyWith(
+                and: entity.filter!.and!.copyWith(prefix: value as String?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationRule, Object?>(
+      'key',
+      (entity) =>
+          entity.filter != null &&
+              entity.filter!.and != null &&
+              entity.filter!.and!.tags != null
+          ? entity.filter!.and!.tags!.key
+          : null,
+      (entity, value) =>
+          entity.filter != null &&
+              entity.filter!.and != null &&
+              entity.filter!.and!.tags != null
+          ? entity.copyWith(
+              filter: entity.filter!.copyWith(
+                and: entity.filter!.and!.copyWith(
+                  tags: entity.filter!.and!.tags!.copyWith(
+                    key: value as String?,
+                  ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationRule, Object?>(
+      'value',
+      (entity) =>
+          entity.filter != null &&
+              entity.filter!.and != null &&
+              entity.filter!.and!.tags != null
+          ? entity.filter!.and!.tags!.value
+          : null,
+      (entity, value) =>
+          entity.filter != null &&
+              entity.filter!.and != null &&
+              entity.filter!.and!.tags != null
+          ? entity.copyWith(
+              filter: entity.filter!.copyWith(
+                and: entity.filter!.and!.copyWith(
+                  tags: entity.filter!.and!.tags!.copyWith(
+                    value: value as String?,
+                  ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationRule, Object?>(
+      'prefix',
+      (entity) => entity.filter != null ? entity.filter!.prefix : null,
+      (entity, value) => entity.filter != null
+          ? entity.copyWith(
+              filter: entity.filter!.copyWith(prefix: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationRule, Object?>(
+      'tag',
+      (entity) => entity.filter != null ? entity.filter!.tag : null,
+      (entity, value) => entity.filter != null
+          ? entity.copyWith(filter: entity.filter!.copyWith(tag: value as Tag?))
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationRule, Object?>(
+      'iD',
+      (entity) => entity.iD,
+      (entity, value) => entity.copyWith(iD: value as String?),
+    )),
+    (ZorphyDescriptorField<ReplicationRule, Object?>(
+      'prefix',
+      (entity) => entity.prefix,
+      (entity, value) => entity.copyWith(prefix: value as String?),
+    )),
+    (ZorphyDescriptorField<ReplicationRule, Object?>(
+      'priority',
+      (entity) => entity.priority,
+      (entity, value) => entity.copyWith(priority: value as int?),
+    )),
+    (ZorphyDescriptorField<ReplicationRule, Object?>(
+      'status',
+      (entity) =>
+          entity.sourceSelectionCriteria != null &&
+              entity.sourceSelectionCriteria!.sseKmsEncryptedObjects != null
+          ? entity.sourceSelectionCriteria!.sseKmsEncryptedObjects!.status
+          : null,
+      (entity, value) =>
+          entity.sourceSelectionCriteria != null &&
+              entity.sourceSelectionCriteria!.sseKmsEncryptedObjects != null
+          ? entity.copyWith(
+              sourceSelectionCriteria: entity.sourceSelectionCriteria!.copyWith(
+                sseKmsEncryptedObjects: entity
+                    .sourceSelectionCriteria!
+                    .sseKmsEncryptedObjects!
+                    .copyWith(status: value as String?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationRule, Object?>(
+      'status',
+      (entity) => entity.status,
+      (entity, value) => entity.copyWith(status: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/deleteMarkerReplication/status',
+    '/destination/accessControlTranslation/owner',
+    '/destination/account',
+    '/destination/bucket',
+    '/destination/encryptionConfiguration/replicaKmsKeyID',
+    '/destination/metrics/eventThreshold/minutes',
+    '/destination/metrics/status',
+    '/destination/replicationTime/status',
+    '/destination/replicationTime/time',
+    '/destination/storageClass',
+    '/existingObjectReplication/status',
+    '/filter/and/prefix',
+    '/filter/and/tags/key',
+    '/filter/and/tags/value',
+    '/filter/prefix',
+    '/filter/tag',
+    ReplicationRule.iDPointer,
+    ReplicationRule.prefixPointer,
+    ReplicationRule.priorityPointer,
+    '/sourceSelectionCriteria/sseKmsEncryptedObjects/status',
+    ReplicationRule.statusPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/deleteMarkerReplication/status',
+    '/destination/accessControlTranslation/owner',
+    '/destination/account',
+    '/destination/bucket',
+    '/destination/encryptionConfiguration/replicaKmsKeyID',
+    '/destination/metrics/eventThreshold/minutes',
+    '/destination/metrics/status',
+    '/destination/replicationTime/status',
+    '/destination/replicationTime/time',
+    '/destination/storageClass',
+    '/existingObjectReplication/status',
+    '/filter/and/prefix',
+    '/filter/and/tags/key',
+    '/filter/and/tags/value',
+    '/filter/prefix',
+    '/filter/tag',
+    ReplicationRule.iDPointer,
+    ReplicationRule.prefixPointer,
+    ReplicationRule.priorityPointer,
+    '/sourceSelectionCriteria/sseKmsEncryptedObjects/status',
+    ReplicationRule.statusPointer,
+  ];
+
   String get typeName {
     return 'ReplicationRule';
   }
 
-  List<Field<ReplicationRule, Object?>> get fields {
+  List<ZorphyDescriptorField<ReplicationRule, Object?>> get fields {
     return [
-      Field<ReplicationRule, Object?>(
+      ZorphyDescriptorField<ReplicationRule, Object?>(
         'deleteMarkerReplication',
         (entity) => entity.deleteMarkerReplication,
         (entity, value) => entity.copyWith(
           deleteMarkerReplication: value as DeleteMarkerReplication?,
         ),
       ),
-      Field<ReplicationRule, Object?>(
+      ZorphyDescriptorField<ReplicationRule, Object?>(
         'destination',
         (entity) => entity.destination,
         (entity, value) => entity.copyWith(destination: value as Destination?),
       ),
-      Field<ReplicationRule, Object?>(
+      ZorphyDescriptorField<ReplicationRule, Object?>(
         'existingObjectReplication',
         (entity) => entity.existingObjectReplication,
         (entity, value) => entity.copyWith(
           existingObjectReplication: value as ExistingObjectReplication?,
         ),
       ),
-      Field<ReplicationRule, Object?>(
+      ZorphyDescriptorField<ReplicationRule, Object?>(
         'filter',
         (entity) => entity.filter,
         (entity, value) =>
             entity.copyWith(filter: value as ReplicationRuleFilter?),
       ),
-      Field<ReplicationRule, Object?>(
+      ZorphyDescriptorField<ReplicationRule, Object?>(
         'iD',
         (entity) => entity.iD,
         (entity, value) => entity.copyWith(iD: value as String?),
       ),
-      Field<ReplicationRule, Object?>(
+      ZorphyDescriptorField<ReplicationRule, Object?>(
         'prefix',
         (entity) => entity.prefix,
         (entity, value) => entity.copyWith(prefix: value as String?),
       ),
-      Field<ReplicationRule, Object?>(
+      ZorphyDescriptorField<ReplicationRule, Object?>(
         'priority',
         (entity) => entity.priority,
         (entity, value) => entity.copyWith(priority: value as int?),
       ),
-      Field<ReplicationRule, Object?>(
+      ZorphyDescriptorField<ReplicationRule, Object?>(
         'sourceSelectionCriteria',
         (entity) => entity.sourceSelectionCriteria,
         (entity, value) => entity.copyWith(
           sourceSelectionCriteria: value as SourceSelectionCriteria?,
         ),
       ),
-      Field<ReplicationRule, Object?>(
+      ZorphyDescriptorField<ReplicationRule, Object?>(
         'status',
         (entity) => entity.status,
         (entity, value) => entity.copyWith(status: value as String?),
@@ -50134,12 +62196,26 @@ final class _ReplicationRuleDescriptor
     return ReplicationRule.fromWire(raw, mode: mode);
   }
 
-  Field<ReplicationRule, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<ReplicationRule, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<ReplicationRule, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -50150,18 +62226,55 @@ final class _ReplicationRuleAndOperatorDescriptor
     implements ZorphyValueDescriptor<ReplicationRuleAndOperator> {
   const _ReplicationRuleAndOperatorDescriptor._();
 
+  static final List<ZorphyDescriptorField<ReplicationRuleAndOperator, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<ReplicationRuleAndOperator, Object?>(
+      'prefix',
+      (entity) => entity.prefix,
+      (entity, value) => entity.copyWith(prefix: value as String?),
+    )),
+    (ZorphyDescriptorField<ReplicationRuleAndOperator, Object?>(
+      'key',
+      (entity) => entity.tags != null ? entity.tags!.key : null,
+      (entity, value) => entity.tags != null
+          ? entity.copyWith(tags: entity.tags!.copyWith(key: value as String?))
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationRuleAndOperator, Object?>(
+      'value',
+      (entity) => entity.tags != null ? entity.tags!.value : null,
+      (entity, value) => entity.tags != null
+          ? entity.copyWith(
+              tags: entity.tags!.copyWith(value: value as String?),
+            )
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    ReplicationRuleAndOperator.prefixPointer,
+    '/tags/key',
+    '/tags/value',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    ReplicationRuleAndOperator.prefixPointer,
+    '/tags/key',
+    '/tags/value',
+  ];
+
   String get typeName {
     return 'ReplicationRuleAndOperator';
   }
 
-  List<Field<ReplicationRuleAndOperator, Object?>> get fields {
+  List<ZorphyDescriptorField<ReplicationRuleAndOperator, Object?>> get fields {
     return [
-      Field<ReplicationRuleAndOperator, Object?>(
+      ZorphyDescriptorField<ReplicationRuleAndOperator, Object?>(
         'prefix',
         (entity) => entity.prefix,
         (entity, value) => entity.copyWith(prefix: value as String?),
       ),
-      Field<ReplicationRuleAndOperator, Object?>(
+      ZorphyDescriptorField<ReplicationRuleAndOperator, Object?>(
         'tags',
         (entity) => entity.tags,
         (entity, value) => entity.copyWith(tags: value as Tag?),
@@ -50180,12 +62293,25 @@ final class _ReplicationRuleAndOperatorDescriptor
     return ReplicationRuleAndOperator.fromWire(raw, mode: mode);
   }
 
-  Field<ReplicationRuleAndOperator, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<ReplicationRuleAndOperator, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<ReplicationRuleAndOperator, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -50196,24 +62322,87 @@ final class _ReplicationRuleFilterDescriptor
     implements ZorphyValueDescriptor<ReplicationRuleFilter> {
   const _ReplicationRuleFilterDescriptor._();
 
+  static final List<ZorphyDescriptorField<ReplicationRuleFilter, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<ReplicationRuleFilter, Object?>(
+      'prefix',
+      (entity) => entity.and != null ? entity.and!.prefix : null,
+      (entity, value) => entity.and != null
+          ? entity.copyWith(and: entity.and!.copyWith(prefix: value as String?))
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationRuleFilter, Object?>(
+      'key',
+      (entity) => entity.and != null && entity.and!.tags != null
+          ? entity.and!.tags!.key
+          : null,
+      (entity, value) => entity.and != null && entity.and!.tags != null
+          ? entity.copyWith(
+              and: entity.and!.copyWith(
+                tags: entity.and!.tags!.copyWith(key: value as String?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationRuleFilter, Object?>(
+      'value',
+      (entity) => entity.and != null && entity.and!.tags != null
+          ? entity.and!.tags!.value
+          : null,
+      (entity, value) => entity.and != null && entity.and!.tags != null
+          ? entity.copyWith(
+              and: entity.and!.copyWith(
+                tags: entity.and!.tags!.copyWith(value: value as String?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ReplicationRuleFilter, Object?>(
+      'prefix',
+      (entity) => entity.prefix,
+      (entity, value) => entity.copyWith(prefix: value as String?),
+    )),
+    (ZorphyDescriptorField<ReplicationRuleFilter, Object?>(
+      'tag',
+      (entity) => entity.tag,
+      (entity, value) => entity.copyWith(tag: value as Tag?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/and/prefix',
+    '/and/tags/key',
+    '/and/tags/value',
+    ReplicationRuleFilter.prefixPointer,
+    ReplicationRuleFilter.tagPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/and/prefix',
+    '/and/tags/key',
+    '/and/tags/value',
+    ReplicationRuleFilter.prefixPointer,
+    ReplicationRuleFilter.tagPointer,
+  ];
+
   String get typeName {
     return 'ReplicationRuleFilter';
   }
 
-  List<Field<ReplicationRuleFilter, Object?>> get fields {
+  List<ZorphyDescriptorField<ReplicationRuleFilter, Object?>> get fields {
     return [
-      Field<ReplicationRuleFilter, Object?>(
+      ZorphyDescriptorField<ReplicationRuleFilter, Object?>(
         'and',
         (entity) => entity.and,
         (entity, value) =>
             entity.copyWith(and: value as ReplicationRuleAndOperator?),
       ),
-      Field<ReplicationRuleFilter, Object?>(
+      ZorphyDescriptorField<ReplicationRuleFilter, Object?>(
         'prefix',
         (entity) => entity.prefix,
         (entity, value) => entity.copyWith(prefix: value as String?),
       ),
-      Field<ReplicationRuleFilter, Object?>(
+      ZorphyDescriptorField<ReplicationRuleFilter, Object?>(
         'tag',
         (entity) => entity.tag,
         (entity, value) => entity.copyWith(tag: value as Tag?),
@@ -50232,12 +62421,25 @@ final class _ReplicationRuleFilterDescriptor
     return ReplicationRuleFilter.fromWire(raw, mode: mode);
   }
 
-  Field<ReplicationRuleFilter, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<ReplicationRuleFilter, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<ReplicationRuleFilter, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -50248,18 +62450,44 @@ final class _ReplicationTimeDescriptor
     implements ZorphyValueDescriptor<ReplicationTime> {
   const _ReplicationTimeDescriptor._();
 
+  static final List<ZorphyDescriptorField<ReplicationTime, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<ReplicationTime, Object?>(
+      'status',
+      (entity) => entity.status,
+      (entity, value) => entity.copyWith(status: value as String?),
+    )),
+    (ZorphyDescriptorField<ReplicationTime, Object?>(
+      'minutes',
+      (entity) => entity.time != null ? entity.time!.minutes : null,
+      (entity, value) => entity.time != null
+          ? entity.copyWith(time: entity.time!.copyWith(minutes: value as int?))
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    ReplicationTime.statusPointer,
+    '/time/minutes',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    ReplicationTime.statusPointer,
+    '/time/minutes',
+  ];
+
   String get typeName {
     return 'ReplicationTime';
   }
 
-  List<Field<ReplicationTime, Object?>> get fields {
+  List<ZorphyDescriptorField<ReplicationTime, Object?>> get fields {
     return [
-      Field<ReplicationTime, Object?>(
+      ZorphyDescriptorField<ReplicationTime, Object?>(
         'status',
         (entity) => entity.status,
         (entity, value) => entity.copyWith(status: value as String?),
       ),
-      Field<ReplicationTime, Object?>(
+      ZorphyDescriptorField<ReplicationTime, Object?>(
         'time',
         (entity) => entity.time,
         (entity, value) =>
@@ -50279,12 +62507,26 @@ final class _ReplicationTimeDescriptor
     return ReplicationTime.fromWire(raw, mode: mode);
   }
 
-  Field<ReplicationTime, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<ReplicationTime, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<ReplicationTime, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -50295,13 +62537,30 @@ final class _ReplicationTimeValueDescriptor
     implements ZorphyValueDescriptor<ReplicationTimeValue> {
   const _ReplicationTimeValueDescriptor._();
 
+  static final List<ZorphyDescriptorField<ReplicationTimeValue, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<ReplicationTimeValue, Object?>(
+      'minutes',
+      (entity) => entity.minutes,
+      (entity, value) => entity.copyWith(minutes: value as int?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    ReplicationTimeValue.minutesPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    ReplicationTimeValue.minutesPointer,
+  ];
+
   String get typeName {
     return 'ReplicationTimeValue';
   }
 
-  List<Field<ReplicationTimeValue, Object?>> get fields {
+  List<ZorphyDescriptorField<ReplicationTimeValue, Object?>> get fields {
     return [
-      Field<ReplicationTimeValue, Object?>(
+      ZorphyDescriptorField<ReplicationTimeValue, Object?>(
         'minutes',
         (entity) => entity.minutes,
         (entity, value) => entity.copyWith(minutes: value as int?),
@@ -50320,12 +62579,25 @@ final class _ReplicationTimeValueDescriptor
     return ReplicationTimeValue.fromWire(raw, mode: mode);
   }
 
-  Field<ReplicationTimeValue, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<ReplicationTimeValue, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<ReplicationTimeValue, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -50336,13 +62608,30 @@ final class _RequestPaymentConfigurationDescriptor
     implements ZorphyValueDescriptor<RequestPaymentConfiguration> {
   const _RequestPaymentConfigurationDescriptor._();
 
+  static final List<ZorphyDescriptorField<RequestPaymentConfiguration, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<RequestPaymentConfiguration, Object?>(
+      'payer',
+      (entity) => entity.payer,
+      (entity, value) => entity.copyWith(payer: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    RequestPaymentConfiguration.payerPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    RequestPaymentConfiguration.payerPointer,
+  ];
+
   String get typeName {
     return 'RequestPaymentConfiguration';
   }
 
-  List<Field<RequestPaymentConfiguration, Object?>> get fields {
+  List<ZorphyDescriptorField<RequestPaymentConfiguration, Object?>> get fields {
     return [
-      Field<RequestPaymentConfiguration, Object?>(
+      ZorphyDescriptorField<RequestPaymentConfiguration, Object?>(
         'payer',
         (entity) => entity.payer,
         (entity, value) => entity.copyWith(payer: value as String?),
@@ -50361,12 +62650,25 @@ final class _RequestPaymentConfigurationDescriptor
     return RequestPaymentConfiguration.fromWire(raw, mode: mode);
   }
 
-  Field<RequestPaymentConfiguration, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<RequestPaymentConfiguration, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<RequestPaymentConfiguration, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -50377,13 +62679,30 @@ final class _RequestProgressDescriptor
     implements ZorphyValueDescriptor<RequestProgress> {
   const _RequestProgressDescriptor._();
 
+  static final List<ZorphyDescriptorField<RequestProgress, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<RequestProgress, Object?>(
+      'enabled',
+      (entity) => entity.enabled,
+      (entity, value) => entity.copyWith(enabled: value as bool?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    RequestProgress.enabledPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    RequestProgress.enabledPointer,
+  ];
+
   String get typeName {
     return 'RequestProgress';
   }
 
-  List<Field<RequestProgress, Object?>> get fields {
+  List<ZorphyDescriptorField<RequestProgress, Object?>> get fields {
     return [
-      Field<RequestProgress, Object?>(
+      ZorphyDescriptorField<RequestProgress, Object?>(
         'enabled',
         (entity) => entity.enabled,
         (entity, value) => entity.copyWith(enabled: value as bool?),
@@ -50402,12 +62721,26 @@ final class _RequestProgressDescriptor
     return RequestProgress.fromWire(raw, mode: mode);
   }
 
-  Field<RequestProgress, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<RequestProgress, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<RequestProgress, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -50418,47 +62751,1006 @@ final class _RestoreRequestDescriptor
     implements ZorphyValueDescriptor<RestoreRequest> {
   const _RestoreRequestDescriptor._();
 
+  static final List<ZorphyDescriptorField<RestoreRequest, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'days',
+      (entity) => entity.days,
+      (entity, value) => entity.copyWith(days: value as int?),
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'description',
+      (entity) => entity.description,
+      (entity, value) => entity.copyWith(description: value as String?),
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'tier',
+      (entity) => entity.glacierJobParameters != null
+          ? entity.glacierJobParameters!.tier
+          : null,
+      (entity, value) => entity.glacierJobParameters != null
+          ? entity.copyWith(
+              glacierJobParameters: entity.glacierJobParameters!.copyWith(
+                tier: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'displayName',
+      (entity) =>
+          entity.outputLocation != null &&
+              entity.outputLocation!.s3 != null &&
+              entity.outputLocation!.s3!.accessControlList != null &&
+              entity.outputLocation!.s3!.accessControlList!.grantee != null
+          ? entity.outputLocation!.s3!.accessControlList!.grantee!.displayName
+          : null,
+      (entity, value) =>
+          entity.outputLocation != null &&
+              entity.outputLocation!.s3 != null &&
+              entity.outputLocation!.s3!.accessControlList != null &&
+              entity.outputLocation!.s3!.accessControlList!.grantee != null
+          ? entity.copyWith(
+              outputLocation: entity.outputLocation!.copyWith(
+                s3: entity.outputLocation!.s3!.copyWith(
+                  accessControlList: entity
+                      .outputLocation!
+                      .s3!
+                      .accessControlList!
+                      .copyWith(
+                        grantee: entity
+                            .outputLocation!
+                            .s3!
+                            .accessControlList!
+                            .grantee!
+                            .copyWith(displayName: value as String?),
+                      ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'emailAddress',
+      (entity) =>
+          entity.outputLocation != null &&
+              entity.outputLocation!.s3 != null &&
+              entity.outputLocation!.s3!.accessControlList != null &&
+              entity.outputLocation!.s3!.accessControlList!.grantee != null
+          ? entity.outputLocation!.s3!.accessControlList!.grantee!.emailAddress
+          : null,
+      (entity, value) =>
+          entity.outputLocation != null &&
+              entity.outputLocation!.s3 != null &&
+              entity.outputLocation!.s3!.accessControlList != null &&
+              entity.outputLocation!.s3!.accessControlList!.grantee != null
+          ? entity.copyWith(
+              outputLocation: entity.outputLocation!.copyWith(
+                s3: entity.outputLocation!.s3!.copyWith(
+                  accessControlList: entity
+                      .outputLocation!
+                      .s3!
+                      .accessControlList!
+                      .copyWith(
+                        grantee: entity
+                            .outputLocation!
+                            .s3!
+                            .accessControlList!
+                            .grantee!
+                            .copyWith(emailAddress: value as String?),
+                      ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'iD',
+      (entity) =>
+          entity.outputLocation != null &&
+              entity.outputLocation!.s3 != null &&
+              entity.outputLocation!.s3!.accessControlList != null &&
+              entity.outputLocation!.s3!.accessControlList!.grantee != null
+          ? entity.outputLocation!.s3!.accessControlList!.grantee!.iD
+          : null,
+      (entity, value) =>
+          entity.outputLocation != null &&
+              entity.outputLocation!.s3 != null &&
+              entity.outputLocation!.s3!.accessControlList != null &&
+              entity.outputLocation!.s3!.accessControlList!.grantee != null
+          ? entity.copyWith(
+              outputLocation: entity.outputLocation!.copyWith(
+                s3: entity.outputLocation!.s3!.copyWith(
+                  accessControlList: entity
+                      .outputLocation!
+                      .s3!
+                      .accessControlList!
+                      .copyWith(
+                        grantee: entity
+                            .outputLocation!
+                            .s3!
+                            .accessControlList!
+                            .grantee!
+                            .copyWith(iD: value as String?),
+                      ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'type',
+      (entity) =>
+          entity.outputLocation != null &&
+              entity.outputLocation!.s3 != null &&
+              entity.outputLocation!.s3!.accessControlList != null &&
+              entity.outputLocation!.s3!.accessControlList!.grantee != null
+          ? entity.outputLocation!.s3!.accessControlList!.grantee!.type
+          : null,
+      (entity, value) =>
+          entity.outputLocation != null &&
+              entity.outputLocation!.s3 != null &&
+              entity.outputLocation!.s3!.accessControlList != null &&
+              entity.outputLocation!.s3!.accessControlList!.grantee != null
+          ? entity.copyWith(
+              outputLocation: entity.outputLocation!.copyWith(
+                s3: entity.outputLocation!.s3!.copyWith(
+                  accessControlList: entity
+                      .outputLocation!
+                      .s3!
+                      .accessControlList!
+                      .copyWith(
+                        grantee: entity
+                            .outputLocation!
+                            .s3!
+                            .accessControlList!
+                            .grantee!
+                            .copyWith(type: value as String?),
+                      ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'uRI',
+      (entity) =>
+          entity.outputLocation != null &&
+              entity.outputLocation!.s3 != null &&
+              entity.outputLocation!.s3!.accessControlList != null &&
+              entity.outputLocation!.s3!.accessControlList!.grantee != null
+          ? entity.outputLocation!.s3!.accessControlList!.grantee!.uRI
+          : null,
+      (entity, value) =>
+          entity.outputLocation != null &&
+              entity.outputLocation!.s3 != null &&
+              entity.outputLocation!.s3!.accessControlList != null &&
+              entity.outputLocation!.s3!.accessControlList!.grantee != null
+          ? entity.copyWith(
+              outputLocation: entity.outputLocation!.copyWith(
+                s3: entity.outputLocation!.s3!.copyWith(
+                  accessControlList: entity
+                      .outputLocation!
+                      .s3!
+                      .accessControlList!
+                      .copyWith(
+                        grantee: entity
+                            .outputLocation!
+                            .s3!
+                            .accessControlList!
+                            .grantee!
+                            .copyWith(uRI: value as String?),
+                      ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'permission',
+      (entity) =>
+          entity.outputLocation != null &&
+              entity.outputLocation!.s3 != null &&
+              entity.outputLocation!.s3!.accessControlList != null
+          ? entity.outputLocation!.s3!.accessControlList!.permission
+          : null,
+      (entity, value) =>
+          entity.outputLocation != null &&
+              entity.outputLocation!.s3 != null &&
+              entity.outputLocation!.s3!.accessControlList != null
+          ? entity.copyWith(
+              outputLocation: entity.outputLocation!.copyWith(
+                s3: entity.outputLocation!.s3!.copyWith(
+                  accessControlList: entity
+                      .outputLocation!
+                      .s3!
+                      .accessControlList!
+                      .copyWith(permission: value as String?),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'bucketName',
+      (entity) =>
+          entity.outputLocation != null && entity.outputLocation!.s3 != null
+          ? entity.outputLocation!.s3!.bucketName
+          : null,
+      (entity, value) =>
+          entity.outputLocation != null && entity.outputLocation!.s3 != null
+          ? entity.copyWith(
+              outputLocation: entity.outputLocation!.copyWith(
+                s3: entity.outputLocation!.s3!.copyWith(
+                  bucketName: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'cannedACL',
+      (entity) =>
+          entity.outputLocation != null && entity.outputLocation!.s3 != null
+          ? entity.outputLocation!.s3!.cannedACL
+          : null,
+      (entity, value) =>
+          entity.outputLocation != null && entity.outputLocation!.s3 != null
+          ? entity.copyWith(
+              outputLocation: entity.outputLocation!.copyWith(
+                s3: entity.outputLocation!.s3!.copyWith(
+                  cannedACL: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'encryptionType',
+      (entity) =>
+          entity.outputLocation != null &&
+              entity.outputLocation!.s3 != null &&
+              entity.outputLocation!.s3!.encryption != null
+          ? entity.outputLocation!.s3!.encryption!.encryptionType
+          : null,
+      (entity, value) =>
+          entity.outputLocation != null &&
+              entity.outputLocation!.s3 != null &&
+              entity.outputLocation!.s3!.encryption != null
+          ? entity.copyWith(
+              outputLocation: entity.outputLocation!.copyWith(
+                s3: entity.outputLocation!.s3!.copyWith(
+                  encryption: entity.outputLocation!.s3!.encryption!.copyWith(
+                    encryptionType: value as String?,
+                  ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'kMSContext',
+      (entity) =>
+          entity.outputLocation != null &&
+              entity.outputLocation!.s3 != null &&
+              entity.outputLocation!.s3!.encryption != null
+          ? entity.outputLocation!.s3!.encryption!.kMSContext
+          : null,
+      (entity, value) =>
+          entity.outputLocation != null &&
+              entity.outputLocation!.s3 != null &&
+              entity.outputLocation!.s3!.encryption != null
+          ? entity.copyWith(
+              outputLocation: entity.outputLocation!.copyWith(
+                s3: entity.outputLocation!.s3!.copyWith(
+                  encryption: entity.outputLocation!.s3!.encryption!.copyWith(
+                    kMSContext: value as String?,
+                  ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'kMSKeyId',
+      (entity) =>
+          entity.outputLocation != null &&
+              entity.outputLocation!.s3 != null &&
+              entity.outputLocation!.s3!.encryption != null
+          ? entity.outputLocation!.s3!.encryption!.kMSKeyId
+          : null,
+      (entity, value) =>
+          entity.outputLocation != null &&
+              entity.outputLocation!.s3 != null &&
+              entity.outputLocation!.s3!.encryption != null
+          ? entity.copyWith(
+              outputLocation: entity.outputLocation!.copyWith(
+                s3: entity.outputLocation!.s3!.copyWith(
+                  encryption: entity.outputLocation!.s3!.encryption!.copyWith(
+                    kMSKeyId: value as String?,
+                  ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'prefix',
+      (entity) =>
+          entity.outputLocation != null && entity.outputLocation!.s3 != null
+          ? entity.outputLocation!.s3!.prefix
+          : null,
+      (entity, value) =>
+          entity.outputLocation != null && entity.outputLocation!.s3 != null
+          ? entity.copyWith(
+              outputLocation: entity.outputLocation!.copyWith(
+                s3: entity.outputLocation!.s3!.copyWith(
+                  prefix: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'storageClass',
+      (entity) =>
+          entity.outputLocation != null && entity.outputLocation!.s3 != null
+          ? entity.outputLocation!.s3!.storageClass
+          : null,
+      (entity, value) =>
+          entity.outputLocation != null && entity.outputLocation!.s3 != null
+          ? entity.copyWith(
+              outputLocation: entity.outputLocation!.copyWith(
+                s3: entity.outputLocation!.s3!.copyWith(
+                  storageClass: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'key',
+      (entity) =>
+          entity.outputLocation != null &&
+              entity.outputLocation!.s3 != null &&
+              entity.outputLocation!.s3!.tagging != null &&
+              entity.outputLocation!.s3!.tagging!.tagSet != null
+          ? entity.outputLocation!.s3!.tagging!.tagSet!.key
+          : null,
+      (entity, value) =>
+          entity.outputLocation != null &&
+              entity.outputLocation!.s3 != null &&
+              entity.outputLocation!.s3!.tagging != null &&
+              entity.outputLocation!.s3!.tagging!.tagSet != null
+          ? entity.copyWith(
+              outputLocation: entity.outputLocation!.copyWith(
+                s3: entity.outputLocation!.s3!.copyWith(
+                  tagging: entity.outputLocation!.s3!.tagging!.copyWith(
+                    tagSet: entity.outputLocation!.s3!.tagging!.tagSet!
+                        .copyWith(key: value as String?),
+                  ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'value',
+      (entity) =>
+          entity.outputLocation != null &&
+              entity.outputLocation!.s3 != null &&
+              entity.outputLocation!.s3!.tagging != null &&
+              entity.outputLocation!.s3!.tagging!.tagSet != null
+          ? entity.outputLocation!.s3!.tagging!.tagSet!.value
+          : null,
+      (entity, value) =>
+          entity.outputLocation != null &&
+              entity.outputLocation!.s3 != null &&
+              entity.outputLocation!.s3!.tagging != null &&
+              entity.outputLocation!.s3!.tagging!.tagSet != null
+          ? entity.copyWith(
+              outputLocation: entity.outputLocation!.copyWith(
+                s3: entity.outputLocation!.s3!.copyWith(
+                  tagging: entity.outputLocation!.s3!.tagging!.copyWith(
+                    tagSet: entity.outputLocation!.s3!.tagging!.tagSet!
+                        .copyWith(value: value as String?),
+                  ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'name',
+      (entity) =>
+          entity.outputLocation != null &&
+              entity.outputLocation!.s3 != null &&
+              entity.outputLocation!.s3!.userMetadata != null
+          ? entity.outputLocation!.s3!.userMetadata!.name
+          : null,
+      (entity, value) =>
+          entity.outputLocation != null &&
+              entity.outputLocation!.s3 != null &&
+              entity.outputLocation!.s3!.userMetadata != null
+          ? entity.copyWith(
+              outputLocation: entity.outputLocation!.copyWith(
+                s3: entity.outputLocation!.s3!.copyWith(
+                  userMetadata: entity.outputLocation!.s3!.userMetadata!
+                      .copyWith(name: value as String?),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'value',
+      (entity) =>
+          entity.outputLocation != null &&
+              entity.outputLocation!.s3 != null &&
+              entity.outputLocation!.s3!.userMetadata != null
+          ? entity.outputLocation!.s3!.userMetadata!.value
+          : null,
+      (entity, value) =>
+          entity.outputLocation != null &&
+              entity.outputLocation!.s3 != null &&
+              entity.outputLocation!.s3!.userMetadata != null
+          ? entity.copyWith(
+              outputLocation: entity.outputLocation!.copyWith(
+                s3: entity.outputLocation!.s3!.copyWith(
+                  userMetadata: entity.outputLocation!.s3!.userMetadata!
+                      .copyWith(value: value as String?),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'expression',
+      (entity) => entity.selectParameters != null
+          ? entity.selectParameters!.expression
+          : null,
+      (entity, value) => entity.selectParameters != null
+          ? entity.copyWith(
+              selectParameters: entity.selectParameters!.copyWith(
+                expression: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'expressionType',
+      (entity) => entity.selectParameters != null
+          ? entity.selectParameters!.expressionType
+          : null,
+      (entity, value) => entity.selectParameters != null
+          ? entity.copyWith(
+              selectParameters: entity.selectParameters!.copyWith(
+                expressionType: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'compressionType',
+      (entity) =>
+          entity.selectParameters != null &&
+              entity.selectParameters!.inputSerialization != null
+          ? entity.selectParameters!.inputSerialization!.compressionType
+          : null,
+      (entity, value) =>
+          entity.selectParameters != null &&
+              entity.selectParameters!.inputSerialization != null
+          ? entity.copyWith(
+              selectParameters: entity.selectParameters!.copyWith(
+                inputSerialization: entity.selectParameters!.inputSerialization!
+                    .copyWith(compressionType: value as String?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'allowQuotedRecordDelimiter',
+      (entity) =>
+          entity.selectParameters != null &&
+              entity.selectParameters!.inputSerialization != null &&
+              entity.selectParameters!.inputSerialization!.cSV != null
+          ? entity
+                .selectParameters!
+                .inputSerialization!
+                .cSV!
+                .allowQuotedRecordDelimiter
+          : null,
+      (entity, value) =>
+          entity.selectParameters != null &&
+              entity.selectParameters!.inputSerialization != null &&
+              entity.selectParameters!.inputSerialization!.cSV != null
+          ? entity.copyWith(
+              selectParameters: entity.selectParameters!.copyWith(
+                inputSerialization: entity.selectParameters!.inputSerialization!
+                    .copyWith(
+                      cSV: entity.selectParameters!.inputSerialization!.cSV!
+                          .copyWith(allowQuotedRecordDelimiter: value as bool?),
+                    ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'comments',
+      (entity) =>
+          entity.selectParameters != null &&
+              entity.selectParameters!.inputSerialization != null &&
+              entity.selectParameters!.inputSerialization!.cSV != null
+          ? entity.selectParameters!.inputSerialization!.cSV!.comments
+          : null,
+      (entity, value) =>
+          entity.selectParameters != null &&
+              entity.selectParameters!.inputSerialization != null &&
+              entity.selectParameters!.inputSerialization!.cSV != null
+          ? entity.copyWith(
+              selectParameters: entity.selectParameters!.copyWith(
+                inputSerialization: entity.selectParameters!.inputSerialization!
+                    .copyWith(
+                      cSV: entity.selectParameters!.inputSerialization!.cSV!
+                          .copyWith(comments: value as String?),
+                    ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'fieldDelimiter',
+      (entity) =>
+          entity.selectParameters != null &&
+              entity.selectParameters!.inputSerialization != null &&
+              entity.selectParameters!.inputSerialization!.cSV != null
+          ? entity.selectParameters!.inputSerialization!.cSV!.fieldDelimiter
+          : null,
+      (entity, value) =>
+          entity.selectParameters != null &&
+              entity.selectParameters!.inputSerialization != null &&
+              entity.selectParameters!.inputSerialization!.cSV != null
+          ? entity.copyWith(
+              selectParameters: entity.selectParameters!.copyWith(
+                inputSerialization: entity.selectParameters!.inputSerialization!
+                    .copyWith(
+                      cSV: entity.selectParameters!.inputSerialization!.cSV!
+                          .copyWith(fieldDelimiter: value as String?),
+                    ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'fileHeaderInfo',
+      (entity) =>
+          entity.selectParameters != null &&
+              entity.selectParameters!.inputSerialization != null &&
+              entity.selectParameters!.inputSerialization!.cSV != null
+          ? entity.selectParameters!.inputSerialization!.cSV!.fileHeaderInfo
+          : null,
+      (entity, value) =>
+          entity.selectParameters != null &&
+              entity.selectParameters!.inputSerialization != null &&
+              entity.selectParameters!.inputSerialization!.cSV != null
+          ? entity.copyWith(
+              selectParameters: entity.selectParameters!.copyWith(
+                inputSerialization: entity.selectParameters!.inputSerialization!
+                    .copyWith(
+                      cSV: entity.selectParameters!.inputSerialization!.cSV!
+                          .copyWith(fileHeaderInfo: value as String?),
+                    ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'quoteCharacter',
+      (entity) =>
+          entity.selectParameters != null &&
+              entity.selectParameters!.inputSerialization != null &&
+              entity.selectParameters!.inputSerialization!.cSV != null
+          ? entity.selectParameters!.inputSerialization!.cSV!.quoteCharacter
+          : null,
+      (entity, value) =>
+          entity.selectParameters != null &&
+              entity.selectParameters!.inputSerialization != null &&
+              entity.selectParameters!.inputSerialization!.cSV != null
+          ? entity.copyWith(
+              selectParameters: entity.selectParameters!.copyWith(
+                inputSerialization: entity.selectParameters!.inputSerialization!
+                    .copyWith(
+                      cSV: entity.selectParameters!.inputSerialization!.cSV!
+                          .copyWith(quoteCharacter: value as String?),
+                    ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'quoteEscapeCharacter',
+      (entity) =>
+          entity.selectParameters != null &&
+              entity.selectParameters!.inputSerialization != null &&
+              entity.selectParameters!.inputSerialization!.cSV != null
+          ? entity
+                .selectParameters!
+                .inputSerialization!
+                .cSV!
+                .quoteEscapeCharacter
+          : null,
+      (entity, value) =>
+          entity.selectParameters != null &&
+              entity.selectParameters!.inputSerialization != null &&
+              entity.selectParameters!.inputSerialization!.cSV != null
+          ? entity.copyWith(
+              selectParameters: entity.selectParameters!.copyWith(
+                inputSerialization: entity.selectParameters!.inputSerialization!
+                    .copyWith(
+                      cSV: entity.selectParameters!.inputSerialization!.cSV!
+                          .copyWith(quoteEscapeCharacter: value as String?),
+                    ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'recordDelimiter',
+      (entity) =>
+          entity.selectParameters != null &&
+              entity.selectParameters!.inputSerialization != null &&
+              entity.selectParameters!.inputSerialization!.cSV != null
+          ? entity.selectParameters!.inputSerialization!.cSV!.recordDelimiter
+          : null,
+      (entity, value) =>
+          entity.selectParameters != null &&
+              entity.selectParameters!.inputSerialization != null &&
+              entity.selectParameters!.inputSerialization!.cSV != null
+          ? entity.copyWith(
+              selectParameters: entity.selectParameters!.copyWith(
+                inputSerialization: entity.selectParameters!.inputSerialization!
+                    .copyWith(
+                      cSV: entity.selectParameters!.inputSerialization!.cSV!
+                          .copyWith(recordDelimiter: value as String?),
+                    ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'type',
+      (entity) =>
+          entity.selectParameters != null &&
+              entity.selectParameters!.inputSerialization != null &&
+              entity.selectParameters!.inputSerialization!.jSON != null
+          ? entity.selectParameters!.inputSerialization!.jSON!.type
+          : null,
+      (entity, value) =>
+          entity.selectParameters != null &&
+              entity.selectParameters!.inputSerialization != null &&
+              entity.selectParameters!.inputSerialization!.jSON != null
+          ? entity.copyWith(
+              selectParameters: entity.selectParameters!.copyWith(
+                inputSerialization: entity.selectParameters!.inputSerialization!
+                    .copyWith(
+                      jSON: entity.selectParameters!.inputSerialization!.jSON!
+                          .copyWith(type: value as String?),
+                    ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'parquet',
+      (entity) =>
+          entity.selectParameters != null &&
+              entity.selectParameters!.inputSerialization != null
+          ? entity.selectParameters!.inputSerialization!.parquet
+          : null,
+      (entity, value) =>
+          entity.selectParameters != null &&
+              entity.selectParameters!.inputSerialization != null
+          ? entity.copyWith(
+              selectParameters: entity.selectParameters!.copyWith(
+                inputSerialization: entity.selectParameters!.inputSerialization!
+                    .copyWith(parquet: value as ParquetInput?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'fieldDelimiter',
+      (entity) =>
+          entity.selectParameters != null &&
+              entity.selectParameters!.outputSerialization != null &&
+              entity.selectParameters!.outputSerialization!.cSV != null
+          ? entity.selectParameters!.outputSerialization!.cSV!.fieldDelimiter
+          : null,
+      (entity, value) =>
+          entity.selectParameters != null &&
+              entity.selectParameters!.outputSerialization != null &&
+              entity.selectParameters!.outputSerialization!.cSV != null
+          ? entity.copyWith(
+              selectParameters: entity.selectParameters!.copyWith(
+                outputSerialization: entity
+                    .selectParameters!
+                    .outputSerialization!
+                    .copyWith(
+                      cSV: entity.selectParameters!.outputSerialization!.cSV!
+                          .copyWith(fieldDelimiter: value as String?),
+                    ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'quoteCharacter',
+      (entity) =>
+          entity.selectParameters != null &&
+              entity.selectParameters!.outputSerialization != null &&
+              entity.selectParameters!.outputSerialization!.cSV != null
+          ? entity.selectParameters!.outputSerialization!.cSV!.quoteCharacter
+          : null,
+      (entity, value) =>
+          entity.selectParameters != null &&
+              entity.selectParameters!.outputSerialization != null &&
+              entity.selectParameters!.outputSerialization!.cSV != null
+          ? entity.copyWith(
+              selectParameters: entity.selectParameters!.copyWith(
+                outputSerialization: entity
+                    .selectParameters!
+                    .outputSerialization!
+                    .copyWith(
+                      cSV: entity.selectParameters!.outputSerialization!.cSV!
+                          .copyWith(quoteCharacter: value as String?),
+                    ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'quoteEscapeCharacter',
+      (entity) =>
+          entity.selectParameters != null &&
+              entity.selectParameters!.outputSerialization != null &&
+              entity.selectParameters!.outputSerialization!.cSV != null
+          ? entity
+                .selectParameters!
+                .outputSerialization!
+                .cSV!
+                .quoteEscapeCharacter
+          : null,
+      (entity, value) =>
+          entity.selectParameters != null &&
+              entity.selectParameters!.outputSerialization != null &&
+              entity.selectParameters!.outputSerialization!.cSV != null
+          ? entity.copyWith(
+              selectParameters: entity.selectParameters!.copyWith(
+                outputSerialization: entity
+                    .selectParameters!
+                    .outputSerialization!
+                    .copyWith(
+                      cSV: entity.selectParameters!.outputSerialization!.cSV!
+                          .copyWith(quoteEscapeCharacter: value as String?),
+                    ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'quoteFields',
+      (entity) =>
+          entity.selectParameters != null &&
+              entity.selectParameters!.outputSerialization != null &&
+              entity.selectParameters!.outputSerialization!.cSV != null
+          ? entity.selectParameters!.outputSerialization!.cSV!.quoteFields
+          : null,
+      (entity, value) =>
+          entity.selectParameters != null &&
+              entity.selectParameters!.outputSerialization != null &&
+              entity.selectParameters!.outputSerialization!.cSV != null
+          ? entity.copyWith(
+              selectParameters: entity.selectParameters!.copyWith(
+                outputSerialization: entity
+                    .selectParameters!
+                    .outputSerialization!
+                    .copyWith(
+                      cSV: entity.selectParameters!.outputSerialization!.cSV!
+                          .copyWith(quoteFields: value as String?),
+                    ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'recordDelimiter',
+      (entity) =>
+          entity.selectParameters != null &&
+              entity.selectParameters!.outputSerialization != null &&
+              entity.selectParameters!.outputSerialization!.cSV != null
+          ? entity.selectParameters!.outputSerialization!.cSV!.recordDelimiter
+          : null,
+      (entity, value) =>
+          entity.selectParameters != null &&
+              entity.selectParameters!.outputSerialization != null &&
+              entity.selectParameters!.outputSerialization!.cSV != null
+          ? entity.copyWith(
+              selectParameters: entity.selectParameters!.copyWith(
+                outputSerialization: entity
+                    .selectParameters!
+                    .outputSerialization!
+                    .copyWith(
+                      cSV: entity.selectParameters!.outputSerialization!.cSV!
+                          .copyWith(recordDelimiter: value as String?),
+                    ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'recordDelimiter',
+      (entity) =>
+          entity.selectParameters != null &&
+              entity.selectParameters!.outputSerialization != null &&
+              entity.selectParameters!.outputSerialization!.jSON != null
+          ? entity.selectParameters!.outputSerialization!.jSON!.recordDelimiter
+          : null,
+      (entity, value) =>
+          entity.selectParameters != null &&
+              entity.selectParameters!.outputSerialization != null &&
+              entity.selectParameters!.outputSerialization!.jSON != null
+          ? entity.copyWith(
+              selectParameters: entity.selectParameters!.copyWith(
+                outputSerialization: entity
+                    .selectParameters!
+                    .outputSerialization!
+                    .copyWith(
+                      jSON: entity.selectParameters!.outputSerialization!.jSON!
+                          .copyWith(recordDelimiter: value as String?),
+                    ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'tier',
+      (entity) => entity.tier,
+      (entity, value) => entity.copyWith(tier: value as String?),
+    )),
+    (ZorphyDescriptorField<RestoreRequest, Object?>(
+      'type',
+      (entity) => entity.type,
+      (entity, value) => entity.copyWith(type: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    RestoreRequest.daysPointer,
+    RestoreRequest.descriptionPointer,
+    '/glacierJobParameters/tier',
+    '/outputLocation/s3/accessControlList/grantee/displayName',
+    '/outputLocation/s3/accessControlList/grantee/emailAddress',
+    '/outputLocation/s3/accessControlList/grantee/iD',
+    '/outputLocation/s3/accessControlList/grantee/type',
+    '/outputLocation/s3/accessControlList/grantee/uRI',
+    '/outputLocation/s3/accessControlList/permission',
+    '/outputLocation/s3/bucketName',
+    '/outputLocation/s3/cannedACL',
+    '/outputLocation/s3/encryption/encryptionType',
+    '/outputLocation/s3/encryption/kMSContext',
+    '/outputLocation/s3/encryption/kMSKeyId',
+    '/outputLocation/s3/prefix',
+    '/outputLocation/s3/storageClass',
+    '/outputLocation/s3/tagging/tagSet/key',
+    '/outputLocation/s3/tagging/tagSet/value',
+    '/outputLocation/s3/userMetadata/name',
+    '/outputLocation/s3/userMetadata/value',
+    '/selectParameters/expression',
+    '/selectParameters/expressionType',
+    '/selectParameters/inputSerialization/compressionType',
+    '/selectParameters/inputSerialization/cSV/allowQuotedRecordDelimiter',
+    '/selectParameters/inputSerialization/cSV/comments',
+    '/selectParameters/inputSerialization/cSV/fieldDelimiter',
+    '/selectParameters/inputSerialization/cSV/fileHeaderInfo',
+    '/selectParameters/inputSerialization/cSV/quoteCharacter',
+    '/selectParameters/inputSerialization/cSV/quoteEscapeCharacter',
+    '/selectParameters/inputSerialization/cSV/recordDelimiter',
+    '/selectParameters/inputSerialization/jSON/type',
+    '/selectParameters/inputSerialization/parquet',
+    '/selectParameters/outputSerialization/cSV/fieldDelimiter',
+    '/selectParameters/outputSerialization/cSV/quoteCharacter',
+    '/selectParameters/outputSerialization/cSV/quoteEscapeCharacter',
+    '/selectParameters/outputSerialization/cSV/quoteFields',
+    '/selectParameters/outputSerialization/cSV/recordDelimiter',
+    '/selectParameters/outputSerialization/jSON/recordDelimiter',
+    RestoreRequest.tierPointer,
+    RestoreRequest.typePointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    RestoreRequest.daysPointer,
+    RestoreRequest.descriptionPointer,
+    '/glacierJobParameters/tier',
+    '/outputLocation/s3/accessControlList/grantee/displayName',
+    '/outputLocation/s3/accessControlList/grantee/emailAddress',
+    '/outputLocation/s3/accessControlList/grantee/iD',
+    '/outputLocation/s3/accessControlList/grantee/type',
+    '/outputLocation/s3/accessControlList/grantee/uRI',
+    '/outputLocation/s3/accessControlList/permission',
+    '/outputLocation/s3/bucketName',
+    '/outputLocation/s3/cannedACL',
+    '/outputLocation/s3/encryption/encryptionType',
+    '/outputLocation/s3/encryption/kMSContext',
+    '/outputLocation/s3/encryption/kMSKeyId',
+    '/outputLocation/s3/prefix',
+    '/outputLocation/s3/storageClass',
+    '/outputLocation/s3/tagging/tagSet/key',
+    '/outputLocation/s3/tagging/tagSet/value',
+    '/outputLocation/s3/userMetadata/name',
+    '/outputLocation/s3/userMetadata/value',
+    '/selectParameters/expression',
+    '/selectParameters/expressionType',
+    '/selectParameters/inputSerialization/compressionType',
+    '/selectParameters/inputSerialization/cSV/allowQuotedRecordDelimiter',
+    '/selectParameters/inputSerialization/cSV/comments',
+    '/selectParameters/inputSerialization/cSV/fieldDelimiter',
+    '/selectParameters/inputSerialization/cSV/fileHeaderInfo',
+    '/selectParameters/inputSerialization/cSV/quoteCharacter',
+    '/selectParameters/inputSerialization/cSV/quoteEscapeCharacter',
+    '/selectParameters/inputSerialization/cSV/recordDelimiter',
+    '/selectParameters/inputSerialization/jSON/type',
+    '/selectParameters/inputSerialization/parquet',
+    '/selectParameters/outputSerialization/cSV/fieldDelimiter',
+    '/selectParameters/outputSerialization/cSV/quoteCharacter',
+    '/selectParameters/outputSerialization/cSV/quoteEscapeCharacter',
+    '/selectParameters/outputSerialization/cSV/quoteFields',
+    '/selectParameters/outputSerialization/cSV/recordDelimiter',
+    '/selectParameters/outputSerialization/jSON/recordDelimiter',
+    RestoreRequest.tierPointer,
+    RestoreRequest.typePointer,
+  ];
+
   String get typeName {
     return 'RestoreRequest';
   }
 
-  List<Field<RestoreRequest, Object?>> get fields {
+  List<ZorphyDescriptorField<RestoreRequest, Object?>> get fields {
     return [
-      Field<RestoreRequest, Object?>(
+      ZorphyDescriptorField<RestoreRequest, Object?>(
         'days',
         (entity) => entity.days,
         (entity, value) => entity.copyWith(days: value as int?),
       ),
-      Field<RestoreRequest, Object?>(
+      ZorphyDescriptorField<RestoreRequest, Object?>(
         'description',
         (entity) => entity.description,
         (entity, value) => entity.copyWith(description: value as String?),
       ),
-      Field<RestoreRequest, Object?>(
+      ZorphyDescriptorField<RestoreRequest, Object?>(
         'glacierJobParameters',
         (entity) => entity.glacierJobParameters,
         (entity, value) => entity.copyWith(
           glacierJobParameters: value as GlacierJobParameters?,
         ),
       ),
-      Field<RestoreRequest, Object?>(
+      ZorphyDescriptorField<RestoreRequest, Object?>(
         'outputLocation',
         (entity) => entity.outputLocation,
         (entity, value) =>
             entity.copyWith(outputLocation: value as OutputLocation?),
       ),
-      Field<RestoreRequest, Object?>(
+      ZorphyDescriptorField<RestoreRequest, Object?>(
         'selectParameters',
         (entity) => entity.selectParameters,
         (entity, value) =>
             entity.copyWith(selectParameters: value as SelectParameters?),
       ),
-      Field<RestoreRequest, Object?>(
+      ZorphyDescriptorField<RestoreRequest, Object?>(
         'tier',
         (entity) => entity.tier,
         (entity, value) => entity.copyWith(tier: value as String?),
       ),
-      Field<RestoreRequest, Object?>(
+      ZorphyDescriptorField<RestoreRequest, Object?>(
         'type',
         (entity) => entity.type,
         (entity, value) => entity.copyWith(type: value as String?),
@@ -50477,12 +63769,26 @@ final class _RestoreRequestDescriptor
     return RestoreRequest.fromWire(raw, mode: mode);
   }
 
-  Field<RestoreRequest, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<RestoreRequest, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<RestoreRequest, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -50493,18 +63799,122 @@ final class _RoutingRuleDescriptor
     implements ZorphyValueDescriptor<RoutingRule> {
   const _RoutingRuleDescriptor._();
 
+  static final List<ZorphyDescriptorField<RoutingRule, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<RoutingRule, Object?>(
+      'httpErrorCodeReturnedEquals',
+      (entity) => entity.condition != null
+          ? entity.condition!.httpErrorCodeReturnedEquals
+          : null,
+      (entity, value) => entity.condition != null
+          ? entity.copyWith(
+              condition: entity.condition!.copyWith(
+                httpErrorCodeReturnedEquals: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RoutingRule, Object?>(
+      'keyPrefixEquals',
+      (entity) =>
+          entity.condition != null ? entity.condition!.keyPrefixEquals : null,
+      (entity, value) => entity.condition != null
+          ? entity.copyWith(
+              condition: entity.condition!.copyWith(
+                keyPrefixEquals: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RoutingRule, Object?>(
+      'hostName',
+      (entity) => entity.redirect != null ? entity.redirect!.hostName : null,
+      (entity, value) => entity.redirect != null
+          ? entity.copyWith(
+              redirect: entity.redirect!.copyWith(hostName: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RoutingRule, Object?>(
+      'httpRedirectCode',
+      (entity) =>
+          entity.redirect != null ? entity.redirect!.httpRedirectCode : null,
+      (entity, value) => entity.redirect != null
+          ? entity.copyWith(
+              redirect: entity.redirect!.copyWith(
+                httpRedirectCode: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RoutingRule, Object?>(
+      'protocol',
+      (entity) => entity.redirect != null ? entity.redirect!.protocol : null,
+      (entity, value) => entity.redirect != null
+          ? entity.copyWith(
+              redirect: entity.redirect!.copyWith(protocol: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RoutingRule, Object?>(
+      'replaceKeyPrefixWith',
+      (entity) => entity.redirect != null
+          ? entity.redirect!.replaceKeyPrefixWith
+          : null,
+      (entity, value) => entity.redirect != null
+          ? entity.copyWith(
+              redirect: entity.redirect!.copyWith(
+                replaceKeyPrefixWith: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<RoutingRule, Object?>(
+      'replaceKeyWith',
+      (entity) =>
+          entity.redirect != null ? entity.redirect!.replaceKeyWith : null,
+      (entity, value) => entity.redirect != null
+          ? entity.copyWith(
+              redirect: entity.redirect!.copyWith(
+                replaceKeyWith: value as String?,
+              ),
+            )
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/condition/httpErrorCodeReturnedEquals',
+    '/condition/keyPrefixEquals',
+    '/redirect/hostName',
+    '/redirect/httpRedirectCode',
+    '/redirect/protocol',
+    '/redirect/replaceKeyPrefixWith',
+    '/redirect/replaceKeyWith',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/condition/httpErrorCodeReturnedEquals',
+    '/condition/keyPrefixEquals',
+    '/redirect/hostName',
+    '/redirect/httpRedirectCode',
+    '/redirect/protocol',
+    '/redirect/replaceKeyPrefixWith',
+    '/redirect/replaceKeyWith',
+  ];
+
   String get typeName {
     return 'RoutingRule';
   }
 
-  List<Field<RoutingRule, Object?>> get fields {
+  List<ZorphyDescriptorField<RoutingRule, Object?>> get fields {
     return [
-      Field<RoutingRule, Object?>(
+      ZorphyDescriptorField<RoutingRule, Object?>(
         'condition',
         (entity) => entity.condition,
         (entity, value) => entity.copyWith(condition: value as Condition?),
       ),
-      Field<RoutingRule, Object?>(
+      ZorphyDescriptorField<RoutingRule, Object?>(
         'redirect',
         (entity) => entity.redirect,
         (entity, value) => entity.copyWith(redirect: value as Redirect?),
@@ -50523,12 +63933,24 @@ final class _RoutingRuleDescriptor
     return RoutingRule.fromWire(raw, mode: mode);
   }
 
-  Field<RoutingRule, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<RoutingRule, Object?>? fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<RoutingRule, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -50538,13 +63960,174 @@ final class _RoutingRuleDescriptor
 final class _RuleDescriptor implements ZorphyValueDescriptor<Rule> {
   const _RuleDescriptor._();
 
+  static final List<ZorphyDescriptorField<Rule, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<Rule, Object?>(
+      'daysAfterInitiation',
+      (entity) => entity.abortIncompleteMultipartUpload != null
+          ? entity.abortIncompleteMultipartUpload!.daysAfterInitiation
+          : null,
+      (entity, value) => entity.abortIncompleteMultipartUpload != null
+          ? entity.copyWith(
+              abortIncompleteMultipartUpload: entity
+                  .abortIncompleteMultipartUpload!
+                  .copyWith(daysAfterInitiation: value as int?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<Rule, Object?>(
+      'date',
+      (entity) => entity.expiration != null ? entity.expiration!.date : null,
+      (entity, value) => entity.expiration != null
+          ? entity.copyWith(
+              expiration: entity.expiration!.copyWith(date: value as DateTime?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<Rule, Object?>(
+      'days',
+      (entity) => entity.expiration != null ? entity.expiration!.days : null,
+      (entity, value) => entity.expiration != null
+          ? entity.copyWith(
+              expiration: entity.expiration!.copyWith(days: value as int?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<Rule, Object?>(
+      'expiredObjectDeleteMarker',
+      (entity) => entity.expiration != null
+          ? entity.expiration!.expiredObjectDeleteMarker
+          : null,
+      (entity, value) => entity.expiration != null
+          ? entity.copyWith(
+              expiration: entity.expiration!.copyWith(
+                expiredObjectDeleteMarker: value as bool?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<Rule, Object?>(
+      'iD',
+      (entity) => entity.iD,
+      (entity, value) => entity.copyWith(iD: value as String?),
+    )),
+    (ZorphyDescriptorField<Rule, Object?>(
+      'noncurrentDays',
+      (entity) => entity.noncurrentVersionExpiration != null
+          ? entity.noncurrentVersionExpiration!.noncurrentDays
+          : null,
+      (entity, value) => entity.noncurrentVersionExpiration != null
+          ? entity.copyWith(
+              noncurrentVersionExpiration: entity.noncurrentVersionExpiration!
+                  .copyWith(noncurrentDays: value as int?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<Rule, Object?>(
+      'noncurrentDays',
+      (entity) => entity.noncurrentVersionTransition != null
+          ? entity.noncurrentVersionTransition!.noncurrentDays
+          : null,
+      (entity, value) => entity.noncurrentVersionTransition != null
+          ? entity.copyWith(
+              noncurrentVersionTransition: entity.noncurrentVersionTransition!
+                  .copyWith(noncurrentDays: value as int?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<Rule, Object?>(
+      'storageClass',
+      (entity) => entity.noncurrentVersionTransition != null
+          ? entity.noncurrentVersionTransition!.storageClass
+          : null,
+      (entity, value) => entity.noncurrentVersionTransition != null
+          ? entity.copyWith(
+              noncurrentVersionTransition: entity.noncurrentVersionTransition!
+                  .copyWith(storageClass: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<Rule, Object?>(
+      'prefix',
+      (entity) => entity.prefix,
+      (entity, value) => entity.copyWith(prefix: value as String?),
+    )),
+    (ZorphyDescriptorField<Rule, Object?>(
+      'status',
+      (entity) => entity.status,
+      (entity, value) => entity.copyWith(status: value as String?),
+    )),
+    (ZorphyDescriptorField<Rule, Object?>(
+      'date',
+      (entity) => entity.transition != null ? entity.transition!.date : null,
+      (entity, value) => entity.transition != null
+          ? entity.copyWith(
+              transition: entity.transition!.copyWith(date: value as DateTime?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<Rule, Object?>(
+      'days',
+      (entity) => entity.transition != null ? entity.transition!.days : null,
+      (entity, value) => entity.transition != null
+          ? entity.copyWith(
+              transition: entity.transition!.copyWith(days: value as int?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<Rule, Object?>(
+      'storageClass',
+      (entity) =>
+          entity.transition != null ? entity.transition!.storageClass : null,
+      (entity, value) => entity.transition != null
+          ? entity.copyWith(
+              transition: entity.transition!.copyWith(
+                storageClass: value as String?,
+              ),
+            )
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/abortIncompleteMultipartUpload/daysAfterInitiation',
+    '/expiration/date',
+    '/expiration/days',
+    '/expiration/expiredObjectDeleteMarker',
+    Rule.iDPointer,
+    '/noncurrentVersionExpiration/noncurrentDays',
+    '/noncurrentVersionTransition/noncurrentDays',
+    '/noncurrentVersionTransition/storageClass',
+    Rule.prefixPointer,
+    Rule.statusPointer,
+    '/transition/date',
+    '/transition/days',
+    '/transition/storageClass',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/abortIncompleteMultipartUpload/daysAfterInitiation',
+    '/expiration/date',
+    '/expiration/days',
+    '/expiration/expiredObjectDeleteMarker',
+    Rule.iDPointer,
+    '/noncurrentVersionExpiration/noncurrentDays',
+    '/noncurrentVersionTransition/noncurrentDays',
+    '/noncurrentVersionTransition/storageClass',
+    Rule.prefixPointer,
+    Rule.statusPointer,
+    '/transition/date',
+    '/transition/days',
+    '/transition/storageClass',
+  ];
+
   String get typeName {
     return 'Rule';
   }
 
-  List<Field<Rule, Object?>> get fields {
+  List<ZorphyDescriptorField<Rule, Object?>> get fields {
     return [
-      Field<Rule, Object?>(
+      ZorphyDescriptorField<Rule, Object?>(
         'abortIncompleteMultipartUpload',
         (entity) => entity.abortIncompleteMultipartUpload,
         (entity, value) => entity.copyWith(
@@ -50552,42 +64135,42 @@ final class _RuleDescriptor implements ZorphyValueDescriptor<Rule> {
               value as AbortIncompleteMultipartUpload?,
         ),
       ),
-      Field<Rule, Object?>(
+      ZorphyDescriptorField<Rule, Object?>(
         'expiration',
         (entity) => entity.expiration,
         (entity, value) =>
             entity.copyWith(expiration: value as LifecycleExpiration?),
       ),
-      Field<Rule, Object?>(
+      ZorphyDescriptorField<Rule, Object?>(
         'iD',
         (entity) => entity.iD,
         (entity, value) => entity.copyWith(iD: value as String?),
       ),
-      Field<Rule, Object?>(
+      ZorphyDescriptorField<Rule, Object?>(
         'noncurrentVersionExpiration',
         (entity) => entity.noncurrentVersionExpiration,
         (entity, value) => entity.copyWith(
           noncurrentVersionExpiration: value as NoncurrentVersionExpiration?,
         ),
       ),
-      Field<Rule, Object?>(
+      ZorphyDescriptorField<Rule, Object?>(
         'noncurrentVersionTransition',
         (entity) => entity.noncurrentVersionTransition,
         (entity, value) => entity.copyWith(
           noncurrentVersionTransition: value as NoncurrentVersionTransition?,
         ),
       ),
-      Field<Rule, Object?>(
+      ZorphyDescriptorField<Rule, Object?>(
         'prefix',
         (entity) => entity.prefix,
         (entity, value) => entity.copyWith(prefix: value as String?),
       ),
-      Field<Rule, Object?>(
+      ZorphyDescriptorField<Rule, Object?>(
         'status',
         (entity) => entity.status,
         (entity, value) => entity.copyWith(status: value as String?),
       ),
-      Field<Rule, Object?>(
+      ZorphyDescriptorField<Rule, Object?>(
         'transition',
         (entity) => entity.transition,
         (entity, value) => entity.copyWith(transition: value as Transition?),
@@ -50606,12 +64189,24 @@ final class _RuleDescriptor implements ZorphyValueDescriptor<Rule> {
     return Rule.fromWire(raw, mode: mode);
   }
 
-  Field<Rule, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<Rule, Object?>? fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<Rule, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -50622,13 +64217,47 @@ final class _S3KeyFilterDescriptor
     implements ZorphyValueDescriptor<S3KeyFilter> {
   const _S3KeyFilterDescriptor._();
 
+  static final List<ZorphyDescriptorField<S3KeyFilter, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<S3KeyFilter, Object?>(
+      'name',
+      (entity) => entity.filterRules != null ? entity.filterRules!.name : null,
+      (entity, value) => entity.filterRules != null
+          ? entity.copyWith(
+              filterRules: entity.filterRules!.copyWith(name: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<S3KeyFilter, Object?>(
+      'value',
+      (entity) => entity.filterRules != null ? entity.filterRules!.value : null,
+      (entity, value) => entity.filterRules != null
+          ? entity.copyWith(
+              filterRules: entity.filterRules!.copyWith(
+                value: value as String?,
+              ),
+            )
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/filterRules/name',
+    '/filterRules/value',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/filterRules/name',
+    '/filterRules/value',
+  ];
+
   String get typeName {
     return 'S3KeyFilter';
   }
 
-  List<Field<S3KeyFilter, Object?>> get fields {
+  List<ZorphyDescriptorField<S3KeyFilter, Object?>> get fields {
     return [
-      Field<S3KeyFilter, Object?>(
+      ZorphyDescriptorField<S3KeyFilter, Object?>(
         'filterRules',
         (entity) => entity.filterRules,
         (entity, value) => entity.copyWith(filterRules: value as FilterRule?),
@@ -50647,12 +64276,24 @@ final class _S3KeyFilterDescriptor
     return S3KeyFilter.fromWire(raw, mode: mode);
   }
 
-  Field<S3KeyFilter, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<S3KeyFilter, Object?>? fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<S3KeyFilter, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -50662,48 +64303,310 @@ final class _S3KeyFilterDescriptor
 final class _S3LocationDescriptor implements ZorphyValueDescriptor<S3Location> {
   const _S3LocationDescriptor._();
 
+  static final List<ZorphyDescriptorField<S3Location, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<S3Location, Object?>(
+      'displayName',
+      (entity) =>
+          entity.accessControlList != null &&
+              entity.accessControlList!.grantee != null
+          ? entity.accessControlList!.grantee!.displayName
+          : null,
+      (entity, value) =>
+          entity.accessControlList != null &&
+              entity.accessControlList!.grantee != null
+          ? entity.copyWith(
+              accessControlList: entity.accessControlList!.copyWith(
+                grantee: entity.accessControlList!.grantee!.copyWith(
+                  displayName: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<S3Location, Object?>(
+      'emailAddress',
+      (entity) =>
+          entity.accessControlList != null &&
+              entity.accessControlList!.grantee != null
+          ? entity.accessControlList!.grantee!.emailAddress
+          : null,
+      (entity, value) =>
+          entity.accessControlList != null &&
+              entity.accessControlList!.grantee != null
+          ? entity.copyWith(
+              accessControlList: entity.accessControlList!.copyWith(
+                grantee: entity.accessControlList!.grantee!.copyWith(
+                  emailAddress: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<S3Location, Object?>(
+      'iD',
+      (entity) =>
+          entity.accessControlList != null &&
+              entity.accessControlList!.grantee != null
+          ? entity.accessControlList!.grantee!.iD
+          : null,
+      (entity, value) =>
+          entity.accessControlList != null &&
+              entity.accessControlList!.grantee != null
+          ? entity.copyWith(
+              accessControlList: entity.accessControlList!.copyWith(
+                grantee: entity.accessControlList!.grantee!.copyWith(
+                  iD: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<S3Location, Object?>(
+      'type',
+      (entity) =>
+          entity.accessControlList != null &&
+              entity.accessControlList!.grantee != null
+          ? entity.accessControlList!.grantee!.type
+          : null,
+      (entity, value) =>
+          entity.accessControlList != null &&
+              entity.accessControlList!.grantee != null
+          ? entity.copyWith(
+              accessControlList: entity.accessControlList!.copyWith(
+                grantee: entity.accessControlList!.grantee!.copyWith(
+                  type: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<S3Location, Object?>(
+      'uRI',
+      (entity) =>
+          entity.accessControlList != null &&
+              entity.accessControlList!.grantee != null
+          ? entity.accessControlList!.grantee!.uRI
+          : null,
+      (entity, value) =>
+          entity.accessControlList != null &&
+              entity.accessControlList!.grantee != null
+          ? entity.copyWith(
+              accessControlList: entity.accessControlList!.copyWith(
+                grantee: entity.accessControlList!.grantee!.copyWith(
+                  uRI: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<S3Location, Object?>(
+      'permission',
+      (entity) => entity.accessControlList != null
+          ? entity.accessControlList!.permission
+          : null,
+      (entity, value) => entity.accessControlList != null
+          ? entity.copyWith(
+              accessControlList: entity.accessControlList!.copyWith(
+                permission: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<S3Location, Object?>(
+      'bucketName',
+      (entity) => entity.bucketName,
+      (entity, value) => entity.copyWith(bucketName: value as String?),
+    )),
+    (ZorphyDescriptorField<S3Location, Object?>(
+      'cannedACL',
+      (entity) => entity.cannedACL,
+      (entity, value) => entity.copyWith(cannedACL: value as String?),
+    )),
+    (ZorphyDescriptorField<S3Location, Object?>(
+      'encryptionType',
+      (entity) =>
+          entity.encryption != null ? entity.encryption!.encryptionType : null,
+      (entity, value) => entity.encryption != null
+          ? entity.copyWith(
+              encryption: entity.encryption!.copyWith(
+                encryptionType: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<S3Location, Object?>(
+      'kMSContext',
+      (entity) =>
+          entity.encryption != null ? entity.encryption!.kMSContext : null,
+      (entity, value) => entity.encryption != null
+          ? entity.copyWith(
+              encryption: entity.encryption!.copyWith(
+                kMSContext: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<S3Location, Object?>(
+      'kMSKeyId',
+      (entity) =>
+          entity.encryption != null ? entity.encryption!.kMSKeyId : null,
+      (entity, value) => entity.encryption != null
+          ? entity.copyWith(
+              encryption: entity.encryption!.copyWith(
+                kMSKeyId: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<S3Location, Object?>(
+      'prefix',
+      (entity) => entity.prefix,
+      (entity, value) => entity.copyWith(prefix: value as String?),
+    )),
+    (ZorphyDescriptorField<S3Location, Object?>(
+      'storageClass',
+      (entity) => entity.storageClass,
+      (entity, value) => entity.copyWith(storageClass: value as String?),
+    )),
+    (ZorphyDescriptorField<S3Location, Object?>(
+      'key',
+      (entity) => entity.tagging != null && entity.tagging!.tagSet != null
+          ? entity.tagging!.tagSet!.key
+          : null,
+      (entity, value) =>
+          entity.tagging != null && entity.tagging!.tagSet != null
+          ? entity.copyWith(
+              tagging: entity.tagging!.copyWith(
+                tagSet: entity.tagging!.tagSet!.copyWith(key: value as String?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<S3Location, Object?>(
+      'value',
+      (entity) => entity.tagging != null && entity.tagging!.tagSet != null
+          ? entity.tagging!.tagSet!.value
+          : null,
+      (entity, value) =>
+          entity.tagging != null && entity.tagging!.tagSet != null
+          ? entity.copyWith(
+              tagging: entity.tagging!.copyWith(
+                tagSet: entity.tagging!.tagSet!.copyWith(
+                  value: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<S3Location, Object?>(
+      'name',
+      (entity) =>
+          entity.userMetadata != null ? entity.userMetadata!.name : null,
+      (entity, value) => entity.userMetadata != null
+          ? entity.copyWith(
+              userMetadata: entity.userMetadata!.copyWith(
+                name: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<S3Location, Object?>(
+      'value',
+      (entity) =>
+          entity.userMetadata != null ? entity.userMetadata!.value : null,
+      (entity, value) => entity.userMetadata != null
+          ? entity.copyWith(
+              userMetadata: entity.userMetadata!.copyWith(
+                value: value as String?,
+              ),
+            )
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/accessControlList/grantee/displayName',
+    '/accessControlList/grantee/emailAddress',
+    '/accessControlList/grantee/iD',
+    '/accessControlList/grantee/type',
+    '/accessControlList/grantee/uRI',
+    '/accessControlList/permission',
+    S3Location.bucketNamePointer,
+    S3Location.cannedACLPointer,
+    '/encryption/encryptionType',
+    '/encryption/kMSContext',
+    '/encryption/kMSKeyId',
+    S3Location.prefixPointer,
+    S3Location.storageClassPointer,
+    '/tagging/tagSet/key',
+    '/tagging/tagSet/value',
+    '/userMetadata/name',
+    '/userMetadata/value',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/accessControlList/grantee/displayName',
+    '/accessControlList/grantee/emailAddress',
+    '/accessControlList/grantee/iD',
+    '/accessControlList/grantee/type',
+    '/accessControlList/grantee/uRI',
+    '/accessControlList/permission',
+    S3Location.bucketNamePointer,
+    S3Location.cannedACLPointer,
+    '/encryption/encryptionType',
+    '/encryption/kMSContext',
+    '/encryption/kMSKeyId',
+    S3Location.prefixPointer,
+    S3Location.storageClassPointer,
+    '/tagging/tagSet/key',
+    '/tagging/tagSet/value',
+    '/userMetadata/name',
+    '/userMetadata/value',
+  ];
+
   String get typeName {
     return 'S3Location';
   }
 
-  List<Field<S3Location, Object?>> get fields {
+  List<ZorphyDescriptorField<S3Location, Object?>> get fields {
     return [
-      Field<S3Location, Object?>(
+      ZorphyDescriptorField<S3Location, Object?>(
         'accessControlList',
         (entity) => entity.accessControlList,
         (entity, value) => entity.copyWith(accessControlList: value as Grant?),
       ),
-      Field<S3Location, Object?>(
+      ZorphyDescriptorField<S3Location, Object?>(
         'bucketName',
         (entity) => entity.bucketName,
         (entity, value) => entity.copyWith(bucketName: value as String?),
       ),
-      Field<S3Location, Object?>(
+      ZorphyDescriptorField<S3Location, Object?>(
         'cannedACL',
         (entity) => entity.cannedACL,
         (entity, value) => entity.copyWith(cannedACL: value as String?),
       ),
-      Field<S3Location, Object?>(
+      ZorphyDescriptorField<S3Location, Object?>(
         'encryption',
         (entity) => entity.encryption,
         (entity, value) => entity.copyWith(encryption: value as Encryption?),
       ),
-      Field<S3Location, Object?>(
+      ZorphyDescriptorField<S3Location, Object?>(
         'prefix',
         (entity) => entity.prefix,
         (entity, value) => entity.copyWith(prefix: value as String?),
       ),
-      Field<S3Location, Object?>(
+      ZorphyDescriptorField<S3Location, Object?>(
         'storageClass',
         (entity) => entity.storageClass,
         (entity, value) => entity.copyWith(storageClass: value as String?),
       ),
-      Field<S3Location, Object?>(
+      ZorphyDescriptorField<S3Location, Object?>(
         'tagging',
         (entity) => entity.tagging,
         (entity, value) => entity.copyWith(tagging: value as Tagging?),
       ),
-      Field<S3Location, Object?>(
+      ZorphyDescriptorField<S3Location, Object?>(
         'userMetadata',
         (entity) => entity.userMetadata,
         (entity, value) =>
@@ -50723,12 +64626,24 @@ final class _S3LocationDescriptor implements ZorphyValueDescriptor<S3Location> {
     return S3Location.fromWire(raw, mode: mode);
   }
 
-  Field<S3Location, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<S3Location, Object?>? fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<S3Location, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -50738,18 +64653,42 @@ final class _S3LocationDescriptor implements ZorphyValueDescriptor<S3Location> {
 final class _ScanRangeDescriptor implements ZorphyValueDescriptor<ScanRange> {
   const _ScanRangeDescriptor._();
 
+  static final List<ZorphyDescriptorField<ScanRange, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<ScanRange, Object?>(
+      'end',
+      (entity) => entity.end,
+      (entity, value) => entity.copyWith(end: value as int?),
+    )),
+    (ZorphyDescriptorField<ScanRange, Object?>(
+      'start',
+      (entity) => entity.start,
+      (entity, value) => entity.copyWith(start: value as int?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    ScanRange.endPointer,
+    ScanRange.startPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    ScanRange.endPointer,
+    ScanRange.startPointer,
+  ];
+
   String get typeName {
     return 'ScanRange';
   }
 
-  List<Field<ScanRange, Object?>> get fields {
+  List<ZorphyDescriptorField<ScanRange, Object?>> get fields {
     return [
-      Field<ScanRange, Object?>(
+      ZorphyDescriptorField<ScanRange, Object?>(
         'end',
         (entity) => entity.end,
         (entity, value) => entity.copyWith(end: value as int?),
       ),
-      Field<ScanRange, Object?>(
+      ZorphyDescriptorField<ScanRange, Object?>(
         'start',
         (entity) => entity.start,
         (entity, value) => entity.copyWith(start: value as int?),
@@ -50768,12 +64707,24 @@ final class _ScanRangeDescriptor implements ZorphyValueDescriptor<ScanRange> {
     return ScanRange.fromWire(raw, mode: mode);
   }
 
-  Field<ScanRange, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<ScanRange, Object?>? fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<ScanRange, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -50784,33 +64735,176 @@ final class _SelectObjectContentEventStreamDescriptor
     implements ZorphyValueDescriptor<SelectObjectContentEventStream> {
   const _SelectObjectContentEventStreamDescriptor._();
 
+  static final List<
+    ZorphyDescriptorField<SelectObjectContentEventStream, Object?>
+  >
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<SelectObjectContentEventStream, Object?>(
+      'cont',
+      (entity) => entity.cont,
+      (entity, value) => entity.copyWith(cont: value as ContinuationEvent?),
+    )),
+    (ZorphyDescriptorField<SelectObjectContentEventStream, Object?>(
+      'end',
+      (entity) => entity.end,
+      (entity, value) => entity.copyWith(end: value as EndEvent?),
+    )),
+    (ZorphyDescriptorField<SelectObjectContentEventStream, Object?>(
+      'bytesProcessed',
+      (entity) => entity.progress != null && entity.progress!.details != null
+          ? entity.progress!.details!.bytesProcessed
+          : null,
+      (entity, value) =>
+          entity.progress != null && entity.progress!.details != null
+          ? entity.copyWith(
+              progress: entity.progress!.copyWith(
+                details: entity.progress!.details!.copyWith(
+                  bytesProcessed: value as int?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<SelectObjectContentEventStream, Object?>(
+      'bytesReturned',
+      (entity) => entity.progress != null && entity.progress!.details != null
+          ? entity.progress!.details!.bytesReturned
+          : null,
+      (entity, value) =>
+          entity.progress != null && entity.progress!.details != null
+          ? entity.copyWith(
+              progress: entity.progress!.copyWith(
+                details: entity.progress!.details!.copyWith(
+                  bytesReturned: value as int?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<SelectObjectContentEventStream, Object?>(
+      'bytesScanned',
+      (entity) => entity.progress != null && entity.progress!.details != null
+          ? entity.progress!.details!.bytesScanned
+          : null,
+      (entity, value) =>
+          entity.progress != null && entity.progress!.details != null
+          ? entity.copyWith(
+              progress: entity.progress!.copyWith(
+                details: entity.progress!.details!.copyWith(
+                  bytesScanned: value as int?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<SelectObjectContentEventStream, Object?>(
+      'payload',
+      (entity) => entity.records != null ? entity.records!.payload : null,
+      (entity, value) => entity.records != null
+          ? entity.copyWith(
+              records: entity.records!.copyWith(payload: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<SelectObjectContentEventStream, Object?>(
+      'bytesProcessed',
+      (entity) => entity.stats != null && entity.stats!.details != null
+          ? entity.stats!.details!.bytesProcessed
+          : null,
+      (entity, value) => entity.stats != null && entity.stats!.details != null
+          ? entity.copyWith(
+              stats: entity.stats!.copyWith(
+                details: entity.stats!.details!.copyWith(
+                  bytesProcessed: value as int?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<SelectObjectContentEventStream, Object?>(
+      'bytesReturned',
+      (entity) => entity.stats != null && entity.stats!.details != null
+          ? entity.stats!.details!.bytesReturned
+          : null,
+      (entity, value) => entity.stats != null && entity.stats!.details != null
+          ? entity.copyWith(
+              stats: entity.stats!.copyWith(
+                details: entity.stats!.details!.copyWith(
+                  bytesReturned: value as int?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<SelectObjectContentEventStream, Object?>(
+      'bytesScanned',
+      (entity) => entity.stats != null && entity.stats!.details != null
+          ? entity.stats!.details!.bytesScanned
+          : null,
+      (entity, value) => entity.stats != null && entity.stats!.details != null
+          ? entity.copyWith(
+              stats: entity.stats!.copyWith(
+                details: entity.stats!.details!.copyWith(
+                  bytesScanned: value as int?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    SelectObjectContentEventStream.contPointer,
+    SelectObjectContentEventStream.endPointer,
+    '/progress/details/bytesProcessed',
+    '/progress/details/bytesReturned',
+    '/progress/details/bytesScanned',
+    '/records/payload',
+    '/stats/details/bytesProcessed',
+    '/stats/details/bytesReturned',
+    '/stats/details/bytesScanned',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    SelectObjectContentEventStream.contPointer,
+    SelectObjectContentEventStream.endPointer,
+    '/progress/details/bytesProcessed',
+    '/progress/details/bytesReturned',
+    '/progress/details/bytesScanned',
+    '/records/payload',
+    '/stats/details/bytesProcessed',
+    '/stats/details/bytesReturned',
+    '/stats/details/bytesScanned',
+  ];
+
   String get typeName {
     return 'SelectObjectContentEventStream';
   }
 
-  List<Field<SelectObjectContentEventStream, Object?>> get fields {
+  List<ZorphyDescriptorField<SelectObjectContentEventStream, Object?>>
+  get fields {
     return [
-      Field<SelectObjectContentEventStream, Object?>(
+      ZorphyDescriptorField<SelectObjectContentEventStream, Object?>(
         'cont',
         (entity) => entity.cont,
         (entity, value) => entity.copyWith(cont: value as ContinuationEvent?),
       ),
-      Field<SelectObjectContentEventStream, Object?>(
+      ZorphyDescriptorField<SelectObjectContentEventStream, Object?>(
         'end',
         (entity) => entity.end,
         (entity, value) => entity.copyWith(end: value as EndEvent?),
       ),
-      Field<SelectObjectContentEventStream, Object?>(
+      ZorphyDescriptorField<SelectObjectContentEventStream, Object?>(
         'progress',
         (entity) => entity.progress,
         (entity, value) => entity.copyWith(progress: value as ProgressEvent?),
       ),
-      Field<SelectObjectContentEventStream, Object?>(
+      ZorphyDescriptorField<SelectObjectContentEventStream, Object?>(
         'records',
         (entity) => entity.records,
         (entity, value) => entity.copyWith(records: value as RecordsEvent?),
       ),
-      Field<SelectObjectContentEventStream, Object?>(
+      ZorphyDescriptorField<SelectObjectContentEventStream, Object?>(
         'stats',
         (entity) => entity.stats,
         (entity, value) => entity.copyWith(stats: value as StatsEvent?),
@@ -50829,14 +64923,25 @@ final class _SelectObjectContentEventStreamDescriptor
     return SelectObjectContentEventStream.fromWire(raw, mode: mode);
   }
 
-  Field<SelectObjectContentEventStream, Object?>? fieldByPath(
+  ZorphyDescriptorField<SelectObjectContentEventStream, Object?>? fieldByPath(
     String jsonPointer,
   ) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<SelectObjectContentEventStream, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -50847,29 +64952,377 @@ final class _SelectParametersDescriptor
     implements ZorphyValueDescriptor<SelectParameters> {
   const _SelectParametersDescriptor._();
 
+  static final List<ZorphyDescriptorField<SelectParameters, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<SelectParameters, Object?>(
+      'expression',
+      (entity) => entity.expression,
+      (entity, value) => entity.copyWith(expression: value as String?),
+    )),
+    (ZorphyDescriptorField<SelectParameters, Object?>(
+      'expressionType',
+      (entity) => entity.expressionType,
+      (entity, value) => entity.copyWith(expressionType: value as String?),
+    )),
+    (ZorphyDescriptorField<SelectParameters, Object?>(
+      'compressionType',
+      (entity) => entity.inputSerialization != null
+          ? entity.inputSerialization!.compressionType
+          : null,
+      (entity, value) => entity.inputSerialization != null
+          ? entity.copyWith(
+              inputSerialization: entity.inputSerialization!.copyWith(
+                compressionType: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<SelectParameters, Object?>(
+      'allowQuotedRecordDelimiter',
+      (entity) =>
+          entity.inputSerialization != null &&
+              entity.inputSerialization!.cSV != null
+          ? entity.inputSerialization!.cSV!.allowQuotedRecordDelimiter
+          : null,
+      (entity, value) =>
+          entity.inputSerialization != null &&
+              entity.inputSerialization!.cSV != null
+          ? entity.copyWith(
+              inputSerialization: entity.inputSerialization!.copyWith(
+                cSV: entity.inputSerialization!.cSV!.copyWith(
+                  allowQuotedRecordDelimiter: value as bool?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<SelectParameters, Object?>(
+      'comments',
+      (entity) =>
+          entity.inputSerialization != null &&
+              entity.inputSerialization!.cSV != null
+          ? entity.inputSerialization!.cSV!.comments
+          : null,
+      (entity, value) =>
+          entity.inputSerialization != null &&
+              entity.inputSerialization!.cSV != null
+          ? entity.copyWith(
+              inputSerialization: entity.inputSerialization!.copyWith(
+                cSV: entity.inputSerialization!.cSV!.copyWith(
+                  comments: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<SelectParameters, Object?>(
+      'fieldDelimiter',
+      (entity) =>
+          entity.inputSerialization != null &&
+              entity.inputSerialization!.cSV != null
+          ? entity.inputSerialization!.cSV!.fieldDelimiter
+          : null,
+      (entity, value) =>
+          entity.inputSerialization != null &&
+              entity.inputSerialization!.cSV != null
+          ? entity.copyWith(
+              inputSerialization: entity.inputSerialization!.copyWith(
+                cSV: entity.inputSerialization!.cSV!.copyWith(
+                  fieldDelimiter: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<SelectParameters, Object?>(
+      'fileHeaderInfo',
+      (entity) =>
+          entity.inputSerialization != null &&
+              entity.inputSerialization!.cSV != null
+          ? entity.inputSerialization!.cSV!.fileHeaderInfo
+          : null,
+      (entity, value) =>
+          entity.inputSerialization != null &&
+              entity.inputSerialization!.cSV != null
+          ? entity.copyWith(
+              inputSerialization: entity.inputSerialization!.copyWith(
+                cSV: entity.inputSerialization!.cSV!.copyWith(
+                  fileHeaderInfo: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<SelectParameters, Object?>(
+      'quoteCharacter',
+      (entity) =>
+          entity.inputSerialization != null &&
+              entity.inputSerialization!.cSV != null
+          ? entity.inputSerialization!.cSV!.quoteCharacter
+          : null,
+      (entity, value) =>
+          entity.inputSerialization != null &&
+              entity.inputSerialization!.cSV != null
+          ? entity.copyWith(
+              inputSerialization: entity.inputSerialization!.copyWith(
+                cSV: entity.inputSerialization!.cSV!.copyWith(
+                  quoteCharacter: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<SelectParameters, Object?>(
+      'quoteEscapeCharacter',
+      (entity) =>
+          entity.inputSerialization != null &&
+              entity.inputSerialization!.cSV != null
+          ? entity.inputSerialization!.cSV!.quoteEscapeCharacter
+          : null,
+      (entity, value) =>
+          entity.inputSerialization != null &&
+              entity.inputSerialization!.cSV != null
+          ? entity.copyWith(
+              inputSerialization: entity.inputSerialization!.copyWith(
+                cSV: entity.inputSerialization!.cSV!.copyWith(
+                  quoteEscapeCharacter: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<SelectParameters, Object?>(
+      'recordDelimiter',
+      (entity) =>
+          entity.inputSerialization != null &&
+              entity.inputSerialization!.cSV != null
+          ? entity.inputSerialization!.cSV!.recordDelimiter
+          : null,
+      (entity, value) =>
+          entity.inputSerialization != null &&
+              entity.inputSerialization!.cSV != null
+          ? entity.copyWith(
+              inputSerialization: entity.inputSerialization!.copyWith(
+                cSV: entity.inputSerialization!.cSV!.copyWith(
+                  recordDelimiter: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<SelectParameters, Object?>(
+      'type',
+      (entity) =>
+          entity.inputSerialization != null &&
+              entity.inputSerialization!.jSON != null
+          ? entity.inputSerialization!.jSON!.type
+          : null,
+      (entity, value) =>
+          entity.inputSerialization != null &&
+              entity.inputSerialization!.jSON != null
+          ? entity.copyWith(
+              inputSerialization: entity.inputSerialization!.copyWith(
+                jSON: entity.inputSerialization!.jSON!.copyWith(
+                  type: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<SelectParameters, Object?>(
+      'parquet',
+      (entity) => entity.inputSerialization != null
+          ? entity.inputSerialization!.parquet
+          : null,
+      (entity, value) => entity.inputSerialization != null
+          ? entity.copyWith(
+              inputSerialization: entity.inputSerialization!.copyWith(
+                parquet: value as ParquetInput?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<SelectParameters, Object?>(
+      'fieldDelimiter',
+      (entity) =>
+          entity.outputSerialization != null &&
+              entity.outputSerialization!.cSV != null
+          ? entity.outputSerialization!.cSV!.fieldDelimiter
+          : null,
+      (entity, value) =>
+          entity.outputSerialization != null &&
+              entity.outputSerialization!.cSV != null
+          ? entity.copyWith(
+              outputSerialization: entity.outputSerialization!.copyWith(
+                cSV: entity.outputSerialization!.cSV!.copyWith(
+                  fieldDelimiter: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<SelectParameters, Object?>(
+      'quoteCharacter',
+      (entity) =>
+          entity.outputSerialization != null &&
+              entity.outputSerialization!.cSV != null
+          ? entity.outputSerialization!.cSV!.quoteCharacter
+          : null,
+      (entity, value) =>
+          entity.outputSerialization != null &&
+              entity.outputSerialization!.cSV != null
+          ? entity.copyWith(
+              outputSerialization: entity.outputSerialization!.copyWith(
+                cSV: entity.outputSerialization!.cSV!.copyWith(
+                  quoteCharacter: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<SelectParameters, Object?>(
+      'quoteEscapeCharacter',
+      (entity) =>
+          entity.outputSerialization != null &&
+              entity.outputSerialization!.cSV != null
+          ? entity.outputSerialization!.cSV!.quoteEscapeCharacter
+          : null,
+      (entity, value) =>
+          entity.outputSerialization != null &&
+              entity.outputSerialization!.cSV != null
+          ? entity.copyWith(
+              outputSerialization: entity.outputSerialization!.copyWith(
+                cSV: entity.outputSerialization!.cSV!.copyWith(
+                  quoteEscapeCharacter: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<SelectParameters, Object?>(
+      'quoteFields',
+      (entity) =>
+          entity.outputSerialization != null &&
+              entity.outputSerialization!.cSV != null
+          ? entity.outputSerialization!.cSV!.quoteFields
+          : null,
+      (entity, value) =>
+          entity.outputSerialization != null &&
+              entity.outputSerialization!.cSV != null
+          ? entity.copyWith(
+              outputSerialization: entity.outputSerialization!.copyWith(
+                cSV: entity.outputSerialization!.cSV!.copyWith(
+                  quoteFields: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<SelectParameters, Object?>(
+      'recordDelimiter',
+      (entity) =>
+          entity.outputSerialization != null &&
+              entity.outputSerialization!.cSV != null
+          ? entity.outputSerialization!.cSV!.recordDelimiter
+          : null,
+      (entity, value) =>
+          entity.outputSerialization != null &&
+              entity.outputSerialization!.cSV != null
+          ? entity.copyWith(
+              outputSerialization: entity.outputSerialization!.copyWith(
+                cSV: entity.outputSerialization!.cSV!.copyWith(
+                  recordDelimiter: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<SelectParameters, Object?>(
+      'recordDelimiter',
+      (entity) =>
+          entity.outputSerialization != null &&
+              entity.outputSerialization!.jSON != null
+          ? entity.outputSerialization!.jSON!.recordDelimiter
+          : null,
+      (entity, value) =>
+          entity.outputSerialization != null &&
+              entity.outputSerialization!.jSON != null
+          ? entity.copyWith(
+              outputSerialization: entity.outputSerialization!.copyWith(
+                jSON: entity.outputSerialization!.jSON!.copyWith(
+                  recordDelimiter: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    SelectParameters.expressionPointer,
+    SelectParameters.expressionTypePointer,
+    '/inputSerialization/compressionType',
+    '/inputSerialization/cSV/allowQuotedRecordDelimiter',
+    '/inputSerialization/cSV/comments',
+    '/inputSerialization/cSV/fieldDelimiter',
+    '/inputSerialization/cSV/fileHeaderInfo',
+    '/inputSerialization/cSV/quoteCharacter',
+    '/inputSerialization/cSV/quoteEscapeCharacter',
+    '/inputSerialization/cSV/recordDelimiter',
+    '/inputSerialization/jSON/type',
+    '/inputSerialization/parquet',
+    '/outputSerialization/cSV/fieldDelimiter',
+    '/outputSerialization/cSV/quoteCharacter',
+    '/outputSerialization/cSV/quoteEscapeCharacter',
+    '/outputSerialization/cSV/quoteFields',
+    '/outputSerialization/cSV/recordDelimiter',
+    '/outputSerialization/jSON/recordDelimiter',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    SelectParameters.expressionPointer,
+    SelectParameters.expressionTypePointer,
+    '/inputSerialization/compressionType',
+    '/inputSerialization/cSV/allowQuotedRecordDelimiter',
+    '/inputSerialization/cSV/comments',
+    '/inputSerialization/cSV/fieldDelimiter',
+    '/inputSerialization/cSV/fileHeaderInfo',
+    '/inputSerialization/cSV/quoteCharacter',
+    '/inputSerialization/cSV/quoteEscapeCharacter',
+    '/inputSerialization/cSV/recordDelimiter',
+    '/inputSerialization/jSON/type',
+    '/inputSerialization/parquet',
+    '/outputSerialization/cSV/fieldDelimiter',
+    '/outputSerialization/cSV/quoteCharacter',
+    '/outputSerialization/cSV/quoteEscapeCharacter',
+    '/outputSerialization/cSV/quoteFields',
+    '/outputSerialization/cSV/recordDelimiter',
+    '/outputSerialization/jSON/recordDelimiter',
+  ];
+
   String get typeName {
     return 'SelectParameters';
   }
 
-  List<Field<SelectParameters, Object?>> get fields {
+  List<ZorphyDescriptorField<SelectParameters, Object?>> get fields {
     return [
-      Field<SelectParameters, Object?>(
+      ZorphyDescriptorField<SelectParameters, Object?>(
         'expression',
         (entity) => entity.expression,
         (entity, value) => entity.copyWith(expression: value as String?),
       ),
-      Field<SelectParameters, Object?>(
+      ZorphyDescriptorField<SelectParameters, Object?>(
         'expressionType',
         (entity) => entity.expressionType,
         (entity, value) => entity.copyWith(expressionType: value as String?),
       ),
-      Field<SelectParameters, Object?>(
+      ZorphyDescriptorField<SelectParameters, Object?>(
         'inputSerialization',
         (entity) => entity.inputSerialization,
         (entity, value) =>
             entity.copyWith(inputSerialization: value as InputSerialization?),
       ),
-      Field<SelectParameters, Object?>(
+      ZorphyDescriptorField<SelectParameters, Object?>(
         'outputSerialization',
         (entity) => entity.outputSerialization,
         (entity, value) =>
@@ -50889,12 +65342,26 @@ final class _SelectParametersDescriptor
     return SelectParameters.fromWire(raw, mode: mode);
   }
 
-  Field<SelectParameters, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<SelectParameters, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<SelectParameters, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -50905,18 +65372,45 @@ final class _ServerSideEncryptionByDefaultDescriptor
     implements ZorphyValueDescriptor<ServerSideEncryptionByDefault> {
   const _ServerSideEncryptionByDefaultDescriptor._();
 
+  static final List<
+    ZorphyDescriptorField<ServerSideEncryptionByDefault, Object?>
+  >
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<ServerSideEncryptionByDefault, Object?>(
+      'kMSMasterKeyID',
+      (entity) => entity.kMSMasterKeyID,
+      (entity, value) => entity.copyWith(kMSMasterKeyID: value as String?),
+    )),
+    (ZorphyDescriptorField<ServerSideEncryptionByDefault, Object?>(
+      'sSEAlgorithm',
+      (entity) => entity.sSEAlgorithm,
+      (entity, value) => entity.copyWith(sSEAlgorithm: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    ServerSideEncryptionByDefault.kMSMasterKeyIDPointer,
+    ServerSideEncryptionByDefault.sSEAlgorithmPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    ServerSideEncryptionByDefault.kMSMasterKeyIDPointer,
+    ServerSideEncryptionByDefault.sSEAlgorithmPointer,
+  ];
+
   String get typeName {
     return 'ServerSideEncryptionByDefault';
   }
 
-  List<Field<ServerSideEncryptionByDefault, Object?>> get fields {
+  List<ZorphyDescriptorField<ServerSideEncryptionByDefault, Object?>>
+  get fields {
     return [
-      Field<ServerSideEncryptionByDefault, Object?>(
+      ZorphyDescriptorField<ServerSideEncryptionByDefault, Object?>(
         'kMSMasterKeyID',
         (entity) => entity.kMSMasterKeyID,
         (entity, value) => entity.copyWith(kMSMasterKeyID: value as String?),
       ),
-      Field<ServerSideEncryptionByDefault, Object?>(
+      ZorphyDescriptorField<ServerSideEncryptionByDefault, Object?>(
         'sSEAlgorithm',
         (entity) => entity.sSEAlgorithm,
         (entity, value) => entity.copyWith(sSEAlgorithm: value as String?),
@@ -50935,14 +65429,25 @@ final class _ServerSideEncryptionByDefaultDescriptor
     return ServerSideEncryptionByDefault.fromWire(raw, mode: mode);
   }
 
-  Field<ServerSideEncryptionByDefault, Object?>? fieldByPath(
+  ZorphyDescriptorField<ServerSideEncryptionByDefault, Object?>? fieldByPath(
     String jsonPointer,
   ) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<ServerSideEncryptionByDefault, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -50953,13 +65458,70 @@ final class _ServerSideEncryptionConfigurationDescriptor
     implements ZorphyValueDescriptor<ServerSideEncryptionConfiguration> {
   const _ServerSideEncryptionConfigurationDescriptor._();
 
+  static final List<
+    ZorphyDescriptorField<ServerSideEncryptionConfiguration, Object?>
+  >
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<ServerSideEncryptionConfiguration, Object?>(
+      'kMSMasterKeyID',
+      (entity) =>
+          entity.rules != null &&
+              entity.rules!.applyServerSideEncryptionByDefault != null
+          ? entity.rules!.applyServerSideEncryptionByDefault!.kMSMasterKeyID
+          : null,
+      (entity, value) =>
+          entity.rules != null &&
+              entity.rules!.applyServerSideEncryptionByDefault != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                applyServerSideEncryptionByDefault: entity
+                    .rules!
+                    .applyServerSideEncryptionByDefault!
+                    .copyWith(kMSMasterKeyID: value as String?),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ServerSideEncryptionConfiguration, Object?>(
+      'sSEAlgorithm',
+      (entity) =>
+          entity.rules != null &&
+              entity.rules!.applyServerSideEncryptionByDefault != null
+          ? entity.rules!.applyServerSideEncryptionByDefault!.sSEAlgorithm
+          : null,
+      (entity, value) =>
+          entity.rules != null &&
+              entity.rules!.applyServerSideEncryptionByDefault != null
+          ? entity.copyWith(
+              rules: entity.rules!.copyWith(
+                applyServerSideEncryptionByDefault: entity
+                    .rules!
+                    .applyServerSideEncryptionByDefault!
+                    .copyWith(sSEAlgorithm: value as String?),
+              ),
+            )
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/rules/applyServerSideEncryptionByDefault/kMSMasterKeyID',
+    '/rules/applyServerSideEncryptionByDefault/sSEAlgorithm',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/rules/applyServerSideEncryptionByDefault/kMSMasterKeyID',
+    '/rules/applyServerSideEncryptionByDefault/sSEAlgorithm',
+  ];
+
   String get typeName {
     return 'ServerSideEncryptionConfiguration';
   }
 
-  List<Field<ServerSideEncryptionConfiguration, Object?>> get fields {
+  List<ZorphyDescriptorField<ServerSideEncryptionConfiguration, Object?>>
+  get fields {
     return [
-      Field<ServerSideEncryptionConfiguration, Object?>(
+      ZorphyDescriptorField<ServerSideEncryptionConfiguration, Object?>(
         'rules',
         (entity) => entity.rules,
         (entity, value) =>
@@ -50979,14 +65541,24 @@ final class _ServerSideEncryptionConfigurationDescriptor
     return ServerSideEncryptionConfiguration.fromWire(raw, mode: mode);
   }
 
-  Field<ServerSideEncryptionConfiguration, Object?>? fieldByPath(
-    String jsonPointer,
-  ) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<ServerSideEncryptionConfiguration, Object?>?
+  fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<ServerSideEncryptionConfiguration, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -50997,13 +65569,53 @@ final class _ServerSideEncryptionRuleDescriptor
     implements ZorphyValueDescriptor<ServerSideEncryptionRule> {
   const _ServerSideEncryptionRuleDescriptor._();
 
+  static final List<ZorphyDescriptorField<ServerSideEncryptionRule, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<ServerSideEncryptionRule, Object?>(
+      'kMSMasterKeyID',
+      (entity) => entity.applyServerSideEncryptionByDefault != null
+          ? entity.applyServerSideEncryptionByDefault!.kMSMasterKeyID
+          : null,
+      (entity, value) => entity.applyServerSideEncryptionByDefault != null
+          ? entity.copyWith(
+              applyServerSideEncryptionByDefault: entity
+                  .applyServerSideEncryptionByDefault!
+                  .copyWith(kMSMasterKeyID: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<ServerSideEncryptionRule, Object?>(
+      'sSEAlgorithm',
+      (entity) => entity.applyServerSideEncryptionByDefault != null
+          ? entity.applyServerSideEncryptionByDefault!.sSEAlgorithm
+          : null,
+      (entity, value) => entity.applyServerSideEncryptionByDefault != null
+          ? entity.copyWith(
+              applyServerSideEncryptionByDefault: entity
+                  .applyServerSideEncryptionByDefault!
+                  .copyWith(sSEAlgorithm: value as String?),
+            )
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/applyServerSideEncryptionByDefault/kMSMasterKeyID',
+    '/applyServerSideEncryptionByDefault/sSEAlgorithm',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/applyServerSideEncryptionByDefault/kMSMasterKeyID',
+    '/applyServerSideEncryptionByDefault/sSEAlgorithm',
+  ];
+
   String get typeName {
     return 'ServerSideEncryptionRule';
   }
 
-  List<Field<ServerSideEncryptionRule, Object?>> get fields {
+  List<ZorphyDescriptorField<ServerSideEncryptionRule, Object?>> get fields {
     return [
-      Field<ServerSideEncryptionRule, Object?>(
+      ZorphyDescriptorField<ServerSideEncryptionRule, Object?>(
         'applyServerSideEncryptionByDefault',
         (entity) => entity.applyServerSideEncryptionByDefault,
         (entity, value) => entity.copyWith(
@@ -51025,12 +65637,25 @@ final class _ServerSideEncryptionRuleDescriptor
     return ServerSideEncryptionRule.fromWire(raw, mode: mode);
   }
 
-  Field<ServerSideEncryptionRule, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<ServerSideEncryptionRule, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<ServerSideEncryptionRule, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -51041,13 +65666,38 @@ final class _SourceSelectionCriteriaDescriptor
     implements ZorphyValueDescriptor<SourceSelectionCriteria> {
   const _SourceSelectionCriteriaDescriptor._();
 
+  static final List<ZorphyDescriptorField<SourceSelectionCriteria, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<SourceSelectionCriteria, Object?>(
+      'status',
+      (entity) => entity.sseKmsEncryptedObjects != null
+          ? entity.sseKmsEncryptedObjects!.status
+          : null,
+      (entity, value) => entity.sseKmsEncryptedObjects != null
+          ? entity.copyWith(
+              sseKmsEncryptedObjects: entity.sseKmsEncryptedObjects!.copyWith(
+                status: value as String?,
+              ),
+            )
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/sseKmsEncryptedObjects/status',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/sseKmsEncryptedObjects/status',
+  ];
+
   String get typeName {
     return 'SourceSelectionCriteria';
   }
 
-  List<Field<SourceSelectionCriteria, Object?>> get fields {
+  List<ZorphyDescriptorField<SourceSelectionCriteria, Object?>> get fields {
     return [
-      Field<SourceSelectionCriteria, Object?>(
+      ZorphyDescriptorField<SourceSelectionCriteria, Object?>(
         'sseKmsEncryptedObjects',
         (entity) => entity.sseKmsEncryptedObjects,
         (entity, value) => entity.copyWith(
@@ -51068,12 +65718,25 @@ final class _SourceSelectionCriteriaDescriptor
     return SourceSelectionCriteria.fromWire(raw, mode: mode);
   }
 
-  Field<SourceSelectionCriteria, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<SourceSelectionCriteria, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<SourceSelectionCriteria, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -51083,13 +65746,26 @@ final class _SourceSelectionCriteriaDescriptor
 final class _SSEKMSDescriptor implements ZorphyValueDescriptor<SSEKMS> {
   const _SSEKMSDescriptor._();
 
+  static final List<ZorphyDescriptorField<SSEKMS, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<SSEKMS, Object?>(
+      'keyId',
+      (entity) => entity.keyId,
+      (entity, value) => entity.copyWith(keyId: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [SSEKMS.keyIdPointer];
+
+  static final List<String> _descriptorWirePointers = [SSEKMS.keyIdPointer];
+
   String get typeName {
     return 'SSEKMS';
   }
 
-  List<Field<SSEKMS, Object?>> get fields {
+  List<ZorphyDescriptorField<SSEKMS, Object?>> get fields {
     return [
-      Field<SSEKMS, Object?>(
+      ZorphyDescriptorField<SSEKMS, Object?>(
         'keyId',
         (entity) => entity.keyId,
         (entity, value) => entity.copyWith(keyId: value as String?),
@@ -51108,12 +65784,24 @@ final class _SSEKMSDescriptor implements ZorphyValueDescriptor<SSEKMS> {
     return SSEKMS.fromWire(raw, mode: mode);
   }
 
-  Field<SSEKMS, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<SSEKMS, Object?>? fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<SSEKMS, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -51124,13 +65812,30 @@ final class _SseKmsEncryptedObjectsDescriptor
     implements ZorphyValueDescriptor<SseKmsEncryptedObjects> {
   const _SseKmsEncryptedObjectsDescriptor._();
 
+  static final List<ZorphyDescriptorField<SseKmsEncryptedObjects, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<SseKmsEncryptedObjects, Object?>(
+      'status',
+      (entity) => entity.status,
+      (entity, value) => entity.copyWith(status: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    SseKmsEncryptedObjects.statusPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    SseKmsEncryptedObjects.statusPointer,
+  ];
+
   String get typeName {
     return 'SseKmsEncryptedObjects';
   }
 
-  List<Field<SseKmsEncryptedObjects, Object?>> get fields {
+  List<ZorphyDescriptorField<SseKmsEncryptedObjects, Object?>> get fields {
     return [
-      Field<SseKmsEncryptedObjects, Object?>(
+      ZorphyDescriptorField<SseKmsEncryptedObjects, Object?>(
         'status',
         (entity) => entity.status,
         (entity, value) => entity.copyWith(status: value as String?),
@@ -51149,12 +65854,25 @@ final class _SseKmsEncryptedObjectsDescriptor
     return SseKmsEncryptedObjects.fromWire(raw, mode: mode);
   }
 
-  Field<SseKmsEncryptedObjects, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<SseKmsEncryptedObjects, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<SseKmsEncryptedObjects, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -51165,11 +65883,18 @@ final class _S3ManagedEncryptionDescriptor
     implements ZorphyValueDescriptor<S3ManagedEncryption> {
   const _S3ManagedEncryptionDescriptor._();
 
+  static final List<ZorphyDescriptorField<S3ManagedEncryption, Object?>>
+  _descriptorAllFields = [];
+
+  static final List<String> _descriptorPointers = [];
+
+  static final List<String> _descriptorWirePointers = [];
+
   String get typeName {
     return 'S3ManagedEncryption';
   }
 
-  List<Field<S3ManagedEncryption, Object?>> get fields {
+  List<ZorphyDescriptorField<S3ManagedEncryption, Object?>> get fields {
     return [];
   }
 
@@ -51184,12 +65909,25 @@ final class _S3ManagedEncryptionDescriptor
     return S3ManagedEncryption.fromWire(raw, mode: mode);
   }
 
-  Field<S3ManagedEncryption, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<S3ManagedEncryption, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<S3ManagedEncryption, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -51199,23 +65937,54 @@ final class _S3ManagedEncryptionDescriptor
 final class _StatsDescriptor implements ZorphyValueDescriptor<Stats> {
   const _StatsDescriptor._();
 
+  static final List<ZorphyDescriptorField<Stats, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<Stats, Object?>(
+      'bytesProcessed',
+      (entity) => entity.bytesProcessed,
+      (entity, value) => entity.copyWith(bytesProcessed: value as int?),
+    )),
+    (ZorphyDescriptorField<Stats, Object?>(
+      'bytesReturned',
+      (entity) => entity.bytesReturned,
+      (entity, value) => entity.copyWith(bytesReturned: value as int?),
+    )),
+    (ZorphyDescriptorField<Stats, Object?>(
+      'bytesScanned',
+      (entity) => entity.bytesScanned,
+      (entity, value) => entity.copyWith(bytesScanned: value as int?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    Stats.bytesProcessedPointer,
+    Stats.bytesReturnedPointer,
+    Stats.bytesScannedPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    Stats.bytesProcessedPointer,
+    Stats.bytesReturnedPointer,
+    Stats.bytesScannedPointer,
+  ];
+
   String get typeName {
     return 'Stats';
   }
 
-  List<Field<Stats, Object?>> get fields {
+  List<ZorphyDescriptorField<Stats, Object?>> get fields {
     return [
-      Field<Stats, Object?>(
+      ZorphyDescriptorField<Stats, Object?>(
         'bytesProcessed',
         (entity) => entity.bytesProcessed,
         (entity, value) => entity.copyWith(bytesProcessed: value as int?),
       ),
-      Field<Stats, Object?>(
+      ZorphyDescriptorField<Stats, Object?>(
         'bytesReturned',
         (entity) => entity.bytesReturned,
         (entity, value) => entity.copyWith(bytesReturned: value as int?),
       ),
-      Field<Stats, Object?>(
+      ZorphyDescriptorField<Stats, Object?>(
         'bytesScanned',
         (entity) => entity.bytesScanned,
         (entity, value) => entity.copyWith(bytesScanned: value as int?),
@@ -51234,12 +66003,24 @@ final class _StatsDescriptor implements ZorphyValueDescriptor<Stats> {
     return Stats.fromWire(raw, mode: mode);
   }
 
-  Field<Stats, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<Stats, Object?>? fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<Stats, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -51249,13 +66030,57 @@ final class _StatsDescriptor implements ZorphyValueDescriptor<Stats> {
 final class _StatsEventDescriptor implements ZorphyValueDescriptor<StatsEvent> {
   const _StatsEventDescriptor._();
 
+  static final List<ZorphyDescriptorField<StatsEvent, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<StatsEvent, Object?>(
+      'bytesProcessed',
+      (entity) =>
+          entity.details != null ? entity.details!.bytesProcessed : null,
+      (entity, value) => entity.details != null
+          ? entity.copyWith(
+              details: entity.details!.copyWith(bytesProcessed: value as int?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<StatsEvent, Object?>(
+      'bytesReturned',
+      (entity) => entity.details != null ? entity.details!.bytesReturned : null,
+      (entity, value) => entity.details != null
+          ? entity.copyWith(
+              details: entity.details!.copyWith(bytesReturned: value as int?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<StatsEvent, Object?>(
+      'bytesScanned',
+      (entity) => entity.details != null ? entity.details!.bytesScanned : null,
+      (entity, value) => entity.details != null
+          ? entity.copyWith(
+              details: entity.details!.copyWith(bytesScanned: value as int?),
+            )
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/details/bytesProcessed',
+    '/details/bytesReturned',
+    '/details/bytesScanned',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/details/bytesProcessed',
+    '/details/bytesReturned',
+    '/details/bytesScanned',
+  ];
+
   String get typeName {
     return 'StatsEvent';
   }
 
-  List<Field<StatsEvent, Object?>> get fields {
+  List<ZorphyDescriptorField<StatsEvent, Object?>> get fields {
     return [
-      Field<StatsEvent, Object?>(
+      ZorphyDescriptorField<StatsEvent, Object?>(
         'details',
         (entity) => entity.details,
         (entity, value) => entity.copyWith(details: value as Stats?),
@@ -51274,12 +66099,24 @@ final class _StatsEventDescriptor implements ZorphyValueDescriptor<StatsEvent> {
     return StatsEvent.fromWire(raw, mode: mode);
   }
 
-  Field<StatsEvent, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<StatsEvent, Object?>? fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<StatsEvent, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -51289,18 +66126,42 @@ final class _StatsEventDescriptor implements ZorphyValueDescriptor<StatsEvent> {
 final class _TagDescriptor implements ZorphyValueDescriptor<Tag> {
   const _TagDescriptor._();
 
+  static final List<ZorphyDescriptorField<Tag, Object?>> _descriptorAllFields =
+      [
+        (ZorphyDescriptorField<Tag, Object?>(
+          'key',
+          (entity) => entity.key,
+          (entity, value) => entity.copyWith(key: value as String?),
+        )),
+        (ZorphyDescriptorField<Tag, Object?>(
+          'value',
+          (entity) => entity.value,
+          (entity, value) => entity.copyWith(value: value as String?),
+        )),
+      ];
+
+  static final List<String> _descriptorPointers = [
+    Tag.keyPointer,
+    Tag.valuePointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    Tag.keyPointer,
+    Tag.valuePointer,
+  ];
+
   String get typeName {
     return 'Tag';
   }
 
-  List<Field<Tag, Object?>> get fields {
+  List<ZorphyDescriptorField<Tag, Object?>> get fields {
     return [
-      Field<Tag, Object?>(
+      ZorphyDescriptorField<Tag, Object?>(
         'key',
         (entity) => entity.key,
         (entity, value) => entity.copyWith(key: value as String?),
       ),
-      Field<Tag, Object?>(
+      ZorphyDescriptorField<Tag, Object?>(
         'value',
         (entity) => entity.value,
         (entity, value) => entity.copyWith(value: value as String?),
@@ -51319,12 +66180,24 @@ final class _TagDescriptor implements ZorphyValueDescriptor<Tag> {
     return Tag.fromWire(raw, mode: mode);
   }
 
-  Field<Tag, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<Tag, Object?>? fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<Tag, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -51334,13 +66207,45 @@ final class _TagDescriptor implements ZorphyValueDescriptor<Tag> {
 final class _TaggingDescriptor implements ZorphyValueDescriptor<Tagging> {
   const _TaggingDescriptor._();
 
+  static final List<ZorphyDescriptorField<Tagging, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<Tagging, Object?>(
+      'key',
+      (entity) => entity.tagSet != null ? entity.tagSet!.key : null,
+      (entity, value) => entity.tagSet != null
+          ? entity.copyWith(
+              tagSet: entity.tagSet!.copyWith(key: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<Tagging, Object?>(
+      'value',
+      (entity) => entity.tagSet != null ? entity.tagSet!.value : null,
+      (entity, value) => entity.tagSet != null
+          ? entity.copyWith(
+              tagSet: entity.tagSet!.copyWith(value: value as String?),
+            )
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/tagSet/key',
+    '/tagSet/value',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/tagSet/key',
+    '/tagSet/value',
+  ];
+
   String get typeName {
     return 'Tagging';
   }
 
-  List<Field<Tagging, Object?>> get fields {
+  List<ZorphyDescriptorField<Tagging, Object?>> get fields {
     return [
-      Field<Tagging, Object?>(
+      ZorphyDescriptorField<Tagging, Object?>(
         'tagSet',
         (entity) => entity.tagSet,
         (entity, value) => entity.copyWith(tagSet: value as Tag?),
@@ -51359,12 +66264,24 @@ final class _TaggingDescriptor implements ZorphyValueDescriptor<Tagging> {
     return Tagging.fromWire(raw, mode: mode);
   }
 
-  Field<Tagging, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<Tagging, Object?>? fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<Tagging, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -51375,18 +66292,90 @@ final class _TargetGrantDescriptor
     implements ZorphyValueDescriptor<TargetGrant> {
   const _TargetGrantDescriptor._();
 
+  static final List<ZorphyDescriptorField<TargetGrant, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<TargetGrant, Object?>(
+      'displayName',
+      (entity) => entity.grantee != null ? entity.grantee!.displayName : null,
+      (entity, value) => entity.grantee != null
+          ? entity.copyWith(
+              grantee: entity.grantee!.copyWith(displayName: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<TargetGrant, Object?>(
+      'emailAddress',
+      (entity) => entity.grantee != null ? entity.grantee!.emailAddress : null,
+      (entity, value) => entity.grantee != null
+          ? entity.copyWith(
+              grantee: entity.grantee!.copyWith(emailAddress: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<TargetGrant, Object?>(
+      'iD',
+      (entity) => entity.grantee != null ? entity.grantee!.iD : null,
+      (entity, value) => entity.grantee != null
+          ? entity.copyWith(
+              grantee: entity.grantee!.copyWith(iD: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<TargetGrant, Object?>(
+      'type',
+      (entity) => entity.grantee != null ? entity.grantee!.type : null,
+      (entity, value) => entity.grantee != null
+          ? entity.copyWith(
+              grantee: entity.grantee!.copyWith(type: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<TargetGrant, Object?>(
+      'uRI',
+      (entity) => entity.grantee != null ? entity.grantee!.uRI : null,
+      (entity, value) => entity.grantee != null
+          ? entity.copyWith(
+              grantee: entity.grantee!.copyWith(uRI: value as String?),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<TargetGrant, Object?>(
+      'permission',
+      (entity) => entity.permission,
+      (entity, value) => entity.copyWith(permission: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/grantee/displayName',
+    '/grantee/emailAddress',
+    '/grantee/iD',
+    '/grantee/type',
+    '/grantee/uRI',
+    TargetGrant.permissionPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/grantee/displayName',
+    '/grantee/emailAddress',
+    '/grantee/iD',
+    '/grantee/type',
+    '/grantee/uRI',
+    TargetGrant.permissionPointer,
+  ];
+
   String get typeName {
     return 'TargetGrant';
   }
 
-  List<Field<TargetGrant, Object?>> get fields {
+  List<ZorphyDescriptorField<TargetGrant, Object?>> get fields {
     return [
-      Field<TargetGrant, Object?>(
+      ZorphyDescriptorField<TargetGrant, Object?>(
         'grantee',
         (entity) => entity.grantee,
         (entity, value) => entity.copyWith(grantee: value as Grantee?),
       ),
-      Field<TargetGrant, Object?>(
+      ZorphyDescriptorField<TargetGrant, Object?>(
         'permission',
         (entity) => entity.permission,
         (entity, value) => entity.copyWith(permission: value as String?),
@@ -51405,12 +66394,24 @@ final class _TargetGrantDescriptor
     return TargetGrant.fromWire(raw, mode: mode);
   }
 
-  Field<TargetGrant, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<TargetGrant, Object?>? fieldByPath(String jsonPointer) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<TargetGrant, Object?>? _descriptorByPointer(
+    String pointer,
+  ) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -51421,29 +66422,110 @@ final class _TopicConfigurationDescriptor
     implements ZorphyValueDescriptor<TopicConfiguration> {
   const _TopicConfigurationDescriptor._();
 
+  static final List<ZorphyDescriptorField<TopicConfiguration, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<TopicConfiguration, Object?>(
+      'events',
+      (entity) => entity.events,
+      (entity, value) => entity.copyWith(events: value as List<String>?),
+    )),
+    (ZorphyDescriptorField<TopicConfiguration, Object?>(
+      'name',
+      (entity) =>
+          entity.filter != null &&
+              entity.filter!.key != null &&
+              entity.filter!.key!.filterRules != null
+          ? entity.filter!.key!.filterRules!.name
+          : null,
+      (entity, value) =>
+          entity.filter != null &&
+              entity.filter!.key != null &&
+              entity.filter!.key!.filterRules != null
+          ? entity.copyWith(
+              filter: entity.filter!.copyWith(
+                key: entity.filter!.key!.copyWith(
+                  filterRules: entity.filter!.key!.filterRules!.copyWith(
+                    name: value as String?,
+                  ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<TopicConfiguration, Object?>(
+      'value',
+      (entity) =>
+          entity.filter != null &&
+              entity.filter!.key != null &&
+              entity.filter!.key!.filterRules != null
+          ? entity.filter!.key!.filterRules!.value
+          : null,
+      (entity, value) =>
+          entity.filter != null &&
+              entity.filter!.key != null &&
+              entity.filter!.key!.filterRules != null
+          ? entity.copyWith(
+              filter: entity.filter!.copyWith(
+                key: entity.filter!.key!.copyWith(
+                  filterRules: entity.filter!.key!.filterRules!.copyWith(
+                    value: value as String?,
+                  ),
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<TopicConfiguration, Object?>(
+      'id',
+      (entity) => entity.id,
+      (entity, value) => entity.copyWith(id: value as String?),
+    )),
+    (ZorphyDescriptorField<TopicConfiguration, Object?>(
+      'topicArn',
+      (entity) => entity.topicArn,
+      (entity, value) => entity.copyWith(topicArn: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    TopicConfiguration.eventsPointer,
+    '/filter/key/filterRules/name',
+    '/filter/key/filterRules/value',
+    TopicConfiguration.idPointer,
+    TopicConfiguration.topicArnPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    TopicConfiguration.eventsPointer,
+    '/filter/key/filterRules/name',
+    '/filter/key/filterRules/value',
+    TopicConfiguration.idPointer,
+    TopicConfiguration.topicArnPointer,
+  ];
+
   String get typeName {
     return 'TopicConfiguration';
   }
 
-  List<Field<TopicConfiguration, Object?>> get fields {
+  List<ZorphyDescriptorField<TopicConfiguration, Object?>> get fields {
     return [
-      Field<TopicConfiguration, Object?>(
+      ZorphyDescriptorField<TopicConfiguration, Object?>(
         'events',
         (entity) => entity.events,
         (entity, value) => entity.copyWith(events: value as List<String>?),
       ),
-      Field<TopicConfiguration, Object?>(
+      ZorphyDescriptorField<TopicConfiguration, Object?>(
         'filter',
         (entity) => entity.filter,
         (entity, value) =>
             entity.copyWith(filter: value as NotificationConfigurationFilter?),
       ),
-      Field<TopicConfiguration, Object?>(
+      ZorphyDescriptorField<TopicConfiguration, Object?>(
         'id',
         (entity) => entity.id,
         (entity, value) => entity.copyWith(id: value as String?),
       ),
-      Field<TopicConfiguration, Object?>(
+      ZorphyDescriptorField<TopicConfiguration, Object?>(
         'topicArn',
         (entity) => entity.topicArn,
         (entity, value) => entity.copyWith(topicArn: value as String?),
@@ -51462,12 +66544,25 @@ final class _TopicConfigurationDescriptor
     return TopicConfiguration.fromWire(raw, mode: mode);
   }
 
-  Field<TopicConfiguration, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<TopicConfiguration, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<TopicConfiguration, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -51478,28 +66573,69 @@ final class _TopicConfigurationDeprecatedDescriptor
     implements ZorphyValueDescriptor<TopicConfigurationDeprecated> {
   const _TopicConfigurationDeprecatedDescriptor._();
 
+  static final List<
+    ZorphyDescriptorField<TopicConfigurationDeprecated, Object?>
+  >
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<TopicConfigurationDeprecated, Object?>(
+      'event',
+      (entity) => entity.event,
+      (entity, value) => entity.copyWith(event: value as String?),
+    )),
+    (ZorphyDescriptorField<TopicConfigurationDeprecated, Object?>(
+      'events',
+      (entity) => entity.events,
+      (entity, value) => entity.copyWith(events: value as String?),
+    )),
+    (ZorphyDescriptorField<TopicConfigurationDeprecated, Object?>(
+      'id',
+      (entity) => entity.id,
+      (entity, value) => entity.copyWith(id: value as String?),
+    )),
+    (ZorphyDescriptorField<TopicConfigurationDeprecated, Object?>(
+      'topic',
+      (entity) => entity.topic,
+      (entity, value) => entity.copyWith(topic: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    TopicConfigurationDeprecated.eventPointer,
+    TopicConfigurationDeprecated.eventsPointer,
+    TopicConfigurationDeprecated.idPointer,
+    TopicConfigurationDeprecated.topicPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    TopicConfigurationDeprecated.eventPointer,
+    TopicConfigurationDeprecated.eventsPointer,
+    TopicConfigurationDeprecated.idPointer,
+    TopicConfigurationDeprecated.topicPointer,
+  ];
+
   String get typeName {
     return 'TopicConfigurationDeprecated';
   }
 
-  List<Field<TopicConfigurationDeprecated, Object?>> get fields {
+  List<ZorphyDescriptorField<TopicConfigurationDeprecated, Object?>>
+  get fields {
     return [
-      Field<TopicConfigurationDeprecated, Object?>(
+      ZorphyDescriptorField<TopicConfigurationDeprecated, Object?>(
         'event',
         (entity) => entity.event,
         (entity, value) => entity.copyWith(event: value as String?),
       ),
-      Field<TopicConfigurationDeprecated, Object?>(
+      ZorphyDescriptorField<TopicConfigurationDeprecated, Object?>(
         'events',
         (entity) => entity.events,
         (entity, value) => entity.copyWith(events: value as String?),
       ),
-      Field<TopicConfigurationDeprecated, Object?>(
+      ZorphyDescriptorField<TopicConfigurationDeprecated, Object?>(
         'id',
         (entity) => entity.id,
         (entity, value) => entity.copyWith(id: value as String?),
       ),
-      Field<TopicConfigurationDeprecated, Object?>(
+      ZorphyDescriptorField<TopicConfigurationDeprecated, Object?>(
         'topic',
         (entity) => entity.topic,
         (entity, value) => entity.copyWith(topic: value as String?),
@@ -51518,14 +66654,25 @@ final class _TopicConfigurationDeprecatedDescriptor
     return TopicConfigurationDeprecated.fromWire(raw, mode: mode);
   }
 
-  Field<TopicConfigurationDeprecated, Object?>? fieldByPath(
+  ZorphyDescriptorField<TopicConfigurationDeprecated, Object?>? fieldByPath(
     String jsonPointer,
   ) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<TopicConfigurationDeprecated, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -51536,18 +66683,42 @@ final class _VersioningConfigurationDescriptor
     implements ZorphyValueDescriptor<VersioningConfiguration> {
   const _VersioningConfigurationDescriptor._();
 
+  static final List<ZorphyDescriptorField<VersioningConfiguration, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<VersioningConfiguration, Object?>(
+      'mFADelete',
+      (entity) => entity.mFADelete,
+      (entity, value) => entity.copyWith(mFADelete: value as String?),
+    )),
+    (ZorphyDescriptorField<VersioningConfiguration, Object?>(
+      'status',
+      (entity) => entity.status,
+      (entity, value) => entity.copyWith(status: value as String?),
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    VersioningConfiguration.mFADeletePointer,
+    VersioningConfiguration.statusPointer,
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    VersioningConfiguration.mFADeletePointer,
+    VersioningConfiguration.statusPointer,
+  ];
+
   String get typeName {
     return 'VersioningConfiguration';
   }
 
-  List<Field<VersioningConfiguration, Object?>> get fields {
+  List<ZorphyDescriptorField<VersioningConfiguration, Object?>> get fields {
     return [
-      Field<VersioningConfiguration, Object?>(
+      ZorphyDescriptorField<VersioningConfiguration, Object?>(
         'mFADelete',
         (entity) => entity.mFADelete,
         (entity, value) => entity.copyWith(mFADelete: value as String?),
       ),
-      Field<VersioningConfiguration, Object?>(
+      ZorphyDescriptorField<VersioningConfiguration, Object?>(
         'status',
         (entity) => entity.status,
         (entity, value) => entity.copyWith(status: value as String?),
@@ -51566,12 +66737,25 @@ final class _VersioningConfigurationDescriptor
     return VersioningConfiguration.fromWire(raw, mode: mode);
   }
 
-  Field<VersioningConfiguration, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<VersioningConfiguration, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<VersioningConfiguration, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }
@@ -51582,32 +66766,233 @@ final class _WebsiteConfigurationDescriptor
     implements ZorphyValueDescriptor<WebsiteConfiguration> {
   const _WebsiteConfigurationDescriptor._();
 
+  static final List<ZorphyDescriptorField<WebsiteConfiguration, Object?>>
+  _descriptorAllFields = [
+    (ZorphyDescriptorField<WebsiteConfiguration, Object?>(
+      'key',
+      (entity) =>
+          entity.errorDocument != null ? entity.errorDocument!.key : null,
+      (entity, value) => entity.errorDocument != null
+          ? entity.copyWith(
+              errorDocument: entity.errorDocument!.copyWith(
+                key: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<WebsiteConfiguration, Object?>(
+      'suffix',
+      (entity) =>
+          entity.indexDocument != null ? entity.indexDocument!.suffix : null,
+      (entity, value) => entity.indexDocument != null
+          ? entity.copyWith(
+              indexDocument: entity.indexDocument!.copyWith(
+                suffix: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<WebsiteConfiguration, Object?>(
+      'hostName',
+      (entity) => entity.redirectAllRequestsTo != null
+          ? entity.redirectAllRequestsTo!.hostName
+          : null,
+      (entity, value) => entity.redirectAllRequestsTo != null
+          ? entity.copyWith(
+              redirectAllRequestsTo: entity.redirectAllRequestsTo!.copyWith(
+                hostName: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<WebsiteConfiguration, Object?>(
+      'protocol',
+      (entity) => entity.redirectAllRequestsTo != null
+          ? entity.redirectAllRequestsTo!.protocol
+          : null,
+      (entity, value) => entity.redirectAllRequestsTo != null
+          ? entity.copyWith(
+              redirectAllRequestsTo: entity.redirectAllRequestsTo!.copyWith(
+                protocol: value as String?,
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<WebsiteConfiguration, Object?>(
+      'httpErrorCodeReturnedEquals',
+      (entity) =>
+          entity.routingRules != null && entity.routingRules!.condition != null
+          ? entity.routingRules!.condition!.httpErrorCodeReturnedEquals
+          : null,
+      (entity, value) =>
+          entity.routingRules != null && entity.routingRules!.condition != null
+          ? entity.copyWith(
+              routingRules: entity.routingRules!.copyWith(
+                condition: entity.routingRules!.condition!.copyWith(
+                  httpErrorCodeReturnedEquals: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<WebsiteConfiguration, Object?>(
+      'keyPrefixEquals',
+      (entity) =>
+          entity.routingRules != null && entity.routingRules!.condition != null
+          ? entity.routingRules!.condition!.keyPrefixEquals
+          : null,
+      (entity, value) =>
+          entity.routingRules != null && entity.routingRules!.condition != null
+          ? entity.copyWith(
+              routingRules: entity.routingRules!.copyWith(
+                condition: entity.routingRules!.condition!.copyWith(
+                  keyPrefixEquals: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<WebsiteConfiguration, Object?>(
+      'hostName',
+      (entity) =>
+          entity.routingRules != null && entity.routingRules!.redirect != null
+          ? entity.routingRules!.redirect!.hostName
+          : null,
+      (entity, value) =>
+          entity.routingRules != null && entity.routingRules!.redirect != null
+          ? entity.copyWith(
+              routingRules: entity.routingRules!.copyWith(
+                redirect: entity.routingRules!.redirect!.copyWith(
+                  hostName: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<WebsiteConfiguration, Object?>(
+      'httpRedirectCode',
+      (entity) =>
+          entity.routingRules != null && entity.routingRules!.redirect != null
+          ? entity.routingRules!.redirect!.httpRedirectCode
+          : null,
+      (entity, value) =>
+          entity.routingRules != null && entity.routingRules!.redirect != null
+          ? entity.copyWith(
+              routingRules: entity.routingRules!.copyWith(
+                redirect: entity.routingRules!.redirect!.copyWith(
+                  httpRedirectCode: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<WebsiteConfiguration, Object?>(
+      'protocol',
+      (entity) =>
+          entity.routingRules != null && entity.routingRules!.redirect != null
+          ? entity.routingRules!.redirect!.protocol
+          : null,
+      (entity, value) =>
+          entity.routingRules != null && entity.routingRules!.redirect != null
+          ? entity.copyWith(
+              routingRules: entity.routingRules!.copyWith(
+                redirect: entity.routingRules!.redirect!.copyWith(
+                  protocol: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<WebsiteConfiguration, Object?>(
+      'replaceKeyPrefixWith',
+      (entity) =>
+          entity.routingRules != null && entity.routingRules!.redirect != null
+          ? entity.routingRules!.redirect!.replaceKeyPrefixWith
+          : null,
+      (entity, value) =>
+          entity.routingRules != null && entity.routingRules!.redirect != null
+          ? entity.copyWith(
+              routingRules: entity.routingRules!.copyWith(
+                redirect: entity.routingRules!.redirect!.copyWith(
+                  replaceKeyPrefixWith: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+    (ZorphyDescriptorField<WebsiteConfiguration, Object?>(
+      'replaceKeyWith',
+      (entity) =>
+          entity.routingRules != null && entity.routingRules!.redirect != null
+          ? entity.routingRules!.redirect!.replaceKeyWith
+          : null,
+      (entity, value) =>
+          entity.routingRules != null && entity.routingRules!.redirect != null
+          ? entity.copyWith(
+              routingRules: entity.routingRules!.copyWith(
+                redirect: entity.routingRules!.redirect!.copyWith(
+                  replaceKeyWith: value as String?,
+                ),
+              ),
+            )
+          : entity,
+    )),
+  ];
+
+  static final List<String> _descriptorPointers = [
+    '/errorDocument/key',
+    '/indexDocument/suffix',
+    '/redirectAllRequestsTo/hostName',
+    '/redirectAllRequestsTo/protocol',
+    '/routingRules/condition/httpErrorCodeReturnedEquals',
+    '/routingRules/condition/keyPrefixEquals',
+    '/routingRules/redirect/hostName',
+    '/routingRules/redirect/httpRedirectCode',
+    '/routingRules/redirect/protocol',
+    '/routingRules/redirect/replaceKeyPrefixWith',
+    '/routingRules/redirect/replaceKeyWith',
+  ];
+
+  static final List<String> _descriptorWirePointers = [
+    '/errorDocument/key',
+    '/indexDocument/suffix',
+    '/redirectAllRequestsTo/hostName',
+    '/redirectAllRequestsTo/protocol',
+    '/routingRules/condition/httpErrorCodeReturnedEquals',
+    '/routingRules/condition/keyPrefixEquals',
+    '/routingRules/redirect/hostName',
+    '/routingRules/redirect/httpRedirectCode',
+    '/routingRules/redirect/protocol',
+    '/routingRules/redirect/replaceKeyPrefixWith',
+    '/routingRules/redirect/replaceKeyWith',
+  ];
+
   String get typeName {
     return 'WebsiteConfiguration';
   }
 
-  List<Field<WebsiteConfiguration, Object?>> get fields {
+  List<ZorphyDescriptorField<WebsiteConfiguration, Object?>> get fields {
     return [
-      Field<WebsiteConfiguration, Object?>(
+      ZorphyDescriptorField<WebsiteConfiguration, Object?>(
         'errorDocument',
         (entity) => entity.errorDocument,
         (entity, value) =>
             entity.copyWith(errorDocument: value as ErrorDocument?),
       ),
-      Field<WebsiteConfiguration, Object?>(
+      ZorphyDescriptorField<WebsiteConfiguration, Object?>(
         'indexDocument',
         (entity) => entity.indexDocument,
         (entity, value) =>
             entity.copyWith(indexDocument: value as IndexDocument?),
       ),
-      Field<WebsiteConfiguration, Object?>(
+      ZorphyDescriptorField<WebsiteConfiguration, Object?>(
         'redirectAllRequestsTo',
         (entity) => entity.redirectAllRequestsTo,
         (entity, value) => entity.copyWith(
           redirectAllRequestsTo: value as RedirectAllRequestsTo?,
         ),
       ),
-      Field<WebsiteConfiguration, Object?>(
+      ZorphyDescriptorField<WebsiteConfiguration, Object?>(
         'routingRules',
         (entity) => entity.routingRules,
         (entity, value) => entity.copyWith(routingRules: value as RoutingRule?),
@@ -51626,12 +67011,25 @@ final class _WebsiteConfigurationDescriptor
     return WebsiteConfiguration.fromWire(raw, mode: mode);
   }
 
-  Field<WebsiteConfiguration, Object?>? fieldByPath(String jsonPointer) {
-    final name = jsonPointer.startsWith('/')
-        ? jsonPointer.substring(1)
-        : jsonPointer;
-    for (final field in fields) {
-      if (field.name == name) return field;
+  ZorphyDescriptorField<WebsiteConfiguration, Object?>? fieldByPath(
+    String jsonPointer,
+  ) {
+    return _descriptorByPointer(jsonPointer);
+  }
+
+  static ZorphyDescriptorField<WebsiteConfiguration, Object?>?
+  _descriptorByPointer(String pointer) {
+    final trimmed = pointer.startsWith('/') ? pointer.substring(1) : pointer;
+    final tokens = trimmed
+        .split('/')
+        .map((t) => t.replaceAll('~1', '/').replaceAll('~0', '~'))
+        .toList();
+    final canonical = '/${tokens.join('/')}';
+    for (var i = 0; i < _descriptorAllFields.length; i++) {
+      if (_descriptorPointers[i] == canonical ||
+          _descriptorWirePointers[i] == canonical) {
+        return _descriptorAllFields[i];
+      }
     }
     return null;
   }

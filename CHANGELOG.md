@@ -1,3 +1,7 @@
+## 8.0.0-dev.82 - 2027-01-02
+
+- Lockstep 8.0.0-dev.82 release: `zorphy`/`zorphy_annotation ^5.0.1`, `zuraffa_core ^8.0.0-dev.82`, `zuraffa_ci ^1.5.16`, `zuraffa_mutation_gate ^0.20.7`, `zuraffa_mutation_test ^2.0.13`, Dart `^3.14.0`.
+
 ## 8.0.0-dev.74 - 2027-01-02
 
 Migrate the XML emitter and generated codecs to `XmlNodeBuilder` (issue #71)
