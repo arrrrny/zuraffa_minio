@@ -19,27 +19,28 @@ extension AnalyticsAndOperatorXml on AnalyticsAndOperator {
     String? prefix;
     Tag? tags;
     prefix = getProp(xml, 'Prefix')?.innerText;
-    tags = TagXml.fromXml(getProp(xml, 'Tags'));
+    tags = fromXmlOrNull<Tag>(xml, 'Tags', TagXml.fromXml);
     return AnalyticsAndOperator.fromTrusted(prefix: prefix, tags: tags);
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (prefix != null) {
-      children.add(XmlElement.tag('Prefix', children: [XmlText(prefix!)]));
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'AnalyticsAndOperator',
+      nest: () {
+        if (prefix != null) {
+          builder.element('Prefix', nest: prefix);
+        }
 
-    if (tags != null) {
-      children.add(
-        XmlElement.tag(
-          'Tags',
-          children: (tags!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('AnalyticsAndOperator', children: children).toXmlString(),
+        if (tags != null) {
+          builder.element(
+            'Tags',
+            nest: (tags!.toXml() as XmlDocument).rootElement.children,
+          );
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -63,10 +64,16 @@ extension AnalyticsConfigurationXml on AnalyticsConfiguration {
     AnalyticsFilter? filter;
     String? id;
     StorageClassAnalysis? storageClassAnalysis;
-    filter = AnalyticsFilterXml.fromXml(getProp(xml, 'Filter'));
+    filter = fromXmlOrNull<AnalyticsFilter>(
+      xml,
+      'Filter',
+      AnalyticsFilterXml.fromXml,
+    );
     id = getProp(xml, 'Id')?.innerText;
-    storageClassAnalysis = StorageClassAnalysisXml.fromXml(
-      getProp(xml, 'StorageClassAnalysis'),
+    storageClassAnalysis = fromXmlOrNull<StorageClassAnalysis>(
+      xml,
+      'StorageClassAnalysis',
+      StorageClassAnalysisXml.fromXml,
     );
     return AnalyticsConfiguration.fromTrusted(
       filter: filter,
@@ -76,36 +83,32 @@ extension AnalyticsConfigurationXml on AnalyticsConfiguration {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (filter != null) {
-      children.add(
-        XmlElement.tag(
-          'Filter',
-          children: (filter!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'AnalyticsConfiguration',
+      nest: () {
+        if (filter != null) {
+          builder.element(
+            'Filter',
+            nest: (filter!.toXml() as XmlDocument).rootElement.children,
+          );
+        }
 
-    if (id != null) {
-      children.add(XmlElement.tag('Id', children: [XmlText(id!)]));
-    }
+        if (id != null) {
+          builder.element('Id', nest: id);
+        }
 
-    if (storageClassAnalysis != null) {
-      children.add(
-        XmlElement.tag(
-          'StorageClassAnalysis',
-          children: (storageClassAnalysis!.toXml() as XmlDocument)
-              .rootElement
-              .children,
-        ),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag(
-        'AnalyticsConfiguration',
-        children: children,
-      ).toXmlString(),
+        if (storageClassAnalysis != null) {
+          builder.element(
+            'StorageClassAnalysis',
+            nest: (storageClassAnalysis!.toXml() as XmlDocument)
+                .rootElement
+                .children,
+          );
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -121,8 +124,10 @@ abstract class $AnalyticsExportDestination {
 extension AnalyticsExportDestinationXml on AnalyticsExportDestination {
   static AnalyticsExportDestination fromXml(XmlElement? xml) {
     AnalyticsS3BucketDestination? s3BucketDestination;
-    s3BucketDestination = AnalyticsS3BucketDestinationXml.fromXml(
-      getProp(xml, 'S3BucketDestination'),
+    s3BucketDestination = fromXmlOrNull<AnalyticsS3BucketDestination>(
+      xml,
+      'S3BucketDestination',
+      AnalyticsS3BucketDestinationXml.fromXml,
     );
     return AnalyticsExportDestination.fromTrusted(
       s3BucketDestination: s3BucketDestination,
@@ -130,23 +135,21 @@ extension AnalyticsExportDestinationXml on AnalyticsExportDestination {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (s3BucketDestination != null) {
-      children.add(
-        XmlElement.tag(
-          'S3BucketDestination',
-          children: (s3BucketDestination!.toXml() as XmlDocument)
-              .rootElement
-              .children,
-        ),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag(
-        'AnalyticsExportDestination',
-        children: children,
-      ).toXmlString(),
+    final builder = XmlBuilder();
+    builder.element(
+      'AnalyticsExportDestination',
+      nest: () {
+        if (s3BucketDestination != null) {
+          builder.element(
+            'S3BucketDestination',
+            nest: (s3BucketDestination!.toXml() as XmlDocument)
+                .rootElement
+                .children,
+          );
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -170,38 +173,41 @@ extension AnalyticsFilterXml on AnalyticsFilter {
     AnalyticsAndOperator? and;
     String? prefix;
     Tag? tag;
-    and = AnalyticsAndOperatorXml.fromXml(getProp(xml, 'And'));
+    and = fromXmlOrNull<AnalyticsAndOperator>(
+      xml,
+      'And',
+      AnalyticsAndOperatorXml.fromXml,
+    );
     prefix = getProp(xml, 'Prefix')?.innerText;
-    tag = TagXml.fromXml(getProp(xml, 'Tag'));
+    tag = fromXmlOrNull<Tag>(xml, 'Tag', TagXml.fromXml);
     return AnalyticsFilter.fromTrusted(and: and, prefix: prefix, tag: tag);
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (and != null) {
-      children.add(
-        XmlElement.tag(
-          'And',
-          children: (and!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'AnalyticsFilter',
+      nest: () {
+        if (and != null) {
+          builder.element(
+            'And',
+            nest: (and!.toXml() as XmlDocument).rootElement.children,
+          );
+        }
 
-    if (prefix != null) {
-      children.add(XmlElement.tag('Prefix', children: [XmlText(prefix!)]));
-    }
+        if (prefix != null) {
+          builder.element('Prefix', nest: prefix);
+        }
 
-    if (tag != null) {
-      children.add(
-        XmlElement.tag(
-          'Tag',
-          children: (tag!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('AnalyticsFilter', children: children).toXmlString(),
+        if (tag != null) {
+          builder.element(
+            'Tag',
+            nest: (tag!.toXml() as XmlDocument).rootElement.children,
+          );
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -242,33 +248,28 @@ extension AnalyticsS3BucketDestinationXml on AnalyticsS3BucketDestination {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (bucket != null) {
-      children.add(XmlElement.tag('Bucket', children: [XmlText(bucket!)]));
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'AnalyticsS3BucketDestination',
+      nest: () {
+        if (bucket != null) {
+          builder.element('Bucket', nest: bucket);
+        }
 
-    if (bucketAccountId != null) {
-      children.add(
-        XmlElement.tag(
-          'BucketAccountId',
-          children: [XmlText(bucketAccountId!)],
-        ),
-      );
-    }
+        if (bucketAccountId != null) {
+          builder.element('BucketAccountId', nest: bucketAccountId);
+        }
 
-    if (format != null) {
-      children.add(XmlElement.tag('Format', children: [XmlText(format!)]));
-    }
+        if (format != null) {
+          builder.element('Format', nest: format);
+        }
 
-    if (prefix != null) {
-      children.add(XmlElement.tag('Prefix', children: [XmlText(prefix!)]));
-    }
-    return XmlDocument.parse(
-      XmlElement.tag(
-        'AnalyticsS3BucketDestination',
-        children: children,
-      ).toXmlString(),
+        if (prefix != null) {
+          builder.element('Prefix', nest: prefix);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -293,21 +294,19 @@ extension AbortIncompleteMultipartUploadXml on AbortIncompleteMultipartUpload {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (daysAfterInitiation != null) {
-      children.add(
-        XmlElement.tag(
-          'DaysAfterInitiation',
-          children: [XmlText(daysAfterInitiation.toString())],
-        ),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag(
-        'AbortIncompleteMultipartUpload',
-        children: children,
-      ).toXmlString(),
+    final builder = XmlBuilder();
+    builder.element(
+      'AbortIncompleteMultipartUpload',
+      nest: () {
+        if (daysAfterInitiation != null) {
+          builder.element(
+            'DaysAfterInitiation',
+            nest: daysAfterInitiation.toString(),
+          );
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -328,16 +327,16 @@ extension AccelerateConfigurationXml on AccelerateConfiguration {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (status != null) {
-      children.add(XmlElement.tag('Status', children: [XmlText(status!)]));
-    }
-    return XmlDocument.parse(
-      XmlElement.tag(
-        'AccelerateConfiguration',
-        children: children,
-      ).toXmlString(),
+    final builder = XmlBuilder();
+    builder.element(
+      'AccelerateConfiguration',
+      nest: () {
+        if (status != null) {
+          builder.element('Status', nest: status);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -357,33 +356,47 @@ extension AccessControlPolicyXml on AccessControlPolicy {
   static AccessControlPolicy fromXml(XmlElement? xml) {
     Grant? grants;
     Owner? owner;
-    grants = GrantXml.fromXml(getProp(xml, 'Grants'));
-    owner = OwnerXml.fromXml(getProp(xml, 'Owner'));
+    // MinIO/S3 return <AccessControlList><Grant>...</Grant></AccessControlList>,
+    // not a <Grants> wrapper: parse the first grant from the real element so a
+    // fetched ACL is not silently an all-null model (or null) like the old
+    // 'Grants' lookup.
+    final accessControlList = xml == null
+        ? null
+        : getProp(xml, 'AccessControlList');
+    final grantElement = accessControlList == null
+        ? null
+        : getProp(accessControlList, 'Grant');
+    grants = grantElement == null ? null : GrantXml.fromXml(grantElement);
+    owner = fromXmlOrNull<Owner>(xml, 'Owner', OwnerXml.fromXml);
     return AccessControlPolicy.fromTrusted(grants: grants, owner: owner);
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (grants != null) {
-      children.add(
-        XmlElement.tag(
-          'Grants',
-          children: (grants!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'AccessControlPolicy',
+      nest: () {
+        if (grants != null) {
+          builder.element(
+            'AccessControlList',
+            nest: () {
+              builder.element(
+                'Grant',
+                nest: (grants!.toXml() as XmlDocument).rootElement.children,
+              );
+            },
+          );
+        }
 
-    if (owner != null) {
-      children.add(
-        XmlElement.tag(
-          'Owner',
-          children: (owner!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('AccessControlPolicy', children: children).toXmlString(),
+        if (owner != null) {
+          builder.element(
+            'Owner',
+            nest: (owner!.toXml() as XmlDocument).rootElement.children,
+          );
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -404,15 +417,15 @@ extension AccessControlTranslationXml on AccessControlTranslation {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (owner != null) {
-      children.add(XmlElement.tag('Owner', children: [XmlText(owner!)]));
-    }
-    return XmlDocument.parse(
-      XmlElement.tag(
-        'AccessControlTranslation',
-        children: children,
-      ).toXmlString(),
+    final builder = XmlBuilder();
+    builder.element(
+      'AccessControlTranslation',
+      nest: () {
+        if (owner != null) {
+          builder.element('Owner', nest: owner);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }

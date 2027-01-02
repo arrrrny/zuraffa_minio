@@ -24,17 +24,20 @@ extension TagXml on Tag {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (key != null) {
-      children.add(XmlElement.tag('Key', children: [XmlText(key!)]));
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'Tag',
+      nest: () {
+        if (key != null) {
+          builder.element('Key', nest: key);
+        }
 
-    if (value != null) {
-      children.add(XmlElement.tag('Value', children: [XmlText(value!)]));
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('Tag', children: children).toXmlString(),
+        if (value != null) {
+          builder.element('Value', nest: value);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -50,23 +53,24 @@ abstract class $Tagging {
 extension TaggingXml on Tagging {
   static Tagging fromXml(XmlElement? xml) {
     Tag? tagSet;
-    tagSet = TagXml.fromXml(getProp(xml, 'TagSet'));
+    tagSet = fromXmlOrNull<Tag>(xml, 'TagSet', TagXml.fromXml);
     return Tagging.fromTrusted(tagSet: tagSet);
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (tagSet != null) {
-      children.add(
-        XmlElement.tag(
-          'TagSet',
-          children: (tagSet!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('Tagging', children: children).toXmlString(),
+    final builder = XmlBuilder();
+    builder.element(
+      'Tagging',
+      nest: () {
+        if (tagSet != null) {
+          builder.element(
+            'TagSet',
+            nest: (tagSet!.toXml() as XmlDocument).rootElement.children,
+          );
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -86,30 +90,29 @@ extension TargetGrantXml on TargetGrant {
   static TargetGrant fromXml(XmlElement? xml) {
     Grantee? grantee;
     String? permission;
-    grantee = GranteeXml.fromXml(getProp(xml, 'Grantee'));
+    grantee = fromXmlOrNull<Grantee>(xml, 'Grantee', GranteeXml.fromXml);
     permission = getProp(xml, 'Permission')?.innerText;
     return TargetGrant.fromTrusted(grantee: grantee, permission: permission);
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (grantee != null) {
-      children.add(
-        XmlElement.tag(
-          'Grantee',
-          children: (grantee!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'TargetGrant',
+      nest: () {
+        if (grantee != null) {
+          builder.element(
+            'Grantee',
+            nest: (grantee!.toXml() as XmlDocument).rootElement.children,
+          );
+        }
 
-    if (permission != null) {
-      children.add(
-        XmlElement.tag('Permission', children: [XmlText(permission!)]),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('TargetGrant', children: children).toXmlString(),
+        if (permission != null) {
+          builder.element('Permission', nest: permission);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -138,7 +141,11 @@ extension TopicConfigurationXml on TopicConfiguration {
     String? id;
     String? topicArn;
     events = eventsFromXml(xml);
-    filter = NotificationConfigurationFilterXml.fromXml(getProp(xml, 'Filter'));
+    filter = fromXmlOrNull<NotificationConfigurationFilter>(
+      xml,
+      'Filter',
+      NotificationConfigurationFilterXml.fromXml,
+    );
     id = getProp(xml, 'Id')?.innerText;
     topicArn =
         getProp(xml, 'Topic')?.innerText ?? getProp(xml, 'TopicArn')?.innerText;
@@ -151,31 +158,32 @@ extension TopicConfigurationXml on TopicConfiguration {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (events != null) {
-      for (final event in events!) {
-        children.add(XmlElement.tag('Event', children: [XmlText(event)]));
-      }
-    }
-    if (filter != null) {
-      children.add(
-        XmlElement.tag(
-          'Filter',
-          children: (filter!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'TopicConfiguration',
+      nest: () {
+        if (events != null) {
+          for (final event in events!) {
+            builder.element('Event', nest: event);
+          }
+        }
+        if (filter != null) {
+          builder.element(
+            'Filter',
+            nest: (filter!.toXml() as XmlDocument).rootElement.children,
+          );
+        }
 
-    if (id != null) {
-      children.add(XmlElement.tag('Id', children: [XmlText(id!)]));
-    }
+        if (id != null) {
+          builder.element('Id', nest: id);
+        }
 
-    if (topicArn != null) {
-      children.add(XmlElement.tag('Topic', children: [XmlText(topicArn!)]));
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('TopicConfiguration', children: children).toXmlString(),
+        if (topicArn != null) {
+          builder.element('Topic', nest: topicArn);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -216,28 +224,28 @@ extension TopicConfigurationDeprecatedXml on TopicConfigurationDeprecated {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (event != null) {
-      children.add(XmlElement.tag('Event', children: [XmlText(event!)]));
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'TopicConfigurationDeprecated',
+      nest: () {
+        if (event != null) {
+          builder.element('Event', nest: event);
+        }
 
-    if (events != null) {
-      children.add(XmlElement.tag('Events', children: [XmlText(events!)]));
-    }
+        if (events != null) {
+          builder.element('Events', nest: events);
+        }
 
-    if (id != null) {
-      children.add(XmlElement.tag('Id', children: [XmlText(id!)]));
-    }
+        if (id != null) {
+          builder.element('Id', nest: id);
+        }
 
-    if (topic != null) {
-      children.add(XmlElement.tag('Topic', children: [XmlText(topic!)]));
-    }
-    return XmlDocument.parse(
-      XmlElement.tag(
-        'TopicConfigurationDeprecated',
-        children: children,
-      ).toXmlString(),
+        if (topic != null) {
+          builder.element('Topic', nest: topic);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -266,22 +274,20 @@ extension VersioningConfigurationXml on VersioningConfiguration {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (mFADelete != null) {
-      children.add(
-        XmlElement.tag('MFADelete', children: [XmlText(mFADelete!)]),
-      );
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'VersioningConfiguration',
+      nest: () {
+        if (mFADelete != null) {
+          builder.element('MFADelete', nest: mFADelete);
+        }
 
-    if (status != null) {
-      children.add(XmlElement.tag('Status', children: [XmlText(status!)]));
-    }
-    return XmlDocument.parse(
-      XmlElement.tag(
-        'VersioningConfiguration',
-        children: children,
-      ).toXmlString(),
+        if (status != null) {
+          builder.element('Status', nest: status);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -307,12 +313,26 @@ extension WebsiteConfigurationXml on WebsiteConfiguration {
     IndexDocument? indexDocument;
     RedirectAllRequestsTo? redirectAllRequestsTo;
     RoutingRule? routingRules;
-    errorDocument = ErrorDocumentXml.fromXml(getProp(xml, 'ErrorDocument'));
-    indexDocument = IndexDocumentXml.fromXml(getProp(xml, 'IndexDocument'));
-    redirectAllRequestsTo = RedirectAllRequestsToXml.fromXml(
-      getProp(xml, 'RedirectAllRequestsTo'),
+    errorDocument = fromXmlOrNull<ErrorDocument>(
+      xml,
+      'ErrorDocument',
+      ErrorDocumentXml.fromXml,
     );
-    routingRules = RoutingRuleXml.fromXml(getProp(xml, 'RoutingRules'));
+    indexDocument = fromXmlOrNull<IndexDocument>(
+      xml,
+      'IndexDocument',
+      IndexDocumentXml.fromXml,
+    );
+    redirectAllRequestsTo = fromXmlOrNull<RedirectAllRequestsTo>(
+      xml,
+      'RedirectAllRequestsTo',
+      RedirectAllRequestsToXml.fromXml,
+    );
+    routingRules = fromXmlOrNull<RoutingRule>(
+      xml,
+      'RoutingRules',
+      RoutingRuleXml.fromXml,
+    );
     return WebsiteConfiguration.fromTrusted(
       errorDocument: errorDocument,
       indexDocument: indexDocument,
@@ -322,48 +342,41 @@ extension WebsiteConfigurationXml on WebsiteConfiguration {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (errorDocument != null) {
-      children.add(
-        XmlElement.tag(
-          'ErrorDocument',
-          children:
-              (errorDocument!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'WebsiteConfiguration',
+      nest: () {
+        if (errorDocument != null) {
+          builder.element(
+            'ErrorDocument',
+            nest: (errorDocument!.toXml() as XmlDocument).rootElement.children,
+          );
+        }
 
-    if (indexDocument != null) {
-      children.add(
-        XmlElement.tag(
-          'IndexDocument',
-          children:
-              (indexDocument!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
+        if (indexDocument != null) {
+          builder.element(
+            'IndexDocument',
+            nest: (indexDocument!.toXml() as XmlDocument).rootElement.children,
+          );
+        }
 
-    if (redirectAllRequestsTo != null) {
-      children.add(
-        XmlElement.tag(
-          'RedirectAllRequestsTo',
-          children: (redirectAllRequestsTo!.toXml() as XmlDocument)
-              .rootElement
-              .children,
-        ),
-      );
-    }
+        if (redirectAllRequestsTo != null) {
+          builder.element(
+            'RedirectAllRequestsTo',
+            nest: (redirectAllRequestsTo!.toXml() as XmlDocument)
+                .rootElement
+                .children,
+          );
+        }
 
-    if (routingRules != null) {
-      children.add(
-        XmlElement.tag(
-          'RoutingRules',
-          children: (routingRules!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('WebsiteConfiguration', children: children).toXmlString(),
+        if (routingRules != null) {
+          builder.element(
+            'RoutingRules',
+            nest: (routingRules!.toXml() as XmlDocument).rootElement.children,
+          );
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }

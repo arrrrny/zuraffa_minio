@@ -14,7 +14,9 @@ extension ParquetInputXml on ParquetInput {
   }
 
   XmlNode toXml() {
-    return XmlDocument.parse(XmlElement.tag('ParquetInput').toXmlString());
+    final builder = XmlBuilder();
+    builder.element('ParquetInput', nest: () {});
+    return builder.buildDocument();
   }
 }
 
@@ -57,37 +59,31 @@ extension PartXml on Part {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (eTag != null) {
-      children.add(XmlElement.tag('ETag', children: [XmlText(eTag!)]));
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'Part',
+      nest: () {
+        if (eTag != null) {
+          builder.element('ETag', nest: eTag);
+        }
 
-    if (lastModified != null) {
-      children.add(
-        XmlElement.tag(
-          'LastModified',
-          children: [XmlText(lastModified!.toIso8601String())],
-        ),
-      );
-    }
+        if (lastModified != null) {
+          builder.element(
+            'LastModified',
+            nest: lastModified!.toIso8601String(),
+          );
+        }
 
-    if (partNumber != null) {
-      children.add(
-        XmlElement.tag(
-          'PartNumber',
-          children: [XmlText(partNumber.toString())],
-        ),
-      );
-    }
+        if (partNumber != null) {
+          builder.element('PartNumber', nest: partNumber.toString());
+        }
 
-    if (size != null) {
-      children.add(
-        XmlElement.tag('Size', children: [XmlText(size.toString())]),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('Part', children: children).toXmlString(),
+        if (size != null) {
+          builder.element('Size', nest: size.toString());
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -108,18 +104,16 @@ extension PolicyStatusXml on PolicyStatus {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (isPublic != null) {
-      children.add(
-        XmlElement.tag(
-          'IsPublic',
-          children: [XmlText(isPublic! ? 'TRUE' : 'FALSE')],
-        ),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('PolicyStatus', children: children).toXmlString(),
+    final builder = XmlBuilder();
+    builder.element(
+      'PolicyStatus',
+      nest: () {
+        if (isPublic != null) {
+          builder.element('IsPublic', nest: isPublic! ? 'TRUE' : 'FALSE');
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -158,36 +152,24 @@ extension ProgressXml on Progress {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (bytesProcessed != null) {
-      children.add(
-        XmlElement.tag(
-          'BytesProcessed',
-          children: [XmlText(bytesProcessed.toString())],
-        ),
-      );
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'Progress',
+      nest: () {
+        if (bytesProcessed != null) {
+          builder.element('BytesProcessed', nest: bytesProcessed.toString());
+        }
 
-    if (bytesReturned != null) {
-      children.add(
-        XmlElement.tag(
-          'BytesReturned',
-          children: [XmlText(bytesReturned.toString())],
-        ),
-      );
-    }
+        if (bytesReturned != null) {
+          builder.element('BytesReturned', nest: bytesReturned.toString());
+        }
 
-    if (bytesScanned != null) {
-      children.add(
-        XmlElement.tag(
-          'BytesScanned',
-          children: [XmlText(bytesScanned.toString())],
-        ),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('Progress', children: children).toXmlString(),
+        if (bytesScanned != null) {
+          builder.element('BytesScanned', nest: bytesScanned.toString());
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -203,23 +185,24 @@ abstract class $ProgressEvent {
 extension ProgressEventXml on ProgressEvent {
   static ProgressEvent fromXml(XmlElement? xml) {
     Progress? details;
-    details = ProgressXml.fromXml(getProp(xml, 'Details'));
+    details = fromXmlOrNull<Progress>(xml, 'Details', ProgressXml.fromXml);
     return ProgressEvent.fromTrusted(details: details);
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (details != null) {
-      children.add(
-        XmlElement.tag(
-          'Details',
-          children: (details!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('ProgressEvent', children: children).toXmlString(),
+    final builder = XmlBuilder();
+    builder.element(
+      'ProgressEvent',
+      nest: () {
+        if (details != null) {
+          builder.element(
+            'Details',
+            nest: (details!.toXml() as XmlDocument).rootElement.children,
+          );
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -265,47 +248,39 @@ extension PublicAccessBlockConfigurationXml on PublicAccessBlockConfiguration {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (blockPublicAcls != null) {
-      children.add(
-        XmlElement.tag(
-          'BlockPublicAcls',
-          children: [XmlText(blockPublicAcls! ? 'TRUE' : 'FALSE')],
-        ),
-      );
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'PublicAccessBlockConfiguration',
+      nest: () {
+        if (blockPublicAcls != null) {
+          builder.element(
+            'BlockPublicAcls',
+            nest: blockPublicAcls! ? 'TRUE' : 'FALSE',
+          );
+        }
 
-    if (blockPublicPolicy != null) {
-      children.add(
-        XmlElement.tag(
-          'BlockPublicPolicy',
-          children: [XmlText(blockPublicPolicy! ? 'TRUE' : 'FALSE')],
-        ),
-      );
-    }
+        if (blockPublicPolicy != null) {
+          builder.element(
+            'BlockPublicPolicy',
+            nest: blockPublicPolicy! ? 'TRUE' : 'FALSE',
+          );
+        }
 
-    if (ignorePublicAcls != null) {
-      children.add(
-        XmlElement.tag(
-          'IgnorePublicAcls',
-          children: [XmlText(ignorePublicAcls! ? 'TRUE' : 'FALSE')],
-        ),
-      );
-    }
+        if (ignorePublicAcls != null) {
+          builder.element(
+            'IgnorePublicAcls',
+            nest: ignorePublicAcls! ? 'TRUE' : 'FALSE',
+          );
+        }
 
-    if (restrictPublicBuckets != null) {
-      children.add(
-        XmlElement.tag(
-          'RestrictPublicBuckets',
-          children: [XmlText(restrictPublicBuckets! ? 'TRUE' : 'FALSE')],
-        ),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag(
-        'PublicAccessBlockConfiguration',
-        children: children,
-      ).toXmlString(),
+        if (restrictPublicBuckets != null) {
+          builder.element(
+            'RestrictPublicBuckets',
+            nest: restrictPublicBuckets! ? 'TRUE' : 'FALSE',
+          );
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }

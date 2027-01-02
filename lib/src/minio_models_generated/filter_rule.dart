@@ -24,17 +24,20 @@ extension FilterRuleXml on FilterRule {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (name != null) {
-      children.add(XmlElement.tag('Name', children: [XmlText(name!)]));
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'FilterRule',
+      nest: () {
+        if (name != null) {
+          builder.element('Name', nest: name);
+        }
 
-    if (value != null) {
-      children.add(XmlElement.tag('Value', children: [XmlText(value!)]));
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('FilterRule', children: children).toXmlString(),
+        if (value != null) {
+          builder.element('Value', nest: value);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -55,13 +58,16 @@ extension GlacierJobParametersXml on GlacierJobParameters {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (tier != null) {
-      children.add(XmlElement.tag('Tier', children: [XmlText(tier!)]));
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('GlacierJobParameters', children: children).toXmlString(),
+    final builder = XmlBuilder();
+    builder.element(
+      'GlacierJobParameters',
+      nest: () {
+        if (tier != null) {
+          builder.element('Tier', nest: tier);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -81,30 +87,29 @@ extension GrantXml on Grant {
   static Grant fromXml(XmlElement? xml) {
     Grantee? grantee;
     String? permission;
-    grantee = GranteeXml.fromXml(getProp(xml, 'Grantee'));
+    grantee = fromXmlOrNull<Grantee>(xml, 'Grantee', GranteeXml.fromXml);
     permission = getProp(xml, 'Permission')?.innerText;
     return Grant.fromTrusted(grantee: grantee, permission: permission);
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (grantee != null) {
-      children.add(
-        XmlElement.tag(
-          'Grantee',
-          children: (grantee!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'Grant',
+      nest: () {
+        if (grantee != null) {
+          builder.element(
+            'Grantee',
+            nest: (grantee!.toXml() as XmlDocument).rootElement.children,
+          );
+        }
 
-    if (permission != null) {
-      children.add(
-        XmlElement.tag('Permission', children: [XmlText(permission!)]),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('Grant', children: children).toXmlString(),
+        if (permission != null) {
+          builder.element('Permission', nest: permission);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -151,33 +156,32 @@ extension GranteeXml on Grantee {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (displayName != null) {
-      children.add(
-        XmlElement.tag('DisplayName', children: [XmlText(displayName!)]),
-      );
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'Grantee',
+      nest: () {
+        if (displayName != null) {
+          builder.element('DisplayName', nest: displayName);
+        }
 
-    if (emailAddress != null) {
-      children.add(
-        XmlElement.tag('EmailAddress', children: [XmlText(emailAddress!)]),
-      );
-    }
+        if (emailAddress != null) {
+          builder.element('EmailAddress', nest: emailAddress);
+        }
 
-    if (iD != null) {
-      children.add(XmlElement.tag('ID', children: [XmlText(iD!)]));
-    }
+        if (iD != null) {
+          builder.element('ID', nest: iD);
+        }
 
-    if (type != null) {
-      children.add(XmlElement.tag('Type', children: [XmlText(type!)]));
-    }
+        if (type != null) {
+          builder.element('Type', nest: type);
+        }
 
-    if (uRI != null) {
-      children.add(XmlElement.tag('URI', children: [XmlText(uRI!)]));
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('Grantee', children: children).toXmlString(),
+        if (uRI != null) {
+          builder.element('URI', nest: uRI);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -198,13 +202,16 @@ extension IndexDocumentXml on IndexDocument {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (suffix != null) {
-      children.add(XmlElement.tag('Suffix', children: [XmlText(suffix!)]));
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('IndexDocument', children: children).toXmlString(),
+    final builder = XmlBuilder();
+    builder.element(
+      'IndexDocument',
+      nest: () {
+        if (suffix != null) {
+          builder.element('Suffix', nest: suffix);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -230,19 +237,20 @@ extension InitiatorXml on Initiator {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (displayName != null) {
-      children.add(
-        XmlElement.tag('DisplayName', children: [XmlText(displayName!)]),
-      );
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'Initiator',
+      nest: () {
+        if (displayName != null) {
+          builder.element('DisplayName', nest: displayName);
+        }
 
-    if (iD != null) {
-      children.add(XmlElement.tag('ID', children: [XmlText(iD!)]));
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('Initiator', children: children).toXmlString(),
+        if (iD != null) {
+          builder.element('ID', nest: iD);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -271,9 +279,13 @@ extension InputSerializationXml on InputSerialization {
     JSONInput? jSON;
     ParquetInput? parquet;
     compressionType = getProp(xml, 'CompressionType')?.innerText;
-    cSV = CSVInputXml.fromXml(getProp(xml, 'CSV'));
-    jSON = JSONInputXml.fromXml(getProp(xml, 'JSON'));
-    parquet = ParquetInputXml.fromXml(getProp(xml, 'Parquet'));
+    cSV = fromXmlOrNull<CSVInput>(xml, 'CSV', CSVInputXml.fromXml);
+    jSON = fromXmlOrNull<JSONInput>(xml, 'JSON', JSONInputXml.fromXml);
+    parquet = fromXmlOrNull<ParquetInput>(
+      xml,
+      'Parquet',
+      ParquetInputXml.fromXml,
+    );
     return InputSerialization.fromTrusted(
       compressionType: compressionType,
       cSV: cSV,
@@ -283,44 +295,36 @@ extension InputSerializationXml on InputSerialization {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (compressionType != null) {
-      children.add(
-        XmlElement.tag(
-          'CompressionType',
-          children: [XmlText(compressionType!)],
-        ),
-      );
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'InputSerialization',
+      nest: () {
+        if (compressionType != null) {
+          builder.element('CompressionType', nest: compressionType);
+        }
 
-    if (cSV != null) {
-      children.add(
-        XmlElement.tag(
-          'CSV',
-          children: (cSV!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
+        if (cSV != null) {
+          builder.element(
+            'CSV',
+            nest: (cSV!.toXml() as XmlDocument).rootElement.children,
+          );
+        }
 
-    if (jSON != null) {
-      children.add(
-        XmlElement.tag(
-          'JSON',
-          children: (jSON!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
+        if (jSON != null) {
+          builder.element(
+            'JSON',
+            nest: (jSON!.toXml() as XmlDocument).rootElement.children,
+          );
+        }
 
-    if (parquet != null) {
-      children.add(
-        XmlElement.tag(
-          'Parquet',
-          children: (parquet!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('InputSerialization', children: children).toXmlString(),
+        if (parquet != null) {
+          builder.element(
+            'Parquet',
+            nest: (parquet!.toXml() as XmlDocument).rootElement.children,
+          );
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }

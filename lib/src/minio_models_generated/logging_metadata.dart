@@ -23,7 +23,11 @@ extension LoggingEnabledXml on LoggingEnabled {
     TargetGrant? targetGrants;
     String? targetPrefix;
     targetBucket = getProp(xml, 'TargetBucket')?.innerText;
-    targetGrants = TargetGrantXml.fromXml(getProp(xml, 'TargetGrants'));
+    targetGrants = fromXmlOrNull<TargetGrant>(
+      xml,
+      'TargetGrants',
+      TargetGrantXml.fromXml,
+    );
     targetPrefix = getProp(xml, 'TargetPrefix')?.innerText;
     return LoggingEnabled.fromTrusted(
       targetBucket: targetBucket,
@@ -33,30 +37,27 @@ extension LoggingEnabledXml on LoggingEnabled {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (targetBucket != null) {
-      children.add(
-        XmlElement.tag('TargetBucket', children: [XmlText(targetBucket!)]),
-      );
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'LoggingEnabled',
+      nest: () {
+        if (targetBucket != null) {
+          builder.element('TargetBucket', nest: targetBucket);
+        }
 
-    if (targetGrants != null) {
-      children.add(
-        XmlElement.tag(
-          'TargetGrants',
-          children: (targetGrants!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
+        if (targetGrants != null) {
+          builder.element(
+            'TargetGrants',
+            nest: (targetGrants!.toXml() as XmlDocument).rootElement.children,
+          );
+        }
 
-    if (targetPrefix != null) {
-      children.add(
-        XmlElement.tag('TargetPrefix', children: [XmlText(targetPrefix!)]),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('LoggingEnabled', children: children).toXmlString(),
+        if (targetPrefix != null) {
+          builder.element('TargetPrefix', nest: targetPrefix);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -82,17 +83,20 @@ extension MetadataEntryXml on MetadataEntry {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (name != null) {
-      children.add(XmlElement.tag('Name', children: [XmlText(name!)]));
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'MetadataEntry',
+      nest: () {
+        if (name != null) {
+          builder.element('Name', nest: name);
+        }
 
-    if (value != null) {
-      children.add(XmlElement.tag('Value', children: [XmlText(value!)]));
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('MetadataEntry', children: children).toXmlString(),
+        if (value != null) {
+          builder.element('Value', nest: value);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -113,13 +117,16 @@ extension JSONInputXml on JSONInput {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (type != null) {
-      children.add(XmlElement.tag('Type', children: [XmlText(type!)]));
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('JSONInput', children: children).toXmlString(),
+    final builder = XmlBuilder();
+    builder.element(
+      'JSONInput',
+      nest: () {
+        if (type != null) {
+          builder.element('Type', nest: type);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -140,18 +147,16 @@ extension JSONOutputXml on JSONOutput {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (recordDelimiter != null) {
-      children.add(
-        XmlElement.tag(
-          'RecordDelimiter',
-          children: [XmlText(recordDelimiter!)],
-        ),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('JSONOutput', children: children).toXmlString(),
+    final builder = XmlBuilder();
+    builder.element(
+      'JSONOutput',
+      nest: () {
+        if (recordDelimiter != null) {
+          builder.element('RecordDelimiter', nest: recordDelimiter);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -180,7 +185,11 @@ extension LambdaFunctionConfigurationXml on LambdaFunctionConfiguration {
     String? id;
     String? lambdaFunctionArn;
     events = eventsFromXml(xml);
-    filter = NotificationConfigurationFilterXml.fromXml(getProp(xml, 'Filter'));
+    filter = fromXmlOrNull<NotificationConfigurationFilter>(
+      xml,
+      'Filter',
+      NotificationConfigurationFilterXml.fromXml,
+    );
     id = getProp(xml, 'Id')?.innerText;
     lambdaFunctionArn =
         getProp(xml, 'CloudFunction')?.innerText ??
@@ -194,38 +203,31 @@ extension LambdaFunctionConfigurationXml on LambdaFunctionConfiguration {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (events != null) {
-      for (final event in events!) {
-        children.add(XmlElement.tag('Event', children: [XmlText(event)]));
-      }
-    }
-    if (filter != null) {
-      children.add(
-        XmlElement.tag(
-          'Filter',
-          children: (filter!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'LambdaFunctionConfiguration',
+      nest: () {
+        if (events != null) {
+          for (final event in events!) {
+            builder.element('Event', nest: event);
+          }
+        }
+        if (filter != null) {
+          builder.element(
+            'Filter',
+            nest: (filter!.toXml() as XmlDocument).rootElement.children,
+          );
+        }
 
-    if (id != null) {
-      children.add(XmlElement.tag('Id', children: [XmlText(id!)]));
-    }
+        if (id != null) {
+          builder.element('Id', nest: id);
+        }
 
-    if (lambdaFunctionArn != null) {
-      children.add(
-        XmlElement.tag(
-          'CloudFunction',
-          children: [XmlText(lambdaFunctionArn!)],
-        ),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag(
-        'LambdaFunctionConfiguration',
-        children: children,
-      ).toXmlString(),
+        if (lambdaFunctionArn != null) {
+          builder.element('CloudFunction', nest: lambdaFunctionArn);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }

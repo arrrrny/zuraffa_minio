@@ -19,7 +19,11 @@ extension ObjectLockConfigurationXml on ObjectLockConfiguration {
     String? objectLockEnabled;
     ObjectLockRule? rule;
     objectLockEnabled = getProp(xml, 'ObjectLockEnabled')?.innerText;
-    rule = ObjectLockRuleXml.fromXml(getProp(xml, 'Rule'));
+    rule = fromXmlOrNull<ObjectLockRule>(
+      xml,
+      'Rule',
+      ObjectLockRuleXml.fromXml,
+    );
     return ObjectLockConfiguration.fromTrusted(
       objectLockEnabled: objectLockEnabled,
       rule: rule,
@@ -27,30 +31,23 @@ extension ObjectLockConfigurationXml on ObjectLockConfiguration {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (objectLockEnabled != null) {
-      children.add(
-        XmlElement.tag(
-          'ObjectLockEnabled',
-          children: [XmlText(objectLockEnabled!)],
-        ),
-      );
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'ObjectLockConfiguration',
+      nest: () {
+        if (objectLockEnabled != null) {
+          builder.element('ObjectLockEnabled', nest: objectLockEnabled);
+        }
 
-    if (rule != null) {
-      children.add(
-        XmlElement.tag(
-          'Rule',
-          children: (rule!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag(
-        'ObjectLockConfiguration',
-        children: children,
-      ).toXmlString(),
+        if (rule != null) {
+          builder.element(
+            'Rule',
+            nest: (rule!.toXml() as XmlDocument).rootElement.children,
+          );
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -71,13 +68,16 @@ extension ObjectLockLegalHoldXml on ObjectLockLegalHold {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (status != null) {
-      children.add(XmlElement.tag('Status', children: [XmlText(status!)]));
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('ObjectLockLegalHold', children: children).toXmlString(),
+    final builder = XmlBuilder();
+    builder.element(
+      'ObjectLockLegalHold',
+      nest: () {
+        if (status != null) {
+          builder.element('Status', nest: status);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -108,22 +108,23 @@ extension ObjectLockRetentionXml on ObjectLockRetention {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (mode != null) {
-      children.add(XmlElement.tag('Mode', children: [XmlText(mode!)]));
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'ObjectLockRetention',
+      nest: () {
+        if (mode != null) {
+          builder.element('Mode', nest: mode);
+        }
 
-    if (retainUntilDate != null) {
-      children.add(
-        XmlElement.tag(
-          'RetainUntilDate',
-          children: [XmlText(retainUntilDate!.toIso8601String())],
-        ),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('ObjectLockRetention', children: children).toXmlString(),
+        if (retainUntilDate != null) {
+          builder.element(
+            'RetainUntilDate',
+            nest: retainUntilDate!.toIso8601String(),
+          );
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -139,26 +140,29 @@ abstract class $ObjectLockRule {
 extension ObjectLockRuleXml on ObjectLockRule {
   static ObjectLockRule fromXml(XmlElement? xml) {
     DefaultRetention? defaultRetention;
-    defaultRetention = DefaultRetentionXml.fromXml(
-      getProp(xml, 'DefaultRetention'),
+    defaultRetention = fromXmlOrNull<DefaultRetention>(
+      xml,
+      'DefaultRetention',
+      DefaultRetentionXml.fromXml,
     );
     return ObjectLockRule.fromTrusted(defaultRetention: defaultRetention);
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (defaultRetention != null) {
-      children.add(
-        XmlElement.tag(
-          'DefaultRetention',
-          children:
-              (defaultRetention!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('ObjectLockRule', children: children).toXmlString(),
+    final builder = XmlBuilder();
+    builder.element(
+      'ObjectLockRule',
+      nest: () {
+        if (defaultRetention != null) {
+          builder.element(
+            'DefaultRetention',
+            nest:
+                (defaultRetention!.toXml() as XmlDocument).rootElement.children,
+          );
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -208,7 +212,7 @@ extension ObjectVersionXml on ObjectVersion {
     lastModified = DateTime.tryParse(
       getProp(xml, 'LastModified')?.innerText ?? '',
     );
-    owner = OwnerXml.fromXml(getProp(xml, 'Owner'));
+    owner = fromXmlOrNull<Owner>(xml, 'Owner', OwnerXml.fromXml);
     size = int.tryParse(getProp(xml, 'Size')?.innerText ?? '');
     storageClass = getProp(xml, 'StorageClass')?.innerText;
     versionId = getProp(xml, 'VersionId')?.innerText;
@@ -225,62 +229,50 @@ extension ObjectVersionXml on ObjectVersion {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (eTag != null) {
-      children.add(XmlElement.tag('ETag', children: [XmlText(eTag!)]));
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'ObjectVersion',
+      nest: () {
+        if (eTag != null) {
+          builder.element('ETag', nest: eTag);
+        }
 
-    if (isLatest != null) {
-      children.add(
-        XmlElement.tag(
-          'IsLatest',
-          children: [XmlText(isLatest! ? 'TRUE' : 'FALSE')],
-        ),
-      );
-    }
+        if (isLatest != null) {
+          builder.element('IsLatest', nest: isLatest! ? 'TRUE' : 'FALSE');
+        }
 
-    if (key != null) {
-      children.add(XmlElement.tag('Key', children: [XmlText(key!)]));
-    }
+        if (key != null) {
+          builder.element('Key', nest: key);
+        }
 
-    if (lastModified != null) {
-      children.add(
-        XmlElement.tag(
-          'LastModified',
-          children: [XmlText(lastModified!.toIso8601String())],
-        ),
-      );
-    }
+        if (lastModified != null) {
+          builder.element(
+            'LastModified',
+            nest: lastModified!.toIso8601String(),
+          );
+        }
 
-    if (owner != null) {
-      children.add(
-        XmlElement.tag(
-          'Owner',
-          children: (owner!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
+        if (owner != null) {
+          builder.element(
+            'Owner',
+            nest: (owner!.toXml() as XmlDocument).rootElement.children,
+          );
+        }
 
-    if (size != null) {
-      children.add(
-        XmlElement.tag('Size', children: [XmlText(size.toString())]),
-      );
-    }
+        if (size != null) {
+          builder.element('Size', nest: size.toString());
+        }
 
-    if (storageClass != null) {
-      children.add(
-        XmlElement.tag('StorageClass', children: [XmlText(storageClass!)]),
-      );
-    }
+        if (storageClass != null) {
+          builder.element('StorageClass', nest: storageClass);
+        }
 
-    if (versionId != null) {
-      children.add(
-        XmlElement.tag('VersionId', children: [XmlText(versionId!)]),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('ObjectVersion', children: children).toXmlString(),
+        if (versionId != null) {
+          builder.element('VersionId', nest: versionId);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -296,23 +288,24 @@ abstract class $OutputLocation {
 extension OutputLocationXml on OutputLocation {
   static OutputLocation fromXml(XmlElement? xml) {
     S3Location? s3;
-    s3 = S3LocationXml.fromXml(getProp(xml, 'S3'));
+    s3 = fromXmlOrNull<S3Location>(xml, 'S3', S3LocationXml.fromXml);
     return OutputLocation.fromTrusted(s3: s3);
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (s3 != null) {
-      children.add(
-        XmlElement.tag(
-          'S3',
-          children: (s3!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('OutputLocation', children: children).toXmlString(),
+    final builder = XmlBuilder();
+    builder.element(
+      'OutputLocation',
+      nest: () {
+        if (s3 != null) {
+          builder.element(
+            'S3',
+            nest: (s3!.toXml() as XmlDocument).rootElement.children,
+          );
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -332,33 +325,32 @@ extension OutputSerializationXml on OutputSerialization {
   static OutputSerialization fromXml(XmlElement? xml) {
     CSVOutput? cSV;
     JSONOutput? jSON;
-    cSV = CSVOutputXml.fromXml(getProp(xml, 'CSV'));
-    jSON = JSONOutputXml.fromXml(getProp(xml, 'JSON'));
+    cSV = fromXmlOrNull<CSVOutput>(xml, 'CSV', CSVOutputXml.fromXml);
+    jSON = fromXmlOrNull<JSONOutput>(xml, 'JSON', JSONOutputXml.fromXml);
     return OutputSerialization.fromTrusted(cSV: cSV, jSON: jSON);
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (cSV != null) {
-      children.add(
-        XmlElement.tag(
-          'CSV',
-          children: (cSV!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'OutputSerialization',
+      nest: () {
+        if (cSV != null) {
+          builder.element(
+            'CSV',
+            nest: (cSV!.toXml() as XmlDocument).rootElement.children,
+          );
+        }
 
-    if (jSON != null) {
-      children.add(
-        XmlElement.tag(
-          'JSON',
-          children: (jSON!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('OutputSerialization', children: children).toXmlString(),
+        if (jSON != null) {
+          builder.element(
+            'JSON',
+            nest: (jSON!.toXml() as XmlDocument).rootElement.children,
+          );
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -384,18 +376,19 @@ extension OwnerXml on Owner {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (displayName != null) {
-      children.add(
-        XmlElement.tag('DisplayName', children: [XmlText(displayName!)]),
-      );
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'Owner',
+      nest: () {
+        if (displayName != null) {
+          builder.element('DisplayName', nest: displayName);
+        }
 
-    if (iD != null) {
-      children.add(XmlElement.tag('ID', children: [XmlText(iD!)]));
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('Owner', children: children).toXmlString(),
+        if (iD != null) {
+          builder.element('ID', nest: iD);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }

@@ -45,36 +45,32 @@ extension CloudFunctionConfigurationXml on CloudFunctionConfiguration {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (cloudFunction != null) {
-      children.add(
-        XmlElement.tag('CloudFunction', children: [XmlText(cloudFunction!)]),
-      );
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'CloudFunctionConfiguration',
+      nest: () {
+        if (cloudFunction != null) {
+          builder.element('CloudFunction', nest: cloudFunction);
+        }
 
-    if (event != null) {
-      children.add(XmlElement.tag('Event', children: [XmlText(event!)]));
-    }
+        if (event != null) {
+          builder.element('Event', nest: event);
+        }
 
-    if (events != null) {
-      children.add(XmlElement.tag('Events', children: [XmlText(events!)]));
-    }
+        if (events != null) {
+          builder.element('Events', nest: events);
+        }
 
-    if (id != null) {
-      children.add(XmlElement.tag('Id', children: [XmlText(id!)]));
-    }
+        if (id != null) {
+          builder.element('Id', nest: id);
+        }
 
-    if (invocationRole != null) {
-      children.add(
-        XmlElement.tag('InvocationRole', children: [XmlText(invocationRole!)]),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag(
-        'CloudFunctionConfiguration',
-        children: children,
-      ).toXmlString(),
+        if (invocationRole != null) {
+          builder.element('InvocationRole', nest: invocationRole);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -95,13 +91,16 @@ extension CommonPrefixXml on CommonPrefix {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (prefix != null) {
-      children.add(XmlElement.tag('Prefix', children: [XmlText(prefix!)]));
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('CommonPrefix', children: children).toXmlString(),
+    final builder = XmlBuilder();
+    builder.element(
+      'CommonPrefix',
+      nest: () {
+        if (prefix != null) {
+          builder.element('Prefix', nest: prefix);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -117,27 +116,31 @@ abstract class $CompletedMultipartUpload {
 extension CompletedMultipartUploadXml on CompletedMultipartUpload {
   static CompletedMultipartUpload fromXml(XmlElement? xml) {
     CompletedPart? parts;
-    parts = CompletedPartXml.fromXml(getProp(xml, 'Parts'));
+    parts = fromXmlOrNull<CompletedPart>(
+      xml,
+      'Parts',
+      CompletedPartXml.fromXml,
+    );
     return CompletedMultipartUpload.fromTrusted(parts: parts);
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (parts != null) {
-      // CompletedPartXml.toXml() returns its root element (an XmlElement),
-      // not the document, so accept either instead of casting to XmlDocument.
-      final partXml = parts!.toXml();
-      final partChildren = partXml is XmlDocument
-          ? partXml.rootElement.children
-          : (partXml as XmlElement).children;
-      children.add(XmlElement.tag('Parts', children: partChildren));
-    }
-    return XmlDocument.parse(
-      XmlElement.tag(
-        'CompletedMultipartUpload',
-        children: children,
-      ).toXmlString(),
+    final builder = XmlBuilder();
+    builder.element(
+      'CompletedMultipartUpload',
+      nest: () {
+        if (parts != null) {
+          // CompletedPartXml.toXml() returns its root element (an XmlElement),
+          // not the document, so accept either instead of casting to XmlDocument.
+          final partXml = parts!.toXml();
+          final children = partXml is XmlDocument
+              ? partXml.rootElement.children
+              : (partXml as XmlElement).children;
+          builder.element('Parts', nest: children);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -163,22 +166,20 @@ extension CompletedPartXml on CompletedPart {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (eTag != null) {
-      children.add(XmlElement.tag('ETag', children: [XmlText(eTag!)]));
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'Part',
+      nest: () {
+        if (eTag != null) {
+          builder.element('ETag', nest: eTag);
+        }
 
-    if (partNumber != null) {
-      children.add(
-        XmlElement.tag(
-          'PartNumber',
-          children: [XmlText(partNumber!.toString())],
-        ),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('Part', children: children).toXmlString(),
+        if (partNumber != null) {
+          builder.element('PartNumber', nest: partNumber.toString());
+        }
+      },
     );
+    return builder.buildDocument().rootElement;
   }
 }
 
@@ -210,27 +211,23 @@ extension ConditionXml on Condition {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (httpErrorCodeReturnedEquals != null) {
-      children.add(
-        XmlElement.tag(
-          'HttpErrorCodeReturnedEquals',
-          children: [XmlText(httpErrorCodeReturnedEquals!)],
-        ),
-      );
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'Condition',
+      nest: () {
+        if (httpErrorCodeReturnedEquals != null) {
+          builder.element(
+            'HttpErrorCodeReturnedEquals',
+            nest: httpErrorCodeReturnedEquals,
+          );
+        }
 
-    if (keyPrefixEquals != null) {
-      children.add(
-        XmlElement.tag(
-          'KeyPrefixEquals',
-          children: [XmlText(keyPrefixEquals!)],
-        ),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('Condition', children: children).toXmlString(),
+        if (keyPrefixEquals != null) {
+          builder.element('KeyPrefixEquals', nest: keyPrefixEquals);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -246,7 +243,9 @@ extension ContinuationEventXml on ContinuationEvent {
   }
 
   XmlNode toXml() {
-    return XmlDocument.parse(XmlElement.tag('ContinuationEvent').toXmlString());
+    final builder = XmlBuilder();
+    builder.element('ContinuationEvent', nest: () {});
+    return builder.buildDocument();
   }
 }
 
@@ -274,22 +273,23 @@ extension CopyObjectResultXml on CopyObjectResult {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (eTag != null) {
-      children.add(XmlElement.tag('ETag', children: [XmlText(eTag!)]));
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'CopyObjectResult',
+      nest: () {
+        if (eTag != null) {
+          builder.element('ETag', nest: eTag);
+        }
 
-    if (lastModified != null) {
-      children.add(
-        XmlElement.tag(
-          'LastModified',
-          children: [XmlText(lastModified!.toIso8601String())],
-        ),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('CopyObjectResult', children: children).toXmlString(),
+        if (lastModified != null) {
+          builder.element(
+            'LastModified',
+            nest: lastModified!.toIso8601String(),
+          );
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -317,22 +317,23 @@ extension CopyPartResultXml on CopyPartResult {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (eTag != null) {
-      children.add(XmlElement.tag('ETag', children: [XmlText(eTag!)]));
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'CopyPartResult',
+      nest: () {
+        if (eTag != null) {
+          builder.element('ETag', nest: eTag);
+        }
 
-    if (lastModified != null) {
-      children.add(
-        XmlElement.tag(
-          'LastModified',
-          children: [XmlText(lastModified!.toIso8601String())],
-        ),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('CopyPartResult', children: children).toXmlString(),
+        if (lastModified != null) {
+          builder.element(
+            'LastModified',
+            nest: lastModified!.toIso8601String(),
+          );
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -352,8 +353,10 @@ extension StorageClassAnalysisDataExportXml on StorageClassAnalysisDataExport {
   static StorageClassAnalysisDataExport fromXml(XmlElement? xml) {
     AnalyticsExportDestination? destination;
     String? outputSchemaVersion;
-    destination = AnalyticsExportDestinationXml.fromXml(
-      getProp(xml, 'Destination'),
+    destination = fromXmlOrNull<AnalyticsExportDestination>(
+      xml,
+      'Destination',
+      AnalyticsExportDestinationXml.fromXml,
     );
     outputSchemaVersion = getProp(xml, 'OutputSchemaVersion')?.innerText;
     return StorageClassAnalysisDataExport.fromTrusted(
@@ -363,30 +366,23 @@ extension StorageClassAnalysisDataExportXml on StorageClassAnalysisDataExport {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (destination != null) {
-      children.add(
-        XmlElement.tag(
-          'Destination',
-          children: (destination!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'StorageClassAnalysisDataExport',
+      nest: () {
+        if (destination != null) {
+          builder.element(
+            'Destination',
+            nest: (destination!.toXml() as XmlDocument).rootElement.children,
+          );
+        }
 
-    if (outputSchemaVersion != null) {
-      children.add(
-        XmlElement.tag(
-          'OutputSchemaVersion',
-          children: [XmlText(outputSchemaVersion!)],
-        ),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag(
-        'StorageClassAnalysisDataExport',
-        children: children,
-      ).toXmlString(),
+        if (outputSchemaVersion != null) {
+          builder.element('OutputSchemaVersion', nest: outputSchemaVersion);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -421,26 +417,23 @@ extension TransitionXml on Transition {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (date != null) {
-      children.add(
-        XmlElement.tag('Date', children: [XmlText(date!.toIso8601String())]),
-      );
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'Transition',
+      nest: () {
+        if (date != null) {
+          builder.element('Date', nest: date!.toIso8601String());
+        }
 
-    if (days != null) {
-      children.add(
-        XmlElement.tag('Days', children: [XmlText(days.toString())]),
-      );
-    }
+        if (days != null) {
+          builder.element('Days', nest: days.toString());
+        }
 
-    if (storageClass != null) {
-      children.add(
-        XmlElement.tag('StorageClass', children: [XmlText(storageClass!)]),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('Transition', children: children).toXmlString(),
+        if (storageClass != null) {
+          builder.element('StorageClass', nest: storageClass);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }

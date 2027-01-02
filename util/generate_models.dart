@@ -68,6 +68,20 @@ List<T>? listFromXml<T>(
   return items;
 }
 
+/// Reads an optional object child.
+///
+/// A document does not have to hold the element. When it does not, the child
+/// is `null` instead of an all-null model that `ChildXml.fromXml(null)`
+/// would build: a missing optional nested element deserializes to `null`.
+T? fromXmlOrNull<T>(
+  XmlElement? xml,
+  String element,
+  T Function(XmlElement? xml) parse,
+) {
+  final child = getProp(xml, element);
+  return child == null ? null : parse(child);
+}
+
 /// The events of a notification configuration are one `<Event>` element per
 /// event, directly under the configuration. A server that writes them as the
 /// text of a single `<Events>` element is read as well.
@@ -458,13 +472,13 @@ String generateModel(
   buffer.writeln('');
 
   buffer.writeln('  XmlNode toXml() {');
-  buffer.writeln('    final children = <XmlNode>[];');
+  buffer.writeln('    final builder = XmlBuilder();');
+  buffer.writeln("    builder.element('$element', nest: () {");
   for (final field in fields) {
     _writeField(buffer, field);
   }
-  buffer.writeln(
-    "    return XmlDocument.parse(XmlElement.tag('$element', children: children).toXmlString());",
-  );
+  buffer.writeln('    });');
+  buffer.writeln('    return builder.buildDocument();');
   buffer.writeln('  }');
   buffer.writeln('}');
   buffer.writeln('');
@@ -524,7 +538,9 @@ String readValue(FieldSpec field) {
     case 'DateTime':
       return "DateTime.tryParse(getProp(xml, '$element')?.innerText ?? '')";
     default:
-      return "${type.name}Xml.fromXml(getProp(xml, '$element'))";
+      // An object child that is absent is null, not an all-null model:
+      // `fromXmlOrNull` returns null when the element is missing.
+      return 'fromXmlOrNull<${type.name}>(xml, \'$element\', ${type.name}Xml.fromXml)';
   }
 }
 
@@ -543,16 +559,6 @@ String readString(String element) {
 }
 
 /// The code that writes a field into a document.
-/// The code that writes a field into the element list of a codec.
-///
-/// The XML is built with the stable `XmlElement`/`XmlText` core API rather
-/// than `XmlBuilder`: the `xml` floor of 6.6.1 (issue #8 — co-resolution
-/// with `vector_graphics_compiler`, which caps xml at 7.0.1) has no
-/// `XmlNodeBuilder`, and `XmlBuilder` is deprecated from xml 7.4 on, which
-/// both `dart analyze --fatal-infos` and the `zfa proof check` (ZFA014)
-/// reject. The codec returns a document built by parsing the root element
-/// back, so the `(…toXml() as XmlDocument).rootElement.children` casts the
-/// nested codecs use stay valid.
 void _writeField(StringBuffer buffer, FieldSpec field) {
   final element = field.name!;
   final type = field.type;
@@ -565,12 +571,12 @@ void _writeField(StringBuffer buffer, FieldSpec field) {
     final item = singularElementName(element);
     buffer.writeln('    if ($name != null) {');
     buffer.writeln('      for (final configuration in $name!) {');
-    buffer.writeln('        children.add(XmlElement.tag(');
+    buffer.writeln('        builder.element(');
     buffer.writeln("          '${elementNames[item] ?? item}',");
     buffer.writeln(
-      '          children: (configuration.toXml() as XmlDocument).rootElement.children,',
+      '          nest: (configuration.toXml() as XmlDocument).rootElement.children,',
     );
-    buffer.writeln('        ));');
+    buffer.writeln('        );');
     buffer.writeln('      }');
     buffer.writeln('    }');
     return;
@@ -580,9 +586,7 @@ void _writeField(StringBuffer buffer, FieldSpec field) {
     // The events are one `<Event>` element per event.
     buffer.writeln('    if ($name != null) {');
     buffer.writeln('      for (final event in $name!) {');
-    buffer.writeln(
-      "        children.add(XmlElement.tag('Event', children: [XmlText(event)]));",
-    );
+    buffer.writeln("        builder.element('Event', nest: event);");
     buffer.writeln('      }');
     buffer.writeln('    }');
     return;
@@ -590,26 +594,26 @@ void _writeField(StringBuffer buffer, FieldSpec field) {
 
   if (type.isArray && type.isObject) {
     buffer.writeln('    if ($name != null) {');
-    buffer.writeln("      children.add(XmlElement.tag('$element', children: [");
-    buffer.writeln('        for (final item in $name!)');
-    buffer.writeln("          XmlElement.tag('${itemElementName(element)}',");
-    buffer.writeln('              children: (item.toXml() as XmlDocument)');
+    buffer.writeln("      builder.element('$element', nest: () {");
+    buffer.writeln('        for (final item in $name!) {');
+    buffer.writeln("          builder.element('${itemElementName(element)}',");
+    buffer.writeln('              nest: (item.toXml() as XmlDocument)');
     buffer.writeln('                  .rootElement');
     buffer.writeln('                  .children,');
-    buffer.writeln('          ),');
-    buffer.writeln('      ]));');
+    buffer.writeln('          );');
+    buffer.writeln('        }');
+    buffer.writeln('      });');
     buffer.writeln('    }');
     return;
   }
 
   if (type.isArray) {
     buffer.writeln('    if ($name != null) {');
-    buffer.writeln("      children.add(XmlElement.tag('$element', children: [");
-    buffer.writeln('        for (final item in $name!)');
-    buffer.writeln(
-      "          XmlElement.tag('$element', children: [XmlText(item)]),",
-    );
-    buffer.writeln('      ]));');
+    buffer.writeln("      builder.element('$element', nest: () {");
+    buffer.writeln('        for (final item in $name!) {');
+    buffer.writeln("          builder.element('$element', nest: item);");
+    buffer.writeln('        }');
+    buffer.writeln('      });');
     buffer.writeln('    }');
     return;
   }
@@ -618,32 +622,33 @@ void _writeField(StringBuffer buffer, FieldSpec field) {
   switch (type.name) {
     case 'String':
       buffer.writeln(
-        "      children.add(XmlElement.tag('${elementNames[element] ?? element}', children: [XmlText($name!)]));",
+        "      builder.element('${elementNames[element] ?? element}', nest: $name);",
       );
       break;
     case 'int':
       buffer.writeln(
-        "      children.add(XmlElement.tag('${elementNames[element] ?? element}', children: [XmlText($name!.toString())]));",
+        "      builder.element('${elementNames[element] ?? element}', nest: $name!.toString());",
       );
       break;
     case 'bool':
       buffer.writeln(
-        "      children.add(XmlElement.tag('${elementNames[element] ?? element}', children: [XmlText($name! ? 'TRUE' : 'FALSE')]));",
+        "      builder.element('${elementNames[element] ?? element}', nest: $name! ? 'TRUE' : 'FALSE');",
       );
       break;
     case 'DateTime':
       buffer.writeln(
-        "      children.add(XmlElement.tag('${elementNames[element] ?? element}', children: [XmlText($name!.toIso8601String())]));",
+        "      builder.element('${elementNames[element] ?? element}', nest: $name!.toIso8601String());",
       );
       break;
     default:
-      // A nested model is written as its children.
-      buffer.writeln('      children.add(XmlElement.tag(');
+      // A nested model is written as its children: the builder cannot take a
+      // whole document as the content of an element.
+      buffer.writeln('      builder.element(');
       buffer.writeln("        '${elementNames[element] ?? element}',");
       buffer.writeln(
-        '        children: ($name!.toXml() as XmlDocument).rootElement.children,',
+        '        nest: ($name!.toXml() as XmlDocument).rootElement.children,',
       );
-      buffer.writeln('      ));');
+      buffer.writeln('      );');
   }
   buffer.writeln('    }');
 }

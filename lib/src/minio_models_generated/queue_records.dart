@@ -27,7 +27,11 @@ extension QueueConfigurationXml on QueueConfiguration {
     String? id;
     String? queueArn;
     events = eventsFromXml(xml);
-    filter = NotificationConfigurationFilterXml.fromXml(getProp(xml, 'Filter'));
+    filter = fromXmlOrNull<NotificationConfigurationFilter>(
+      xml,
+      'Filter',
+      NotificationConfigurationFilterXml.fromXml,
+    );
     id = getProp(xml, 'Id')?.innerText;
     queueArn =
         getProp(xml, 'Queue')?.innerText ?? getProp(xml, 'QueueArn')?.innerText;
@@ -40,31 +44,32 @@ extension QueueConfigurationXml on QueueConfiguration {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (events != null) {
-      for (final event in events!) {
-        children.add(XmlElement.tag('Event', children: [XmlText(event)]));
-      }
-    }
-    if (filter != null) {
-      children.add(
-        XmlElement.tag(
-          'Filter',
-          children: (filter!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'QueueConfiguration',
+      nest: () {
+        if (events != null) {
+          for (final event in events!) {
+            builder.element('Event', nest: event);
+          }
+        }
+        if (filter != null) {
+          builder.element(
+            'Filter',
+            nest: (filter!.toXml() as XmlDocument).rootElement.children,
+          );
+        }
 
-    if (id != null) {
-      children.add(XmlElement.tag('Id', children: [XmlText(id!)]));
-    }
+        if (id != null) {
+          builder.element('Id', nest: id);
+        }
 
-    if (queueArn != null) {
-      children.add(XmlElement.tag('Queue', children: [XmlText(queueArn!)]));
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('QueueConfiguration', children: children).toXmlString(),
+        if (queueArn != null) {
+          builder.element('Queue', nest: queueArn);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -105,28 +110,28 @@ extension QueueConfigurationDeprecatedXml on QueueConfigurationDeprecated {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (event != null) {
-      children.add(XmlElement.tag('Event', children: [XmlText(event!)]));
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'QueueConfigurationDeprecated',
+      nest: () {
+        if (event != null) {
+          builder.element('Event', nest: event);
+        }
 
-    if (events != null) {
-      children.add(XmlElement.tag('Events', children: [XmlText(events!)]));
-    }
+        if (events != null) {
+          builder.element('Events', nest: events);
+        }
 
-    if (id != null) {
-      children.add(XmlElement.tag('Id', children: [XmlText(id!)]));
-    }
+        if (id != null) {
+          builder.element('Id', nest: id);
+        }
 
-    if (queue != null) {
-      children.add(XmlElement.tag('Queue', children: [XmlText(queue!)]));
-    }
-    return XmlDocument.parse(
-      XmlElement.tag(
-        'QueueConfigurationDeprecated',
-        children: children,
-      ).toXmlString(),
+        if (queue != null) {
+          builder.element('Queue', nest: queue);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -147,13 +152,16 @@ extension RecordsEventXml on RecordsEvent {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (payload != null) {
-      children.add(XmlElement.tag('Payload', children: [XmlText(payload!)]));
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('RecordsEvent', children: children).toXmlString(),
+    final builder = XmlBuilder();
+    builder.element(
+      'RecordsEvent',
+      nest: () {
+        if (payload != null) {
+          builder.element('Payload', nest: payload);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -200,41 +208,32 @@ extension RedirectXml on Redirect {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (hostName != null) {
-      children.add(XmlElement.tag('HostName', children: [XmlText(hostName!)]));
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'Redirect',
+      nest: () {
+        if (hostName != null) {
+          builder.element('HostName', nest: hostName);
+        }
 
-    if (httpRedirectCode != null) {
-      children.add(
-        XmlElement.tag(
-          'HttpRedirectCode',
-          children: [XmlText(httpRedirectCode!)],
-        ),
-      );
-    }
+        if (httpRedirectCode != null) {
+          builder.element('HttpRedirectCode', nest: httpRedirectCode);
+        }
 
-    if (protocol != null) {
-      children.add(XmlElement.tag('Protocol', children: [XmlText(protocol!)]));
-    }
+        if (protocol != null) {
+          builder.element('Protocol', nest: protocol);
+        }
 
-    if (replaceKeyPrefixWith != null) {
-      children.add(
-        XmlElement.tag(
-          'ReplaceKeyPrefixWith',
-          children: [XmlText(replaceKeyPrefixWith!)],
-        ),
-      );
-    }
+        if (replaceKeyPrefixWith != null) {
+          builder.element('ReplaceKeyPrefixWith', nest: replaceKeyPrefixWith);
+        }
 
-    if (replaceKeyWith != null) {
-      children.add(
-        XmlElement.tag('ReplaceKeyWith', children: [XmlText(replaceKeyWith!)]),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('Redirect', children: children).toXmlString(),
+        if (replaceKeyWith != null) {
+          builder.element('ReplaceKeyWith', nest: replaceKeyWith);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -263,16 +262,19 @@ extension RedirectAllRequestsToXml on RedirectAllRequestsTo {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (hostName != null) {
-      children.add(XmlElement.tag('HostName', children: [XmlText(hostName!)]));
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'RedirectAllRequestsTo',
+      nest: () {
+        if (hostName != null) {
+          builder.element('HostName', nest: hostName);
+        }
 
-    if (protocol != null) {
-      children.add(XmlElement.tag('Protocol', children: [XmlText(protocol!)]));
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('RedirectAllRequestsTo', children: children).toXmlString(),
+        if (protocol != null) {
+          builder.element('Protocol', nest: protocol);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }

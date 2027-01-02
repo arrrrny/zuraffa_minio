@@ -16,16 +16,17 @@ abstract class $Delete {
 
 extension DeleteXml on Delete {
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    for (var object in objects) {
-      children.add(XmlElement.tag('Object', children: object.toXml().children));
-    }
-    children.add(
-      XmlElement.tag('Quiet', children: [XmlText(quiet ? 'TRUE' : 'FALSE')]),
+    final builder = XmlBuilder();
+    builder.element(
+      'Delete',
+      nest: () {
+        for (var object in objects) {
+          builder.element('Object', nest: object.toXml().children);
+        }
+        builder.element('Quiet', nest: quiet ? 'TRUE' : 'FALSE');
+      },
     );
-    return XmlDocument.parse(
-      XmlElement.tag('Delete', children: children).toXmlString(),
-    );
+    return builder.buildDocument();
   }
 }
 
@@ -67,37 +68,31 @@ extension DeletedObjectXml on DeletedObject {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (deleteMarker != null) {
-      children.add(
-        XmlElement.tag(
-          'DeleteMarker',
-          children: [XmlText(deleteMarker! ? 'TRUE' : 'FALSE')],
-        ),
-      );
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'DeletedObject',
+      nest: () {
+        if (deleteMarker != null) {
+          builder.element(
+            'DeleteMarker',
+            nest: deleteMarker! ? 'TRUE' : 'FALSE',
+          );
+        }
 
-    if (deleteMarkerVersionId != null) {
-      children.add(
-        XmlElement.tag(
-          'DeleteMarkerVersionId',
-          children: [XmlText(deleteMarkerVersionId!)],
-        ),
-      );
-    }
+        if (deleteMarkerVersionId != null) {
+          builder.element('DeleteMarkerVersionId', nest: deleteMarkerVersionId);
+        }
 
-    if (key != null) {
-      children.add(XmlElement.tag('Key', children: [XmlText(key!)]));
-    }
+        if (key != null) {
+          builder.element('Key', nest: key);
+        }
 
-    if (versionId != null) {
-      children.add(
-        XmlElement.tag('VersionId', children: [XmlText(versionId!)]),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('DeletedObject', children: children).toXmlString(),
+        if (versionId != null) {
+          builder.element('VersionId', nest: versionId);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -134,7 +129,7 @@ extension DeleteMarkerEntryXml on DeleteMarkerEntry {
     lastModified = DateTime.tryParse(
       getProp(xml, 'LastModified')?.innerText ?? '',
     );
-    owner = OwnerXml.fromXml(getProp(xml, 'Owner'));
+    owner = fromXmlOrNull<Owner>(xml, 'Owner', OwnerXml.fromXml);
     versionId = getProp(xml, 'VersionId')?.innerText;
     return DeleteMarkerEntry.fromTrusted(
       isLatest: isLatest,
@@ -146,46 +141,38 @@ extension DeleteMarkerEntryXml on DeleteMarkerEntry {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (isLatest != null) {
-      children.add(
-        XmlElement.tag(
-          'IsLatest',
-          children: [XmlText(isLatest! ? 'TRUE' : 'FALSE')],
-        ),
-      );
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'DeleteMarkerEntry',
+      nest: () {
+        if (isLatest != null) {
+          builder.element('IsLatest', nest: isLatest! ? 'TRUE' : 'FALSE');
+        }
 
-    if (key != null) {
-      children.add(XmlElement.tag('Key', children: [XmlText(key!)]));
-    }
+        if (key != null) {
+          builder.element('Key', nest: key);
+        }
 
-    if (lastModified != null) {
-      children.add(
-        XmlElement.tag(
-          'LastModified',
-          children: [XmlText(lastModified!.toIso8601String())],
-        ),
-      );
-    }
+        if (lastModified != null) {
+          builder.element(
+            'LastModified',
+            nest: lastModified!.toIso8601String(),
+          );
+        }
 
-    if (owner != null) {
-      children.add(
-        XmlElement.tag(
-          'Owner',
-          children: (owner!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
+        if (owner != null) {
+          builder.element(
+            'Owner',
+            nest: (owner!.toXml() as XmlDocument).rootElement.children,
+          );
+        }
 
-    if (versionId != null) {
-      children.add(
-        XmlElement.tag('VersionId', children: [XmlText(versionId!)]),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('DeleteMarkerEntry', children: children).toXmlString(),
+        if (versionId != null) {
+          builder.element('VersionId', nest: versionId);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -206,16 +193,16 @@ extension DeleteMarkerReplicationXml on DeleteMarkerReplication {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (status != null) {
-      children.add(XmlElement.tag('Status', children: [XmlText(status!)]));
-    }
-    return XmlDocument.parse(
-      XmlElement.tag(
-        'DeleteMarkerReplication',
-        children: children,
-      ).toXmlString(),
+    final builder = XmlBuilder();
+    builder.element(
+      'DeleteMarkerReplication',
+      nest: () {
+        if (status != null) {
+          builder.element('Status', nest: status);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -255,17 +242,23 @@ extension DestinationXml on Destination {
     Metrics? metrics;
     ReplicationTime? replicationTime;
     String? storageClass;
-    accessControlTranslation = AccessControlTranslationXml.fromXml(
-      getProp(xml, 'AccessControlTranslation'),
+    accessControlTranslation = fromXmlOrNull<AccessControlTranslation>(
+      xml,
+      'AccessControlTranslation',
+      AccessControlTranslationXml.fromXml,
     );
     account = getProp(xml, 'Account')?.innerText;
     bucket = getProp(xml, 'Bucket')?.innerText;
-    encryptionConfiguration = EncryptionConfigurationXml.fromXml(
-      getProp(xml, 'EncryptionConfiguration'),
+    encryptionConfiguration = fromXmlOrNull<EncryptionConfiguration>(
+      xml,
+      'EncryptionConfiguration',
+      EncryptionConfigurationXml.fromXml,
     );
-    metrics = MetricsXml.fromXml(getProp(xml, 'Metrics'));
-    replicationTime = ReplicationTimeXml.fromXml(
-      getProp(xml, 'ReplicationTime'),
+    metrics = fromXmlOrNull<Metrics>(xml, 'Metrics', MetricsXml.fromXml);
+    replicationTime = fromXmlOrNull<ReplicationTime>(
+      xml,
+      'ReplicationTime',
+      ReplicationTimeXml.fromXml,
     );
     storageClass = getProp(xml, 'StorageClass')?.innerText;
     return Destination.fromTrusted(
@@ -280,64 +273,57 @@ extension DestinationXml on Destination {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (accessControlTranslation != null) {
-      children.add(
-        XmlElement.tag(
-          'AccessControlTranslation',
-          children: (accessControlTranslation!.toXml() as XmlDocument)
-              .rootElement
-              .children,
-        ),
-      );
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'Destination',
+      nest: () {
+        if (accessControlTranslation != null) {
+          builder.element(
+            'AccessControlTranslation',
+            nest: (accessControlTranslation!.toXml() as XmlDocument)
+                .rootElement
+                .children,
+          );
+        }
 
-    if (account != null) {
-      children.add(XmlElement.tag('Account', children: [XmlText(account!)]));
-    }
+        if (account != null) {
+          builder.element('Account', nest: account);
+        }
 
-    if (bucket != null) {
-      children.add(XmlElement.tag('Bucket', children: [XmlText(bucket!)]));
-    }
+        if (bucket != null) {
+          builder.element('Bucket', nest: bucket);
+        }
 
-    if (encryptionConfiguration != null) {
-      children.add(
-        XmlElement.tag(
-          'EncryptionConfiguration',
-          children: (encryptionConfiguration!.toXml() as XmlDocument)
-              .rootElement
-              .children,
-        ),
-      );
-    }
+        if (encryptionConfiguration != null) {
+          builder.element(
+            'EncryptionConfiguration',
+            nest: (encryptionConfiguration!.toXml() as XmlDocument)
+                .rootElement
+                .children,
+          );
+        }
 
-    if (metrics != null) {
-      children.add(
-        XmlElement.tag(
-          'Metrics',
-          children: (metrics!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
+        if (metrics != null) {
+          builder.element(
+            'Metrics',
+            nest: (metrics!.toXml() as XmlDocument).rootElement.children,
+          );
+        }
 
-    if (replicationTime != null) {
-      children.add(
-        XmlElement.tag(
-          'ReplicationTime',
-          children:
-              (replicationTime!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
+        if (replicationTime != null) {
+          builder.element(
+            'ReplicationTime',
+            nest:
+                (replicationTime!.toXml() as XmlDocument).rootElement.children,
+          );
+        }
 
-    if (storageClass != null) {
-      children.add(
-        XmlElement.tag('StorageClass', children: [XmlText(storageClass!)]),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('Destination', children: children).toXmlString(),
+        if (storageClass != null) {
+          builder.element('StorageClass', nest: storageClass);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -372,25 +358,24 @@ extension EncryptionXml on Encryption {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (encryptionType != null) {
-      children.add(
-        XmlElement.tag('EncryptionType', children: [XmlText(encryptionType!)]),
-      );
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'Encryption',
+      nest: () {
+        if (encryptionType != null) {
+          builder.element('EncryptionType', nest: encryptionType);
+        }
 
-    if (kMSContext != null) {
-      children.add(
-        XmlElement.tag('KMSContext', children: [XmlText(kMSContext!)]),
-      );
-    }
+        if (kMSContext != null) {
+          builder.element('KMSContext', nest: kMSContext);
+        }
 
-    if (kMSKeyId != null) {
-      children.add(XmlElement.tag('KMSKeyId', children: [XmlText(kMSKeyId!)]));
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('Encryption', children: children).toXmlString(),
+        if (kMSKeyId != null) {
+          builder.element('KMSKeyId', nest: kMSKeyId);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -413,21 +398,16 @@ extension EncryptionConfigurationXml on EncryptionConfiguration {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (replicaKmsKeyID != null) {
-      children.add(
-        XmlElement.tag(
-          'ReplicaKmsKeyID',
-          children: [XmlText(replicaKmsKeyID!)],
-        ),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag(
-        'EncryptionConfiguration',
-        children: children,
-      ).toXmlString(),
+    final builder = XmlBuilder();
+    builder.element(
+      'EncryptionConfiguration',
+      nest: () {
+        if (replicaKmsKeyID != null) {
+          builder.element('ReplicaKmsKeyID', nest: replicaKmsKeyID);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -443,7 +423,9 @@ extension EndEventXml on EndEvent {
   }
 
   XmlNode toXml() {
-    return XmlDocument.parse(XmlElement.tag('EndEvent').toXmlString());
+    final builder = XmlBuilder();
+    builder.element('EndEvent', nest: () {});
+    return builder.buildDocument();
   }
 }
 
@@ -484,27 +466,28 @@ extension ErrorXml on Error {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (code != null) {
-      children.add(XmlElement.tag('Code', children: [XmlText(code!)]));
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'Error',
+      nest: () {
+        if (code != null) {
+          builder.element('Code', nest: code);
+        }
 
-    if (key != null) {
-      children.add(XmlElement.tag('Key', children: [XmlText(key!)]));
-    }
+        if (key != null) {
+          builder.element('Key', nest: key);
+        }
 
-    if (message != null) {
-      children.add(XmlElement.tag('Message', children: [XmlText(message!)]));
-    }
+        if (message != null) {
+          builder.element('Message', nest: message);
+        }
 
-    if (versionId != null) {
-      children.add(
-        XmlElement.tag('VersionId', children: [XmlText(versionId!)]),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('Error', children: children).toXmlString(),
+        if (versionId != null) {
+          builder.element('VersionId', nest: versionId);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -525,13 +508,16 @@ extension ErrorDocumentXml on ErrorDocument {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (key != null) {
-      children.add(XmlElement.tag('Key', children: [XmlText(key!)]));
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('ErrorDocument', children: children).toXmlString(),
+    final builder = XmlBuilder();
+    builder.element(
+      'ErrorDocument',
+      nest: () {
+        if (key != null) {
+          builder.element('Key', nest: key);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -552,15 +538,15 @@ extension ExistingObjectReplicationXml on ExistingObjectReplication {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (status != null) {
-      children.add(XmlElement.tag('Status', children: [XmlText(status!)]));
-    }
-    return XmlDocument.parse(
-      XmlElement.tag(
-        'ExistingObjectReplication',
-        children: children,
-      ).toXmlString(),
+    final builder = XmlBuilder();
+    builder.element(
+      'ExistingObjectReplication',
+      nest: () {
+        if (status != null) {
+          builder.element('Status', nest: status);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }

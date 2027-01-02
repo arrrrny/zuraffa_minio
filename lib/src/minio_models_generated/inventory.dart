@@ -38,13 +38,25 @@ extension InventoryConfigurationXml on InventoryConfiguration {
     bool? isEnabled;
     String? optionalFields;
     InventorySchedule? schedule;
-    destination = InventoryDestinationXml.fromXml(getProp(xml, 'Destination'));
-    filter = InventoryFilterXml.fromXml(getProp(xml, 'Filter'));
+    destination = fromXmlOrNull<InventoryDestination>(
+      xml,
+      'Destination',
+      InventoryDestinationXml.fromXml,
+    );
+    filter = fromXmlOrNull<InventoryFilter>(
+      xml,
+      'Filter',
+      InventoryFilterXml.fromXml,
+    );
     id = getProp(xml, 'Id')?.innerText;
     includedObjectVersions = getProp(xml, 'IncludedObjectVersions')?.innerText;
     isEnabled = getProp(xml, 'IsEnabled')?.innerText.toUpperCase() == 'TRUE';
     optionalFields = getProp(xml, 'OptionalFields')?.innerText;
-    schedule = InventoryScheduleXml.fromXml(getProp(xml, 'Schedule'));
+    schedule = fromXmlOrNull<InventorySchedule>(
+      xml,
+      'Schedule',
+      InventoryScheduleXml.fromXml,
+    );
     return InventoryConfiguration.fromTrusted(
       destination: destination,
       filter: filter,
@@ -57,67 +69,52 @@ extension InventoryConfigurationXml on InventoryConfiguration {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (destination != null) {
-      children.add(
-        XmlElement.tag(
-          'Destination',
-          children: (destination!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'InventoryConfiguration',
+      nest: () {
+        if (destination != null) {
+          builder.element(
+            'Destination',
+            nest: (destination!.toXml() as XmlDocument).rootElement.children,
+          );
+        }
 
-    if (filter != null) {
-      children.add(
-        XmlElement.tag(
-          'Filter',
-          children: (filter!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
+        if (filter != null) {
+          builder.element(
+            'Filter',
+            nest: (filter!.toXml() as XmlDocument).rootElement.children,
+          );
+        }
 
-    if (id != null) {
-      children.add(XmlElement.tag('Id', children: [XmlText(id!)]));
-    }
+        if (id != null) {
+          builder.element('Id', nest: id);
+        }
 
-    if (includedObjectVersions != null) {
-      children.add(
-        XmlElement.tag(
-          'IncludedObjectVersions',
-          children: [XmlText(includedObjectVersions!)],
-        ),
-      );
-    }
+        if (includedObjectVersions != null) {
+          builder.element(
+            'IncludedObjectVersions',
+            nest: includedObjectVersions,
+          );
+        }
 
-    if (isEnabled != null) {
-      children.add(
-        XmlElement.tag(
-          'IsEnabled',
-          children: [XmlText(isEnabled! ? 'TRUE' : 'FALSE')],
-        ),
-      );
-    }
+        if (isEnabled != null) {
+          builder.element('IsEnabled', nest: isEnabled! ? 'TRUE' : 'FALSE');
+        }
 
-    if (optionalFields != null) {
-      children.add(
-        XmlElement.tag('OptionalFields', children: [XmlText(optionalFields!)]),
-      );
-    }
+        if (optionalFields != null) {
+          builder.element('OptionalFields', nest: optionalFields);
+        }
 
-    if (schedule != null) {
-      children.add(
-        XmlElement.tag(
-          'Schedule',
-          children: (schedule!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag(
-        'InventoryConfiguration',
-        children: children,
-      ).toXmlString(),
+        if (schedule != null) {
+          builder.element(
+            'Schedule',
+            nest: (schedule!.toXml() as XmlDocument).rootElement.children,
+          );
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -133,8 +130,10 @@ abstract class $InventoryDestination {
 extension InventoryDestinationXml on InventoryDestination {
   static InventoryDestination fromXml(XmlElement? xml) {
     InventoryS3BucketDestination? s3BucketDestination;
-    s3BucketDestination = InventoryS3BucketDestinationXml.fromXml(
-      getProp(xml, 'S3BucketDestination'),
+    s3BucketDestination = fromXmlOrNull<InventoryS3BucketDestination>(
+      xml,
+      'S3BucketDestination',
+      InventoryS3BucketDestinationXml.fromXml,
     );
     return InventoryDestination.fromTrusted(
       s3BucketDestination: s3BucketDestination,
@@ -142,20 +141,21 @@ extension InventoryDestinationXml on InventoryDestination {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (s3BucketDestination != null) {
-      children.add(
-        XmlElement.tag(
-          'S3BucketDestination',
-          children: (s3BucketDestination!.toXml() as XmlDocument)
-              .rootElement
-              .children,
-        ),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('InventoryDestination', children: children).toXmlString(),
+    final builder = XmlBuilder();
+    builder.element(
+      'InventoryDestination',
+      nest: () {
+        if (s3BucketDestination != null) {
+          builder.element(
+            'S3BucketDestination',
+            nest: (s3BucketDestination!.toXml() as XmlDocument)
+                .rootElement
+                .children,
+          );
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -175,33 +175,36 @@ extension InventoryEncryptionXml on InventoryEncryption {
   static InventoryEncryption fromXml(XmlElement? xml) {
     SSEKMS? sSEKMS;
     S3ManagedEncryption? sSES3;
-    sSEKMS = SSEKMSXml.fromXml(getProp(xml, 'SSEKMS'));
-    sSES3 = S3ManagedEncryptionXml.fromXml(getProp(xml, 'SSES3'));
+    sSEKMS = fromXmlOrNull<SSEKMS>(xml, 'SSEKMS', SSEKMSXml.fromXml);
+    sSES3 = fromXmlOrNull<S3ManagedEncryption>(
+      xml,
+      'SSES3',
+      S3ManagedEncryptionXml.fromXml,
+    );
     return InventoryEncryption.fromTrusted(sSEKMS: sSEKMS, sSES3: sSES3);
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (sSEKMS != null) {
-      children.add(
-        XmlElement.tag(
-          'SSEKMS',
-          children: (sSEKMS!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'InventoryEncryption',
+      nest: () {
+        if (sSEKMS != null) {
+          builder.element(
+            'SSEKMS',
+            nest: (sSEKMS!.toXml() as XmlDocument).rootElement.children,
+          );
+        }
 
-    if (sSES3 != null) {
-      children.add(
-        XmlElement.tag(
-          'SSES3',
-          children: (sSES3!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('InventoryEncryption', children: children).toXmlString(),
+        if (sSES3 != null) {
+          builder.element(
+            'SSES3',
+            nest: (sSES3!.toXml() as XmlDocument).rootElement.children,
+          );
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -222,13 +225,16 @@ extension InventoryFilterXml on InventoryFilter {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (prefix != null) {
-      children.add(XmlElement.tag('Prefix', children: [XmlText(prefix!)]));
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('InventoryFilter', children: children).toXmlString(),
+    final builder = XmlBuilder();
+    builder.element(
+      'InventoryFilter',
+      nest: () {
+        if (prefix != null) {
+          builder.element('Prefix', nest: prefix);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -262,7 +268,11 @@ extension InventoryS3BucketDestinationXml on InventoryS3BucketDestination {
     String? prefix;
     accountId = getProp(xml, 'AccountId')?.innerText;
     bucket = getProp(xml, 'Bucket')?.innerText;
-    encryption = InventoryEncryptionXml.fromXml(getProp(xml, 'Encryption'));
+    encryption = fromXmlOrNull<InventoryEncryption>(
+      xml,
+      'Encryption',
+      InventoryEncryptionXml.fromXml,
+    );
     format = getProp(xml, 'Format')?.innerText;
     prefix = getProp(xml, 'Prefix')?.innerText;
     return InventoryS3BucketDestination.fromTrusted(
@@ -275,39 +285,35 @@ extension InventoryS3BucketDestinationXml on InventoryS3BucketDestination {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (accountId != null) {
-      children.add(
-        XmlElement.tag('AccountId', children: [XmlText(accountId!)]),
-      );
-    }
+    final builder = XmlBuilder();
+    builder.element(
+      'InventoryS3BucketDestination',
+      nest: () {
+        if (accountId != null) {
+          builder.element('AccountId', nest: accountId);
+        }
 
-    if (bucket != null) {
-      children.add(XmlElement.tag('Bucket', children: [XmlText(bucket!)]));
-    }
+        if (bucket != null) {
+          builder.element('Bucket', nest: bucket);
+        }
 
-    if (encryption != null) {
-      children.add(
-        XmlElement.tag(
-          'Encryption',
-          children: (encryption!.toXml() as XmlDocument).rootElement.children,
-        ),
-      );
-    }
+        if (encryption != null) {
+          builder.element(
+            'Encryption',
+            nest: (encryption!.toXml() as XmlDocument).rootElement.children,
+          );
+        }
 
-    if (format != null) {
-      children.add(XmlElement.tag('Format', children: [XmlText(format!)]));
-    }
+        if (format != null) {
+          builder.element('Format', nest: format);
+        }
 
-    if (prefix != null) {
-      children.add(XmlElement.tag('Prefix', children: [XmlText(prefix!)]));
-    }
-    return XmlDocument.parse(
-      XmlElement.tag(
-        'InventoryS3BucketDestination',
-        children: children,
-      ).toXmlString(),
+        if (prefix != null) {
+          builder.element('Prefix', nest: prefix);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }
 
@@ -328,14 +334,15 @@ extension InventoryScheduleXml on InventorySchedule {
   }
 
   XmlNode toXml() {
-    final children = <XmlNode>[];
-    if (frequency != null) {
-      children.add(
-        XmlElement.tag('Frequency', children: [XmlText(frequency!)]),
-      );
-    }
-    return XmlDocument.parse(
-      XmlElement.tag('InventorySchedule', children: children).toXmlString(),
+    final builder = XmlBuilder();
+    builder.element(
+      'InventorySchedule',
+      nest: () {
+        if (frequency != null) {
+          builder.element('Frequency', nest: frequency);
+        }
+      },
     );
+    return builder.buildDocument();
   }
 }

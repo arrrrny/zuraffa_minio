@@ -36,11 +36,12 @@ class CompleteMultipartUpload {
   CompleteMultipartUpload(this.parts);
 
   XmlNode toXml() {
-    final root = XmlElement.tag(
+    final builder = XmlBuilder();
+    builder.element(
       'CompleteMultipartUpload',
-      children: parts.map((p) => (p.toXml() as XmlDocument).rootElement),
+      nest: parts.map((p) => p.toXml()),
     );
-    return XmlDocument.parse(root.toXmlString());
+    return builder.buildDocument();
   }
 
   /// Array of CompletedPart data types.
