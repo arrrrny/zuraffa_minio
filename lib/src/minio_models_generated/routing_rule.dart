@@ -18,13 +18,17 @@ extension RoutingRuleXml on RoutingRule {
   static RoutingRule fromXml(XmlElement? xml) {
     Condition? condition;
     Redirect? redirect;
-    condition = ConditionXml.fromXml(getProp(xml, 'Condition'));
-    redirect = RedirectXml.fromXml(getProp(xml, 'Redirect'));
+    condition = fromXmlOrNull<Condition>(
+      xml,
+      'Condition',
+      ConditionXml.fromXml,
+    );
+    redirect = fromXmlOrNull<Redirect>(xml, 'Redirect', RedirectXml.fromXml);
     return RoutingRule.fromTrusted(condition: condition, redirect: redirect);
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'RoutingRule',
       nest: () {
@@ -87,20 +91,35 @@ extension RuleXml on Rule {
     String? prefix;
     String? status;
     Transition? transition;
-    abortIncompleteMultipartUpload = AbortIncompleteMultipartUploadXml.fromXml(
-      getProp(xml, 'AbortIncompleteMultipartUpload'),
+    abortIncompleteMultipartUpload =
+        fromXmlOrNull<AbortIncompleteMultipartUpload>(
+          xml,
+          'AbortIncompleteMultipartUpload',
+          AbortIncompleteMultipartUploadXml.fromXml,
+        );
+    expiration = fromXmlOrNull<LifecycleExpiration>(
+      xml,
+      'Expiration',
+      LifecycleExpirationXml.fromXml,
     );
-    expiration = LifecycleExpirationXml.fromXml(getProp(xml, 'Expiration'));
     iD = getProp(xml, 'ID')?.innerText;
-    noncurrentVersionExpiration = NoncurrentVersionExpirationXml.fromXml(
-      getProp(xml, 'NoncurrentVersionExpiration'),
+    noncurrentVersionExpiration = fromXmlOrNull<NoncurrentVersionExpiration>(
+      xml,
+      'NoncurrentVersionExpiration',
+      NoncurrentVersionExpirationXml.fromXml,
     );
-    noncurrentVersionTransition = NoncurrentVersionTransitionXml.fromXml(
-      getProp(xml, 'NoncurrentVersionTransition'),
+    noncurrentVersionTransition = fromXmlOrNull<NoncurrentVersionTransition>(
+      xml,
+      'NoncurrentVersionTransition',
+      NoncurrentVersionTransitionXml.fromXml,
     );
     prefix = getProp(xml, 'Prefix')?.innerText;
     status = getProp(xml, 'Status')?.innerText;
-    transition = TransitionXml.fromXml(getProp(xml, 'Transition'));
+    transition = fromXmlOrNull<Transition>(
+      xml,
+      'Transition',
+      TransitionXml.fromXml,
+    );
     return Rule.fromTrusted(
       abortIncompleteMultipartUpload: abortIncompleteMultipartUpload,
       expiration: expiration,
@@ -114,7 +133,7 @@ extension RuleXml on Rule {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'Rule',
       nest: () {
@@ -188,12 +207,16 @@ abstract class $S3KeyFilter {
 extension S3KeyFilterXml on S3KeyFilter {
   static S3KeyFilter fromXml(XmlElement? xml) {
     FilterRule? filterRules;
-    filterRules = FilterRuleXml.fromXml(getProp(xml, 'FilterRules'));
+    filterRules = fromXmlOrNull<FilterRule>(
+      xml,
+      'FilterRules',
+      FilterRuleXml.fromXml,
+    );
     return S3KeyFilter.fromTrusted(filterRules: filterRules);
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'S3KeyFilter',
       nest: () {
@@ -249,14 +272,26 @@ extension S3LocationXml on S3Location {
     String? storageClass;
     Tagging? tagging;
     MetadataEntry? userMetadata;
-    accessControlList = GrantXml.fromXml(getProp(xml, 'AccessControlList'));
+    accessControlList = fromXmlOrNull<Grant>(
+      xml,
+      'AccessControlList',
+      GrantXml.fromXml,
+    );
     bucketName = getProp(xml, 'BucketName')?.innerText;
     cannedACL = getProp(xml, 'CannedACL')?.innerText;
-    encryption = EncryptionXml.fromXml(getProp(xml, 'Encryption'));
+    encryption = fromXmlOrNull<Encryption>(
+      xml,
+      'Encryption',
+      EncryptionXml.fromXml,
+    );
     prefix = getProp(xml, 'Prefix')?.innerText;
     storageClass = getProp(xml, 'StorageClass')?.innerText;
-    tagging = TaggingXml.fromXml(getProp(xml, 'Tagging'));
-    userMetadata = MetadataEntryXml.fromXml(getProp(xml, 'UserMetadata'));
+    tagging = fromXmlOrNull<Tagging>(xml, 'Tagging', TaggingXml.fromXml);
+    userMetadata = fromXmlOrNull<MetadataEntry>(
+      xml,
+      'UserMetadata',
+      MetadataEntryXml.fromXml,
+    );
     return S3Location.fromTrusted(
       accessControlList: accessControlList,
       bucketName: bucketName,
@@ -270,7 +305,7 @@ extension S3LocationXml on S3Location {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'S3Location',
       nest: () {
@@ -347,7 +382,7 @@ extension ScanRangeXml on ScanRange {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'ScanRange',
       nest: () {
@@ -392,11 +427,23 @@ extension SelectObjectContentEventStreamXml on SelectObjectContentEventStream {
     ProgressEvent? progress;
     RecordsEvent? records;
     StatsEvent? stats;
-    cont = ContinuationEventXml.fromXml(getProp(xml, 'Cont'));
-    end = EndEventXml.fromXml(getProp(xml, 'End'));
-    progress = ProgressEventXml.fromXml(getProp(xml, 'Progress'));
-    records = RecordsEventXml.fromXml(getProp(xml, 'Records'));
-    stats = StatsEventXml.fromXml(getProp(xml, 'Stats'));
+    cont = fromXmlOrNull<ContinuationEvent>(
+      xml,
+      'Cont',
+      ContinuationEventXml.fromXml,
+    );
+    end = fromXmlOrNull<EndEvent>(xml, 'End', EndEventXml.fromXml);
+    progress = fromXmlOrNull<ProgressEvent>(
+      xml,
+      'Progress',
+      ProgressEventXml.fromXml,
+    );
+    records = fromXmlOrNull<RecordsEvent>(
+      xml,
+      'Records',
+      RecordsEventXml.fromXml,
+    );
+    stats = fromXmlOrNull<StatsEvent>(xml, 'Stats', StatsEventXml.fromXml);
     return SelectObjectContentEventStream.fromTrusted(
       cont: cont,
       end: end,
@@ -407,7 +454,7 @@ extension SelectObjectContentEventStreamXml on SelectObjectContentEventStream {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'SelectObjectContentEventStream',
       nest: () {
@@ -477,11 +524,15 @@ extension SelectParametersXml on SelectParameters {
     OutputSerialization? outputSerialization;
     expression = getProp(xml, 'Expression')?.innerText;
     expressionType = getProp(xml, 'ExpressionType')?.innerText;
-    inputSerialization = InputSerializationXml.fromXml(
-      getProp(xml, 'InputSerialization'),
+    inputSerialization = fromXmlOrNull<InputSerialization>(
+      xml,
+      'InputSerialization',
+      InputSerializationXml.fromXml,
     );
-    outputSerialization = OutputSerializationXml.fromXml(
-      getProp(xml, 'OutputSerialization'),
+    outputSerialization = fromXmlOrNull<OutputSerialization>(
+      xml,
+      'OutputSerialization',
+      OutputSerializationXml.fromXml,
     );
     return SelectParameters.fromTrusted(
       expression: expression,
@@ -492,7 +543,7 @@ extension SelectParametersXml on SelectParameters {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'SelectParameters',
       nest: () {

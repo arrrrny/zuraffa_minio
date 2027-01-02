@@ -16,7 +16,7 @@ abstract class $Delete {
 
 extension DeleteXml on Delete {
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'Delete',
       nest: () {
@@ -68,7 +68,7 @@ extension DeletedObjectXml on DeletedObject {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'DeletedObject',
       nest: () {
@@ -129,7 +129,7 @@ extension DeleteMarkerEntryXml on DeleteMarkerEntry {
     lastModified = DateTime.tryParse(
       getProp(xml, 'LastModified')?.innerText ?? '',
     );
-    owner = OwnerXml.fromXml(getProp(xml, 'Owner'));
+    owner = fromXmlOrNull<Owner>(xml, 'Owner', OwnerXml.fromXml);
     versionId = getProp(xml, 'VersionId')?.innerText;
     return DeleteMarkerEntry.fromTrusted(
       isLatest: isLatest,
@@ -141,7 +141,7 @@ extension DeleteMarkerEntryXml on DeleteMarkerEntry {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'DeleteMarkerEntry',
       nest: () {
@@ -193,7 +193,7 @@ extension DeleteMarkerReplicationXml on DeleteMarkerReplication {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'DeleteMarkerReplication',
       nest: () {
@@ -242,17 +242,23 @@ extension DestinationXml on Destination {
     Metrics? metrics;
     ReplicationTime? replicationTime;
     String? storageClass;
-    accessControlTranslation = AccessControlTranslationXml.fromXml(
-      getProp(xml, 'AccessControlTranslation'),
+    accessControlTranslation = fromXmlOrNull<AccessControlTranslation>(
+      xml,
+      'AccessControlTranslation',
+      AccessControlTranslationXml.fromXml,
     );
     account = getProp(xml, 'Account')?.innerText;
     bucket = getProp(xml, 'Bucket')?.innerText;
-    encryptionConfiguration = EncryptionConfigurationXml.fromXml(
-      getProp(xml, 'EncryptionConfiguration'),
+    encryptionConfiguration = fromXmlOrNull<EncryptionConfiguration>(
+      xml,
+      'EncryptionConfiguration',
+      EncryptionConfigurationXml.fromXml,
     );
-    metrics = MetricsXml.fromXml(getProp(xml, 'Metrics'));
-    replicationTime = ReplicationTimeXml.fromXml(
-      getProp(xml, 'ReplicationTime'),
+    metrics = fromXmlOrNull<Metrics>(xml, 'Metrics', MetricsXml.fromXml);
+    replicationTime = fromXmlOrNull<ReplicationTime>(
+      xml,
+      'ReplicationTime',
+      ReplicationTimeXml.fromXml,
     );
     storageClass = getProp(xml, 'StorageClass')?.innerText;
     return Destination.fromTrusted(
@@ -267,7 +273,7 @@ extension DestinationXml on Destination {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'Destination',
       nest: () {
@@ -352,7 +358,7 @@ extension EncryptionXml on Encryption {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'Encryption',
       nest: () {
@@ -392,7 +398,7 @@ extension EncryptionConfigurationXml on EncryptionConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'EncryptionConfiguration',
       nest: () {
@@ -417,7 +423,7 @@ extension EndEventXml on EndEvent {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element('EndEvent', nest: () {});
     return builder.buildDocument();
   }
@@ -460,7 +466,7 @@ extension ErrorXml on Error {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'Error',
       nest: () {
@@ -502,7 +508,7 @@ extension ErrorDocumentXml on ErrorDocument {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'ErrorDocument',
       nest: () {
@@ -532,7 +538,7 @@ extension ExistingObjectReplicationXml on ExistingObjectReplication {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'ExistingObjectReplication',
       nest: () {

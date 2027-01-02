@@ -14,7 +14,7 @@ extension ParquetInputXml on ParquetInput {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element('ParquetInput', nest: () {});
     return builder.buildDocument();
   }
@@ -59,7 +59,7 @@ extension PartXml on Part {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'Part',
       nest: () {
@@ -104,7 +104,7 @@ extension PolicyStatusXml on PolicyStatus {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'PolicyStatus',
       nest: () {
@@ -152,7 +152,7 @@ extension ProgressXml on Progress {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'Progress',
       nest: () {
@@ -185,12 +185,12 @@ abstract class $ProgressEvent {
 extension ProgressEventXml on ProgressEvent {
   static ProgressEvent fromXml(XmlElement? xml) {
     Progress? details;
-    details = ProgressXml.fromXml(getProp(xml, 'Details'));
+    details = fromXmlOrNull<Progress>(xml, 'Details', ProgressXml.fromXml);
     return ProgressEvent.fromTrusted(details: details);
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'ProgressEvent',
       nest: () {
@@ -248,7 +248,7 @@ extension PublicAccessBlockConfigurationXml on PublicAccessBlockConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'PublicAccessBlockConfiguration',
       nest: () {

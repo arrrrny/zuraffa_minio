@@ -23,7 +23,11 @@ extension LoggingEnabledXml on LoggingEnabled {
     TargetGrant? targetGrants;
     String? targetPrefix;
     targetBucket = getProp(xml, 'TargetBucket')?.innerText;
-    targetGrants = TargetGrantXml.fromXml(getProp(xml, 'TargetGrants'));
+    targetGrants = fromXmlOrNull<TargetGrant>(
+      xml,
+      'TargetGrants',
+      TargetGrantXml.fromXml,
+    );
     targetPrefix = getProp(xml, 'TargetPrefix')?.innerText;
     return LoggingEnabled.fromTrusted(
       targetBucket: targetBucket,
@@ -33,7 +37,7 @@ extension LoggingEnabledXml on LoggingEnabled {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'LoggingEnabled',
       nest: () {
@@ -79,7 +83,7 @@ extension MetadataEntryXml on MetadataEntry {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'MetadataEntry',
       nest: () {
@@ -113,7 +117,7 @@ extension JSONInputXml on JSONInput {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'JSONInput',
       nest: () {
@@ -143,7 +147,7 @@ extension JSONOutputXml on JSONOutput {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'JSONOutput',
       nest: () {
@@ -181,7 +185,11 @@ extension LambdaFunctionConfigurationXml on LambdaFunctionConfiguration {
     String? id;
     String? lambdaFunctionArn;
     events = eventsFromXml(xml);
-    filter = NotificationConfigurationFilterXml.fromXml(getProp(xml, 'Filter'));
+    filter = fromXmlOrNull<NotificationConfigurationFilter>(
+      xml,
+      'Filter',
+      NotificationConfigurationFilterXml.fromXml,
+    );
     id = getProp(xml, 'Id')?.innerText;
     lambdaFunctionArn =
         getProp(xml, 'CloudFunction')?.innerText ??
@@ -195,7 +203,7 @@ extension LambdaFunctionConfigurationXml on LambdaFunctionConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'LambdaFunctionConfiguration',
       nest: () {

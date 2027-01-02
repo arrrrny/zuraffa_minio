@@ -36,7 +36,7 @@ class CompleteMultipartUpload {
   CompleteMultipartUpload(this.parts);
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'CompleteMultipartUpload',
       nest: parts.map((p) => p.toXml()),

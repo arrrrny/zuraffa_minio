@@ -38,13 +38,25 @@ extension InventoryConfigurationXml on InventoryConfiguration {
     bool? isEnabled;
     String? optionalFields;
     InventorySchedule? schedule;
-    destination = InventoryDestinationXml.fromXml(getProp(xml, 'Destination'));
-    filter = InventoryFilterXml.fromXml(getProp(xml, 'Filter'));
+    destination = fromXmlOrNull<InventoryDestination>(
+      xml,
+      'Destination',
+      InventoryDestinationXml.fromXml,
+    );
+    filter = fromXmlOrNull<InventoryFilter>(
+      xml,
+      'Filter',
+      InventoryFilterXml.fromXml,
+    );
     id = getProp(xml, 'Id')?.innerText;
     includedObjectVersions = getProp(xml, 'IncludedObjectVersions')?.innerText;
     isEnabled = getProp(xml, 'IsEnabled')?.innerText.toUpperCase() == 'TRUE';
     optionalFields = getProp(xml, 'OptionalFields')?.innerText;
-    schedule = InventoryScheduleXml.fromXml(getProp(xml, 'Schedule'));
+    schedule = fromXmlOrNull<InventorySchedule>(
+      xml,
+      'Schedule',
+      InventoryScheduleXml.fromXml,
+    );
     return InventoryConfiguration.fromTrusted(
       destination: destination,
       filter: filter,
@@ -57,7 +69,7 @@ extension InventoryConfigurationXml on InventoryConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'InventoryConfiguration',
       nest: () {
@@ -118,8 +130,10 @@ abstract class $InventoryDestination {
 extension InventoryDestinationXml on InventoryDestination {
   static InventoryDestination fromXml(XmlElement? xml) {
     InventoryS3BucketDestination? s3BucketDestination;
-    s3BucketDestination = InventoryS3BucketDestinationXml.fromXml(
-      getProp(xml, 'S3BucketDestination'),
+    s3BucketDestination = fromXmlOrNull<InventoryS3BucketDestination>(
+      xml,
+      'S3BucketDestination',
+      InventoryS3BucketDestinationXml.fromXml,
     );
     return InventoryDestination.fromTrusted(
       s3BucketDestination: s3BucketDestination,
@@ -127,7 +141,7 @@ extension InventoryDestinationXml on InventoryDestination {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'InventoryDestination',
       nest: () {
@@ -161,13 +175,17 @@ extension InventoryEncryptionXml on InventoryEncryption {
   static InventoryEncryption fromXml(XmlElement? xml) {
     SSEKMS? sSEKMS;
     S3ManagedEncryption? sSES3;
-    sSEKMS = SSEKMSXml.fromXml(getProp(xml, 'SSEKMS'));
-    sSES3 = S3ManagedEncryptionXml.fromXml(getProp(xml, 'SSES3'));
+    sSEKMS = fromXmlOrNull<SSEKMS>(xml, 'SSEKMS', SSEKMSXml.fromXml);
+    sSES3 = fromXmlOrNull<S3ManagedEncryption>(
+      xml,
+      'SSES3',
+      S3ManagedEncryptionXml.fromXml,
+    );
     return InventoryEncryption.fromTrusted(sSEKMS: sSEKMS, sSES3: sSES3);
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'InventoryEncryption',
       nest: () {
@@ -207,7 +225,7 @@ extension InventoryFilterXml on InventoryFilter {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'InventoryFilter',
       nest: () {
@@ -250,7 +268,11 @@ extension InventoryS3BucketDestinationXml on InventoryS3BucketDestination {
     String? prefix;
     accountId = getProp(xml, 'AccountId')?.innerText;
     bucket = getProp(xml, 'Bucket')?.innerText;
-    encryption = InventoryEncryptionXml.fromXml(getProp(xml, 'Encryption'));
+    encryption = fromXmlOrNull<InventoryEncryption>(
+      xml,
+      'Encryption',
+      InventoryEncryptionXml.fromXml,
+    );
     format = getProp(xml, 'Format')?.innerText;
     prefix = getProp(xml, 'Prefix')?.innerText;
     return InventoryS3BucketDestination.fromTrusted(
@@ -263,7 +285,7 @@ extension InventoryS3BucketDestinationXml on InventoryS3BucketDestination {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'InventoryS3BucketDestination',
       nest: () {
@@ -312,7 +334,7 @@ extension InventoryScheduleXml on InventorySchedule {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'InventorySchedule',
       nest: () {

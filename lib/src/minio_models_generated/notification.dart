@@ -50,7 +50,7 @@ extension NotificationConfigurationXml on NotificationConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'NotificationConfiguration',
       nest: () {
@@ -105,14 +105,20 @@ extension NotificationConfigurationDeprecatedXml
     CloudFunctionConfiguration? cloudFunctionConfiguration;
     QueueConfigurationDeprecated? queueConfiguration;
     TopicConfigurationDeprecated? topicConfiguration;
-    cloudFunctionConfiguration = CloudFunctionConfigurationXml.fromXml(
-      getProp(xml, 'CloudFunctionConfiguration'),
+    cloudFunctionConfiguration = fromXmlOrNull<CloudFunctionConfiguration>(
+      xml,
+      'CloudFunctionConfiguration',
+      CloudFunctionConfigurationXml.fromXml,
     );
-    queueConfiguration = QueueConfigurationDeprecatedXml.fromXml(
-      getProp(xml, 'QueueConfiguration'),
+    queueConfiguration = fromXmlOrNull<QueueConfigurationDeprecated>(
+      xml,
+      'QueueConfiguration',
+      QueueConfigurationDeprecatedXml.fromXml,
     );
-    topicConfiguration = TopicConfigurationDeprecatedXml.fromXml(
-      getProp(xml, 'TopicConfiguration'),
+    topicConfiguration = fromXmlOrNull<TopicConfigurationDeprecated>(
+      xml,
+      'TopicConfiguration',
+      TopicConfigurationDeprecatedXml.fromXml,
     );
     return NotificationConfigurationDeprecated.fromTrusted(
       cloudFunctionConfiguration: cloudFunctionConfiguration,
@@ -122,7 +128,7 @@ extension NotificationConfigurationDeprecatedXml
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'NotificationConfigurationDeprecated',
       nest: () {
@@ -171,12 +177,12 @@ extension NotificationConfigurationFilterXml
     on NotificationConfigurationFilter {
   static NotificationConfigurationFilter fromXml(XmlElement? xml) {
     S3KeyFilter? key;
-    key = S3KeyFilterXml.fromXml(getProp(xml, 'Key'));
+    key = fromXmlOrNull<S3KeyFilter>(xml, 'Key', S3KeyFilterXml.fromXml);
     return NotificationConfigurationFilter.fromTrusted(key: key);
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'NotificationConfigurationFilter',
       nest: () {
@@ -229,7 +235,7 @@ extension S3ObjectXml on S3Object {
     lastModified = DateTime.tryParse(
       getProp(xml, 'LastModified')?.innerText ?? '',
     );
-    owner = OwnerXml.fromXml(getProp(xml, 'Owner'));
+    owner = fromXmlOrNull<Owner>(xml, 'Owner', OwnerXml.fromXml);
     size = int.tryParse(getProp(xml, 'Size')?.innerText ?? '');
     storageClass = getProp(xml, 'StorageClass')?.innerText;
     return S3Object.fromTrusted(
@@ -243,7 +249,7 @@ extension S3ObjectXml on S3Object {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'Object',
       nest: () {
@@ -304,7 +310,7 @@ extension ObjectIdentifierXml on ObjectIdentifier {
   }
 
   XmlElement toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'Object',
       nest: () {

@@ -27,7 +27,7 @@ extension ServerSideEncryptionByDefaultXml on ServerSideEncryptionByDefault {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'ServerSideEncryptionByDefault',
       nest: () {
@@ -57,12 +57,16 @@ extension ServerSideEncryptionConfigurationXml
     on ServerSideEncryptionConfiguration {
   static ServerSideEncryptionConfiguration fromXml(XmlElement? xml) {
     ServerSideEncryptionRule? rules;
-    rules = ServerSideEncryptionRuleXml.fromXml(getProp(xml, 'Rules'));
+    rules = fromXmlOrNull<ServerSideEncryptionRule>(
+      xml,
+      'Rules',
+      ServerSideEncryptionRuleXml.fromXml,
+    );
     return ServerSideEncryptionConfiguration.fromTrusted(rules: rules);
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'ServerSideEncryptionConfiguration',
       nest: () {
@@ -91,8 +95,10 @@ extension ServerSideEncryptionRuleXml on ServerSideEncryptionRule {
   static ServerSideEncryptionRule fromXml(XmlElement? xml) {
     ServerSideEncryptionByDefault? applyServerSideEncryptionByDefault;
     applyServerSideEncryptionByDefault =
-        ServerSideEncryptionByDefaultXml.fromXml(
-          getProp(xml, 'ApplyServerSideEncryptionByDefault'),
+        fromXmlOrNull<ServerSideEncryptionByDefault>(
+          xml,
+          'ApplyServerSideEncryptionByDefault',
+          ServerSideEncryptionByDefaultXml.fromXml,
         );
     return ServerSideEncryptionRule.fromTrusted(
       applyServerSideEncryptionByDefault: applyServerSideEncryptionByDefault,
@@ -100,7 +106,7 @@ extension ServerSideEncryptionRuleXml on ServerSideEncryptionRule {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'ServerSideEncryptionRule',
       nest: () {
@@ -130,8 +136,10 @@ abstract class $SourceSelectionCriteria {
 extension SourceSelectionCriteriaXml on SourceSelectionCriteria {
   static SourceSelectionCriteria fromXml(XmlElement? xml) {
     SseKmsEncryptedObjects? sseKmsEncryptedObjects;
-    sseKmsEncryptedObjects = SseKmsEncryptedObjectsXml.fromXml(
-      getProp(xml, 'SseKmsEncryptedObjects'),
+    sseKmsEncryptedObjects = fromXmlOrNull<SseKmsEncryptedObjects>(
+      xml,
+      'SseKmsEncryptedObjects',
+      SseKmsEncryptedObjectsXml.fromXml,
     );
     return SourceSelectionCriteria.fromTrusted(
       sseKmsEncryptedObjects: sseKmsEncryptedObjects,
@@ -139,7 +147,7 @@ extension SourceSelectionCriteriaXml on SourceSelectionCriteria {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'SourceSelectionCriteria',
       nest: () {
@@ -174,7 +182,7 @@ extension SSEKMSXml on SSEKMS {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'SSEKMS',
       nest: () {
@@ -204,7 +212,7 @@ extension SseKmsEncryptedObjectsXml on SseKmsEncryptedObjects {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'SseKmsEncryptedObjects',
       nest: () {
@@ -229,7 +237,7 @@ extension S3ManagedEncryptionXml on S3ManagedEncryption {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element('SSES3', nest: () {});
     return builder.buildDocument();
   }
@@ -270,7 +278,7 @@ extension StatsXml on Stats {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'Stats',
       nest: () {
@@ -303,12 +311,12 @@ abstract class $StatsEvent {
 extension StatsEventXml on StatsEvent {
   static StatsEvent fromXml(XmlElement? xml) {
     Stats? details;
-    details = StatsXml.fromXml(getProp(xml, 'Details'));
+    details = fromXmlOrNull<Stats>(xml, 'Details', StatsXml.fromXml);
     return StatsEvent.fromTrusted(details: details);
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'StatsEvent',
       nest: () {

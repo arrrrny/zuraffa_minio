@@ -24,7 +24,7 @@ extension TagXml on Tag {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'Tag',
       nest: () {
@@ -53,12 +53,12 @@ abstract class $Tagging {
 extension TaggingXml on Tagging {
   static Tagging fromXml(XmlElement? xml) {
     Tag? tagSet;
-    tagSet = TagXml.fromXml(getProp(xml, 'TagSet'));
+    tagSet = fromXmlOrNull<Tag>(xml, 'TagSet', TagXml.fromXml);
     return Tagging.fromTrusted(tagSet: tagSet);
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'Tagging',
       nest: () {
@@ -90,13 +90,13 @@ extension TargetGrantXml on TargetGrant {
   static TargetGrant fromXml(XmlElement? xml) {
     Grantee? grantee;
     String? permission;
-    grantee = GranteeXml.fromXml(getProp(xml, 'Grantee'));
+    grantee = fromXmlOrNull<Grantee>(xml, 'Grantee', GranteeXml.fromXml);
     permission = getProp(xml, 'Permission')?.innerText;
     return TargetGrant.fromTrusted(grantee: grantee, permission: permission);
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'TargetGrant',
       nest: () {
@@ -141,7 +141,11 @@ extension TopicConfigurationXml on TopicConfiguration {
     String? id;
     String? topicArn;
     events = eventsFromXml(xml);
-    filter = NotificationConfigurationFilterXml.fromXml(getProp(xml, 'Filter'));
+    filter = fromXmlOrNull<NotificationConfigurationFilter>(
+      xml,
+      'Filter',
+      NotificationConfigurationFilterXml.fromXml,
+    );
     id = getProp(xml, 'Id')?.innerText;
     topicArn =
         getProp(xml, 'Topic')?.innerText ?? getProp(xml, 'TopicArn')?.innerText;
@@ -154,7 +158,7 @@ extension TopicConfigurationXml on TopicConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'TopicConfiguration',
       nest: () {
@@ -220,7 +224,7 @@ extension TopicConfigurationDeprecatedXml on TopicConfigurationDeprecated {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'TopicConfigurationDeprecated',
       nest: () {
@@ -270,7 +274,7 @@ extension VersioningConfigurationXml on VersioningConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'VersioningConfiguration',
       nest: () {
@@ -309,12 +313,26 @@ extension WebsiteConfigurationXml on WebsiteConfiguration {
     IndexDocument? indexDocument;
     RedirectAllRequestsTo? redirectAllRequestsTo;
     RoutingRule? routingRules;
-    errorDocument = ErrorDocumentXml.fromXml(getProp(xml, 'ErrorDocument'));
-    indexDocument = IndexDocumentXml.fromXml(getProp(xml, 'IndexDocument'));
-    redirectAllRequestsTo = RedirectAllRequestsToXml.fromXml(
-      getProp(xml, 'RedirectAllRequestsTo'),
+    errorDocument = fromXmlOrNull<ErrorDocument>(
+      xml,
+      'ErrorDocument',
+      ErrorDocumentXml.fromXml,
     );
-    routingRules = RoutingRuleXml.fromXml(getProp(xml, 'RoutingRules'));
+    indexDocument = fromXmlOrNull<IndexDocument>(
+      xml,
+      'IndexDocument',
+      IndexDocumentXml.fromXml,
+    );
+    redirectAllRequestsTo = fromXmlOrNull<RedirectAllRequestsTo>(
+      xml,
+      'RedirectAllRequestsTo',
+      RedirectAllRequestsToXml.fromXml,
+    );
+    routingRules = fromXmlOrNull<RoutingRule>(
+      xml,
+      'RoutingRules',
+      RoutingRuleXml.fromXml,
+    );
     return WebsiteConfiguration.fromTrusted(
       errorDocument: errorDocument,
       indexDocument: indexDocument,
@@ -324,7 +342,7 @@ extension WebsiteConfigurationXml on WebsiteConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'WebsiteConfiguration',
       nest: () {

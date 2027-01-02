@@ -27,7 +27,11 @@ extension QueueConfigurationXml on QueueConfiguration {
     String? id;
     String? queueArn;
     events = eventsFromXml(xml);
-    filter = NotificationConfigurationFilterXml.fromXml(getProp(xml, 'Filter'));
+    filter = fromXmlOrNull<NotificationConfigurationFilter>(
+      xml,
+      'Filter',
+      NotificationConfigurationFilterXml.fromXml,
+    );
     id = getProp(xml, 'Id')?.innerText;
     queueArn =
         getProp(xml, 'Queue')?.innerText ?? getProp(xml, 'QueueArn')?.innerText;
@@ -40,7 +44,7 @@ extension QueueConfigurationXml on QueueConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'QueueConfiguration',
       nest: () {
@@ -106,7 +110,7 @@ extension QueueConfigurationDeprecatedXml on QueueConfigurationDeprecated {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'QueueConfigurationDeprecated',
       nest: () {
@@ -148,7 +152,7 @@ extension RecordsEventXml on RecordsEvent {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'RecordsEvent',
       nest: () {
@@ -204,7 +208,7 @@ extension RedirectXml on Redirect {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'Redirect',
       nest: () {
@@ -258,7 +262,7 @@ extension RedirectAllRequestsToXml on RedirectAllRequestsTo {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'RedirectAllRequestsTo',
       nest: () {

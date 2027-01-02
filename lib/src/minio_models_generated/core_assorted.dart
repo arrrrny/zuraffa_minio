@@ -45,7 +45,7 @@ extension CloudFunctionConfigurationXml on CloudFunctionConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'CloudFunctionConfiguration',
       nest: () {
@@ -91,7 +91,7 @@ extension CommonPrefixXml on CommonPrefix {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'CommonPrefix',
       nest: () {
@@ -116,12 +116,16 @@ abstract class $CompletedMultipartUpload {
 extension CompletedMultipartUploadXml on CompletedMultipartUpload {
   static CompletedMultipartUpload fromXml(XmlElement? xml) {
     CompletedPart? parts;
-    parts = CompletedPartXml.fromXml(getProp(xml, 'Parts'));
+    parts = fromXmlOrNull<CompletedPart>(
+      xml,
+      'Parts',
+      CompletedPartXml.fromXml,
+    );
     return CompletedMultipartUpload.fromTrusted(parts: parts);
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'CompletedMultipartUpload',
       nest: () {
@@ -162,7 +166,7 @@ extension CompletedPartXml on CompletedPart {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'Part',
       nest: () {
@@ -207,7 +211,7 @@ extension ConditionXml on Condition {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'Condition',
       nest: () {
@@ -239,7 +243,7 @@ extension ContinuationEventXml on ContinuationEvent {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element('ContinuationEvent', nest: () {});
     return builder.buildDocument();
   }
@@ -269,7 +273,7 @@ extension CopyObjectResultXml on CopyObjectResult {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'CopyObjectResult',
       nest: () {
@@ -313,7 +317,7 @@ extension CopyPartResultXml on CopyPartResult {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'CopyPartResult',
       nest: () {
@@ -349,8 +353,10 @@ extension StorageClassAnalysisDataExportXml on StorageClassAnalysisDataExport {
   static StorageClassAnalysisDataExport fromXml(XmlElement? xml) {
     AnalyticsExportDestination? destination;
     String? outputSchemaVersion;
-    destination = AnalyticsExportDestinationXml.fromXml(
-      getProp(xml, 'Destination'),
+    destination = fromXmlOrNull<AnalyticsExportDestination>(
+      xml,
+      'Destination',
+      AnalyticsExportDestinationXml.fromXml,
     );
     outputSchemaVersion = getProp(xml, 'OutputSchemaVersion')?.innerText;
     return StorageClassAnalysisDataExport.fromTrusted(
@@ -360,7 +366,7 @@ extension StorageClassAnalysisDataExportXml on StorageClassAnalysisDataExport {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'StorageClassAnalysisDataExport',
       nest: () {
@@ -411,7 +417,7 @@ extension TransitionXml on Transition {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'Transition',
       nest: () {

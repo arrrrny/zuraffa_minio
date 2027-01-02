@@ -14,12 +14,12 @@ abstract class $CORSConfiguration {
 extension CORSConfigurationXml on CORSConfiguration {
   static CORSConfiguration fromXml(XmlElement? xml) {
     CORSRule? cORSRules;
-    cORSRules = CORSRuleXml.fromXml(getProp(xml, 'CORSRules'));
+    cORSRules = fromXmlOrNull<CORSRule>(xml, 'CORSRules', CORSRuleXml.fromXml);
     return CORSConfiguration.fromTrusted(cORSRules: cORSRules);
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'CORSConfiguration',
       nest: () {
@@ -80,7 +80,7 @@ extension CORSRuleXml on CORSRule {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'CORSRule',
       nest: () {
@@ -128,7 +128,7 @@ extension CreateBucketConfigurationXml on CreateBucketConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'CreateBucketConfiguration',
       nest: () {
@@ -198,7 +198,7 @@ extension CSVInputXml on CSVInput {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'CSVInput',
       nest: () {
@@ -281,7 +281,7 @@ extension CSVOutputXml on CSVOutput {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'CSVOutput',
       nest: () {
@@ -337,7 +337,7 @@ extension DefaultRetentionXml on DefaultRetention {
   }
 
   XmlNode toXml() {
-    final builder = XmlNodeBuilder();
+    final builder = XmlBuilder();
     builder.element(
       'DefaultRetention',
       nest: () {
