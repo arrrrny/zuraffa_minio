@@ -516,22 +516,14 @@ Future<void> _runReq03(CheckRunner runner, MockS3Server server) async {
       .findAllElements('PartNumber')
       .map((e) => int.parse(e.innerText))
       .toList();
-  // WORKAROUND(complete-multipart-unsorted-parts): https://github.com/arrrrny/zuraffa_minio/issues/67 — .workarounds/complete-multipart-unsorted-parts/workaround.md
-  if (!(sentPartNums.length == 2 &&
-      sentPartNums[0] == 1 &&
-      sentPartNums[1] == 2)) {
-    print(
-      '  [note] completeMultipartUpload sent unsorted PartNumbers $sentPartNums (arrrrny/zuraffa_minio#67)',
-    );
-  }
+  expectListEq(sentPartNums, [
+    1,
+    2,
+  ], 'completeMultipartUpload sends parts in ascending PartNumber order');
   final downloaded = await collectBytes(
     unwrap(await minio.getObject(bucket, key), 'getObject multipart'),
   );
-  expectBytesEq(
-    downloaded,
-    sentPartNums[0] == 1 ? [...p1, ...p2] : [...p2, ...p1],
-    'multipart assembled bytes',
-  );
+  expectBytesEq(downloaded, [...p1, ...p2], 'multipart assembled bytes');
 
   // Abort path.
   unwrap(
@@ -640,7 +632,7 @@ Future<void> _runReq03(CheckRunner runner, MockS3Server server) async {
   minio.close();
   runner.workaround(
     'REQ-03',
-    'arrrrny/zuraffa_minio#67,#68',
+    'arrrrny/zuraffa_minio#68',
     'Multipart upload, copy parts & batch delete',
   );
 }

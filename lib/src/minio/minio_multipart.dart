@@ -16,7 +16,13 @@ mixin MultipartOps on MinioCoreBase {
     MinioInvalidObjectNameError.check(object);
 
     var queries = {'uploadId': uploadId};
-    var payload = CompleteMultipartUpload(parts).toXml().toString();
+
+    // S3/MinIO reject out-of-order parts with InvalidPartOrder, so serialize
+    // a copy sorted by part number (matching MinioUploader.close()). The
+    // caller's list is not mutated.
+    final sortedParts = [...parts]
+      ..sort((a, b) => (a.partNumber ?? 0).compareTo(b.partNumber ?? 0));
+    var payload = CompleteMultipartUpload(sortedParts).toXml().toString();
 
     final resp = await _client.request(
       method: 'POST',
