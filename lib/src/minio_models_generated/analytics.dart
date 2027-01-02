@@ -19,13 +19,11 @@ extension AnalyticsAndOperatorXml on AnalyticsAndOperator {
     String? prefix;
     Tag? tags;
     prefix = getProp(xml, 'Prefix')?.innerText;
-    tags = TagXml.fromXml(getProp(xml, 'Tags'));
+    tags = fromXmlOrNull<Tag>(xml, 'Tags', TagXml.fromXml);
     return AnalyticsAndOperator.fromTrusted(prefix: prefix, tags: tags);
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'AnalyticsAndOperator',
@@ -66,10 +64,16 @@ extension AnalyticsConfigurationXml on AnalyticsConfiguration {
     AnalyticsFilter? filter;
     String? id;
     StorageClassAnalysis? storageClassAnalysis;
-    filter = AnalyticsFilterXml.fromXml(getProp(xml, 'Filter'));
+    filter = fromXmlOrNull<AnalyticsFilter>(
+      xml,
+      'Filter',
+      AnalyticsFilterXml.fromXml,
+    );
     id = getProp(xml, 'Id')?.innerText;
-    storageClassAnalysis = StorageClassAnalysisXml.fromXml(
-      getProp(xml, 'StorageClassAnalysis'),
+    storageClassAnalysis = fromXmlOrNull<StorageClassAnalysis>(
+      xml,
+      'StorageClassAnalysis',
+      StorageClassAnalysisXml.fromXml,
     );
     return AnalyticsConfiguration.fromTrusted(
       filter: filter,
@@ -79,8 +83,6 @@ extension AnalyticsConfigurationXml on AnalyticsConfiguration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'AnalyticsConfiguration',
@@ -122,8 +124,10 @@ abstract class $AnalyticsExportDestination {
 extension AnalyticsExportDestinationXml on AnalyticsExportDestination {
   static AnalyticsExportDestination fromXml(XmlElement? xml) {
     AnalyticsS3BucketDestination? s3BucketDestination;
-    s3BucketDestination = AnalyticsS3BucketDestinationXml.fromXml(
-      getProp(xml, 'S3BucketDestination'),
+    s3BucketDestination = fromXmlOrNull<AnalyticsS3BucketDestination>(
+      xml,
+      'S3BucketDestination',
+      AnalyticsS3BucketDestinationXml.fromXml,
     );
     return AnalyticsExportDestination.fromTrusted(
       s3BucketDestination: s3BucketDestination,
@@ -131,8 +135,6 @@ extension AnalyticsExportDestinationXml on AnalyticsExportDestination {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'AnalyticsExportDestination',
@@ -171,15 +173,17 @@ extension AnalyticsFilterXml on AnalyticsFilter {
     AnalyticsAndOperator? and;
     String? prefix;
     Tag? tag;
-    and = AnalyticsAndOperatorXml.fromXml(getProp(xml, 'And'));
+    and = fromXmlOrNull<AnalyticsAndOperator>(
+      xml,
+      'And',
+      AnalyticsAndOperatorXml.fromXml,
+    );
     prefix = getProp(xml, 'Prefix')?.innerText;
-    tag = TagXml.fromXml(getProp(xml, 'Tag'));
+    tag = fromXmlOrNull<Tag>(xml, 'Tag', TagXml.fromXml);
     return AnalyticsFilter.fromTrusted(and: and, prefix: prefix, tag: tag);
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'AnalyticsFilter',
@@ -244,8 +248,6 @@ extension AnalyticsS3BucketDestinationXml on AnalyticsS3BucketDestination {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'AnalyticsS3BucketDestination',
@@ -292,8 +294,6 @@ extension AbortIncompleteMultipartUploadXml on AbortIncompleteMultipartUpload {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'AbortIncompleteMultipartUpload',
@@ -327,8 +327,6 @@ extension AccelerateConfigurationXml on AccelerateConfiguration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'AccelerateConfiguration',
@@ -358,22 +356,35 @@ extension AccessControlPolicyXml on AccessControlPolicy {
   static AccessControlPolicy fromXml(XmlElement? xml) {
     Grant? grants;
     Owner? owner;
-    grants = GrantXml.fromXml(getProp(xml, 'Grants'));
-    owner = OwnerXml.fromXml(getProp(xml, 'Owner'));
+    // MinIO/S3 return <AccessControlList><Grant>...</Grant></AccessControlList>,
+    // not a <Grants> wrapper: parse the first grant from the real element so a
+    // fetched ACL is not silently an all-null model (or null) like the old
+    // 'Grants' lookup.
+    final accessControlList = xml == null
+        ? null
+        : getProp(xml, 'AccessControlList');
+    final grantElement = accessControlList == null
+        ? null
+        : getProp(accessControlList, 'Grant');
+    grants = grantElement == null ? null : GrantXml.fromXml(grantElement);
+    owner = fromXmlOrNull<Owner>(xml, 'Owner', OwnerXml.fromXml);
     return AccessControlPolicy.fromTrusted(grants: grants, owner: owner);
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'AccessControlPolicy',
       nest: () {
         if (grants != null) {
           builder.element(
-            'Grants',
-            nest: (grants!.toXml() as XmlDocument).rootElement.children,
+            'AccessControlList',
+            nest: () {
+              builder.element(
+                'Grant',
+                nest: (grants!.toXml() as XmlDocument).rootElement.children,
+              );
+            },
           );
         }
 
@@ -406,8 +417,6 @@ extension AccessControlTranslationXml on AccessControlTranslation {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'AccessControlTranslation',

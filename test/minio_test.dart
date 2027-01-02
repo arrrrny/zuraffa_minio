@@ -318,8 +318,12 @@ void testGetObjectACL() {
 
     test('getObjectACL() fetch objects acl', () async {
       final minio = getMinioClient();
-      var acl = await minio.getObjectACL(bucketName, objectName);
-      expect(acl.grants!.permission, equals(null));
+      final acl = await minio.getObjectACL(bucketName, objectName);
+      // MinIO returns the owner grant under <AccessControlList><Grant>; the
+      // codec must parse that real XML (not the old all-null stub the test
+      // used to pass through).
+      expect(acl.grants, isNotNull);
+      expect(acl.grants!.permission, equals('FULL_CONTROL'));
     });
   });
 }

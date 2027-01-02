@@ -4,6 +4,7 @@ package:zuraffa_minio/zuraffa_minio.dart:
   configurationsFromXml (function: List<T>? Function<T>(XmlElement?, String, T Function(XmlElement?), {String? wrapperItemName, String? wrapperName}))
   eventKey (function: String? Function(Map<String, Object?>))
   eventsFromXml (function: List<String>? Function(XmlElement?))
+  fromXmlOrNull (function: T? Function<T>(XmlElement?, String, T Function(XmlElement?)))
   getProp (function: XmlElement? Function(XmlElement?, String))
   listFromXml (function: List<T>? Function<T>(XmlElement?, String, T Function(XmlElement?)))
   parseNotificationRecords (function: List<Map<String, Object?>> Function(String))
@@ -5739,6 +5740,7 @@ package:zuraffa_minio/minio.dart:
 package:zuraffa_minio/models.dart:
   configurationsFromXml (see above)
   eventsFromXml (see above)
+  fromXmlOrNull (see above)
   getProp (see above)
   listFromXml (see above)
   $AbortIncompleteMultipartUpload (see above)
@@ -6693,7 +6695,6 @@ package:zuraffa_core/src/runtime/context/zfa_principal.dart (^8.0.0-dev.72):
   ZfaPrincipal (referenced)
 package:zuraffa_core/src/runtime/failure/app_failure.dart (^8.0.0-dev.72):
   AppFailure (see above)
-package:zuraffa_core/src/runtime/failure/failure_classifier.dart (^8.0.0-dev.72):
   ZfaFailureClassifier (referenced)
 package:zuraffa_core/src/runtime/failure/network_failure_reason.dart (^8.0.0-dev.72):
   NetworkFailureReason (referenced)

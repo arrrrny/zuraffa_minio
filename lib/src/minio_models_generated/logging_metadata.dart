@@ -23,7 +23,11 @@ extension LoggingEnabledXml on LoggingEnabled {
     TargetGrant? targetGrants;
     String? targetPrefix;
     targetBucket = getProp(xml, 'TargetBucket')?.innerText;
-    targetGrants = TargetGrantXml.fromXml(getProp(xml, 'TargetGrants'));
+    targetGrants = fromXmlOrNull<TargetGrant>(
+      xml,
+      'TargetGrants',
+      TargetGrantXml.fromXml,
+    );
     targetPrefix = getProp(xml, 'TargetPrefix')?.innerText;
     return LoggingEnabled.fromTrusted(
       targetBucket: targetBucket,
@@ -33,8 +37,6 @@ extension LoggingEnabledXml on LoggingEnabled {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'LoggingEnabled',
@@ -81,8 +83,6 @@ extension MetadataEntryXml on MetadataEntry {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'MetadataEntry',
@@ -117,8 +117,6 @@ extension JSONInputXml on JSONInput {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'JSONInput',
@@ -149,8 +147,6 @@ extension JSONOutputXml on JSONOutput {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'JSONOutput',
@@ -189,7 +185,11 @@ extension LambdaFunctionConfigurationXml on LambdaFunctionConfiguration {
     String? id;
     String? lambdaFunctionArn;
     events = eventsFromXml(xml);
-    filter = NotificationConfigurationFilterXml.fromXml(getProp(xml, 'Filter'));
+    filter = fromXmlOrNull<NotificationConfigurationFilter>(
+      xml,
+      'Filter',
+      NotificationConfigurationFilterXml.fromXml,
+    );
     id = getProp(xml, 'Id')?.innerText;
     lambdaFunctionArn =
         getProp(xml, 'CloudFunction')?.innerText ??
@@ -203,8 +203,6 @@ extension LambdaFunctionConfigurationXml on LambdaFunctionConfiguration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'LambdaFunctionConfiguration',

@@ -45,8 +45,6 @@ extension CloudFunctionConfigurationXml on CloudFunctionConfiguration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'CloudFunctionConfiguration',
@@ -93,8 +91,6 @@ extension CommonPrefixXml on CommonPrefix {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'CommonPrefix',
@@ -120,13 +116,15 @@ abstract class $CompletedMultipartUpload {
 extension CompletedMultipartUploadXml on CompletedMultipartUpload {
   static CompletedMultipartUpload fromXml(XmlElement? xml) {
     CompletedPart? parts;
-    parts = CompletedPartXml.fromXml(getProp(xml, 'Parts'));
+    parts = fromXmlOrNull<CompletedPart>(
+      xml,
+      'Parts',
+      CompletedPartXml.fromXml,
+    );
     return CompletedMultipartUpload.fromTrusted(parts: parts);
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'CompletedMultipartUpload',
@@ -168,8 +166,6 @@ extension CompletedPartXml on CompletedPart {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'Part',
@@ -215,8 +211,6 @@ extension ConditionXml on Condition {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'Condition',
@@ -249,8 +243,6 @@ extension ContinuationEventXml on ContinuationEvent {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element('ContinuationEvent', nest: () {});
     return builder.buildDocument();
@@ -281,8 +273,6 @@ extension CopyObjectResultXml on CopyObjectResult {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'CopyObjectResult',
@@ -327,8 +317,6 @@ extension CopyPartResultXml on CopyPartResult {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'CopyPartResult',
@@ -365,8 +353,10 @@ extension StorageClassAnalysisDataExportXml on StorageClassAnalysisDataExport {
   static StorageClassAnalysisDataExport fromXml(XmlElement? xml) {
     AnalyticsExportDestination? destination;
     String? outputSchemaVersion;
-    destination = AnalyticsExportDestinationXml.fromXml(
-      getProp(xml, 'Destination'),
+    destination = fromXmlOrNull<AnalyticsExportDestination>(
+      xml,
+      'Destination',
+      AnalyticsExportDestinationXml.fromXml,
     );
     outputSchemaVersion = getProp(xml, 'OutputSchemaVersion')?.innerText;
     return StorageClassAnalysisDataExport.fromTrusted(
@@ -376,8 +366,6 @@ extension StorageClassAnalysisDataExportXml on StorageClassAnalysisDataExport {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'StorageClassAnalysisDataExport',
@@ -429,8 +417,6 @@ extension TransitionXml on Transition {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'Transition',

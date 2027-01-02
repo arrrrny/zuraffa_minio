@@ -24,8 +24,6 @@ extension FilterRuleXml on FilterRule {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'FilterRule',
@@ -60,8 +58,6 @@ extension GlacierJobParametersXml on GlacierJobParameters {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'GlacierJobParameters',
@@ -91,14 +87,12 @@ extension GrantXml on Grant {
   static Grant fromXml(XmlElement? xml) {
     Grantee? grantee;
     String? permission;
-    grantee = GranteeXml.fromXml(getProp(xml, 'Grantee'));
+    grantee = fromXmlOrNull<Grantee>(xml, 'Grantee', GranteeXml.fromXml);
     permission = getProp(xml, 'Permission')?.innerText;
     return Grant.fromTrusted(grantee: grantee, permission: permission);
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'Grant',
@@ -162,8 +156,6 @@ extension GranteeXml on Grantee {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'Grantee',
@@ -210,8 +202,6 @@ extension IndexDocumentXml on IndexDocument {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'IndexDocument',
@@ -247,8 +237,6 @@ extension InitiatorXml on Initiator {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'Initiator',
@@ -291,9 +279,13 @@ extension InputSerializationXml on InputSerialization {
     JSONInput? jSON;
     ParquetInput? parquet;
     compressionType = getProp(xml, 'CompressionType')?.innerText;
-    cSV = CSVInputXml.fromXml(getProp(xml, 'CSV'));
-    jSON = JSONInputXml.fromXml(getProp(xml, 'JSON'));
-    parquet = ParquetInputXml.fromXml(getProp(xml, 'Parquet'));
+    cSV = fromXmlOrNull<CSVInput>(xml, 'CSV', CSVInputXml.fromXml);
+    jSON = fromXmlOrNull<JSONInput>(xml, 'JSON', JSONInputXml.fromXml);
+    parquet = fromXmlOrNull<ParquetInput>(
+      xml,
+      'Parquet',
+      ParquetInputXml.fromXml,
+    );
     return InputSerialization.fromTrusted(
       compressionType: compressionType,
       cSV: cSV,
@@ -303,8 +295,6 @@ extension InputSerializationXml on InputSerialization {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'InputSerialization',

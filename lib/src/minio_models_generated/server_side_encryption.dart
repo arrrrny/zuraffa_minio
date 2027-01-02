@@ -27,8 +27,6 @@ extension ServerSideEncryptionByDefaultXml on ServerSideEncryptionByDefault {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'ServerSideEncryptionByDefault',
@@ -59,13 +57,15 @@ extension ServerSideEncryptionConfigurationXml
     on ServerSideEncryptionConfiguration {
   static ServerSideEncryptionConfiguration fromXml(XmlElement? xml) {
     ServerSideEncryptionRule? rules;
-    rules = ServerSideEncryptionRuleXml.fromXml(getProp(xml, 'Rules'));
+    rules = fromXmlOrNull<ServerSideEncryptionRule>(
+      xml,
+      'Rules',
+      ServerSideEncryptionRuleXml.fromXml,
+    );
     return ServerSideEncryptionConfiguration.fromTrusted(rules: rules);
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'ServerSideEncryptionConfiguration',
@@ -95,8 +95,10 @@ extension ServerSideEncryptionRuleXml on ServerSideEncryptionRule {
   static ServerSideEncryptionRule fromXml(XmlElement? xml) {
     ServerSideEncryptionByDefault? applyServerSideEncryptionByDefault;
     applyServerSideEncryptionByDefault =
-        ServerSideEncryptionByDefaultXml.fromXml(
-          getProp(xml, 'ApplyServerSideEncryptionByDefault'),
+        fromXmlOrNull<ServerSideEncryptionByDefault>(
+          xml,
+          'ApplyServerSideEncryptionByDefault',
+          ServerSideEncryptionByDefaultXml.fromXml,
         );
     return ServerSideEncryptionRule.fromTrusted(
       applyServerSideEncryptionByDefault: applyServerSideEncryptionByDefault,
@@ -104,8 +106,6 @@ extension ServerSideEncryptionRuleXml on ServerSideEncryptionRule {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'ServerSideEncryptionRule',
@@ -136,8 +136,10 @@ abstract class $SourceSelectionCriteria {
 extension SourceSelectionCriteriaXml on SourceSelectionCriteria {
   static SourceSelectionCriteria fromXml(XmlElement? xml) {
     SseKmsEncryptedObjects? sseKmsEncryptedObjects;
-    sseKmsEncryptedObjects = SseKmsEncryptedObjectsXml.fromXml(
-      getProp(xml, 'SseKmsEncryptedObjects'),
+    sseKmsEncryptedObjects = fromXmlOrNull<SseKmsEncryptedObjects>(
+      xml,
+      'SseKmsEncryptedObjects',
+      SseKmsEncryptedObjectsXml.fromXml,
     );
     return SourceSelectionCriteria.fromTrusted(
       sseKmsEncryptedObjects: sseKmsEncryptedObjects,
@@ -145,8 +147,6 @@ extension SourceSelectionCriteriaXml on SourceSelectionCriteria {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'SourceSelectionCriteria',
@@ -182,8 +182,6 @@ extension SSEKMSXml on SSEKMS {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'SSEKMS',
@@ -214,8 +212,6 @@ extension SseKmsEncryptedObjectsXml on SseKmsEncryptedObjects {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'SseKmsEncryptedObjects',
@@ -241,8 +237,6 @@ extension S3ManagedEncryptionXml on S3ManagedEncryption {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element('SSES3', nest: () {});
     return builder.buildDocument();
@@ -284,8 +278,6 @@ extension StatsXml on Stats {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'Stats',
@@ -319,13 +311,11 @@ abstract class $StatsEvent {
 extension StatsEventXml on StatsEvent {
   static StatsEvent fromXml(XmlElement? xml) {
     Stats? details;
-    details = StatsXml.fromXml(getProp(xml, 'Details'));
+    details = fromXmlOrNull<Stats>(xml, 'Details', StatsXml.fromXml);
     return StatsEvent.fromTrusted(details: details);
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'StatsEvent',

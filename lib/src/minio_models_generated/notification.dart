@@ -50,8 +50,6 @@ extension NotificationConfigurationXml on NotificationConfiguration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'NotificationConfiguration',
@@ -107,14 +105,20 @@ extension NotificationConfigurationDeprecatedXml
     CloudFunctionConfiguration? cloudFunctionConfiguration;
     QueueConfigurationDeprecated? queueConfiguration;
     TopicConfigurationDeprecated? topicConfiguration;
-    cloudFunctionConfiguration = CloudFunctionConfigurationXml.fromXml(
-      getProp(xml, 'CloudFunctionConfiguration'),
+    cloudFunctionConfiguration = fromXmlOrNull<CloudFunctionConfiguration>(
+      xml,
+      'CloudFunctionConfiguration',
+      CloudFunctionConfigurationXml.fromXml,
     );
-    queueConfiguration = QueueConfigurationDeprecatedXml.fromXml(
-      getProp(xml, 'QueueConfiguration'),
+    queueConfiguration = fromXmlOrNull<QueueConfigurationDeprecated>(
+      xml,
+      'QueueConfiguration',
+      QueueConfigurationDeprecatedXml.fromXml,
     );
-    topicConfiguration = TopicConfigurationDeprecatedXml.fromXml(
-      getProp(xml, 'TopicConfiguration'),
+    topicConfiguration = fromXmlOrNull<TopicConfigurationDeprecated>(
+      xml,
+      'TopicConfiguration',
+      TopicConfigurationDeprecatedXml.fromXml,
     );
     return NotificationConfigurationDeprecated.fromTrusted(
       cloudFunctionConfiguration: cloudFunctionConfiguration,
@@ -124,8 +128,6 @@ extension NotificationConfigurationDeprecatedXml
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'NotificationConfigurationDeprecated',
@@ -175,13 +177,11 @@ extension NotificationConfigurationFilterXml
     on NotificationConfigurationFilter {
   static NotificationConfigurationFilter fromXml(XmlElement? xml) {
     S3KeyFilter? key;
-    key = S3KeyFilterXml.fromXml(getProp(xml, 'Key'));
+    key = fromXmlOrNull<S3KeyFilter>(xml, 'Key', S3KeyFilterXml.fromXml);
     return NotificationConfigurationFilter.fromTrusted(key: key);
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'NotificationConfigurationFilter',
@@ -235,7 +235,7 @@ extension S3ObjectXml on S3Object {
     lastModified = DateTime.tryParse(
       getProp(xml, 'LastModified')?.innerText ?? '',
     );
-    owner = OwnerXml.fromXml(getProp(xml, 'Owner'));
+    owner = fromXmlOrNull<Owner>(xml, 'Owner', OwnerXml.fromXml);
     size = int.tryParse(getProp(xml, 'Size')?.innerText ?? '');
     storageClass = getProp(xml, 'StorageClass')?.innerText;
     return S3Object.fromTrusted(
@@ -249,8 +249,6 @@ extension S3ObjectXml on S3Object {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'Object',
@@ -312,8 +310,6 @@ extension ObjectIdentifierXml on ObjectIdentifier {
   }
 
   XmlElement toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'Object',
