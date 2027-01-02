@@ -37,7 +37,7 @@ extension LoggingEnabledXml on LoggingEnabled {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'LoggingEnabled',
       nest: () {
@@ -83,7 +83,7 @@ extension MetadataEntryXml on MetadataEntry {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'MetadataEntry',
       nest: () {
@@ -117,7 +117,7 @@ extension JSONInputXml on JSONInput {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'JSONInput',
       nest: () {
@@ -147,7 +147,7 @@ extension JSONOutputXml on JSONOutput {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'JSONOutput',
       nest: () {
@@ -203,7 +203,7 @@ extension LambdaFunctionConfigurationXml on LambdaFunctionConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'LambdaFunctionConfiguration',
       nest: () {

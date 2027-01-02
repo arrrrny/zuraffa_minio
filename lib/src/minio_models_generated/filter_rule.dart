@@ -24,7 +24,7 @@ extension FilterRuleXml on FilterRule {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'FilterRule',
       nest: () {
@@ -58,7 +58,7 @@ extension GlacierJobParametersXml on GlacierJobParameters {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'GlacierJobParameters',
       nest: () {
@@ -93,7 +93,7 @@ extension GrantXml on Grant {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'Grant',
       nest: () {
@@ -156,7 +156,7 @@ extension GranteeXml on Grantee {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'Grantee',
       nest: () {
@@ -202,7 +202,7 @@ extension IndexDocumentXml on IndexDocument {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'IndexDocument',
       nest: () {
@@ -237,7 +237,7 @@ extension InitiatorXml on Initiator {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'Initiator',
       nest: () {
@@ -295,7 +295,7 @@ extension InputSerializationXml on InputSerialization {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'InputSerialization',
       nest: () {

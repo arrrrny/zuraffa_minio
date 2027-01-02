@@ -19,7 +19,7 @@ extension CORSConfigurationXml on CORSConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'CORSConfiguration',
       nest: () {
@@ -80,7 +80,7 @@ extension CORSRuleXml on CORSRule {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'CORSRule',
       nest: () {
@@ -128,7 +128,7 @@ extension CreateBucketConfigurationXml on CreateBucketConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'CreateBucketConfiguration',
       nest: () {
@@ -198,7 +198,7 @@ extension CSVInputXml on CSVInput {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'CSVInput',
       nest: () {
@@ -281,7 +281,7 @@ extension CSVOutputXml on CSVOutput {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'CSVOutput',
       nest: () {
@@ -337,7 +337,7 @@ extension DefaultRetentionXml on DefaultRetention {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'DefaultRetention',
       nest: () {

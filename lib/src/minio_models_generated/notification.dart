@@ -50,7 +50,7 @@ extension NotificationConfigurationXml on NotificationConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'NotificationConfiguration',
       nest: () {
@@ -128,7 +128,7 @@ extension NotificationConfigurationDeprecatedXml
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'NotificationConfigurationDeprecated',
       nest: () {
@@ -182,7 +182,7 @@ extension NotificationConfigurationFilterXml
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'NotificationConfigurationFilter',
       nest: () {
@@ -249,7 +249,7 @@ extension S3ObjectXml on S3Object {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'Object',
       nest: () {
@@ -310,7 +310,7 @@ extension ObjectIdentifierXml on ObjectIdentifier {
   }
 
   XmlElement toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'Object',
       nest: () {

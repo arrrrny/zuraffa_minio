@@ -69,7 +69,7 @@ extension InventoryConfigurationXml on InventoryConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'InventoryConfiguration',
       nest: () {
@@ -141,7 +141,7 @@ extension InventoryDestinationXml on InventoryDestination {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'InventoryDestination',
       nest: () {
@@ -185,7 +185,7 @@ extension InventoryEncryptionXml on InventoryEncryption {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'InventoryEncryption',
       nest: () {
@@ -225,7 +225,7 @@ extension InventoryFilterXml on InventoryFilter {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'InventoryFilter',
       nest: () {
@@ -285,7 +285,7 @@ extension InventoryS3BucketDestinationXml on InventoryS3BucketDestination {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'InventoryS3BucketDestination',
       nest: () {
@@ -334,7 +334,7 @@ extension InventoryScheduleXml on InventorySchedule {
   }
 
   XmlNode toXml() {
-    final builder = MinioXmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'InventorySchedule',
       nest: () {

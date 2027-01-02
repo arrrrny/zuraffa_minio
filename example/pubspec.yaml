@@ -6,7 +6,7 @@ environment:
   sdk: ^3.14.0
 
 dependencies:
-  xml: ">=6.6.1 <8.0.0"
+  xml: ">=7.4.0 <8.0.0"
   zuraffa_minio:
     path: ../
 
