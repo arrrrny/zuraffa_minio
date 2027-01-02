@@ -1,3 +1,11 @@
+## 8.0.0-dev.74 - 2027-01-02
+
+Migrate the XML emitter and generated codecs to `XmlNodeBuilder` (issue #71)
+and drop the xml 7.2.0 override. `XmlNodeBuilder` requires xml >=7.4.0, so
+the declared xml floor moves from `>=6.6.1` to `>=7.4.0` and the floor CI job
+pins 7.4.0. Consumers capped below xml 7.4.0 (e.g. Flutter graphs via
+vector_graphics_compiler <=7.2.0) must use a pre-#71 release.
+
 ## 8.0.0-dev.73 - 2026-12-30
 
 Fix the xml floor compatibility regression: the generated model codecs use

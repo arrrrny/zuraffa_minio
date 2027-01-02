@@ -25,16 +25,12 @@ dependencies:
   zorphy_annotation: ^3.11.8
   # xml 7 is the reason this fork exists as a drop-in replacement: the
   # abandoned upstream pinned xml 6.4.2, which is past its support window.
-  # The 7.x line is what this fork is tested against and remains the floor
-  # consumers get by default. The floor is relaxed down to 6.6.1 so graphs
-  # that also pull `vector_graphics_compiler` (which caps xml at <=7.0.1 via
-  # the flutter_svg -> universal_image -> zuraffa_ui path) resolve cleanly at
-  # fleet 7.6.0 — a `^7.1.0` floor sat above vgc's 7.0.1 ceiling and made
-  # zuraffa_minio + zuraffa_ui mutually unresolvable (issue #8). The model
-  # emitters build with XmlNodeBuilder, an xml >=7.4.0 API, so compiling this
-  # package needs 7.4.0; the declared 6.6.1 floor is the fleet-resolution
-  # floor for graphs that also pull vector_graphics_compiler.
-  xml: ">=6.6.1 <8.0.0"
+  # The model emitters and generated codecs build with XmlNodeBuilder, an
+  # xml >=7.4.0 API (issue #71 migrated the emitter off XmlBuilder), so the
+  # floor is 7.4.0 — the old 6.6.1 floor could not hold once XmlNodeBuilder
+  # landed. Consumers capped below xml 7.4.0 (e.g. Flutter graphs via
+  # vector_graphics_compiler's <=7.2.0 ceiling) must use a pre-#71 release.
+  xml: ">=7.4.0 <8.0.0"
 
 dev_dependencies:
   zuraffa_ci: ^1.5.14

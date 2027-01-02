@@ -111,4 +111,3 @@ List<T>? configurationsFromXml<T>(
   }
   return configurations;
 }
-

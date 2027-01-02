@@ -6660,9 +6660,9 @@ package:http/src/streamed_request.dart (^1.6.0):
   StreamedRequest (referenced)
 package:http/src/streamed_response.dart (^1.6.0):
   StreamedResponse (referenced)
-package:xml/src/xml/nodes/element.dart (>=6.6.1 <8.0.0):
+package:xml/src/xml/nodes/element.dart (^7.4.0):
   XmlElement (referenced)
-package:xml/src/xml/nodes/node.dart (>=6.6.1 <8.0.0):
+package:xml/src/xml/nodes/node.dart (^7.4.0):
   XmlNode (referenced)
 package:zorphy_annotation/src/archetype_bases.dart (^3.11.8):
   ZorphyBoundedWireEncodable (referenced)

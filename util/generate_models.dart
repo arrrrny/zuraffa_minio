@@ -138,7 +138,6 @@ List<T>? configurationsFromXml<T>(
   }
   return configurations;
 }
-
 ''';
 
 /// One part of the split model files.

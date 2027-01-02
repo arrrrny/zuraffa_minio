@@ -25,7 +25,8 @@ void main() {
     expect(
       hits,
       isEmpty,
-      reason: 'XmlBuilder references remain (migration incomplete):\n'
+      reason:
+          'XmlBuilder references remain (migration incomplete):\n'
           '${hits.join('\n')}',
     );
   });

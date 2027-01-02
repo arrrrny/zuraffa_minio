@@ -29,20 +29,21 @@ jobs:
       - run: dart pub get
       - run: dart analyze --fatal-infos
 
-  # The declared xml floor (>=6.6.1, issue #8) must actually compile: a floor
-  # regression fails CI here instead of surfacing in a consumer resolving the
-  # 6.6.1 side of the range. The override is written into the runner and never
-  # committed, so the default resolution keeps the current 7.x behavior.
-  analyze-floor-6-6-1:
+  # The declared xml floor (>=7.4.0, issue #71) must actually compile: the
+  # emitters/codecs use XmlNodeBuilder, which does not exist before 7.4.0, so
+  # a floor regression below 7.4.0 fails CI here instead of surfacing in a
+  # consumer resolving below the floor. The override is written into the
+  # runner and never committed, so the default resolution keeps current 7.x.
+  analyze-floor-7-4-0:
     if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1
 
-      - name: Pin xml to the 6.6.1 floor
+      - name: Pin xml to the 7.4.0 floor
         run: |
-          printf 'dependency_overrides:\n  xml: 6.6.1\n' > pubspec_overrides.yaml
+          printf 'dependency_overrides:\n  xml: 7.4.0\n' > pubspec_overrides.yaml
       - run: dart pub get
       - run: dart analyze --fatal-infos
 
