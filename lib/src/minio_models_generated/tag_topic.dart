@@ -24,7 +24,7 @@ extension TagXml on Tag {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'Tag',
       nest: () {
@@ -58,7 +58,7 @@ extension TaggingXml on Tagging {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'Tagging',
       nest: () {
@@ -96,7 +96,7 @@ extension TargetGrantXml on TargetGrant {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'TargetGrant',
       nest: () {
@@ -158,7 +158,7 @@ extension TopicConfigurationXml on TopicConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'TopicConfiguration',
       nest: () {
@@ -224,7 +224,7 @@ extension TopicConfigurationDeprecatedXml on TopicConfigurationDeprecated {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'TopicConfigurationDeprecated',
       nest: () {
@@ -274,7 +274,7 @@ extension VersioningConfigurationXml on VersioningConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'VersioningConfiguration',
       nest: () {
@@ -342,7 +342,7 @@ extension WebsiteConfigurationXml on WebsiteConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'WebsiteConfiguration',
       nest: () {

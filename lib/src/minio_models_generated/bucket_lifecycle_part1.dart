@@ -25,7 +25,7 @@ extension BucketXml on Bucket {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'Bucket',
       nest: () {
@@ -64,7 +64,7 @@ extension BucketLifecycleConfigurationXml on BucketLifecycleConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'BucketLifecycleConfiguration',
       nest: () {
@@ -101,7 +101,7 @@ extension BucketLoggingStatusXml on BucketLoggingStatus {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'BucketLoggingStatus',
       nest: () {
@@ -134,7 +134,7 @@ extension LifecycleConfigurationXml on LifecycleConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'LifecycleConfiguration',
       nest: () {
@@ -183,7 +183,7 @@ extension LifecycleExpirationXml on LifecycleExpiration {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'LifecycleExpiration',
       nest: () {
@@ -299,7 +299,7 @@ extension LifecycleRuleXml on LifecycleRule {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'LifecycleRule',
       nest: () {
@@ -390,7 +390,7 @@ extension LifecycleRuleAndOperatorXml on LifecycleRuleAndOperator {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'LifecycleRuleAndOperator',
       nest: () {
@@ -441,7 +441,7 @@ extension LifecycleRuleFilterXml on LifecycleRuleFilter {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'LifecycleRuleFilter',
       nest: () {
@@ -489,7 +489,7 @@ extension NoncurrentVersionExpirationXml on NoncurrentVersionExpiration {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'NoncurrentVersionExpiration',
       nest: () {
@@ -529,7 +529,7 @@ extension NoncurrentVersionTransitionXml on NoncurrentVersionTransition {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'NoncurrentVersionTransition',
       nest: () {
@@ -567,7 +567,7 @@ extension StorageClassAnalysisXml on StorageClassAnalysis {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'StorageClassAnalysis',
       nest: () {

@@ -14,7 +14,7 @@ extension ParquetInputXml on ParquetInput {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element('ParquetInput', nest: () {});
     return builder.buildDocument();
   }
@@ -59,7 +59,7 @@ extension PartXml on Part {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'Part',
       nest: () {
@@ -104,7 +104,7 @@ extension PolicyStatusXml on PolicyStatus {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'PolicyStatus',
       nest: () {
@@ -152,7 +152,7 @@ extension ProgressXml on Progress {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'Progress',
       nest: () {
@@ -190,7 +190,7 @@ extension ProgressEventXml on ProgressEvent {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'ProgressEvent',
       nest: () {
@@ -248,7 +248,7 @@ extension PublicAccessBlockConfigurationXml on PublicAccessBlockConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'PublicAccessBlockConfiguration',
       nest: () {

@@ -35,9 +35,7 @@ extension S3KeyFilterXml on S3KeyFilter {
   static S3KeyFilter fromXml(XmlElement? xml) => S3KeyFilter.fromTrusted();
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element('S3KeyFilter');
     return builder.buildDocument();
   }
@@ -54,9 +52,7 @@ extension ObjectIdentifierXml on ObjectIdentifier {
       ObjectIdentifier.fromTrusted();
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element('ObjectIdentifier');
     return builder.buildDocument();
   }

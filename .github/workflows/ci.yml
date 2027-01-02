@@ -1,4 +1,4 @@
-# Standardized Dart gate (zuraffa_ci reusable-dart.yml, pinned to the v1.5.7
+# Standardized Dart gate (zuraffa_ci reusable-dart.yml, pinned to the v1.5.13
 # commit). The repo-specific gates are preserved untouched in their own
 # workflow files: lint.yml (analyze/format), test.yml (MinIO integration test
 # + coverage floor + the zfa proof chain) and mutation.yml (the 100% mutation
@@ -24,7 +24,7 @@ concurrency:
 jobs:
   ci:
     if: github.event.action != 'closed'
-    uses: arrrrny/zuraffa_ci/.github/workflows/reusable-dart.yml@b104cb46db9ba942a1c5b1728276f7532f0b2d0f # v1.5.7
+    uses: arrrrny/zuraffa_ci/.github/workflows/reusable-dart.yml@563407085b99b595319cabdbbe1ed074d28eab33 # v1.5.13
     with:
       test-concurrency: 2
       manifest-profile: app

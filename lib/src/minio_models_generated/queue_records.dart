@@ -44,7 +44,7 @@ extension QueueConfigurationXml on QueueConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'QueueConfiguration',
       nest: () {
@@ -110,7 +110,7 @@ extension QueueConfigurationDeprecatedXml on QueueConfigurationDeprecated {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'QueueConfigurationDeprecated',
       nest: () {
@@ -152,7 +152,7 @@ extension RecordsEventXml on RecordsEvent {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'RecordsEvent',
       nest: () {
@@ -208,7 +208,7 @@ extension RedirectXml on Redirect {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'Redirect',
       nest: () {
@@ -262,7 +262,7 @@ extension RedirectAllRequestsToXml on RedirectAllRequestsTo {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'RedirectAllRequestsTo',
       nest: () {

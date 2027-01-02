@@ -55,7 +55,7 @@ extension MultipartUploadXml on MultipartUpload {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'MultipartUpload',
       nest: () {
@@ -120,7 +120,7 @@ extension MetricsXml on Metrics {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'Metrics',
       nest: () {
@@ -162,7 +162,7 @@ extension MetricsAndOperatorXml on MetricsAndOperator {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'MetricsAndOperator',
       nest: () {
@@ -208,7 +208,7 @@ extension MetricsConfigurationXml on MetricsConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'MetricsConfiguration',
       nest: () {
@@ -259,7 +259,7 @@ extension MetricsFilterXml on MetricsFilter {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'MetricsFilter',
       nest: () {

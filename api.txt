@@ -2979,6 +2979,10 @@ package:zuraffa_minio/zuraffa_minio.dart:
   MinioUpstream (class extends MinioCoreBase with BucketOps, ObjectOps, MultipartOps, PresignedOps, ListOps):
     new (constructor: MinioUpstream Function({required String accessKey, MinioCancellationToken? cancellationToken, Future<MinioCredentials> Function()? credentialsProvider, Duration credentialsTtl = Duration(minutes: 5), bool enableTrace = false, required String endPoint, Client? httpClient, void Function(String)? logger, bool? pathStyle, int? port, String? region, required String secretKey, String? sessionToken, bool useSSL = true}))
     withCredentialsProvider (constructor: MinioUpstream Function({MinioCancellationToken? cancellationToken, required Future<MinioCredentials> Function()? credentialsProvider, Duration credentialsTtl = Duration(minutes: 5), bool enableTrace = false, required String endPoint, Client? httpClient, void Function(String)? logger, bool? pathStyle, int? port, String? region, bool useSSL = true}))
+  MinioXmlBuilder (class extends Object):
+    new (constructor: MinioXmlBuilder Function())
+    buildDocument (method: XmlDocument Function())
+    element (method: void Function(String, {Object? nest}))
   MultipartOps (mixin on MinioCoreBase):
     completeMultipartUpload (method: Future<String> Function(String, String, String, List<CompletedPart>))
     findUploadId (method: Future<String?> Function(String, String))
@@ -6193,6 +6197,7 @@ package:zuraffa_minio/models.dart:
   MetricsFilterMockData (see above)
   MetricsLenses (see above)
   MetricsMockData (see above)
+  MinioXmlBuilder (see above)
   MultipartUpload (see above)
   MultipartUploadCopyWith (see above)
   MultipartUploadFields (see above)
@@ -6660,6 +6665,8 @@ package:http/src/streamed_request.dart (^1.6.0):
   StreamedRequest (referenced)
 package:http/src/streamed_response.dart (^1.6.0):
   StreamedResponse (referenced)
+package:xml/src/xml/nodes/document.dart (>=6.6.1 <8.0.0):
+  XmlDocument (referenced)
 package:xml/src/xml/nodes/element.dart (>=6.6.1 <8.0.0):
   XmlElement (referenced)
 package:xml/src/xml/nodes/node.dart (>=6.6.1 <8.0.0):

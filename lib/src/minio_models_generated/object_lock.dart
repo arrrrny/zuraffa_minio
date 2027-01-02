@@ -31,7 +31,7 @@ extension ObjectLockConfigurationXml on ObjectLockConfiguration {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'ObjectLockConfiguration',
       nest: () {
@@ -68,7 +68,7 @@ extension ObjectLockLegalHoldXml on ObjectLockLegalHold {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'ObjectLockLegalHold',
       nest: () {
@@ -108,7 +108,7 @@ extension ObjectLockRetentionXml on ObjectLockRetention {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'ObjectLockRetention',
       nest: () {
@@ -149,7 +149,7 @@ extension ObjectLockRuleXml on ObjectLockRule {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'ObjectLockRule',
       nest: () {
@@ -229,7 +229,7 @@ extension ObjectVersionXml on ObjectVersion {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'ObjectVersion',
       nest: () {
@@ -293,7 +293,7 @@ extension OutputLocationXml on OutputLocation {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'OutputLocation',
       nest: () {
@@ -331,7 +331,7 @@ extension OutputSerializationXml on OutputSerialization {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'OutputSerialization',
       nest: () {
@@ -376,7 +376,7 @@ extension OwnerXml on Owner {
   }
 
   XmlNode toXml() {
-    final builder = XmlBuilder();
+    final builder = MinioXmlBuilder();
     builder.element(
       'Owner',
       nest: () {

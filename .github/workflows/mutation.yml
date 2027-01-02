@@ -24,7 +24,7 @@ concurrency:
 jobs:
   mutation:
     # zuraffa_mutation_gate v0.18.1
-    uses: arrrrny/zuraffa_mutation_gate/.github/workflows/reusable-mutation.yml@90863b7d8fb962729faae57f4c1f19991393a35e
+    uses: arrrrny/zuraffa_mutation_gate/.github/workflows/reusable-mutation.yml@0f14e075e9a0f7c762f9abc3ee16e4f251c69066
     with:
       mode: sharded
       auto-scope: false

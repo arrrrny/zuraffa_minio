@@ -138,6 +138,69 @@ List<T>? configurationsFromXml<T>(
   }
   return configurations;
 }
+
+/// Builds the XML a model serializes to, on the stable node constructors.
+///
+/// `package:xml` deprecated `XmlBuilder` in 7.4.0 and only added
+/// `XmlNodeBuilder` in 7.4.0, so neither is usable across this package's
+/// `xml >=6.6.1` floor (the `vector_graphics_compiler` ceiling, issue #8)
+/// while the proof gate forbids `// ignore:` suppressions. This builds the
+/// same trees with `XmlElement`/`XmlText`/`XmlDocument`, which are stable
+/// across the whole range, so the codecs compile and serialize identically
+/// on every supported xml without a suppression.
+class MinioXmlBuilder {
+  final List<XmlElement> _open = <XmlElement>[];
+  final List<XmlNode> _root = <XmlNode>[];
+
+  void element(String name, {Object? nest}) {
+    final element = XmlElement(XmlName(name));
+    final parent = _open.isEmpty ? null : _open.last;
+    if (parent == null) {
+      _root.add(element);
+    } else {
+      parent.children.add(element);
+    }
+    _insert(element, nest);
+  }
+
+  void _insert(XmlElement parent, Object? nest) {
+    if (nest == null) return;
+    switch (nest) {
+      case final String text:
+        parent.children.add(XmlText(text));
+      case final Iterable<Object> iterable:
+        for (final item in iterable) {
+          _insert(parent, item);
+        }
+      case final void Function() callback:
+        _open.add(parent);
+        callback();
+        _open.removeLast();
+      case XmlNode node:
+        _addNode(parent, node);
+      default:
+        parent.children.add(XmlText(nest.toString()));
+    }
+  }
+
+  void _addNode(XmlElement parent, XmlNode node) {
+    switch (node) {
+      case XmlText text:
+        parent.children.add(XmlText(text.value));
+      case XmlElement element:
+        parent.children.add(element.copy());
+      default:
+        parent.children.add(node.copy());
+    }
+  }
+
+  XmlDocument buildDocument() {
+    final document = XmlDocument(_root);
+    _root.clear();
+    _open.clear();
+    return document;
+  }
+}
 ''';
 
 /// One part of the split model files.
@@ -472,7 +535,7 @@ String generateModel(
   buffer.writeln('');
 
   buffer.writeln('  XmlNode toXml() {');
-  buffer.writeln('    final builder = XmlBuilder();');
+  buffer.writeln('    final builder = MinioXmlBuilder();');
   buffer.writeln("    builder.element('$element', nest: () {");
   for (final field in fields) {
     _writeField(buffer, field);
