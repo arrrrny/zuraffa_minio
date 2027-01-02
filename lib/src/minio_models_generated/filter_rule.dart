@@ -91,7 +91,7 @@ extension GrantXml on Grant {
   static Grant fromXml(XmlElement? xml) {
     Grantee? grantee;
     String? permission;
-    grantee = GranteeXml.fromXml(getProp(xml, 'Grantee'));
+    grantee = fromXmlOrNull<Grantee>(xml, 'Grantee', GranteeXml.fromXml);
     permission = getProp(xml, 'Permission')?.innerText;
     return Grant.fromTrusted(grantee: grantee, permission: permission);
   }
@@ -291,9 +291,13 @@ extension InputSerializationXml on InputSerialization {
     JSONInput? jSON;
     ParquetInput? parquet;
     compressionType = getProp(xml, 'CompressionType')?.innerText;
-    cSV = CSVInputXml.fromXml(getProp(xml, 'CSV'));
-    jSON = JSONInputXml.fromXml(getProp(xml, 'JSON'));
-    parquet = ParquetInputXml.fromXml(getProp(xml, 'Parquet'));
+    cSV = fromXmlOrNull<CSVInput>(xml, 'CSV', CSVInputXml.fromXml);
+    jSON = fromXmlOrNull<JSONInput>(xml, 'JSON', JSONInputXml.fromXml);
+    parquet = fromXmlOrNull<ParquetInput>(
+      xml,
+      'Parquet',
+      ParquetInputXml.fromXml,
+    );
     return InputSerialization.fromTrusted(
       compressionType: compressionType,
       cSV: cSV,

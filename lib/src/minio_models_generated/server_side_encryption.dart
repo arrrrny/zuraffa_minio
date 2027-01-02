@@ -59,7 +59,11 @@ extension ServerSideEncryptionConfigurationXml
     on ServerSideEncryptionConfiguration {
   static ServerSideEncryptionConfiguration fromXml(XmlElement? xml) {
     ServerSideEncryptionRule? rules;
-    rules = ServerSideEncryptionRuleXml.fromXml(getProp(xml, 'Rules'));
+    rules = fromXmlOrNull<ServerSideEncryptionRule>(
+      xml,
+      'Rules',
+      ServerSideEncryptionRuleXml.fromXml,
+    );
     return ServerSideEncryptionConfiguration.fromTrusted(rules: rules);
   }
 
@@ -95,8 +99,10 @@ extension ServerSideEncryptionRuleXml on ServerSideEncryptionRule {
   static ServerSideEncryptionRule fromXml(XmlElement? xml) {
     ServerSideEncryptionByDefault? applyServerSideEncryptionByDefault;
     applyServerSideEncryptionByDefault =
-        ServerSideEncryptionByDefaultXml.fromXml(
-          getProp(xml, 'ApplyServerSideEncryptionByDefault'),
+        fromXmlOrNull<ServerSideEncryptionByDefault>(
+          xml,
+          'ApplyServerSideEncryptionByDefault',
+          ServerSideEncryptionByDefaultXml.fromXml,
         );
     return ServerSideEncryptionRule.fromTrusted(
       applyServerSideEncryptionByDefault: applyServerSideEncryptionByDefault,
@@ -136,8 +142,10 @@ abstract class $SourceSelectionCriteria {
 extension SourceSelectionCriteriaXml on SourceSelectionCriteria {
   static SourceSelectionCriteria fromXml(XmlElement? xml) {
     SseKmsEncryptedObjects? sseKmsEncryptedObjects;
-    sseKmsEncryptedObjects = SseKmsEncryptedObjectsXml.fromXml(
-      getProp(xml, 'SseKmsEncryptedObjects'),
+    sseKmsEncryptedObjects = fromXmlOrNull<SseKmsEncryptedObjects>(
+      xml,
+      'SseKmsEncryptedObjects',
+      SseKmsEncryptedObjectsXml.fromXml,
     );
     return SourceSelectionCriteria.fromTrusted(
       sseKmsEncryptedObjects: sseKmsEncryptedObjects,
@@ -319,7 +327,7 @@ abstract class $StatsEvent {
 extension StatsEventXml on StatsEvent {
   static StatsEvent fromXml(XmlElement? xml) {
     Stats? details;
-    details = StatsXml.fromXml(getProp(xml, 'Details'));
+    details = fromXmlOrNull<Stats>(xml, 'Details', StatsXml.fromXml);
     return StatsEvent.fromTrusted(details: details);
   }
 

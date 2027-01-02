@@ -19,7 +19,7 @@ extension AnalyticsAndOperatorXml on AnalyticsAndOperator {
     String? prefix;
     Tag? tags;
     prefix = getProp(xml, 'Prefix')?.innerText;
-    tags = TagXml.fromXml(getProp(xml, 'Tags'));
+    tags = fromXmlOrNull<Tag>(xml, 'Tags', TagXml.fromXml);
     return AnalyticsAndOperator.fromTrusted(prefix: prefix, tags: tags);
   }
 
@@ -66,10 +66,16 @@ extension AnalyticsConfigurationXml on AnalyticsConfiguration {
     AnalyticsFilter? filter;
     String? id;
     StorageClassAnalysis? storageClassAnalysis;
-    filter = AnalyticsFilterXml.fromXml(getProp(xml, 'Filter'));
+    filter = fromXmlOrNull<AnalyticsFilter>(
+      xml,
+      'Filter',
+      AnalyticsFilterXml.fromXml,
+    );
     id = getProp(xml, 'Id')?.innerText;
-    storageClassAnalysis = StorageClassAnalysisXml.fromXml(
-      getProp(xml, 'StorageClassAnalysis'),
+    storageClassAnalysis = fromXmlOrNull<StorageClassAnalysis>(
+      xml,
+      'StorageClassAnalysis',
+      StorageClassAnalysisXml.fromXml,
     );
     return AnalyticsConfiguration.fromTrusted(
       filter: filter,
@@ -122,8 +128,10 @@ abstract class $AnalyticsExportDestination {
 extension AnalyticsExportDestinationXml on AnalyticsExportDestination {
   static AnalyticsExportDestination fromXml(XmlElement? xml) {
     AnalyticsS3BucketDestination? s3BucketDestination;
-    s3BucketDestination = AnalyticsS3BucketDestinationXml.fromXml(
-      getProp(xml, 'S3BucketDestination'),
+    s3BucketDestination = fromXmlOrNull<AnalyticsS3BucketDestination>(
+      xml,
+      'S3BucketDestination',
+      AnalyticsS3BucketDestinationXml.fromXml,
     );
     return AnalyticsExportDestination.fromTrusted(
       s3BucketDestination: s3BucketDestination,
@@ -171,9 +179,13 @@ extension AnalyticsFilterXml on AnalyticsFilter {
     AnalyticsAndOperator? and;
     String? prefix;
     Tag? tag;
-    and = AnalyticsAndOperatorXml.fromXml(getProp(xml, 'And'));
+    and = fromXmlOrNull<AnalyticsAndOperator>(
+      xml,
+      'And',
+      AnalyticsAndOperatorXml.fromXml,
+    );
     prefix = getProp(xml, 'Prefix')?.innerText;
-    tag = TagXml.fromXml(getProp(xml, 'Tag'));
+    tag = fromXmlOrNull<Tag>(xml, 'Tag', TagXml.fromXml);
     return AnalyticsFilter.fromTrusted(and: and, prefix: prefix, tag: tag);
   }
 
@@ -358,8 +370,8 @@ extension AccessControlPolicyXml on AccessControlPolicy {
   static AccessControlPolicy fromXml(XmlElement? xml) {
     Grant? grants;
     Owner? owner;
-    grants = GrantXml.fromXml(getProp(xml, 'Grants'));
-    owner = OwnerXml.fromXml(getProp(xml, 'Owner'));
+    grants = fromXmlOrNull<Grant>(xml, 'Grants', GrantXml.fromXml);
+    owner = fromXmlOrNull<Owner>(xml, 'Owner', OwnerXml.fromXml);
     return AccessControlPolicy.fromTrusted(grants: grants, owner: owner);
   }
 

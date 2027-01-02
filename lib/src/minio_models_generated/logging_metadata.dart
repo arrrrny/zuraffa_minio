@@ -23,7 +23,11 @@ extension LoggingEnabledXml on LoggingEnabled {
     TargetGrant? targetGrants;
     String? targetPrefix;
     targetBucket = getProp(xml, 'TargetBucket')?.innerText;
-    targetGrants = TargetGrantXml.fromXml(getProp(xml, 'TargetGrants'));
+    targetGrants = fromXmlOrNull<TargetGrant>(
+      xml,
+      'TargetGrants',
+      TargetGrantXml.fromXml,
+    );
     targetPrefix = getProp(xml, 'TargetPrefix')?.innerText;
     return LoggingEnabled.fromTrusted(
       targetBucket: targetBucket,
@@ -189,7 +193,11 @@ extension LambdaFunctionConfigurationXml on LambdaFunctionConfiguration {
     String? id;
     String? lambdaFunctionArn;
     events = eventsFromXml(xml);
-    filter = NotificationConfigurationFilterXml.fromXml(getProp(xml, 'Filter'));
+    filter = fromXmlOrNull<NotificationConfigurationFilter>(
+      xml,
+      'Filter',
+      NotificationConfigurationFilterXml.fromXml,
+    );
     id = getProp(xml, 'Id')?.innerText;
     lambdaFunctionArn =
         getProp(xml, 'CloudFunction')?.innerText ??

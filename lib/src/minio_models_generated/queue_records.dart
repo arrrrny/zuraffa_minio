@@ -27,7 +27,11 @@ extension QueueConfigurationXml on QueueConfiguration {
     String? id;
     String? queueArn;
     events = eventsFromXml(xml);
-    filter = NotificationConfigurationFilterXml.fromXml(getProp(xml, 'Filter'));
+    filter = fromXmlOrNull<NotificationConfigurationFilter>(
+      xml,
+      'Filter',
+      NotificationConfigurationFilterXml.fromXml,
+    );
     id = getProp(xml, 'Id')?.innerText;
     queueArn =
         getProp(xml, 'Queue')?.innerText ?? getProp(xml, 'QueueArn')?.innerText;

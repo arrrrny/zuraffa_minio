@@ -193,7 +193,7 @@ abstract class $ProgressEvent {
 extension ProgressEventXml on ProgressEvent {
   static ProgressEvent fromXml(XmlElement? xml) {
     Progress? details;
-    details = ProgressXml.fromXml(getProp(xml, 'Details'));
+    details = fromXmlOrNull<Progress>(xml, 'Details', ProgressXml.fromXml);
     return ProgressEvent.fromTrusted(details: details);
   }
 
