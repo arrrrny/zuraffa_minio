@@ -24,9 +24,7 @@ extension ReplicationConfigurationXml on ReplicationConfiguration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'ReplicationConfiguration',
       nest: () {
@@ -119,9 +117,7 @@ extension ReplicationRuleXml on ReplicationRule {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'ReplicationRule',
       nest: () {
@@ -209,9 +205,7 @@ extension ReplicationRuleAndOperatorXml on ReplicationRuleAndOperator {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'ReplicationRuleAndOperator',
       nest: () {
@@ -262,9 +256,7 @@ extension ReplicationRuleFilterXml on ReplicationRuleFilter {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'ReplicationRuleFilter',
       nest: () {
@@ -313,9 +305,7 @@ extension ReplicationTimeXml on ReplicationTime {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'ReplicationTime',
       nest: () {
@@ -352,9 +342,7 @@ extension ReplicationTimeValueXml on ReplicationTimeValue {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'ReplicationTimeValue',
       nest: () {
@@ -384,9 +372,7 @@ extension RequestPaymentConfigurationXml on RequestPaymentConfiguration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'RequestPaymentConfiguration',
       nest: () {
@@ -416,9 +402,7 @@ extension RequestProgressXml on RequestProgress {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'RequestProgress',
       nest: () {
@@ -490,9 +474,7 @@ extension RestoreRequestXml on RestoreRequest {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'RestoreRequest',
       nest: () {

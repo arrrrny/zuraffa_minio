@@ -40,9 +40,7 @@ extension QueueConfigurationXml on QueueConfiguration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'QueueConfiguration',
       nest: () {
@@ -108,9 +106,7 @@ extension QueueConfigurationDeprecatedXml on QueueConfigurationDeprecated {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'QueueConfigurationDeprecated',
       nest: () {
@@ -152,9 +148,7 @@ extension RecordsEventXml on RecordsEvent {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'RecordsEvent',
       nest: () {
@@ -210,9 +204,7 @@ extension RedirectXml on Redirect {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'Redirect',
       nest: () {
@@ -266,9 +258,7 @@ extension RedirectAllRequestsToXml on RedirectAllRequestsTo {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'RedirectAllRequestsTo',
       nest: () {

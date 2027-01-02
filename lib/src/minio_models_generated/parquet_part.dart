@@ -14,9 +14,7 @@ extension ParquetInputXml on ParquetInput {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element('ParquetInput', nest: () {});
     return builder.buildDocument();
   }
@@ -61,9 +59,7 @@ extension PartXml on Part {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'Part',
       nest: () {
@@ -108,9 +104,7 @@ extension PolicyStatusXml on PolicyStatus {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'PolicyStatus',
       nest: () {
@@ -158,9 +152,7 @@ extension ProgressXml on Progress {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'Progress',
       nest: () {
@@ -198,9 +190,7 @@ extension ProgressEventXml on ProgressEvent {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'ProgressEvent',
       nest: () {
@@ -258,9 +248,7 @@ extension PublicAccessBlockConfigurationXml on PublicAccessBlockConfiguration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'PublicAccessBlockConfiguration',
       nest: () {

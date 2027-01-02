@@ -24,9 +24,7 @@ extension FilterRuleXml on FilterRule {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'FilterRule',
       nest: () {
@@ -60,9 +58,7 @@ extension GlacierJobParametersXml on GlacierJobParameters {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'GlacierJobParameters',
       nest: () {
@@ -97,9 +93,7 @@ extension GrantXml on Grant {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'Grant',
       nest: () {
@@ -162,9 +156,7 @@ extension GranteeXml on Grantee {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'Grantee',
       nest: () {
@@ -210,9 +202,7 @@ extension IndexDocumentXml on IndexDocument {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'IndexDocument',
       nest: () {
@@ -247,9 +237,7 @@ extension InitiatorXml on Initiator {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'Initiator',
       nest: () {
@@ -303,9 +291,7 @@ extension InputSerializationXml on InputSerialization {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'InputSerialization',
       nest: () {

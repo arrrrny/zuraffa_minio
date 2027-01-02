@@ -36,9 +36,7 @@ class CompleteMultipartUpload {
   CompleteMultipartUpload(this.parts);
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'CompleteMultipartUpload',
       nest: parts.map((p) => p.toXml()),

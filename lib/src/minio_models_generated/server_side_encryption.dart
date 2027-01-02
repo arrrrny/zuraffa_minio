@@ -27,9 +27,7 @@ extension ServerSideEncryptionByDefaultXml on ServerSideEncryptionByDefault {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'ServerSideEncryptionByDefault',
       nest: () {
@@ -64,9 +62,7 @@ extension ServerSideEncryptionConfigurationXml
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'ServerSideEncryptionConfiguration',
       nest: () {
@@ -104,9 +100,7 @@ extension ServerSideEncryptionRuleXml on ServerSideEncryptionRule {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'ServerSideEncryptionRule',
       nest: () {
@@ -145,9 +139,7 @@ extension SourceSelectionCriteriaXml on SourceSelectionCriteria {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'SourceSelectionCriteria',
       nest: () {
@@ -182,9 +174,7 @@ extension SSEKMSXml on SSEKMS {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'SSEKMS',
       nest: () {
@@ -214,9 +204,7 @@ extension SseKmsEncryptedObjectsXml on SseKmsEncryptedObjects {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'SseKmsEncryptedObjects',
       nest: () {
@@ -241,9 +229,7 @@ extension S3ManagedEncryptionXml on S3ManagedEncryption {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element('SSES3', nest: () {});
     return builder.buildDocument();
   }
@@ -284,9 +270,7 @@ extension StatsXml on Stats {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'Stats',
       nest: () {
@@ -324,9 +308,7 @@ extension StatsEventXml on StatsEvent {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
     builder.element(
       'StatsEvent',
       nest: () {
