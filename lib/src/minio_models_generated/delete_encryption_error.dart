@@ -129,7 +129,7 @@ extension DeleteMarkerEntryXml on DeleteMarkerEntry {
     lastModified = DateTime.tryParse(
       getProp(xml, 'LastModified')?.innerText ?? '',
     );
-    owner = OwnerXml.fromXml(getProp(xml, 'Owner'));
+    owner = fromXmlOrNull<Owner>(xml, 'Owner', OwnerXml.fromXml);
     versionId = getProp(xml, 'VersionId')?.innerText;
     return DeleteMarkerEntry.fromTrusted(
       isLatest: isLatest,
@@ -242,17 +242,23 @@ extension DestinationXml on Destination {
     Metrics? metrics;
     ReplicationTime? replicationTime;
     String? storageClass;
-    accessControlTranslation = AccessControlTranslationXml.fromXml(
-      getProp(xml, 'AccessControlTranslation'),
+    accessControlTranslation = fromXmlOrNull<AccessControlTranslation>(
+      xml,
+      'AccessControlTranslation',
+      AccessControlTranslationXml.fromXml,
     );
     account = getProp(xml, 'Account')?.innerText;
     bucket = getProp(xml, 'Bucket')?.innerText;
-    encryptionConfiguration = EncryptionConfigurationXml.fromXml(
-      getProp(xml, 'EncryptionConfiguration'),
+    encryptionConfiguration = fromXmlOrNull<EncryptionConfiguration>(
+      xml,
+      'EncryptionConfiguration',
+      EncryptionConfigurationXml.fromXml,
     );
-    metrics = MetricsXml.fromXml(getProp(xml, 'Metrics'));
-    replicationTime = ReplicationTimeXml.fromXml(
-      getProp(xml, 'ReplicationTime'),
+    metrics = fromXmlOrNull<Metrics>(xml, 'Metrics', MetricsXml.fromXml);
+    replicationTime = fromXmlOrNull<ReplicationTime>(
+      xml,
+      'ReplicationTime',
+      ReplicationTimeXml.fromXml,
     );
     storageClass = getProp(xml, 'StorageClass')?.innerText;
     return Destination.fromTrusted(

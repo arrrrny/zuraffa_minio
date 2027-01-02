@@ -274,5 +274,52 @@ void main() {
       expect(code, contains('builder.element('));
       expect(code, contains("'QueueConfiguration',"));
     });
+
+    test('an absent object child deserializes to null, not an all-null model', () {
+      final code = generateModel('Sample', 'A sample model.', [
+        _field('Filter', 'S3KeyFilter', isObject: true),
+      ]);
+
+      // The codec guards the absent child instead of calling
+      // `ChildXml.fromXml(null)` and building an all-null model.
+      expect(
+        code,
+        contains(
+          'fromXmlOrNull<S3KeyFilter>(xml, \'Filter\', S3KeyFilterXml.fromXml)',
+        ),
+      );
+
+      final directory = Directory('test/.generated_check');
+      directory.createSync(recursive: true);
+      final file = File('${directory.path}/guard.dart');
+      file.writeAsStringSync('''
+$imports
+$helpers
+$_stubs
+$code
+$_sample
+void main() {
+  // A document that does not hold the optional child.
+  final xml = XmlDocument.parse('<Sample></Sample>').rootElement;
+  final parsed = SampleXml.fromXml(xml);
+  print(parsed.filter == null);
+}
+''');
+
+      final result = Process.runSync(Platform.resolvedExecutable, [
+        'run',
+        file.path,
+      ]);
+
+      expect(
+        result.exitCode,
+        0,
+        reason:
+            'the generated guard does not run:\n'
+            '${result.stdout}\n${result.stderr}',
+      );
+      expect(result.stdout.trim(), 'true');
+      directory.deleteSync(recursive: true);
+    });
   });
 }

@@ -19,7 +19,11 @@ extension ReplicationConfigurationXml on ReplicationConfiguration {
     String? role;
     ReplicationRule? rules;
     role = getProp(xml, 'Role')?.innerText;
-    rules = ReplicationRuleXml.fromXml(getProp(xml, 'Rules'));
+    rules = fromXmlOrNull<ReplicationRule>(
+      xml,
+      'Rules',
+      ReplicationRuleXml.fromXml,
+    );
     return ReplicationConfiguration.fromTrusted(role: role, rules: rules);
   }
 
@@ -88,19 +92,33 @@ extension ReplicationRuleXml on ReplicationRule {
     int? priority;
     SourceSelectionCriteria? sourceSelectionCriteria;
     String? status;
-    deleteMarkerReplication = DeleteMarkerReplicationXml.fromXml(
-      getProp(xml, 'DeleteMarkerReplication'),
+    deleteMarkerReplication = fromXmlOrNull<DeleteMarkerReplication>(
+      xml,
+      'DeleteMarkerReplication',
+      DeleteMarkerReplicationXml.fromXml,
     );
-    destination = DestinationXml.fromXml(getProp(xml, 'Destination'));
-    existingObjectReplication = ExistingObjectReplicationXml.fromXml(
-      getProp(xml, 'ExistingObjectReplication'),
+    destination = fromXmlOrNull<Destination>(
+      xml,
+      'Destination',
+      DestinationXml.fromXml,
     );
-    filter = ReplicationRuleFilterXml.fromXml(getProp(xml, 'Filter'));
+    existingObjectReplication = fromXmlOrNull<ExistingObjectReplication>(
+      xml,
+      'ExistingObjectReplication',
+      ExistingObjectReplicationXml.fromXml,
+    );
+    filter = fromXmlOrNull<ReplicationRuleFilter>(
+      xml,
+      'Filter',
+      ReplicationRuleFilterXml.fromXml,
+    );
     iD = getProp(xml, 'ID')?.innerText;
     prefix = getProp(xml, 'Prefix')?.innerText;
     priority = int.tryParse(getProp(xml, 'Priority')?.innerText ?? '');
-    sourceSelectionCriteria = SourceSelectionCriteriaXml.fromXml(
-      getProp(xml, 'SourceSelectionCriteria'),
+    sourceSelectionCriteria = fromXmlOrNull<SourceSelectionCriteria>(
+      xml,
+      'SourceSelectionCriteria',
+      SourceSelectionCriteriaXml.fromXml,
     );
     status = getProp(xml, 'Status')?.innerText;
     return ReplicationRule.fromTrusted(
@@ -200,7 +218,7 @@ extension ReplicationRuleAndOperatorXml on ReplicationRuleAndOperator {
     String? prefix;
     Tag? tags;
     prefix = getProp(xml, 'Prefix')?.innerText;
-    tags = TagXml.fromXml(getProp(xml, 'Tags'));
+    tags = fromXmlOrNull<Tag>(xml, 'Tags', TagXml.fromXml);
     return ReplicationRuleAndOperator.fromTrusted(prefix: prefix, tags: tags);
   }
 
@@ -245,9 +263,13 @@ extension ReplicationRuleFilterXml on ReplicationRuleFilter {
     ReplicationRuleAndOperator? and;
     String? prefix;
     Tag? tag;
-    and = ReplicationRuleAndOperatorXml.fromXml(getProp(xml, 'And'));
+    and = fromXmlOrNull<ReplicationRuleAndOperator>(
+      xml,
+      'And',
+      ReplicationRuleAndOperatorXml.fromXml,
+    );
     prefix = getProp(xml, 'Prefix')?.innerText;
-    tag = TagXml.fromXml(getProp(xml, 'Tag'));
+    tag = fromXmlOrNull<Tag>(xml, 'Tag', TagXml.fromXml);
     return ReplicationRuleFilter.fromTrusted(
       and: and,
       prefix: prefix,
@@ -300,7 +322,11 @@ extension ReplicationTimeXml on ReplicationTime {
     String? status;
     ReplicationTimeValue? time;
     status = getProp(xml, 'Status')?.innerText;
-    time = ReplicationTimeValueXml.fromXml(getProp(xml, 'Time'));
+    time = fromXmlOrNull<ReplicationTimeValue>(
+      xml,
+      'Time',
+      ReplicationTimeValueXml.fromXml,
+    );
     return ReplicationTime.fromTrusted(status: status, time: time);
   }
 
@@ -453,12 +479,20 @@ extension RestoreRequestXml on RestoreRequest {
     String? type;
     days = int.tryParse(getProp(xml, 'Days')?.innerText ?? '');
     description = getProp(xml, 'Description')?.innerText;
-    glacierJobParameters = GlacierJobParametersXml.fromXml(
-      getProp(xml, 'GlacierJobParameters'),
+    glacierJobParameters = fromXmlOrNull<GlacierJobParameters>(
+      xml,
+      'GlacierJobParameters',
+      GlacierJobParametersXml.fromXml,
     );
-    outputLocation = OutputLocationXml.fromXml(getProp(xml, 'OutputLocation'));
-    selectParameters = SelectParametersXml.fromXml(
-      getProp(xml, 'SelectParameters'),
+    outputLocation = fromXmlOrNull<OutputLocation>(
+      xml,
+      'OutputLocation',
+      OutputLocationXml.fromXml,
+    );
+    selectParameters = fromXmlOrNull<SelectParameters>(
+      xml,
+      'SelectParameters',
+      SelectParametersXml.fromXml,
     );
     tier = getProp(xml, 'Tier')?.innerText;
     type = getProp(xml, 'Type')?.innerText;

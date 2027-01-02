@@ -35,9 +35,13 @@ extension MultipartUploadXml on MultipartUpload {
     String? storageClass;
     String? uploadId;
     initiated = DateTime.tryParse(getProp(xml, 'Initiated')?.innerText ?? '');
-    initiator = InitiatorXml.fromXml(getProp(xml, 'Initiator'));
+    initiator = fromXmlOrNull<Initiator>(
+      xml,
+      'Initiator',
+      InitiatorXml.fromXml,
+    );
     key = getProp(xml, 'Key')?.innerText;
-    owner = OwnerXml.fromXml(getProp(xml, 'Owner'));
+    owner = fromXmlOrNull<Owner>(xml, 'Owner', OwnerXml.fromXml);
     storageClass = getProp(xml, 'StorageClass')?.innerText;
     uploadId = getProp(xml, 'UploadId')?.innerText;
     return MultipartUpload.fromTrusted(
@@ -106,8 +110,10 @@ extension MetricsXml on Metrics {
   static Metrics fromXml(XmlElement? xml) {
     ReplicationTimeValue? eventThreshold;
     String? status;
-    eventThreshold = ReplicationTimeValueXml.fromXml(
-      getProp(xml, 'EventThreshold'),
+    eventThreshold = fromXmlOrNull<ReplicationTimeValue>(
+      xml,
+      'EventThreshold',
+      ReplicationTimeValueXml.fromXml,
     );
     status = getProp(xml, 'Status')?.innerText;
     return Metrics.fromTrusted(eventThreshold: eventThreshold, status: status);
@@ -151,7 +157,7 @@ extension MetricsAndOperatorXml on MetricsAndOperator {
     String? prefix;
     Tag? tags;
     prefix = getProp(xml, 'Prefix')?.innerText;
-    tags = TagXml.fromXml(getProp(xml, 'Tags'));
+    tags = fromXmlOrNull<Tag>(xml, 'Tags', TagXml.fromXml);
     return MetricsAndOperator.fromTrusted(prefix: prefix, tags: tags);
   }
 
@@ -192,7 +198,11 @@ extension MetricsConfigurationXml on MetricsConfiguration {
   static MetricsConfiguration fromXml(XmlElement? xml) {
     MetricsFilter? filter;
     String? id;
-    filter = MetricsFilterXml.fromXml(getProp(xml, 'Filter'));
+    filter = fromXmlOrNull<MetricsFilter>(
+      xml,
+      'Filter',
+      MetricsFilterXml.fromXml,
+    );
     id = getProp(xml, 'Id')?.innerText;
     return MetricsConfiguration.fromTrusted(filter: filter, id: id);
   }
@@ -238,9 +248,13 @@ extension MetricsFilterXml on MetricsFilter {
     MetricsAndOperator? and;
     String? prefix;
     Tag? tag;
-    and = MetricsAndOperatorXml.fromXml(getProp(xml, 'And'));
+    and = fromXmlOrNull<MetricsAndOperator>(
+      xml,
+      'And',
+      MetricsAndOperatorXml.fromXml,
+    );
     prefix = getProp(xml, 'Prefix')?.innerText;
-    tag = TagXml.fromXml(getProp(xml, 'Tag'));
+    tag = fromXmlOrNull<Tag>(xml, 'Tag', TagXml.fromXml);
     return MetricsFilter.fromTrusted(and: and, prefix: prefix, tag: tag);
   }
 

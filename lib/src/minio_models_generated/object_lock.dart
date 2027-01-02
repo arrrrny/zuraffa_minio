@@ -19,7 +19,11 @@ extension ObjectLockConfigurationXml on ObjectLockConfiguration {
     String? objectLockEnabled;
     ObjectLockRule? rule;
     objectLockEnabled = getProp(xml, 'ObjectLockEnabled')?.innerText;
-    rule = ObjectLockRuleXml.fromXml(getProp(xml, 'Rule'));
+    rule = fromXmlOrNull<ObjectLockRule>(
+      xml,
+      'Rule',
+      ObjectLockRuleXml.fromXml,
+    );
     return ObjectLockConfiguration.fromTrusted(
       objectLockEnabled: objectLockEnabled,
       rule: rule,
@@ -136,8 +140,10 @@ abstract class $ObjectLockRule {
 extension ObjectLockRuleXml on ObjectLockRule {
   static ObjectLockRule fromXml(XmlElement? xml) {
     DefaultRetention? defaultRetention;
-    defaultRetention = DefaultRetentionXml.fromXml(
-      getProp(xml, 'DefaultRetention'),
+    defaultRetention = fromXmlOrNull<DefaultRetention>(
+      xml,
+      'DefaultRetention',
+      DefaultRetentionXml.fromXml,
     );
     return ObjectLockRule.fromTrusted(defaultRetention: defaultRetention);
   }
@@ -206,7 +212,7 @@ extension ObjectVersionXml on ObjectVersion {
     lastModified = DateTime.tryParse(
       getProp(xml, 'LastModified')?.innerText ?? '',
     );
-    owner = OwnerXml.fromXml(getProp(xml, 'Owner'));
+    owner = fromXmlOrNull<Owner>(xml, 'Owner', OwnerXml.fromXml);
     size = int.tryParse(getProp(xml, 'Size')?.innerText ?? '');
     storageClass = getProp(xml, 'StorageClass')?.innerText;
     versionId = getProp(xml, 'VersionId')?.innerText;
@@ -282,7 +288,7 @@ abstract class $OutputLocation {
 extension OutputLocationXml on OutputLocation {
   static OutputLocation fromXml(XmlElement? xml) {
     S3Location? s3;
-    s3 = S3LocationXml.fromXml(getProp(xml, 'S3'));
+    s3 = fromXmlOrNull<S3Location>(xml, 'S3', S3LocationXml.fromXml);
     return OutputLocation.fromTrusted(s3: s3);
   }
 
@@ -319,8 +325,8 @@ extension OutputSerializationXml on OutputSerialization {
   static OutputSerialization fromXml(XmlElement? xml) {
     CSVOutput? cSV;
     JSONOutput? jSON;
-    cSV = CSVOutputXml.fromXml(getProp(xml, 'CSV'));
-    jSON = JSONOutputXml.fromXml(getProp(xml, 'JSON'));
+    cSV = fromXmlOrNull<CSVOutput>(xml, 'CSV', CSVOutputXml.fromXml);
+    jSON = fromXmlOrNull<JSONOutput>(xml, 'JSON', JSONOutputXml.fromXml);
     return OutputSerialization.fromTrusted(cSV: cSV, jSON: jSON);
   }
 

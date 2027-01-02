@@ -68,6 +68,20 @@ List<T>? listFromXml<T>(
   return items;
 }
 
+/// Reads an optional object child.
+///
+/// A document does not have to hold the element. When it does not, the child
+/// is `null` instead of an all-null model that `ChildXml.fromXml(null)`
+/// would build: a missing optional nested element deserializes to `null`.
+T? fromXmlOrNull<T>(
+  XmlElement? xml,
+  String element,
+  T Function(XmlElement? xml) parse,
+) {
+  final child = getProp(xml, element);
+  return child == null ? null : parse(child);
+}
+
 /// The events of a notification configuration are one `<Event>` element per
 /// event, directly under the configuration. A server that writes them as the
 /// text of a single `<Events>` element is read as well.
@@ -587,7 +601,9 @@ String readValue(FieldSpec field) {
     case 'DateTime':
       return "DateTime.tryParse(getProp(xml, '$element')?.innerText ?? '')";
     default:
-      return "${type.name}Xml.fromXml(getProp(xml, '$element'))";
+      // An object child that is absent is null, not an all-null model:
+      // `fromXmlOrNull` returns null when the element is missing.
+      return 'fromXmlOrNull<${type.name}>(xml, \'$element\', ${type.name}Xml.fromXml)';
   }
 }
 

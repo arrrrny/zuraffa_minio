@@ -14,7 +14,7 @@ abstract class $CORSConfiguration {
 extension CORSConfigurationXml on CORSConfiguration {
   static CORSConfiguration fromXml(XmlElement? xml) {
     CORSRule? cORSRules;
-    cORSRules = CORSRuleXml.fromXml(getProp(xml, 'CORSRules'));
+    cORSRules = fromXmlOrNull<CORSRule>(xml, 'CORSRules', CORSRuleXml.fromXml);
     return CORSConfiguration.fromTrusted(cORSRules: cORSRules);
   }
 

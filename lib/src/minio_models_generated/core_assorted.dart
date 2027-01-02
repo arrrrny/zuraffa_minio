@@ -116,7 +116,11 @@ abstract class $CompletedMultipartUpload {
 extension CompletedMultipartUploadXml on CompletedMultipartUpload {
   static CompletedMultipartUpload fromXml(XmlElement? xml) {
     CompletedPart? parts;
-    parts = CompletedPartXml.fromXml(getProp(xml, 'Parts'));
+    parts = fromXmlOrNull<CompletedPart>(
+      xml,
+      'Parts',
+      CompletedPartXml.fromXml,
+    );
     return CompletedMultipartUpload.fromTrusted(parts: parts);
   }
 
@@ -349,8 +353,10 @@ extension StorageClassAnalysisDataExportXml on StorageClassAnalysisDataExport {
   static StorageClassAnalysisDataExport fromXml(XmlElement? xml) {
     AnalyticsExportDestination? destination;
     String? outputSchemaVersion;
-    destination = AnalyticsExportDestinationXml.fromXml(
-      getProp(xml, 'Destination'),
+    destination = fromXmlOrNull<AnalyticsExportDestination>(
+      xml,
+      'Destination',
+      AnalyticsExportDestinationXml.fromXml,
     );
     outputSchemaVersion = getProp(xml, 'OutputSchemaVersion')?.innerText;
     return StorageClassAnalysisDataExport.fromTrusted(

@@ -55,7 +55,11 @@ abstract class $BucketLifecycleConfiguration {
 extension BucketLifecycleConfigurationXml on BucketLifecycleConfiguration {
   static BucketLifecycleConfiguration fromXml(XmlElement? xml) {
     LifecycleRule? rules;
-    rules = LifecycleRuleXml.fromXml(getProp(xml, 'Rules'));
+    rules = fromXmlOrNull<LifecycleRule>(
+      xml,
+      'Rules',
+      LifecycleRuleXml.fromXml,
+    );
     return BucketLifecycleConfiguration.fromTrusted(rules: rules);
   }
 
@@ -88,7 +92,11 @@ abstract class $BucketLoggingStatus {
 extension BucketLoggingStatusXml on BucketLoggingStatus {
   static BucketLoggingStatus fromXml(XmlElement? xml) {
     LoggingEnabled? loggingEnabled;
-    loggingEnabled = LoggingEnabledXml.fromXml(getProp(xml, 'LoggingEnabled'));
+    loggingEnabled = fromXmlOrNull<LoggingEnabled>(
+      xml,
+      'LoggingEnabled',
+      LoggingEnabledXml.fromXml,
+    );
     return BucketLoggingStatus.fromTrusted(loggingEnabled: loggingEnabled);
   }
 
@@ -121,7 +129,7 @@ abstract class $LifecycleConfiguration {
 extension LifecycleConfigurationXml on LifecycleConfiguration {
   static LifecycleConfiguration fromXml(XmlElement? xml) {
     Rule? rules;
-    rules = RuleXml.fromXml(getProp(xml, 'Rules'));
+    rules = fromXmlOrNull<Rule>(xml, 'Rules', RuleXml.fromXml);
     return LifecycleConfiguration.fromTrusted(rules: rules);
   }
 
@@ -243,21 +251,40 @@ extension LifecycleRuleXml on LifecycleRule {
     String? prefix;
     String? status;
     Transition? transitions;
-    abortIncompleteMultipartUpload = AbortIncompleteMultipartUploadXml.fromXml(
-      getProp(xml, 'AbortIncompleteMultipartUpload'),
+    abortIncompleteMultipartUpload =
+        fromXmlOrNull<AbortIncompleteMultipartUpload>(
+          xml,
+          'AbortIncompleteMultipartUpload',
+          AbortIncompleteMultipartUploadXml.fromXml,
+        );
+    expiration = fromXmlOrNull<LifecycleExpiration>(
+      xml,
+      'Expiration',
+      LifecycleExpirationXml.fromXml,
     );
-    expiration = LifecycleExpirationXml.fromXml(getProp(xml, 'Expiration'));
-    filter = LifecycleRuleFilterXml.fromXml(getProp(xml, 'Filter'));
+    filter = fromXmlOrNull<LifecycleRuleFilter>(
+      xml,
+      'Filter',
+      LifecycleRuleFilterXml.fromXml,
+    );
     iD = getProp(xml, 'ID')?.innerText;
-    noncurrentVersionExpiration = NoncurrentVersionExpirationXml.fromXml(
-      getProp(xml, 'NoncurrentVersionExpiration'),
+    noncurrentVersionExpiration = fromXmlOrNull<NoncurrentVersionExpiration>(
+      xml,
+      'NoncurrentVersionExpiration',
+      NoncurrentVersionExpirationXml.fromXml,
     );
-    noncurrentVersionTransitions = NoncurrentVersionTransitionXml.fromXml(
-      getProp(xml, 'NoncurrentVersionTransitions'),
+    noncurrentVersionTransitions = fromXmlOrNull<NoncurrentVersionTransition>(
+      xml,
+      'NoncurrentVersionTransitions',
+      NoncurrentVersionTransitionXml.fromXml,
     );
     prefix = getProp(xml, 'Prefix')?.innerText;
     status = getProp(xml, 'Status')?.innerText;
-    transitions = TransitionXml.fromXml(getProp(xml, 'Transitions'));
+    transitions = fromXmlOrNull<Transition>(
+      xml,
+      'Transitions',
+      TransitionXml.fromXml,
+    );
     return LifecycleRule.fromTrusted(
       abortIncompleteMultipartUpload: abortIncompleteMultipartUpload,
       expiration: expiration,
@@ -358,7 +385,7 @@ extension LifecycleRuleAndOperatorXml on LifecycleRuleAndOperator {
     String? prefix;
     Tag? tags;
     prefix = getProp(xml, 'Prefix')?.innerText;
-    tags = TagXml.fromXml(getProp(xml, 'Tags'));
+    tags = fromXmlOrNull<Tag>(xml, 'Tags', TagXml.fromXml);
     return LifecycleRuleAndOperator.fromTrusted(prefix: prefix, tags: tags);
   }
 
@@ -403,9 +430,13 @@ extension LifecycleRuleFilterXml on LifecycleRuleFilter {
     LifecycleRuleAndOperator? and;
     String? prefix;
     Tag? tag;
-    and = LifecycleRuleAndOperatorXml.fromXml(getProp(xml, 'And'));
+    and = fromXmlOrNull<LifecycleRuleAndOperator>(
+      xml,
+      'And',
+      LifecycleRuleAndOperatorXml.fromXml,
+    );
     prefix = getProp(xml, 'Prefix')?.innerText;
-    tag = TagXml.fromXml(getProp(xml, 'Tag'));
+    tag = fromXmlOrNull<Tag>(xml, 'Tag', TagXml.fromXml);
     return LifecycleRuleFilter.fromTrusted(and: and, prefix: prefix, tag: tag);
   }
 
@@ -527,8 +558,10 @@ abstract class $StorageClassAnalysis {
 extension StorageClassAnalysisXml on StorageClassAnalysis {
   static StorageClassAnalysis fromXml(XmlElement? xml) {
     StorageClassAnalysisDataExport? dataExport;
-    dataExport = StorageClassAnalysisDataExportXml.fromXml(
-      getProp(xml, 'DataExport'),
+    dataExport = fromXmlOrNull<StorageClassAnalysisDataExport>(
+      xml,
+      'DataExport',
+      StorageClassAnalysisDataExportXml.fromXml,
     );
     return StorageClassAnalysis.fromTrusted(dataExport: dataExport);
   }
