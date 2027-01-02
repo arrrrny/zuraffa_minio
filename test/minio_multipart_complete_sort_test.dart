@@ -59,15 +59,15 @@ class _CompleteCapture {
 }
 
 MinioUpstream _client(int port) => MinioUpstream(
-      endPoint: '127.0.0.1',
-      port: port,
-      accessKey: 'demo-key',
-      secretKey: 'demo-secret',
-      sessionToken: '',
-      useSSL: false,
-      region: 'us-east-1',
-      pathStyle: true,
-    );
+  endPoint: '127.0.0.1',
+  port: port,
+  accessKey: 'demo-key',
+  secretKey: 'demo-secret',
+  sessionToken: '',
+  useSSL: false,
+  region: 'us-east-1',
+  pathStyle: true,
+);
 
 void main() {
   group('completeMultipartUpload part order', () {
@@ -83,31 +83,44 @@ void main() {
       await minio.completeMultipartUpload('bucket', 'key', 'upload-1', parts);
 
       // The caller's list must be left untouched.
-      expect(parts.map((p) => p.partNumber).toList(), [2, 1],
-          reason: 'completeMultipartUpload must not mutate the caller list');
+      expect(parts.map((p) => p.partNumber).toList(), [
+        2,
+        1,
+      ], reason: 'completeMultipartUpload must not mutate the caller list');
 
       expect(capture.bodies, hasLength(1));
-      expect(capture.sentPartNumbers(), [1, 2],
-          reason: 'parts must be serialized in ascending PartNumber order');
+      expect(capture.sentPartNumbers(), [
+        1,
+        2,
+      ], reason: 'parts must be serialized in ascending PartNumber order');
     });
 
-    test('sends three out-of-order parts in ascending PartNumber order', () async {
-      final capture = await _CompleteCapture.start();
-      addTearDown(capture.close);
+    test(
+      'sends three out-of-order parts in ascending PartNumber order',
+      () async {
+        final capture = await _CompleteCapture.start();
+        addTearDown(capture.close);
 
-      final minio = _client(capture.port);
-      final parts = [
-        CompletedPart.fromTrusted(partNumber: 3, eTag: 'e3'),
-        CompletedPart.fromTrusted(partNumber: 1, eTag: 'e1'),
-        CompletedPart.fromTrusted(partNumber: 2, eTag: 'e2'),
-      ];
-      await minio.completeMultipartUpload('bucket', 'key', 'upload-1', parts);
+        final minio = _client(capture.port);
+        final parts = [
+          CompletedPart.fromTrusted(partNumber: 3, eTag: 'e3'),
+          CompletedPart.fromTrusted(partNumber: 1, eTag: 'e1'),
+          CompletedPart.fromTrusted(partNumber: 2, eTag: 'e2'),
+        ];
+        await minio.completeMultipartUpload('bucket', 'key', 'upload-1', parts);
 
-      expect(parts.map((p) => p.partNumber).toList(), [3, 1, 2],
-          reason: 'completeMultipartUpload must not mutate the caller list');
+        expect(parts.map((p) => p.partNumber).toList(), [
+          3,
+          1,
+          2,
+        ], reason: 'completeMultipartUpload must not mutate the caller list');
 
-      expect(capture.sentPartNumbers(), [1, 2, 3],
-          reason: 'parts must be serialized in ascending PartNumber order');
-    });
+        expect(capture.sentPartNumbers(), [
+          1,
+          2,
+          3,
+        ], reason: 'parts must be serialized in ascending PartNumber order');
+      },
+    );
   });
 }
