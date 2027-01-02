@@ -14,8 +14,6 @@ extension ParquetInputXml on ParquetInput {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element('ParquetInput', nest: () {});
     return builder.buildDocument();
@@ -61,8 +59,6 @@ extension PartXml on Part {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'Part',
@@ -108,8 +104,6 @@ extension PolicyStatusXml on PolicyStatus {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'PolicyStatus',
@@ -158,8 +152,6 @@ extension ProgressXml on Progress {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'Progress',
@@ -198,8 +190,6 @@ extension ProgressEventXml on ProgressEvent {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'ProgressEvent',
@@ -258,8 +248,6 @@ extension PublicAccessBlockConfigurationXml on PublicAccessBlockConfiguration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'PublicAccessBlockConfiguration',

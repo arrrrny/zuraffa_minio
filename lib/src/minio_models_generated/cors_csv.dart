@@ -19,8 +19,6 @@ extension CORSConfigurationXml on CORSConfiguration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'CORSConfiguration',
@@ -82,8 +80,6 @@ extension CORSRuleXml on CORSRule {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'CORSRule',
@@ -132,8 +128,6 @@ extension CreateBucketConfigurationXml on CreateBucketConfiguration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'CreateBucketConfiguration',
@@ -204,8 +198,6 @@ extension CSVInputXml on CSVInput {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'CSVInput',
@@ -289,8 +281,6 @@ extension CSVOutputXml on CSVOutput {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'CSVOutput',
@@ -347,8 +337,6 @@ extension DefaultRetentionXml on DefaultRetention {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'DefaultRetention',

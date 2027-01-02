@@ -24,8 +24,6 @@ extension FilterRuleXml on FilterRule {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'FilterRule',
@@ -60,8 +58,6 @@ extension GlacierJobParametersXml on GlacierJobParameters {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'GlacierJobParameters',
@@ -97,8 +93,6 @@ extension GrantXml on Grant {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'Grant',
@@ -162,8 +156,6 @@ extension GranteeXml on Grantee {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'Grantee',
@@ -210,8 +202,6 @@ extension IndexDocumentXml on IndexDocument {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'IndexDocument',
@@ -247,8 +237,6 @@ extension InitiatorXml on Initiator {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'Initiator',
@@ -307,8 +295,6 @@ extension InputSerializationXml on InputSerialization {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'InputSerialization',

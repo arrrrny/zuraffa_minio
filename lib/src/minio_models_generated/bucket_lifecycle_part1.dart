@@ -25,8 +25,6 @@ extension BucketXml on Bucket {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'Bucket',
@@ -66,8 +64,6 @@ extension BucketLifecycleConfigurationXml on BucketLifecycleConfiguration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'BucketLifecycleConfiguration',
@@ -105,8 +101,6 @@ extension BucketLoggingStatusXml on BucketLoggingStatus {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'BucketLoggingStatus',
@@ -140,8 +134,6 @@ extension LifecycleConfigurationXml on LifecycleConfiguration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'LifecycleConfiguration',
@@ -191,8 +183,6 @@ extension LifecycleExpirationXml on LifecycleExpiration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'LifecycleExpiration',
@@ -309,8 +299,6 @@ extension LifecycleRuleXml on LifecycleRule {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'LifecycleRule',
@@ -402,8 +390,6 @@ extension LifecycleRuleAndOperatorXml on LifecycleRuleAndOperator {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'LifecycleRuleAndOperator',
@@ -455,8 +441,6 @@ extension LifecycleRuleFilterXml on LifecycleRuleFilter {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'LifecycleRuleFilter',
@@ -505,8 +489,6 @@ extension NoncurrentVersionExpirationXml on NoncurrentVersionExpiration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'NoncurrentVersionExpiration',
@@ -547,8 +529,6 @@ extension NoncurrentVersionTransitionXml on NoncurrentVersionTransition {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'NoncurrentVersionTransition',
@@ -587,8 +567,6 @@ extension StorageClassAnalysisXml on StorageClassAnalysis {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'StorageClassAnalysis',

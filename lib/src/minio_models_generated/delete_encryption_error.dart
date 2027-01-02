@@ -16,8 +16,6 @@ abstract class $Delete {
 
 extension DeleteXml on Delete {
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'Delete',
@@ -70,8 +68,6 @@ extension DeletedObjectXml on DeletedObject {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'DeletedObject',
@@ -145,8 +141,6 @@ extension DeleteMarkerEntryXml on DeleteMarkerEntry {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'DeleteMarkerEntry',
@@ -199,8 +193,6 @@ extension DeleteMarkerReplicationXml on DeleteMarkerReplication {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'DeleteMarkerReplication',
@@ -281,8 +273,6 @@ extension DestinationXml on Destination {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'Destination',
@@ -368,8 +358,6 @@ extension EncryptionXml on Encryption {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'Encryption',
@@ -410,8 +398,6 @@ extension EncryptionConfigurationXml on EncryptionConfiguration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'EncryptionConfiguration',
@@ -437,8 +423,6 @@ extension EndEventXml on EndEvent {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element('EndEvent', nest: () {});
     return builder.buildDocument();
@@ -482,8 +466,6 @@ extension ErrorXml on Error {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'Error',
@@ -526,8 +508,6 @@ extension ErrorDocumentXml on ErrorDocument {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'ErrorDocument',
@@ -558,8 +538,6 @@ extension ExistingObjectReplicationXml on ExistingObjectReplication {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'ExistingObjectReplication',

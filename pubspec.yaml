@@ -45,3 +45,13 @@ dev_dependencies:
   test: ^1.33.0
   zorphy: ^3.11.8
   zuraffa_mutation_gate: ^0.20.2
+
+dependency_overrides:
+  # The models build XML with XmlBuilder, which exists on the package's whole
+  # >=6.6.1 floor but is deprecated from xml 7.4.0 (where XmlNodeBuilder
+  # replaces it; XmlNodeBuilder does not exist on 6.6.1). This repo resolves
+  # against 7.2.0 so its own analyze/proof gates stay clean without a
+  # suppression, while the published floor and zuraffa_ui's <=7.2.0
+  # vector_graphics_compiler cap are untouched. dependency_overrides is
+  # root-only, so consumers resolve per their own graph.
+  xml: 7.2.0

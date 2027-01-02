@@ -31,8 +31,6 @@ extension ObjectLockConfigurationXml on ObjectLockConfiguration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'ObjectLockConfiguration',
@@ -70,8 +68,6 @@ extension ObjectLockLegalHoldXml on ObjectLockLegalHold {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'ObjectLockLegalHold',
@@ -112,8 +108,6 @@ extension ObjectLockRetentionXml on ObjectLockRetention {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'ObjectLockRetention',
@@ -155,8 +149,6 @@ extension ObjectLockRuleXml on ObjectLockRule {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'ObjectLockRule',
@@ -237,8 +229,6 @@ extension ObjectVersionXml on ObjectVersion {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'ObjectVersion',
@@ -303,8 +293,6 @@ extension OutputLocationXml on OutputLocation {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'OutputLocation',
@@ -343,8 +331,6 @@ extension OutputSerializationXml on OutputSerialization {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'OutputSerialization',
@@ -390,8 +376,6 @@ extension OwnerXml on Owner {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'Owner',

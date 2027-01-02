@@ -28,8 +28,6 @@ extension ReplicationConfigurationXml on ReplicationConfiguration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'ReplicationConfiguration',
@@ -137,8 +135,6 @@ extension ReplicationRuleXml on ReplicationRule {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'ReplicationRule',
@@ -227,8 +223,6 @@ extension ReplicationRuleAndOperatorXml on ReplicationRuleAndOperator {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'ReplicationRuleAndOperator',
@@ -284,8 +278,6 @@ extension ReplicationRuleFilterXml on ReplicationRuleFilter {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'ReplicationRuleFilter',
@@ -339,8 +331,6 @@ extension ReplicationTimeXml on ReplicationTime {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'ReplicationTime',
@@ -378,8 +368,6 @@ extension ReplicationTimeValueXml on ReplicationTimeValue {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'ReplicationTimeValue',
@@ -410,8 +398,6 @@ extension RequestPaymentConfigurationXml on RequestPaymentConfiguration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'RequestPaymentConfiguration',
@@ -442,8 +428,6 @@ extension RequestProgressXml on RequestProgress {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'RequestProgress',
@@ -524,8 +508,6 @@ extension RestoreRequestXml on RestoreRequest {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'RestoreRequest',

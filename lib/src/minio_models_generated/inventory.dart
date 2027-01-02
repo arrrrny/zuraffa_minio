@@ -69,8 +69,6 @@ extension InventoryConfigurationXml on InventoryConfiguration {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'InventoryConfiguration',
@@ -143,8 +141,6 @@ extension InventoryDestinationXml on InventoryDestination {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'InventoryDestination',
@@ -189,8 +185,6 @@ extension InventoryEncryptionXml on InventoryEncryption {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'InventoryEncryption',
@@ -231,8 +225,6 @@ extension InventoryFilterXml on InventoryFilter {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'InventoryFilter',
@@ -293,8 +285,6 @@ extension InventoryS3BucketDestinationXml on InventoryS3BucketDestination {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'InventoryS3BucketDestination',
@@ -344,8 +334,6 @@ extension InventoryScheduleXml on InventorySchedule {
   }
 
   XmlNode toXml() {
-    // xml <7.4 has no XmlNodeBuilder; XmlBuilder keeps the >=6.6.1 floor.
-    // ignore: deprecated_member_use
     final builder = XmlBuilder();
     builder.element(
       'InventorySchedule',
