@@ -112,7 +112,7 @@ class MinioXmlBuilder {
   final List<XmlNode> _root = <XmlNode>[];
 
   void element(String name, {Object? nest}) {
-    final element = XmlElement(XmlName.parts(name));
+    final element = XmlElement(XmlName(name));
     final parent = _open.isEmpty ? null : _open.last;
     if (parent == null) {
       _root.add(element);
